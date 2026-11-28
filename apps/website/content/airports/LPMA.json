@@ -6,11 +6,11 @@
  "country": "PT",
  "tz": "Atlantic/Madeira",
  "tier": 2,
- "status": "partial",
- "checked": "2026-11-25",
+ "status": "verified",
+ "checked": "2026-11-29",
  "rules": {
   "curfew": {
-   "v": "Take-off and landing banned by law 00:00–06:00 local (AIP: 00:00 (23:00)–06:00 (05:00)), except force majeure and a limited exception quota (31 daily, 80 weekly)",
+   "v": "Take-off and landing banned by law 00:00-06:00 local (UTC 00:00-06:00 winter, 23:00-05:00 summer), except force majeure; an exception regime allows a limited number of commercial or aerial-work movements (31 a day, 80 a week; 52 and 134 in special seasons)",
    "windows_local": [
     [
      "00:00",
@@ -18,13 +18,13 @@
     ]
    ],
    "approval": true,
-   "src": "pt-aip-lpma",
-   "quote": "Landing and/or take-off is forbidden by law between 00:00 (23:00) and 06:00 (05:00), except in cases of force majeure."
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "Landing and/or take-off is forbidden by law between 00:00 and 06:00 (23:00 and 05:00), except in cases of force majeure."
   },
   "handling": {
    "v": "Handling 04:30–00:30; 00:30–04:30 on request",
-   "src": "pt-aip-lpma",
-   "quote": "04:30-00:30 (03:30-23:30). On request 00:30-04:30 (23:30-03:30)."
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "04:30 - 00:30 (03:30 - 23:30). 00:30 - 04:30 (23:30 - 03:30) on request"
   },
   "fuel": {
    "v": "Jet A-1 and 100LL",
@@ -40,14 +40,32 @@
    "v": "Flying club and delivery aircraft need 24 hours PPR",
    "src": "pt-aip-lpma",
    "quote": "24 hours PPR required."
+  },
+  "runway": {
+   "v": "One runway, 05/23, 2,481 m x 45 m; TORA/ASDA 2,631 m, TODA 2,841 m (05) / 2,831 m (23), LDA 2,481 m (footnoted)",
+   "longest_m": 2481,
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "Dimensions of RWY 2481 x 45 M"
+  },
+  "customs": {
+   "v": "Customs and immigration H24 (movements still banned 00:00-06:00 local by law)",
+   "h24": true,
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "Customs and immigration | H24"
+  },
+  "hours": {
+   "v": "Aerodrome operator and ATS H24; take-off and landing banned 00:00-06:00 local (see curfew)",
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "Aerodrome operator | H24"
+  },
+  "slots": {
+   "v": "Airport slots requested as set out in AIP GEN 1.2; because of parking shortage a parking request is mandatory",
+   "src": "pt-aip-lpma-2026-11",
+   "quote": "For request of Airport Slots see paragraph GEN-1.2, 1.1, I."
   }
  },
  "missing": [
-  "iata",
-  "runway",
-  "customs",
-  "hours",
-  "slots"
+  "iata"
  ],
- "notes": "Read NAV Portugal eAIP AD 2 LPMA (current eAIP, valid from 01 Oct 2026). Runway 05/23 length could not be read from the extracted table (only 2481 m with a footnote about 150 m pavement), so runway is left missing; customs hours were blank in the text read. Special airport: captain qualification and recent experience required, visual landings only, RWY 05 needs 5,000 m and RWY 23 7,000 m visibility, backtrack forbidden above 30 t MTOW. Slots via GEN 1.2.2. Madeira is UTC+0 in winter, so local = first time given; the bracketed times match local in summer."
+ "notes": "Read NAV Portugal eAIP AD 2 LPMA (current eAIP, valid from 01 Oct 2026). Runway 05/23 length could not be read from the extracted table (only 2481 m with a footnote about 150 m pavement), so runway is left missing; customs hours were blank in the text read. Special airport: captain qualification and recent experience required, visual landings only, RWY 05 needs 5,000 m and RWY 23 7,000 m visibility, backtrack forbidden above 30 t MTOW. Slots via GEN 1.2.2. Madeira is UTC+0 in winter, so local = first time given; the bracketed times match local in summer. | 29 Nov 2026: Read NAV Portugal eAIP AD 2 LPMA, edition valid from 26 Nov 2026: runway 2,481 m x 45 m, customs and immigration H24, aerodrome operator and ATS H24, slots via GEN 1.2 (coordination level not stated on the AD 2 page) added; curfew and handling re-checked and moved to the 26 Nov 2026 edition (curfew wording now 'between 00:00 and 06:00 (23:00 and 05:00)'). Fuel, permits and PPR remain from the 01 Oct 2026 edition (not re-quoted this run). Madeira is UTC+0 in winter, UTC+1 in summer; local times are the same all year."
 }

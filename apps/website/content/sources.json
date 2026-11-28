@@ -5458,5 +5458,119 @@
   "url": "https://caa.gov.tt/wp-content/uploads/2025/09/AIP-SUP-31_25.pdf",
   "publisher": "Trinidad and Tobago Civil Aviation Authority (Piarco AIS)",
   "checked": "2026-11-28"
+ },
+ "kack-fbo-services": {
+  "title": "Nantucket Memorial Airport, FBO Services page (undated; links the approved 2026 rates and charges)",
+  "url": "https://www.nantucket-ma.gov/628/FBO-Services",
+  "publisher": "Town and County of Nantucket, Nantucket Memorial Airport",
+  "checked": "2026-11-29"
+ },
+ "kmvy-ga-page": {
+  "title": "Martha's Vineyard Airport, General Aviation page (fuel prices updated 10 Nov 2026)",
+  "url": "https://mvyairport.com/general-aviation/",
+  "publisher": "Martha's Vineyard Airport (Dukes County Airport Commission)",
+  "checked": "2026-11-29"
+ },
+ "kbzn-fbo-page": {
+  "title": "Bozeman Yellowstone International Airport, Fixed Base Operators page (undated)",
+  "url": "https://bozemanairport.com/fixed-base-operators",
+  "publisher": "Gallatin Airport Authority",
+  "checked": "2026-11-29"
+ },
+ "ktrk-pilot-essentials": {
+  "title": "Truckee Tahoe Airport, Pilot Essentials page (undated; tower table for 2022)",
+  "url": "https://pilots.truckeetahoeairport.com/pilot-essentials.html",
+  "publisher": "Truckee Tahoe Airport District",
+  "checked": "2026-11-29"
+ },
+ "kbur-faq": {
+  "title": "Hollywood Burbank Airport, FAQ page (undated)",
+  "url": "https://www.hollywoodburbankairport.com/about-us/faq/",
+  "publisher": "Burbank-Glendale-Pasadena Airport Authority",
+  "checked": "2026-11-29"
+ },
+ "pgum-giaa-handlers-2026": {
+  "title": "Guam International Airport Authority, Ground Handlers Listing (revised 21 Apr 2026)",
+  "url": "https://www.guamairport.com/docs/pages/corporate/downloadable-applications/landing-permit-application/ground-handlers-listing-20260421.pdf",
+  "publisher": "Guam International Airport Authority",
+  "checked": "2026-11-29"
+ },
+ "pgum-giaa-landing-permit": {
+  "title": "Guam International Airport Authority, Landing Permit Application page (undated)",
+  "url": "https://www.guamairport.com/corporate/downloadable-applications/landing-permit-application",
+  "publisher": "Guam International Airport Authority",
+  "checked": "2026-11-29"
+ },
+ "th-aip-vtph-2026-08-06": {
+  "title": "Thailand eAIP, AD 2 VTPH Prachuap Khiri Khan/Hua Hin (AIRAC effective 6 Aug 2026)",
+  "url": "https://aip.caat.or.th/2026-08-06-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html",
+  "publisher": "Civil Aviation Authority of Thailand",
+  "checked": "2026-11-29"
+ },
+ "th-aip-vtsg-2026-09-03": {
+  "title": "Thailand eAIP, AD 2 VTSG Krabi (AIRAC effective 3 Sep 2026)",
+  "url": "https://aip.caat.or.th/2026-09-03-AIRAC/html/eAIP/VT-AD-2.VTSG-en-GB.html",
+  "publisher": "Civil Aviation Authority of Thailand",
+  "checked": "2026-11-29"
+ },
+ "th-aip-vtbu-2026-09-03": {
+  "title": "Thailand eAIP, AD 2 VTBU Rayong/U-Tapao (AIRAC effective 3 Sep 2026)",
+  "url": "https://aip.caat.or.th/2026-09-03-AIRAC/html/eAIP/VT-AD-2.VTBU-en-GB.html",
+  "publisher": "Civil Aviation Authority of Thailand",
+  "checked": "2026-11-29"
+ },
+ "th-aip-vtcc-2026-09-03": {
+  "title": "Thailand eAIP, AD 2 VTCC Chiang Mai (AIRAC effective 3 Sep 2026)",
+  "url": "https://aip.caat.or.th/2026-09-03-AIRAC/html/eAIP/VT-AD-2.VTCC-en-GB.html",
+  "publisher": "Civil Aviation Authority of Thailand",
+  "checked": "2026-11-29"
+ },
+ "egph-operator-facts": {
+  "title": "Edinburgh Airport, Facts and figures (no page date; read 29 Nov 2026)",
+  "url": "https://corporate.edinburghairport.com/about-us/facts-and-figures",
+  "publisher": "Edinburgh Airport Ltd",
+  "checked": "2026-11-29"
+ },
+ "eghh-operator-manual": {
+  "title": "Bournemouth Airport Aerodrome Manual BAM-AOPS006, Issue 12 (effective 11 May 2026)",
+  "url": "https://www.bournemouthairport.com/content/uploads/BAM_AOPS_006_V12_AerodromeManual.pdf",
+  "publisher": "Bournemouth International Airport Ltd",
+  "checked": "2026-11-29"
+ },
+ "egjb-operator-business": {
+  "title": "Guernsey Airport, Business Aviation (no page date; footer 2026; read 29 Nov 2026)",
+  "url": "https://airport.gg/node/24",
+  "publisher": "Guernsey Ports / Guernsey Airport",
+  "checked": "2026-11-29"
+ },
+ "gov-je-private-pilots": {
+  "title": "Government of Jersey, Private pilots: entering or leaving Jersey by private aircraft (no page date; footer 2026; read 29 Nov 2026)",
+  "url": "https://www.gov.je/Travel/MaritimeAviation/CivilAviation/pages/privatepilots.aspx",
+  "publisher": "Government of Jersey",
+  "checked": "2026-11-29"
+ },
+ "pt-aip-lpma-2026-11": {
+  "title": "eAIP Portugal AD 2 LPMA Madeira (effective 26 Nov 2026)",
+  "url": "https://ais.nav.pt/wp-content/uploads/AIS_Files/eAIP_Current/eAIP_Online/eAIP/html/eAIP/LP-AD-2.LPMA-en-PT.html",
+  "publisher": "NAV Portugal AIS",
+  "checked": "2026-11-29"
+ },
+ "fr-aip-lfly-2026-09": {
+  "title": "AIP France AD 2 LFLY Lyon Bron, eAIP AIRAC 03 Sep 2026 (older edition; effective 03 Sep 2026)",
+  "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_03_SEP_2026/FRANCE/AIRAC-2026-09-03/html/eAIP/FR-AD-2.LFLY-fr-FR.html",
+  "publisher": "SIA (DGAC France)",
+  "checked": "2026-11-29"
+ },
+ "fr-aip-lfkf-2026-08": {
+  "title": "AIP France AD 2 LFKF Figari Sud-Corse, eAIP AIRAC 06 Aug 2026 (older edition; effective 06 Aug 2026)",
+  "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_06_AUG_2026/FRANCE/AIRAC-2026-08-06/html/eAIP/FR-AD-2.LFKF-fr-FR.html",
+  "publisher": "SIA (DGAC France)",
+  "checked": "2026-11-29"
+ },
+ "fr-aip-lfbz-2026-08": {
+  "title": "AIP France AD 2 LFBZ Biarritz Pays Basque, eAIP AIRAC 06 Aug 2026 (older edition; effective 06 Aug 2026)",
+  "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_06_AUG_2026/FRANCE/AIRAC-2026-08-06/html/eAIP/FR-AD-2.LFBZ-fr-FR.html",
+  "publisher": "SIA (DGAC France)",
+  "checked": "2026-11-29"
  }
 }

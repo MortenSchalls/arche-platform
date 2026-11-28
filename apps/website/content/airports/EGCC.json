@@ -16,6 +16,11 @@
    "v": "Night period 23:00–06:59 local (core 23:30–05:59) under a quota-count limit; no QC4 or noisier aircraft at night",
    "src": "egcc-acl-w26",
    "quote": "No QC4 or above aircraft will be permitted to operate during the night period 2300-0659 (Local)."
+  },
+  "slots": {
+   "v": "Level 3, coordinated (ACL): a slot is needed for every movement",
+   "src": "acl-faqs",
+   "quote": "MAN Manchester – Coordinated (Level 3)"
   }
  },
  "missing": [
@@ -23,13 +28,12 @@
   "runway",
   "curfew",
   "customs",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "deicing"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Airport says it runs 24 hours under its Night Noise Policy (the 2026 policy document itself was not opened). The ACL winter 2026/27 capacity declaration sets the night period 23:00–06:59 local with a quota budget (7,788 points; core 23:30–05:59, 3,000 points) and bars QC4 and above at night. Most business jets are low QC, but check the aircraft's QC for night slots. No runway length could be read from an official source.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Airport says it runs 24 hours under its Night Noise Policy (the 2026 policy document itself was not opened). The ACL winter 2026/27 capacity declaration sets the night period 23:00–06:59 local with a quota budget (7,788 points; core 23:30–05:59, 3,000 points) and bars QC4 and above at night. Most business jets are low QC, but check the aircraft's QC for night slots. No runway length could be read from an official source. | 29 Nov 2026: Slots: ACL FAQs (modified 15 Jun 2026) and ACL's Manchester page (aid=10) list Manchester as Level 3. Operator's Dual Runway Use page read: planning permission bars use of Runway 2 22:00-06:00 except maintenance on Runway 1 or emergency (no lengths given; not a curfew, not recorded). CAA-hosted April 2026 airspace report gives no runway, hours or night figures. UK AIP not opened. Runway, curfew, customs still missing.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-11-29"
 }

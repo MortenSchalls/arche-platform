@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-11-29",
  "rules": {
   "runway": {
    "v": "four runways; the longest, 13R/31L, is 14,511 ft x 200 ft (about 4,423 m)",
@@ -39,17 +39,21 @@
    "v": "100LL and Jet A",
    "src": "kjfk-faa-aip-ny",
    "quote": "2.4.2 Fuel Types: 100LL A"
+  },
+  "max_aircraft": {
+   "v": "no airport-wide size limit stated; the Building 73 apron is closed to aircraft with a wingspan over 171 ft (about 52 m) except under tow",
+   "src": "kjfk-faa-aip-ny",
+   "quote": "JFK APN BLDG 73 RAMP CLSD TO ACFT WINGSPAN MORE THAN 171FT EXC UNDER TOW."
   }
  },
  "missing": [
   "iata",
   "curfew",
   "customs",
-  "max_aircraft",
   "handling",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "FAA US AIP AD 2.0 New York HTML page read (no amendment date shown on the page); the current Chart Supplement (29 Oct 2026 edition) could not be opened (constructed aeronav.faa.gov/afd/29OCT2026 URLs and the d-CS search page were refused). CBP JFK general aviation fact sheet (cbp.gov PDF of 18 Nov 2025 and the fact-sheet details page) could not be read, so customs hours are not recorded. No official source read states a curfew or its absence. FAA identifier JFK (no IATA code stated in a source read)."
+ "notes": "FAA US AIP AD 2.0 New York HTML page read (no amendment date shown on the page); the current Chart Supplement (29 Oct 2026 edition) could not be opened (constructed aeronav.faa.gov/afd/29OCT2026 URLs and the d-CS search page were refused). CBP JFK general aviation fact sheet (cbp.gov PDF of 18 Nov 2025 and the fact-sheet details page) could not be read, so customs hours are not recorded. No official source read states a curfew or its absence. FAA identifier JFK (no IATA code stated in a source read). | 29 Nov 2026: re-read the FAA US AIP AD 2.0 New York HTML page (no effective date shown): added the Building 73 apron wingspan limit; no customs, curfew or de-icing entry for KJFK. CBP KJFK GA fact sheet (https://www.cbp.gov/sites/default/files/2024-12/KJFK%20GA%20Airport%20Fact%20Sheet%2020241209.pdf) and fact-sheet details page refused (site client error); CBP port page 4701 gives no hours. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
 }

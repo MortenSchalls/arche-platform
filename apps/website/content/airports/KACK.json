@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-11-29",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 6/24, is 6,303 ft x 150 ft (about 1,921 m)",
@@ -25,6 +25,21 @@
    "v": "pilots must follow the voluntary noise abatement policies adopted by the Airport Commission",
    "src": "kack-rules-2026",
    "quote": "Pilots shall observe all voluntary Noise Abatement policies adopted by the Airport Commission."
+  },
+  "fuel": {
+   "v": "100LL and Jet A",
+   "src": "kack-fbo-services",
+   "quote": "100 LL and Jet-A fuel."
+  },
+  "handling": {
+   "v": "FBO listed on the airport's FBO Services page (Unicom 122.95, 508-325-5307; operator not named): 06:00-22:00 local 15 May-30 Sep, 06:00-21:00 local 1 Oct-14 May; after hours call Airport Operations 508-325-7569",
+   "src": "kack-fbo-services",
+   "quote": "May 15 - September 30: 6:00 am to 10:00 pm"
+  },
+  "catering": {
+   "v": "catering available from caterers listed on the airport's FBO Services page",
+   "src": "kack-fbo-services",
+   "quote": "Catering is currently available from the following companies:"
   }
  },
  "missing": [
@@ -33,12 +48,9 @@
   "slots",
   "ppr",
   "max_aircraft",
-  "handling",
-  "fuel",
   "hours",
   "permits",
-  "deicing",
-  "catering"
+  "deicing"
  ],
- "notes": "Rules and Regulations adopted 14 Jul 2026 read. No official source read on customs (no CBP fact sheet found for ACK) or on airport hours. Current Chart Supplement could not be opened. FAA identifier ACK."
+ "notes": "Rules and Regulations adopted 14 Jul 2026 read. No official source read on customs (no CBP fact sheet found for ACK) or on airport hours. Current Chart Supplement could not be opened. FAA identifier ACK. | 29 Nov 2026: read the airport's FBO Services page (nantucket-ma.gov/628, undated; rates file 2026): fuel, FBO hours and catering added; no customs or de-icing stated. Re-read Rules and Regulations (14 Jul 2026): no hours of operation, customs or de-icing; aircraft heavier than pavement capacity prohibited. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
 }

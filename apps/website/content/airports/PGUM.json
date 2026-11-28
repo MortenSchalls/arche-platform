@@ -7,7 +7,7 @@
  "tz": "Pacific/Guam",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-25",
+ "checked": "2026-11-29",
  "rules": {
   "runway": {
    "v": "Two runways: 06L/24R 12,014 ft × 150 ft (3,662 m × 46 m); 06R/24L 10,014 ft × 150 ft (3,052 m × 46 m).",
@@ -24,20 +24,28 @@
    "v": "100LL and Jet A-1.",
    "src": "us-aip-guam",
    "quote": "2.4.2 Fuel Types: 100LL A1"
+  },
+  "handling": {
+   "v": "the airport authority's ground handler listing (revised 21 Apr 2026) names under Ground Handlers/Services: Aviation Concepts LLC (Pacific Airport Services – Guam), Menzies Aviation USA Inc., Pacific Orient \"Guam\" Inc. and Unlimited Services Group, LLC; it also lists Guam Customs & Quarantine Agency and US CBP as regulatory agencies",
+   "src": "pgum-giaa-handlers-2026",
+   "quote": "GROUND HANDLERS/SERVICES"
+  },
+  "permits": {
+   "v": "the airport authority publishes a Landing Permit Application; the aircraft owner provides a certificate of insurance and the airworthiness certificate(s); which flights need it and the lead time are in the application form, not read",
+   "src": "pgum-giaa-landing-permit",
+   "quote": "Certificate of Insurance - Provided by owner"
   }
  },
  "missing": [
   "iata",
   "customs",
   "curfew",
-  "handling",
   "ppr",
   "slots",
   "noise",
-  "permits",
   "max_aircraft",
   "deicing",
   "catering"
  ],
- "notes": "Read the FAA US AIP Part 3 AD 2 Guam page (HTML; no edition or effective date shown on the page). It gives no curfew, PPR or slot rule for PGUM and no customs hours. The airport authority's Guam Customs page lists only a 24-hour duty supervisor phone line, which does not confirm 24-hour clearance. Guam has its own customs (Guam Customs and Quarantine Agency) as well as US CBP immigration: confirm the clearance times with the handler. The FAA Chart Supplement Pacific could not be found as a current official PDF."
+ "notes": "Read the FAA US AIP Part 3 AD 2 Guam page (HTML; no edition or effective date shown on the page). It gives no curfew, PPR or slot rule for PGUM and no customs hours. The airport authority's Guam Customs page lists only a 24-hour duty supervisor phone line, which does not confirm 24-hour clearance. Guam has its own customs (Guam Customs and Quarantine Agency) as well as US CBP immigration: confirm the clearance times with the handler. The FAA Chart Supplement Pacific could not be found as a current official PDF. | 29 Nov 2026: read the GIAA Landing Permit Application page (undated) and Ground Handlers Listing (revised 20260421): handling and permits added. Not opened: the application form https://www.guamairport.com/docs/pages/corporate/downloadable-applications/landing-permit-application/landing-permit-application-2024011614.pdf (permission not answered). Customs and curfew still not stated in an official source read. FAA Chart Supplement Pacific, 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
 }

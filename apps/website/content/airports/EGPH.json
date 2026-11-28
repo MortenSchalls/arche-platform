@@ -17,20 +17,29 @@
    "none": true,
    "src": "egph-operator-airspace",
    "quote": "There are currently no restrictions on night flying."
+  },
+  "runway": {
+   "v": "One runway, 06/24, 2,560 m long (operator figure; width and declared distances not given)",
+   "longest_m": 2560,
+   "src": "egph-operator-facts",
+   "quote": "2560m Runway length"
+  },
+  "slots": {
+   "v": "Level 2, schedules facilitated (ACL)",
+   "src": "acl-faqs",
+   "quote": "EDI Edinburgh – Facilitated (Level 2)"
   }
  },
  "missing": [
   "iata",
-  "runway",
   "customs",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "noise",
   "deicing"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the airport's own April 2026 airspace transparency report (hosted on the CAA site): open 24 hours, no night flying restrictions, but the airport says it is reviewing night operations. The airport site confirms one runway, 06/24, but gives no length, so runway is listed as missing. Conditions of Use 2026/27 PDF could not be opened.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the airport's own April 2026 airspace transparency report (hosted on the CAA site): open 24 hours, no night flying restrictions, but the airport says it is reviewing night operations. The airport site confirms one runway, 06/24, but gives no length, so runway is listed as missing. Conditions of Use 2026/27 PDF could not be opened. | 29 Nov 2026: Runway length added from the operator's Facts and figures page (2,560 m; designation 06/24 from the operator site as before). Slots: ACL FAQs (modified 15 Jun 2026) list Edinburgh as Level 2; ACL's Edinburgh page (aid=44) also says Level 2. ACL W26 capacity declaration read: departures capacity 0 from 22:00 to 05:30 local after the IATA conference and runway maintenance closures 00:00-05:30 on 16 dates; not recorded as a curfew (capacity setting, not a ban). UK AIP still not opened (nats-uk.ead-it.com and aurora.nats.co.uk refused). Customs, PPR, handling, fuel, noise, de-icing still missing.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-11-29"
 }

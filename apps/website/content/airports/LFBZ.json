@@ -6,21 +6,52 @@
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-25",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-11-29",
+ "rules": {
+  "runway": {
+   "v": "One runway, 09/27, 2,250 m x 45 m",
+   "longest_m": 2250,
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "2250 x 45"
+  },
+  "hours": {
+   "v": "Aerodrome operator Mon-Fri 05:30-23:00 local (04:30-22:00 UTC winter); Sat, Sun and holidays according to scheduled commercial flights. ATS 06:15-23:00 local (05:15-22:00 UTC winter), extended after 23:00 for scheduled, medical and other traffic agreed in advance with the aerodrome administration",
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "LUN-VEN : 0430-2200"
+  },
+  "customs": {
+   "v": "Customs on request by phone or e-mail; police (immigration) H24 with PPR 24 h",
+   "h24": false,
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "Douanes : O/R par TEL : 09 70 27 59 20"
+  },
+  "ppr": {
+   "v": "Restricted parking area: parking on PPR with 48 h notice to the General Aviation Service; police PPR 24 h",
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "parking subject to PPR with a 48 hours notice by FAX or E-mail to General Aviation Service."
+  },
+  "fuel": {
+   "v": "Avgas 100LL and Jet A-1; fuelling every day 06:00-22:00 local (05:00-21:00 UTC winter)",
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "Carburants / Fuel grades : 100LL - JET A1."
+  },
+  "deicing": {
+   "v": "De-icing provided from 15 October to 15 April",
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "Assuré du 15 octobre au 15 avril"
+  },
+  "noise": {
+   "v": "Noise abatement procedures for VFR and IFR; engine tests banned 23:00-06:30 local (22:00-05:30 UTC winter); jet training limited to weekday daytime slots",
+   "src": "fr-aip-lfbz-2026-08",
+   "quote": "Engine power check points / engine tests prohibited between 2200 and 0530."
+  }
+ },
  "missing": [
   "iata",
-  "runway",
   "curfew",
-  "customs",
-  "hours",
   "slots",
-  "ppr",
-  "handling",
-  "noise",
-  "fuel",
-  "deicing"
+  "handling"
  ],
- "notes": "No current official AD 2 page could be read. Searches for the SIA eAIP 29 Oct 2026 AD 2 LFBZ page found nothing; constructed SIA URLs were blocked (permission not answered) and curl to the SIA host was refused by the session proxy. A military MIAC 1 copy (DIRCAM) exists but was not used (not civil, edition not current)."
+ "notes": "No current official AD 2 page could be read. Searches for the SIA eAIP 29 Oct 2026 AD 2 LFBZ page found nothing; constructed SIA URLs were blocked (permission not answered) and curl to the SIA host was refused by the session proxy. A military MIAC 1 copy (DIRCAM) exists but was not used (not civil, edition not current). | 29 Nov 2026: Read AIP France AD 2 LFBZ in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page could not be opened), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban for movements is stated (only engine tests are banned at night), so curfew stays missing; no slot or COHOR text on the page."
 }

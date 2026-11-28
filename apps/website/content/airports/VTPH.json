@@ -6,24 +6,60 @@
  "country": "TH",
  "tz": "Asia/Bangkok",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-27",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-11-29",
+ "rules": {
+  "runway": {
+   "v": "one runway, 16/34, 2,100 m long and 35 m wide",
+   "longest_m": 2100,
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "RWY 16: 2100 x 35; RWY 34: 2100 x 35"
+  },
+  "hours": {
+   "v": "aerodrome and air traffic services 06:00-18:00 local (2300-1100 UTC)",
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "Aerodrome Operator: 2300-1100; ATS: 2300-1100"
+  },
+  "customs": {
+   "v": "customs and immigration on request",
+   "h24": false,
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "Customs and immigration: On request"
+  },
+  "fuel": {
+   "v": "Jet A-1 and AVGAS 100LL by refueller; fuelling 06:30-22:30 local (2330-1530 UTC), at other times 1 hour's prior notice to the airport",
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "Fuelling: 2330-1530 Other than this period 1 HR PN to airport; 2 JET A-1 Refuellers @ 12,000 LT; 1 AVGAS 100LL Refueller @ 5,000 LT"
+  },
+  "handling": {
+   "v": "no handling service listed in the AIP",
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "Handling: NIL"
+  },
+  "ppr": {
+   "v": "commercial flights with code C aircraft need an authorization from the Airport Director; details from the aerodrome administration (AD 2.2)",
+   "approval": true,
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "To operate at VTPH, Commercial flight with Code C aircraft shall require an authorization from the Airport Director in accordance with established procedures."
+  },
+  "noise": {
+   "v": "no noise abatement procedures listed",
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "NIL"
+  },
+  "deicing": {
+   "v": "no de-icing",
+   "src": "th-aip-vtph-2026-08-06",
+   "quote": "De-icing: NIL"
+  }
+ },
  "missing": [
   "iata",
-  "runway",
   "curfew",
-  "customs",
   "slots",
-  "ppr",
   "max_aircraft",
-  "handling",
-  "noise",
-  "fuel",
-  "hours",
   "permits",
-  "deicing",
   "catering"
  ],
- "notes": "Status unavailable (27 Nov 2026): the VTPH pages read (12 Jun 2025 package) were replaced on 14 May, 11 Jun and 9 Jul 2026, and the current pages could not be opened, so no value is recorded until the current page is read. Values seen in the older page (to recheck, not used): runway 16/34 2,100 x 35 m; aerodrome 06:00-18:00 local; customs on request. Research notes: Read from the Thailand eAIP VT-AD-2.VTPH page of the 12 Jun 2025 AIRAC package (operator: Department of Airports). WARNING: the GEN 0.4 checklist in AIRAC AIP AMDT 08/26 (6 Aug 2026) shows VTPH pages 1-1 and 1-11 dated 9 Jul 2026, 1-2 to 1-5 dated 11 Jun 2026 and 1-7, 1-9 dated 14 May 2026, so these values may have changed and must be rechecked. Could not open: https://aip.caat.or.th/2026-08-06-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html and https://aip.caat.or.th/2026-09-03-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html (blocked), the 11 Jun 2026 and 9 Jul 2026 amendment PDFs and the complete 3 Sep 2026 AIP PDF (site error). No curfew is published; outside the hours above the aerodrome and ATS are closed."
+ "notes": "Status unavailable (27 Nov 2026): the VTPH pages read (12 Jun 2025 package) were replaced on 14 May, 11 Jun and 9 Jul 2026, and the current pages could not be opened, so no value is recorded until the current page is read. Values seen in the older page (to recheck, not used): runway 16/34 2,100 x 35 m; aerodrome 06:00-18:00 local; customs on request. Research notes: Read from the Thailand eAIP VT-AD-2.VTPH page of the 12 Jun 2025 AIRAC package (operator: Department of Airports). WARNING: the GEN 0.4 checklist in AIRAC AIP AMDT 08/26 (6 Aug 2026) shows VTPH pages 1-1 and 1-11 dated 9 Jul 2026, 1-2 to 1-5 dated 11 Jun 2026 and 1-7, 1-9 dated 14 May 2026, so these values may have changed and must be rechecked. Could not open: https://aip.caat.or.th/2026-08-06-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html and https://aip.caat.or.th/2026-09-03-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html (blocked), the 11 Jun 2026 and 9 Jul 2026 amendment PDFs and the complete 3 Sep 2026 AIP PDF (site error). No curfew is published; outside the hours above the aerodrome and ATS are closed. | 29 Nov 2026: read Thailand eAIP AD 2 VTPH, AIRAC effective 6 Aug 2026 (https://aip.caat.or.th/2026-08-06-AIRAC/html/eAIP/VT-AD-2.VTPH-en-GB.html; operator: Department of Airports). Runway 16/34 2,100 x 35 m, aerodrome and ATS 2300-1100 UTC (06:00-18:00 local), customs on request, fuel, handling NIL, AD 2.20 code C authorization and AD 2.21 noise NIL recorded. No curfew is stated; outside the published hours the aerodrome and ATS are closed, so curfew stays missing. Status partial. A newer CAAT edition exists (AMDT 11/26, 29 Oct 2026, and AMDT 12/26, 26 Nov 2026, per the CAAT eAIP index read 17 Nov 2026) but its AD 2 page was not found by search and could not be opened, so recheck."
 }

@@ -42,17 +42,21 @@
    "h24": false,
    "src": "egjb-operator-private",
    "quote": "There are customs and immigration procedures if inbound to or outbound from Guernsey or Alderney Airports."
+  },
+  "fuel": {
+   "v": "Jet A-1 and Avgas 100LL; fuel supplier 06:15-20:00 local, 7 days; fuelling outside those hours by arrangement",
+   "src": "egjb-operator-business",
+   "quote": "Operating Hours: 06:15 - 20:00 local time, 7 days a week."
   }
  },
  "missing": [
   "iata",
   "runway",
   "ppr",
-  "fuel",
   "noise",
   "deicing"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read Guernsey Airport's Private Aviation page and ACL's Guernsey page. Open 06:30–21:00 all year; out-of-hours extensions are for scheduled carriers only, so plan private flights inside opening hours. Handling mandatory (two FBOs). GAR forms on paper to the FBO. Runway length not found on an official page read.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read Guernsey Airport's Private Aviation page and ACL's Guernsey page. Open 06:30–21:00 all year; out-of-hours extensions are for scheduled carriers only, so plan private flights inside opening hours. Handling mandatory (two FBOs). GAR forms on paper to the FBO. Runway length not found on an official page read. | 29 Nov 2026: Guernsey Airport Business Aviation page (airport.gg/node/24, no date) read: fuel added (Jet A-1, Avgas 100LL; fuel supplier hours). Private Aviation page re-read: asks visitors to notify the FBO in advance so parking is available; not stated as PPR, so ppr not recorded. No runway length, noise or de-icing on either page. UK AIP not opened.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-11-29"
 }

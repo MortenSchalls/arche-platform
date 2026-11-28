@@ -7,12 +7,12 @@
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-25",
+ "checked": "2026-11-29",
  "rules": {
   "runway": {
    "v": "One runway, 16/34, 1,820 m x 45 m, paved.",
    "longest_m": 1820,
-   "src": "fr-aip-lfly",
+   "src": "fr-aip-lfly-2026-09",
    "quote": "1820 x 45"
   },
   "customs": {
@@ -23,7 +23,7 @@
   },
   "hours": {
    "v": "ATS Mon-Fri 06:30-22:30, Sat 08:00-22:30, Sun and holidays 08:00-21:00 local (UTC winter: 05:30-21:30, 07:00-21:30, 07:00-20:00).",
-   "src": "fr-aip-lfly",
+   "src": "fr-aip-lfly-2026-09",
    "quote": "LUN-VEN : 0530-2130, SAM : 0700-2130, DIM et JF : 0700-2000"
   },
   "handling": {
@@ -40,14 +40,23 @@
    "v": "Stands C/D12 take a wingspan up to 36 m.",
    "src": "fr-aip-lfly",
    "quote": "Postes C/D12 : envergure maximum 36 m."
+  },
+  "ppr": {
+   "v": "Aircraft under 3.5 t MTOW: parking request mandatory, PPR 12 h, during aerodrome operator hours. RFFS level 6 or 7 on PPR 72 h.",
+   "src": "fr-aip-lfly-2026-09",
+   "quote": "MTOW < 3.5 t : demande de stationnement obligatoire - PPR 12 HR, pendant HOR ADL."
+  },
+  "deicing": {
+   "v": "De-icing fluid Type II available",
+   "src": "fr-aip-lfly-2026-09",
+   "quote": "Type II, 75/25, ECOWING 26"
   }
  },
  "missing": [
   "iata",
   "curfew",
   "slots",
-  "ppr",
   "noise"
  ],
- "notes": "Read AIP France AD 2 LFLY, eAIP 06 Aug 2026 (older than the edition in force; the 29 Oct 2026 page could not be opened). The source states no night ban; operations outside ATS hours not confirmed. AIP times are UTC in winter, one hour earlier in summer."
+ "notes": "Read AIP France AD 2 LFLY, eAIP 06 Aug 2026 (older than the edition in force; the 29 Oct 2026 page could not be opened). The source states no night ban; operations outside ATS hours not confirmed. AIP times are UTC in winter, one hour earlier in summer. | 29 Nov 2026: Read AIP France AD 2 LFLY in the eAIP 03 Sep 2026 (newest edition search found; the 26 Nov 2026 page could not be opened): runway and ATS hours re-confirmed and moved to it; PPR and de-icing added. The page has no AD 2.21 noise section and no slot/COHOR text; it says stands C/D11-C/D23 must not be used for night arrivals outside ATS hours ('ne doivent pas être utilisés lors d’une arrivée de nuit hors service ATS'), which is not a curfew, so curfew stays missing. Customs, handling, fuel and max_aircraft still from the 06 Aug 2026 edition."
 }

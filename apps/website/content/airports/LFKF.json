@@ -6,21 +6,62 @@
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-25",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-11-29",
+ "rules": {
+  "runway": {
+   "v": "One runway, 05/23, 2,480 m x 45 m, bituminous concrete; TORA 2,480 m (05), 2,420 m (23)",
+   "longest_m": 2480,
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "2480 x 45"
+  },
+  "customs": {
+   "v": "Customs (goods) 05:00-17:00 local (04:00-16:00 UTC winter); police/immigration for international flights 05:00-16:00 local (04:00-15:00 UTC winter), with 48 h notice to customs and police",
+   "h24": false,
+   "hours_local": [
+    [
+     "05:00",
+     "17:00"
+    ]
+   ],
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "Douanes (Contrôle des marchandises) : 0400-1600"
+  },
+  "hours": {
+   "v": "ATS hours are published by NOTAM",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "HOR annoncés par NOTAM"
+  },
+  "slots": {
+   "v": "Coordinated airport during the summer seasons (EU Regulation 95/93): every IFR flight needs a slot from COHOR beforehand",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "Ainsi, tout vol IFR sur cet aéroport doit faire l'objet d'une attribution préalable de créneaux"
+  },
+  "ppr": {
+   "v": "General aviation refuelling: PPR from the operator; international flights 05:00-16:00 local need 48 h notice to customs and police",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "AVT Aviation Générale : PPR obligatoire auprès de l'exploitant."
+  },
+  "fuel": {
+   "v": "Jet A-1 and Avgas 100LL; fuelling 05:00-21:00 local (04:00-20:00 UTC winter)",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "Carburants/Fuel grades : JET A1 - AVGAS 100LL : SEA, CIV, SFACT (CIV-MIL)."
+  },
+  "handling": {
+   "v": "Handling by SCALA Handling",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "SCALA Handling, TEL : 06 65 34 91 48"
+  },
+  "deicing": {
+   "v": "De-icing for scheduled commercial flights only, by prior agreement with the handler",
+   "src": "fr-aip-lfkf-2026-08",
+   "quote": "Pour vols commerciaux réguliers."
+  }
+ },
  "missing": [
   "iata",
-  "runway",
   "curfew",
-  "customs",
-  "hours",
-  "slots",
-  "ppr",
-  "handling",
-  "noise",
-  "fuel",
-  "deicing"
+  "noise"
  ],
- "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKF.pdf (site error); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKF-fr-FR.html (site error, edition removed). Only a 18 Apr 2024 eAIP page opened; it is far too old to use and was not used. Search did not surface the 29 Oct 2026 PDF."
+ "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKF.pdf (site error); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKF-fr-FR.html (site error, edition removed). Only a 18 Apr 2024 eAIP page opened; it is far too old to use and was not used. Search did not surface the 29 Oct 2026 PDF. | 29 Nov 2026: Read AIP France AD 2 LFKF in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page was refused, permission not answered), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban is stated for aeroplanes (the helicopter FATO is day only, except medevac), so curfew stays missing; no AD 2.21 noise section on the page."
 }

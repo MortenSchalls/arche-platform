@@ -7,7 +7,7 @@
  "tz": "America/Los_Angeles",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-11-29",
  "rules": {
   "runway": {
    "v": "two runways, 11/29 7,000 ft x 100 ft (2,134 m x 30 m) and 02/20 4,650 ft x 75 ft",
@@ -41,6 +41,21 @@
    "v": "noise abatement: best-angle climb for the first 500 ft then best rate, avoid residential areas, intersection departures discouraged; runway 2 is the preferred departure runway",
    "src": "ktrk-procedures",
    "quote": "Runway 2 is the preferred departure runway for noise abatement."
+  },
+  "deicing": {
+   "v": "no de-icing available",
+   "src": "ktrk-pilot-essentials",
+   "quote": "No de-icing available at KTRK"
+  },
+  "fuel": {
+   "v": "100LL and Jet A; the Jet A is sold as a SAF blend (30% neat SAF, 70% Jet A), Prist available",
+   "src": "ktrk-pilot-essentials",
+   "quote": "KTRK sells both 100LL and SAF JET-A."
+  },
+  "handling": {
+   "v": "the Truckee Tahoe Airport District itself is the FBO (no concessionaire); FBO open 07:00-21:00 local in summer and 07:00-20:00 in winter",
+   "src": "ktrk-pilot-essentials",
+   "quote": "The airport special district is the FBO, there is no concessionaire."
   }
  },
  "missing": [
@@ -48,11 +63,8 @@
   "customs",
   "slots",
   "max_aircraft",
-  "handling",
-  "fuel",
-  "deicing",
   "permits",
   "catering"
  ],
- "notes": "All rules from the Truckee Tahoe Airport District's own pages (Runway Information/flight planning, Procedures, Fly Quiet; undated). The Procedures page gives summer tower hours as 06/01-09/30 07:00-20:00, while the Runway Information page says 05/01-09/01; the winter hours agree. No customs statement found. FAA diagram AL-6021 surfaced only for old cycles (latest 2607) and was not read; Chart Supplement SW not opened. IATA not stated in an official source read (FAA identifier is TRK)."
+ "notes": "All rules from the Truckee Tahoe Airport District's own pages (Runway Information/flight planning, Procedures, Fly Quiet; undated). The Procedures page gives summer tower hours as 06/01-09/30 07:00-20:00, while the Runway Information page says 05/01-09/01; the winter hours agree. No customs statement found. FAA diagram AL-6021 surfaced only for old cycles (latest 2607) and was not read; Chart Supplement SW not opened. IATA not stated in an official source read (FAA identifier is TRK). | 29 Nov 2026: read the District's Pilot Essentials page (pilots.truckeetahoeairport.com, undated; its tower table is for 2022) and Fuel page (undated): de-icing, fuel and handling added. Pilot Essentials also says 'Truckee Tahoe Aiport has a NO FLY curfew between the hours of 10pm and 7am.' without the word voluntary; the curfew stays as voluntary per the Runway Information page ('Voluntary NO FLY Curfew'). FBO hours there (summer 07:00-21:00) differ from the Runway Information page (daily 07:00-21:00). No customs statement. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
 }
