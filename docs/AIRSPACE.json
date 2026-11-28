@@ -1,7 +1,7 @@
 {
  "title": "Airspace and route rules shared by both journey maps",
  "note": "Kept identical in navoryx-website and arche-platform (docs/AIRSPACE.json, a copy in each; severance rule, docs/SEVERANCE.md). Each site's routing reads its closed areas, the arrival and departure allowances and the corridor references from its own copy. Any change is made in both repositories in the same piece of work, with both route checks run (Morten 13 Nov 2026: \"work with Arche website to ensure we share data and rules for the map\"). 'checked' is the last look at EASA's list, 'changed' the last change to the areas; each item gives the bulletin, its revision, its validity, its recommendation and the areas it closes. Only an all-levels recommendation closes an area; a lowest-level bulletin is crossed at cruise.",
- "checked": "2026-11-23",
+ "checked": "2026-11-29",
  "changed": "2026-11-14",
  "source": [
   "EASA Conflict Zone Information Bulletins, active list (CSV export)",
@@ -56,8 +56,8 @@
   },
   {
    "subject": "Syria",
-   "ref": "CZIB-2017-03R20",
-   "valid_until": "2026-11-30",
+   "ref": "CZIB-2017-03R21",
+   "valid_until": "2027-04-30",
    "rule": "closed west of a line, below FL260 east of it; avoided whole",
    "areas": [
     "mideast"
