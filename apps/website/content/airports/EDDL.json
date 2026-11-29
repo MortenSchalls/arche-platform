@@ -7,7 +7,7 @@
  "tz": "Europe/Berlin",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "two parallel runways: main (south) runway 3,000 m and north runway 2,700 m",
@@ -41,18 +41,26 @@
    "v": "the General Aviation Terminal is run by Jet Aviation, which also does aircraft guidance and fuelling; the terminal has security and passport control",
    "src": "eddl-ga",
    "quote": "Die komplette Verantwortung für den Betrieb"
+  },
+  "permits": {
+   "v": "for private flights from or to non-EU (third) countries, the captain sends the GenDec and any other documents by e-mail before departure to the local handling partner, which forwards them at once to the Federal Police at Düsseldorf Airport (no number of hours given)",
+   "src": "eddl-bpol-merkblatt",
+   "quote": "vor Abflug ihre GenDec und / oder weitere Dokumente"
+  },
+  "fuel": {
+   "v": "refuelling at the General Aviation Terminal is done by Jet Aviation (fuel types not stated)",
+   "src": "eddl-ga",
+   "quote": "Dazu gehören das Lotsen von Flugzeugen, die Reinigung und das Betanken der Maschinen"
   }
  },
  "missing": [
   "iata",
-  "customs",
   "ppr",
   "max_aircraft",
   "noise",
-  "fuel",
-  "permits",
   "deicing",
-  "catering"
+  "catering",
+  "customs (zoll.de gives only the goods customs office hours, not clearance hours for general aviation)"
  ],
- "notes": "DFS AIP not read. Facts from the operator's pages (no page dates): operating hours/night rules, runway system and general aviation. Night window recorded from the jet departure limit (22:00); jet landings run to 23:00 (23:30 if delayed). Home-based airlines have extra allowances not relevant to charter. The GAT has passport control, but customs hours were not found in an official source. A Bundespolizei leaflet (1 Jun 2025) on non-EU arrivals is linked on the GA page but was not read."
+ "notes": "DFS AIP not read. Facts from the operator's pages (no page dates): operating hours/night rules, runway system and general aviation. Night window recorded from the jet departure limit (22:00); jet landings run to 23:00 (23:30 if delayed). Home-based airlines have extra allowances not relevant to charter. The GAT has passport control, but customs hours were not found in an official source. A Bundespolizei leaflet (1 Jun 2025) on non-EU arrivals is linked on the GA page but was not read. | 30 Nov 2026: re-read the GA page (Executive Terminal 05:30-23:00 daily, Jet Aviation, passport control unchanged) and read the Federal Police leaflet linked there (undated) and the zoll.de office page for Zollamt Flughafen Düsseldorf (undated; office hours, not H24; nothing on general aviation). The leaflet gives no notice period in hours. Fuel types not stated. Could not be opened: zoll.de Kontrolleinheiten Flughafen Düsseldorf page (rate limited twice), DFS AIP https://aip.dfs.de/basicIFR/ and Fluko GA page (permission not answered). IATA code not stated in an official source read. Status stays partial: the customs hours recorded are the goods office's general hours, not a statement on clearing general aviation flights. Customs office hours read on zoll.de were not recorded as a rule: they are the goods office hours, not general-aviation clearance."
 }

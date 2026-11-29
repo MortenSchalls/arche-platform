@@ -22,5 +22,5 @@
   "fuel",
   "deicing"
  ],
- "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_29_OCT_2026 Atlas-VAC AD-2.LFKB.pdf and eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKB.pdf (permission request timed out, not sent; curl to the SIA host refused by the session proxy); SIA eAIP_29_OCT_2026 html FR-AD-2.LFKB-fr-FR.html (blocked, not sent); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKB-fr-FR.html (site error, edition removed). Search did not surface the 29 Oct 2026 PDF. Re-run once the SIA site is allowed for this session."
+ "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_29_OCT_2026 Atlas-VAC AD-2.LFKB.pdf and eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKB.pdf (permission request timed out, not sent; curl to the SIA host refused by the session proxy); SIA eAIP_29_OCT_2026 html FR-AD-2.LFKB-fr-FR.html (blocked, not sent); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKB-fr-FR.html (site error, edition removed). Search did not surface the 29 Oct 2026 PDF. Re-run once the SIA site is allowed for this session. | 30 Nov 2026: nothing new. Not opened: https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/Atlas-VAC/PDF_AIPparSSection/VAC/AD/AD-2.LFKB.pdf (an earlier permission request was not answered, so it was not sent) and https://www.bastia.aeroport.fr/ (same). SIA download links found by search return no text. Status stays unavailable."
 }

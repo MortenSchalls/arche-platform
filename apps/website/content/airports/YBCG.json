@@ -7,7 +7,7 @@
  "tz": "Australia/Brisbane",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-24",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "main runway 14/32, 45 m wide, up to 2,492 m take-off run (RWY 32; 2,342 m from 14; RWY 32 landing distance 2,042 m, threshold permanently displaced 300 m); also 17/35, 18 m wide, 582 m, for aircraft up to 5,700 kg",
@@ -61,5 +61,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Overnight parking ban for aircraft over 5,700 kg matters for business jets: plan a drop-off and reposition. Curfew quotas (24 passenger-jet movements a year, 4 jet freight movements a week) are on the same government page. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages."
+ "notes": "Overnight parking ban for aircraft over 5,700 kg matters for business jets: plan a drop-off and reposition. Curfew quotas (24 passenger-jet movements a year, 4 jet freight movements a week) are on the same government page. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. | 30 Nov 2026: re-read ERSA FAC YBCG (page 12 Jun 2025, latest found): unchanged; no customs, immigration or quarantine line; 'Platinum Business Aviation Centre: Office HR 2100-0700 UTC MON-FRI, AH 24HR PN call' and 'Ramp parking/hangarage on request, full FBO facility'. AIC H56/26 (published 27 Nov 2026): all manoeuvring areas closed 14, 15 and 16 Dec 2026, 1230-1930 UTC each night (22:30-05:30 local), for pavement maintenance; plan no movements then. No ERSA FAC or RDS page dated 03 Sep 2026 or 26 Nov 2026 surfaced for this aerodrome in Airservices search results, and the ERSA index (https://www.airservicesaustralia.com/aip/aip.asp) and pages under /aip/current/ersa/ with a 26NOV2026 filename could not be opened (permission not answered), so the page read is the latest found, not confirmed as the 26 Nov 2026 edition."
 }

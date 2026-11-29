@@ -1,26 +1,52 @@
 {
  "icao": "LFBD",
- "iata": null,
+ "iata": "BOD",
  "name": "Bordeaux-Mérignac",
  "city": "Bordeaux",
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-25",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-11-30",
+ "rules": {
+  "runway": {
+   "v": "Two runways: 3,100 m (ILS CAT III) and 2,145 m (ILS CAT I) (airport operator).",
+   "longest_m": 3100,
+   "src": "lfbd-operator-ba",
+   "quote": "Two runways (3,100 metres - ILS cat III/2,145 metres - ILS cat I)"
+  },
+  "hours": {
+   "v": "Business aviation terminal open 07:00-21:00 local (airport operator).",
+   "src": "lfbd-operator-ba",
+   "quote": "Opening Hours 07h00 LT - 21h00 LT"
+  },
+  "handling": {
+   "v": "Dedicated business aviation terminal with direct tarmac access, no mandatory screening; border control and tax-free service on request; stands for all aircraft types; hangar up to 17 m wingspan (airport operator).",
+   "src": "lfbd-operator-ba",
+   "quote": "Border control and tax-free service available on request"
+  },
+  "deicing": {
+   "v": "De-icing available as a technical service (airport operator).",
+   "src": "lfbd-operator-ba",
+   "quote": "drinking water supply, GPU, ASU, de-icing, etc."
+  },
+  "noise": {
+   "v": "No noise-based operating restrictions in force yet: a draft order (public consultation) would bring them in for the first time. From 31 Oct 2027, 22:00-06:00 local: no take-off under 15 EPNdB cumulative margin, no landing under 13 EPNdB, no scheduled flights under 17 EPNdB 00:00-06:00; from 1 Jan 2029 the last becomes a movement ban. Draft only, not in force.",
+   "src": "lfbd-dgac-consult-2026",
+   "quote": "introduit pour la première fois des restrictions d'exploitation liées au bruit"
+  },
+  "slots": {
+   "v": "Not slot coordinated: COHOR lists it as a Level 1 airport.",
+   "src": "cohor-airports",
+   "quote": "Bordeaux Mérignac (BOD/LFBD)"
+  }
+ },
  "missing": [
-  "iata",
-  "runway",
   "curfew",
   "customs",
-  "hours",
-  "slots",
   "ppr",
-  "handling",
-  "noise",
   "fuel",
-  "deicing"
+  "current-edition AD 2 text"
  ],
- "notes": "No current-edition official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFBD.pdf (site error); SIA documents/download/f/d/15070540 (empty when parsed). A French military MIAC 1 copy (DIRCAM, miac1_bordeaux_lfbd.pdf) opened but its AD 2 pages are dated 20 Feb 2025 and 12 Jun 2025 (not the edition in force, and not a civil source), so nothing was recorded from it. For reference only: it shows runways 05/23 3100 x 45 m and 11/29 2415 x 45 m, aerodrome, customs and ATS H24; confirm against the current SIA AD 2 before use."
+ "notes": "No current-edition official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFBD.pdf (site error); SIA documents/download/f/d/15070540 (empty when parsed). A French military MIAC 1 copy (DIRCAM, miac1_bordeaux_lfbd.pdf) opened but its AD 2 pages are dated 20 Feb 2025 and 12 Jun 2025 (not the edition in force, and not a civil source), so nothing was recorded from it. For reference only: it shows runways 05/23 3100 x 45 m and 11/29 2415 x 45 m, aerodrome, customs and ATS H24; confirm against the current SIA AD 2 before use. 30 Nov 2026: SIA eAIP 26 Nov and 29 Oct 2026 AD 2 LFBD and the DIRCAM copy could not be opened (permission not granted). Read the airport operator's chartered flights page (no date shown), the ministry's public consultation note on the draft Bordeaux restriction order (no date shown), and COHOR's airport list (page modified 2022; IATA BOD). Operator gives the second runway as 2,145 m, the 2025 DIRCAM copy as 2,415 m: confirm in the AIP. Customs only 'on request' per the operator (hours not stated); fuel not stated. No curfew found; the draft order is not in force."
 }

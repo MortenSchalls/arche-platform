@@ -7,7 +7,7 @@
  "tz": "Europe/Berlin",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "two crossing runways: 05/23 3,666 m and 15/33 3,250 m",
@@ -36,19 +36,32 @@
    "v": "slot coordinated airport (level 3)",
    "src": "eddh-ham-partner",
    "quote": "Level 3 coordination, 60 minutes"
+  },
+  "max_aircraft": {
+   "v": "the operator says the runways can handle aircraft of any size up to the Airbus A380",
+   "src": "eddh-ham-partner",
+   "quote": "all requirements are satisfied for the efficient handling of aircraft of any size up to the Airbus A380."
+  },
+  "handling": {
+   "v": "a separate general aviation terminal is available; ground handling at the airport is done by companies under HAM Ground Handling, including GroundSTARS, CATS and STARS (the page does not say who handles at the general aviation terminal)",
+   "names": [
+    "GroundSTARS",
+    "CATS",
+    "STARS"
+   ],
+   "src": "eddh-portrait",
+   "quote": "A separate terminal with comprehensive infrastructure is available for general aviation."
   }
  },
  "missing": [
   "iata",
-  "customs",
   "ppr",
-  "handling",
-  "max_aircraft",
   "noise",
   "fuel",
   "permits",
   "deicing",
-  "catering"
+  "catering",
+  "customs (zoll.de gives only the goods customs office hours, not clearance hours for general aviation)"
  ],
- "notes": "DFS AIP not read (not openable in earlier runs). Facts from the operator's airline-partner page (no page date) and its night-restriction report for July 2026 (dated 10 Aug 2026). The 23:00-24:00 delay allowance applies only to scheduled commercial flights, so a business jet needs the BUKEA exemption after 23:00 in practice. A separate general aviation terminal exists (operator's company portrait page), but customs hours and handling rules were not found in an official source."
+ "notes": "DFS AIP not read (not openable in earlier runs). Facts from the operator's airline-partner page (no page date) and its night-restriction report for July 2026 (dated 10 Aug 2026). The 23:00-24:00 delay allowance applies only to scheduled commercial flights, so a business jet needs the BUKEA exemption after 23:00 in practice. A separate general aviation terminal exists (operator's company portrait page), but customs hours and handling rules were not found in an official source. | 30 Nov 2026: re-read the airline-partner page (runway, hours, Level 3 slots unchanged; added the A380 size statement) and read the company portrait page (separate GA terminal; HAM Ground Handling companies) and the zoll.de office page for Zollamt Hamburg-Flughafen (undated; office hours, not H24; nothing on general aviation or night clearance, so ask the handler). The partner page's 'own customs checkpoint' refers to the cargo centre and is not used. Could not be opened: DFS AIP https://aip.dfs.de/basicIFR/ (permission not answered). IATA code not stated in an official source read. Status stays partial: the customs hours recorded are the goods office's general hours, not a statement on clearing general aviation flights. Customs office hours read on zoll.de were not recorded as a rule: they are the goods office hours, not general-aviation clearance."
 }

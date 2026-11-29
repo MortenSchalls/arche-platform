@@ -1,13 +1,13 @@
 {
  "icao": "LFPO",
- "iata": null,
+ "iata": "ORY",
  "name": "Paris-Orly",
  "city": "Paris",
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-25",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "Three runways: 06/24 3,650 m x 45 m, 07/25 3,320 m x 45 m, 02/20 2,400 m x 45 m (June 2025 AIP copy). Runway 4 (north) closed until 17 Dec 2026.",
@@ -41,15 +41,18 @@
    "v": "No fuelling 22:30-05:00 except by special arrangement with the fuel services (June 2025 AIP copy).",
    "src": "fr-miac-lfpo",
    "quote": "Not provided between 2230 and 0500, except special arrangement with local fuelling services."
+  },
+  "slots": {
+   "v": "Slot coordinated (IATA Level 3, COHOR). Every movement needs a slot from COHOR, the French slot coordinator.",
+   "src": "cohor-airports",
+   "quote": "Paris Orly (ORY/LFPO)"
   }
  },
  "missing": [
-  "iata",
-  "slots",
   "ppr",
   "handling",
   "hours",
   "current-edition AD 2 text"
  ],
- "notes": "Current AIP AD 2 LFPO (29 Oct 2026) could not be opened; runway, customs and fuel are from the DIRCAM copy of the AIP (AIRAC 06/25, 12 Jun 2025) and the curfew from the ministry's July 2025 press release. Exact current curfew hours (arrivals end, morning end) and the 22:00 quiet-aircraft list must be checked in the current AIP before quoting. Orly runway 4 (north) closed until 17 Dec 2026 inclusive (ministry, updated 12 Aug 2026). Orly is slot-coordinated (COHOR) but this was not verified in the source."
+ "notes": "Current AIP AD 2 LFPO (29 Oct 2026) could not be opened; runway, customs and fuel are from the DIRCAM copy of the AIP (AIRAC 06/25, 12 Jun 2025) and the curfew from the ministry's July 2025 press release. Exact current curfew hours (arrivals end, morning end) and the 22:00 quiet-aircraft list must be checked in the current AIP before quoting. Orly runway 4 (north) closed until 17 Dec 2026 inclusive (ministry, updated 12 Aug 2026). Orly is slot-coordinated (COHOR) but this was not verified in the source. 30 Nov 2026: SIA eAIP 26 Nov 2026 and 29 Oct 2026 AD 2 LFPO pages could not be opened (permission not granted); parisaeroport.fr returned only bot-protection. Re-read the ministry curfew release (unchanged: stand departure 23:15, partial curfew from 22:00; morning end and arrivals end still not stated). Added Level 3 slot coordination and IATA ORY from COHOR's airport list (the state-appointed coordinator; page last modified 2022)."
 }

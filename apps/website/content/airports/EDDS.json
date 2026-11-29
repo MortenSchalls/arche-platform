@@ -6,8 +6,8 @@
  "country": "DE",
  "tz": "Europe/Berlin",
  "tier": 2,
- "status": "partial",
- "checked": "2026-11-26",
+ "status": "verified",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "one runway, 3,345 m long and 45 m wide",
@@ -31,12 +31,23 @@
    "v": "general aviation handling partner at the General Aviation Terminal: Kurz Aviation Service (the page does not say it is mandatory)",
    "src": "edds-gat",
    "quote": "an experienced handling partner for general aviation in Stuttgart"
+  },
+  "customs": {
+   "v": "the customs control units at Stuttgart Airport (Kontrolleinheiten Flughafen Stuttgart) list hours 00:00-23:59 every day and are open on public holidays, with a phone line for traveller clearance (Abfertigung Reiseverkehr). The customs office for goods (Zollamt Flughafen) is open Mon-Fri 07:30-17:00 only (exports 07:00-23:00). The pages say nothing on general aviation, so confirm clearance with the handler",
+   "h24": true,
+   "src": "edds-zoll-ke",
+   "quote": "00:00 - 23:59 Uhr",
+   "also": [
+    {
+     "src": "edds-zoll-office",
+     "quote": "Montag | 07:30 - 17:00 Uhr | Warenausfuhr: 07:00 - 23:00 Uhr"
+    }
+   ]
   }
  },
  "missing": [
   "iata",
   "hours",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
@@ -46,5 +57,5 @@
   "deicing",
   "catering"
  ],
- "notes": "DFS AIP not read. Night rules from the operator's English leaflet (file dated 22 Feb 2023; still linked, check for a newer version); its layout is ambiguous about which list applies at night, so only the windows, the midnight delay rule and the exceptions are recorded. Runway from the operator's facts page; GAT page is a machine translation. Customs, slots and GA opening hours not found in an official source."
+ "notes": "DFS AIP not read. Night rules from the operator's English leaflet (file dated 22 Feb 2023; still linked, check for a newer version); its layout is ambiguous about which list applies at night, so only the windows, the midnight delay rule and the exceptions are recorded. Runway from the operator's facts page; GAT page is a machine translation. Customs, slots and GA opening hours not found in an official source. | 30 Nov 2026: read the zoll.de pages for Kontrolleinheiten Flughafen Stuttgart (00:00-23:59 Mon-Sun, open on holidays; traveller clearance phone 0711 948-2502) and Zollamt Flughafen Stuttgart (goods office, weekdays only, closed on listed holidays); both undated. h24 set from the control units' all-day hours; they do not mention general aviation. Could not be opened: operator GAT page https://www.stuttgart-airport.com/en/business/air-traffic/general-aviation-terminal, DFS AIP https://aip.dfs.de/basicIFR/ and the Fluko GA page (permission not answered), so GAT hours, slots and PPR stay missing. Night leaflet (22 Feb 2023) not re-checked for a newer version. Status set to verified: runway, curfew and customs now recorded from official sources."
 }

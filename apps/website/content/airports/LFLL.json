@@ -1,13 +1,13 @@
 {
  "icao": "LFLL",
- "iata": null,
+ "iata": "LYS",
  "name": "Lyon-Saint Exupéry",
  "city": "Lyon",
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-25",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "Longest runway 4,000 m x 45 m (17/35). AIP copy (2025): 17R/35L 4,000 m x 45 m, 17L/35R 2,670 m x 45 m.",
@@ -51,10 +51,9 @@
   }
  },
  "missing": [
-  "iata",
   "curfew",
   "ppr",
   "current-edition AD 2 text"
  ],
- "notes": "Current AIP AD 2 LFLL could not be opened (SIA edition pages failed). Runway, customs and fuel from the airport operator's business aviation page (2026); COHOR slots, night noise rule and handlers from the DIRCAM copy of the AIP (AIRAC 06/25, 12 Jun 2025) and must be rechecked. No full curfew was found; only the noisiest jets are barred at night."
+ "notes": "Current AIP AD 2 LFLL could not be opened (SIA edition pages failed). Runway, customs and fuel from the airport operator's business aviation page (2026); COHOR slots, night noise rule and handlers from the DIRCAM copy of the AIP (AIRAC 06/25, 12 Jun 2025) and must be rechecked. No full curfew was found; only the noisiest jets are barred at night. 30 Nov 2026: SIA eAIP 26 Nov and 29 Oct 2026 AD 2 LFLL could not be opened (permission not granted). COHOR's airport list (page modified 2022) shows Lyon Saint Exupéry (LYS/LFLL) as Level 2 (schedules facilitated); the 2025 AIP copy still says every IFR movement needs a prior COHOR request, so keep the slot rule and check which applies in the current AIP. IATA LYS from COHOR. No curfew source found."
 }

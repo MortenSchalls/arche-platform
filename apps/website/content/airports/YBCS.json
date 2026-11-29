@@ -7,7 +7,7 @@
  "tz": "Australia/Brisbane",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-24",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "one runway, 15/33, 45 m wide, up to 3,196 m take-off run (RWY 33; 3,156 m from 15)",
@@ -49,5 +49,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Apron space is short: ask for parking 48 hours ahead for any jet over 5,700 kg. Rescue and fire cover CAT 8 H24. Handler names recorded on the ERSA page are not copied to the website. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. 29 Nov 2026: ERSA edition of 26 Nov 2026 is in force (Airservices ERSA index); its FAC/RDS pages could not be opened in this run (permission not answered), so rules were not re-checked against it. The DAP 189 index shows the aerodrome chart amended 26 Nov 2026 (BCSAD01-189); re-read it."
+ "notes": "Apron space is short: ask for parking 48 hours ahead for any jet over 5,700 kg. Rescue and fire cover CAT 8 H24. Handler names recorded on the ERSA page are not copied to the website. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. 29 Nov 2026: ERSA edition of 26 Nov 2026 is in force (Airservices ERSA index); its FAC/RDS pages could not be opened in this run (permission not answered), so rules were not re-checked against it. The DAP 189 index shows the aerodrome chart amended 26 Nov 2026 (BCSAD01-189); re-read it. | 30 Nov 2026: re-read ERSA FAC YBCS (page 19 Mar 2026): unchanged; still only '4. INTL flights requiring Customs; Phone 07 4052 3551/4052 3552.' with no hours, and no curfew or aerodrome-hours line. RDS not re-read. No ERSA FAC or RDS page dated 03 Sep 2026 or 26 Nov 2026 surfaced for this aerodrome in Airservices search results, and the ERSA index (https://www.airservicesaustralia.com/aip/aip.asp) and pages under /aip/current/ersa/ with a 26NOV2026 filename could not be opened (permission not answered), so the page read is the latest found, not confirmed as the 26 Nov 2026 edition."
 }

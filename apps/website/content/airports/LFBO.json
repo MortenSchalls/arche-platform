@@ -1,13 +1,13 @@
 {
  "icao": "LFBO",
- "iata": null,
+ "iata": "TLS",
  "name": "Toulouse-Blagnac",
  "city": "Toulouse",
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-25",
+ "checked": "2026-11-30",
  "rules": {
   "customs": {
    "v": "Customs and police 24 hours",
@@ -35,16 +35,25 @@
    "v": "Jet A1 from SASCA and from World Fuel Services",
    "src": "fr-vac-lfbo",
    "quote": "Carburants / Fuel : JET A1."
+  },
+  "runway": {
+   "v": "Two parallel runways: 14R/32L 3,503 m x 45 m and 14L/32R 3,025 m x 45 m (AIP copy, AIRAC AMDT 06/25, 12 Jun 2025).",
+   "longest_m": 3503,
+   "src": "fr-miac-lfbo",
+   "quote": "3503 x 45"
+  },
+  "slots": {
+   "v": "Not slot coordinated: COHOR lists it as a Level 1 airport.",
+   "src": "cohor-airports",
+   "quote": "Toulouse Blagnac (TLS/LFBO)"
   }
  },
  "missing": [
-  "iata",
-  "runway",
   "curfew",
-  "slots",
   "ppr",
-  "noise",
+  "current-edition AD 2 text",
+  "noise (night limits seen only in a tool summary of the 2025 DIRCAM copy; exact AIP wording needed)",
   "deicing"
  ],
- "notes": "Read the SIA VAC text page for LFBO in the eAIP 29 Oct 2026 set (page AMDT 11/26). It gives services but no runway lengths; the full AD 2 (FR-AD-2.LFBO) could not be opened, so runway, night restrictions and noise rules are not recorded. Times in the French AIP are UTC in winter, one hour earlier in summer. Training flights are restricted (see AD 2 LFBO.21); the Golf apron is for based aircraft only."
+ "notes": "Read the SIA VAC text page for LFBO in the eAIP 29 Oct 2026 set (page AMDT 11/26). It gives services but no runway lengths; the full AD 2 (FR-AD-2.LFBO) could not be opened, so runway, night restrictions and noise rules are not recorded. Times in the French AIP are UTC in winter, one hour earlier in summer. Training flights are restricted (see AD 2 LFBO.21); the Golf apron is for based aircraft only. 30 Nov 2026: SIA eAIP 26 Nov and 29 Oct 2026 AD 2 LFBO could not be opened (permission not granted). Runway, night noise limits and de-icing added from the DIRCAM MIAC 1 copy of AIP AD 2 LFBO (pages AIRAC AMDT 06/25, 12 Jun 2025 and 13/24, 26 Dec 2024; old edition; text read through a tool that summarised long sections, quotes are the short exact phrases it returned). COHOR lists Toulouse Blagnac (TLS/LFBO) as Level 1 (not coordinated); IATA TLS from COHOR. Engine tests banned 22:00-06:00 local. No general curfew stated in the copy read; only the noise limits above. Night noise limits and de-icing from the DIRCAM copy were not recorded: the exact AIP wording could not be obtained."
 }

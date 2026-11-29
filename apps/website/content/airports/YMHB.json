@@ -7,7 +7,7 @@
  "tz": "Australia/Hobart",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-24",
+ "checked": "2026-11-30",
  "rules": {
   "runway": {
    "v": "one runway, 12/30, 45 m wide, 2,727 m take-off run (landing 2,608 m on 12)",
@@ -50,5 +50,5 @@
   "deicing",
   "catering"
  ],
- "notes": "The GA apron is usable in daylight only ('GA apron HJ only'); jets will normally park on the main apron with the airport's approval. Aircraft marshalling is the operator's responsibility. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages."
+ "notes": "The GA apron is usable in daylight only ('GA apron HJ only'); jets will normally park on the main apron with the airport's approval. Aircraft marshalling is the operator's responsibility. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. | 30 Nov 2026: re-read ERSA FAC YMHB (page 09 Jul 2026): unchanged; no customs, curfew or FBO line. SUP H117/26 'Hobart Aerodrome (YMHB) Taxiway K Reclassification' is listed as current on the Airservices SUP/AIC page but could not be opened (https://www.airservicesaustralia.com/aip/current/sup/s26-h117.pdf, permission not answered): it may change the taxiway K limit in max_aircraft; re-read it. No ERSA FAC or RDS page dated 03 Sep 2026 or 26 Nov 2026 surfaced for this aerodrome in Airservices search results, and the ERSA index (https://www.airservicesaustralia.com/aip/aip.asp) and pages under /aip/current/ersa/ with a 26NOV2026 filename could not be opened (permission not answered), so the page read is the latest found, not confirmed as the 26 Nov 2026 edition."
 }

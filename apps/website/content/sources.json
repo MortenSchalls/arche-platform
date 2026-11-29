@@ -393,7 +393,7 @@
   "title": "AIP Australia ERSA, FAC YSSY Sydney/Kingsford Smith (effective 09 Jul 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YSSY_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-11"
+  "checked": "2026-11-30"
  },
  "au-dap-yssy-ad": {
   "title": "AIP Australia DAP, YSSY Aerodrome Chart SSYAD01-187 (effective 09 Jul 2026)",
@@ -417,7 +417,7 @@
   "title": "DITRDCA, Sydney Airport curfew: overview (no page date shown; checked 27 Oct 2026)",
   "url": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/aviation-safety/aircraft-noise/airport-curfews/sydney/overview",
   "publisher": "Australian Government Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
-  "checked": "2026-10-27"
+  "checked": "2026-11-30"
  },
  "argus-home": {
   "title": "ARGUS International home page",
@@ -1599,7 +1599,7 @@
   "title": "AIP Australia ERSA, FAC YBBN Brisbane (effective 09 Jul 2026) (checked 28 Oct 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YBBN_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-10-28"
+  "checked": "2026-11-30"
  },
  "ybbn-rds": {
   "title": "AIP Australia ERSA, RDS YBBN Brisbane runway distances (effective 04 Sep 2025) (checked 28 Oct 2026)",
@@ -1689,7 +1689,7 @@
   "title": "FAA, United States AIP Part 3 AD 2 Florida (HTML; 29th edition 22 Jan 2026, Amendment 1 dated 9 Jul 2026 published; amendment shown on page not stated): KFLL, KMIA and KPBI (checked 11 Nov 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_florida.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-11"
+  "checked": "2026-11-30"
  },
  "kfll-cbp-ga": {
   "title": "CBP, Fort Lauderdale-Hollywood International (KFLL) General Aviation fact sheet, 15 Feb 2024, publication KFLL-0224 (checked 28 Oct 2026)",
@@ -2397,7 +2397,7 @@
   "title": "AIP Australia ERSA, FAC YPPH Perth (effective 09 Jul 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YPPH_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-01"
+  "checked": "2026-11-30"
  },
  "au-abf-aircraft": {
   "title": "Aircraft entering and departing Australia (last updated 20 Oct 2026)",
@@ -2439,7 +2439,7 @@
   "title": "Miami-Dade Aviation Department, General Aviation page (no date shown; read 1 Nov 2026)",
   "url": "https://www.miami-airport.com/general_aviation.asp",
   "publisher": "Miami-Dade Aviation Department",
-  "checked": "2026-11-01"
+  "checked": "2026-11-30"
  },
  "kege-cbp-ga": {
   "title": "US CBP, Eagle County Regional Airport GA Airport Fact Sheet (KEGE), 25 Oct 2024, publication KEGE-1024",
@@ -2883,7 +2883,7 @@
   "title": "Noise FAQ (no date shown, footer 2026)",
   "url": "https://flydjt.org/noise/faq/",
   "publisher": "Palm Beach County Department of Airports",
-  "checked": "2026-11-03"
+  "checked": "2026-11-30"
  },
  "kmia-faa-cs-2026-09": {
   "title": "FAA Chart Supplement Southeast US, page 141, edition 3 Sep 2026 to 29 Oct 2026",
@@ -3771,7 +3771,7 @@
   "title": "AIP Australia ERSA, FAC YBCG Gold Coast (page dated 12 Jun 2025; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YBCG_12JUN2025.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-ybcg-rds": {
   "title": "AIP Australia ERSA, RDS YBCG Gold Coast runway distances (page dated 19 Mar 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3783,7 +3783,7 @@
   "title": "AIP Australia ERSA, FAC YBCS Cairns (page dated 19 Mar 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YBCS_19MAR2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-ybcs-rds": {
   "title": "AIP Australia ERSA, RDS YBCS Cairns runway distances (page dated 09 Jul 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3795,7 +3795,7 @@
   "title": "AIP Australia ERSA, FAC YPAD Adelaide (page dated 09 Jul 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YPAD_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-ypad-rds": {
   "title": "AIP Australia ERSA, RDS YPAD Adelaide runway distances (page dated 27 Nov 2025; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3807,7 +3807,7 @@
   "title": "AIP Australia ERSA, FAC YMHB Hobart (page dated 09 Jul 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YMHB_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-ymhb-rds": {
   "title": "AIP Australia ERSA, RDS YMHB Hobart runway distances (page dated 09 Jul 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3819,7 +3819,7 @@
   "title": "AIP Australia ERSA, FAC YBHM Hamilton Island (page dated 27 Nov 2025; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YBHM_27NOV2025.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-ybhm-rds": {
   "title": "AIP Australia ERSA, RDS YBHM Hamilton Island runway distances (page dated 19 Mar 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3843,7 +3843,7 @@
   "title": "AIP Australia ERSA, FAC YSCB Canberra (page dated 09 Jul 2026; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YSCB_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-24"
+  "checked": "2026-11-30"
  },
  "au-ersa-yscb-rds": {
   "title": "AIP Australia ERSA, RDS YSCB Canberra runway distances (page dated 27 Nov 2025; latest page found; ERSA 03 SEP 2026 in force, next edition 26 NOV 2026) (checked 24 Nov 2026)",
@@ -3969,7 +3969,7 @@
   "title": "Signature du nouvel arrete de restriction a l'aeroport d'Orly, press release (effective: order of 4 Jul 2025, published 10 Jul 2025)",
   "url": "https://www.ecologie.gouv.fr/presse/signature-du-nouvel-arrete-restriction-laeroport-dorly",
   "publisher": "French Ministry of Ecological Transition (DGAC)",
-  "checked": "2026-11-25"
+  "checked": "2026-11-30"
  },
  "lfpo-ministry-rwy4": {
   "title": "Aeroport Paris-Orly: fermeture piste 4 jusqu'au 17 decembre 2026 inclus (published 05 Jun 2026, updated 12 Aug 2026)",
@@ -4119,7 +4119,7 @@
   "title": "AIP Australia ERSA, FAC YBSU Sunshine Coast (page dated 09 Jul 2026; ERSA edition in force 03 Sep 2026)",
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YBSU_09JUL2026.pdf",
   "publisher": "Airservices Australia",
-  "checked": "2026-11-25"
+  "checked": "2026-11-30"
  },
  "au-dap-ybsu-adc": {
   "title": "AIP Australia DAP, YBSU Aerodrome Chart BSUAD01-188 (effective 03 Sep 2026)",
@@ -4311,7 +4311,7 @@
   "title": "Hamburg Airport, airline partner page 'Hamburg Airport' (no page date; page read 26 Nov 2026)",
   "url": "https://www.hamburg-airport.de/en/corporate/b2b/airline-partner-metanavigation/hamburg-airport",
   "publisher": "Flughafen Hamburg GmbH",
-  "checked": "2026-11-26"
+  "checked": "2026-11-30"
  },
  "eddh-night-2026-07": {
   "title": "Hamburg Airport, Nachtflugbeschränkungen: Flüge nach 23 Uhr im Juli 2026 (report dated 10 Aug 2026)",
@@ -4335,7 +4335,7 @@
   "title": "Düsseldorf Airport, General Aviation und Lufttaxi (no page date; page read 26 Nov 2026)",
   "url": "https://www.dus.com/de-de/businesspartner/aviation/general-aviation",
   "publisher": "Flughafen Düsseldorf GmbH",
-  "checked": "2026-11-26"
+  "checked": "2026-11-30"
  },
  "edds-night-2023": {
   "title": "Stuttgart Airport, Night flight restrictions (English leaflet, file dated 22 Feb 2023; read 26 Nov 2026)",
@@ -5572,5 +5572,107 @@
   "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_06_AUG_2026/FRANCE/AIRAC-2026-08-06/html/eAIP/FR-AD-2.LFBZ-fr-FR.html",
   "publisher": "SIA (DGAC France)",
   "checked": "2026-11-29"
+ },
+ "fr-miac-lfbo": {
+  "title": "MIAC 1 Toulouse Blagnac, copy of AIP France AD 2 LFBO (pages AIRAC AMDT 06/25, effective 12 Jun 2025, and 13/24, 26 Dec 2024; old edition; current edition could not be opened)",
+  "url": "https://www.dircam.dsae.defense.gouv.fr/images/Stories/Doc/MIAC1/miac1_toulouse_blagnac_lfbo.pdf",
+  "publisher": "DIRCAM, French Ministry of the Armed Forces",
+  "checked": "2026-11-30"
+ },
+ "lfbd-operator-ba": {
+  "title": "Aéroport de Bordeaux, Chartered flights / business aviation (no date shown; read 30 Nov 2026)",
+  "url": "https://www.bordeaux.aeroport.fr/en/professionals/businesses/chartered-flights",
+  "publisher": "Aéroport de Bordeaux-Mérignac (airport operator)",
+  "checked": "2026-11-30"
+ },
+ "lfbd-dgac-consult-2026": {
+  "title": "Consultation du public, projet d'arrêté portant restriction d'exploitation de l'aérodrome de Bordeaux-Mérignac, note de présentation (draft order, not in force; no date shown)",
+  "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/note_presentation_consultation_du_public_arrete_bdx.pdf",
+  "publisher": "French Ministry of Ecological Transition / DGAC (public consultations site)",
+  "checked": "2026-11-30"
+ },
+ "cohor-airports": {
+  "title": "COHOR, Airports (coordination levels of French airports; page modified 2022)",
+  "url": "https://www.cohor.org/en/airports/",
+  "publisher": "COHOR, Association pour la coordination des horaires (state-appointed slot coordinator)",
+  "checked": "2026-11-30"
+ },
+ "au-ersa-ybsu-rds": {
+  "title": "AIP Australia ERSA, RDS YBSU Sunshine Coast runway distances (page dated 09 Jul 2026; latest page found)",
+  "url": "https://www.airservicesaustralia.com/aip/pending/ersa/RDS_YBSU_09JUL2026.pdf",
+  "publisher": "Airservices Australia",
+  "checked": "2026-11-30"
+ },
+ "au-infra-adl-curfew-factsheet": {
+  "title": "Adelaide Airport curfew factsheet (no page date shown; checked 30 Nov 2026)",
+  "url": "https://infrastructure.gov.au/infrastructure-transport-vehicles/aviation/aviation-safety/aircraft-noise/airport-curfews/adelaide/factsheet",
+  "publisher": "Australian Government, Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+  "checked": "2026-11-30"
+ },
+ "au-infra-curfews-2026-11": {
+  "title": "Airport curfews (no page date shown; checked 30 Nov 2026)",
+  "url": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/aviation-safety/aircraft-noise/airport-curfews",
+  "publisher": "Australian Government, Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+  "checked": "2026-11-30"
+ },
+ "au-aic-h56-26-ybcg": {
+  "title": "AIC H56/26 Gold Coast Aerodrome (YBCG) Closures due to Pavement Maintenance Works (published 27 Nov 2026, effective 14 Dec 2026 1230 UTC)",
+  "url": "https://www.airservicesaustralia.com/aip/current/sup/a26-h56.pdf",
+  "publisher": "Airservices Australia",
+  "checked": "2026-11-30"
+ },
+ "au-aic-h54-26-ybbn": {
+  "title": "AIC H54/26 Brisbane Aerodrome (YBBN) Runway Upgrades Program (published and effective 9 Nov 2026)",
+  "url": "https://www.airservicesaustralia.com/aip/current/sup/a26-h54.pdf",
+  "publisher": "Airservices Australia",
+  "checked": "2026-11-30"
+ },
+ "au-aic-h49-26-ypph": {
+  "title": "AIC H49/26 Perth Aerodrome (YPPH) Runway and Taxiway Renaming Works (published and effective 2 Oct 2026)",
+  "url": "https://www.airservicesaustralia.com/aip/current/sup/a26-h49.pdf",
+  "publisher": "Airservices Australia",
+  "checked": "2026-11-30"
+ },
+ "es-aip-enmiendas-2026-11": {
+  "title": "ENAIRE AIP Spain, Amendments page (AIRAC 11/26 and AMDT 413/26 in force 26 Nov 2026; AIRAC 12/26 WEF 24 Dec 2026)",
+  "url": "https://aip.enaire.es/AIP/Enmiendas-en.html",
+  "publisher": "ENAIRE (Spanish AIS)",
+  "checked": "2026-11-30"
+ },
+ "eddh-zoll-office": {
+  "title": "Zoll, Hauptzollamt Itzehoe, Zollamt Hamburg-Flughafen office page (no page date; checked 30 Nov 2026)",
+  "url": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Itzehoe/ZA/ZA_Hamburg_Flughafen_4701/ZA_Hamburg_Flughafen_4701.html",
+  "publisher": "German Customs (Zoll)",
+  "checked": "2026-11-30"
+ },
+ "eddh-portrait": {
+  "title": "Hamburg Airport, Company Portrait (no page date; read 30 Nov 2026)",
+  "url": "https://www.hamburg-airport.de/en/corporate/company-portrait",
+  "publisher": "Flughafen Hamburg GmbH",
+  "checked": "2026-11-30"
+ },
+ "eddl-zoll-office": {
+  "title": "Zoll, Hauptzollamt Düsseldorf, Zollamt Flughafen office page (no page date; checked 30 Nov 2026)",
+  "url": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Duesseldorf/ZA/ZA_Duesseldorf_Flughafen_2601/ZA_Duesseldorf_Flughafen_2601.html",
+  "publisher": "German Customs (Zoll)",
+  "checked": "2026-11-30"
+ },
+ "eddl-bpol-merkblatt": {
+  "title": "Bundespolizei leaflet 'Verfahrensweise für die Ankünfte von Privatflügen aus oder in Drittstaaten', linked on the Düsseldorf Airport GA page (no document date; read 30 Nov 2026)",
+  "url": "https://www.dus.com/-/media/dus/businesspartner/aviation/general-aviation/anlage_1_-_merkblatt_deu.ashx?force-download=1",
+  "publisher": "Bundespolizei (via Flughafen Düsseldorf GmbH)",
+  "checked": "2026-11-30"
+ },
+ "edds-zoll-ke": {
+  "title": "Zoll, Hauptzollamt Stuttgart, Kontrolleinheiten Flughafen Stuttgart page (no page date; checked 30 Nov 2026)",
+  "url": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Stuttgart/interne_Einheiten/HZA_Stuttgart_KE_Flughafen_9557/HZA_Stuttgart_KE_Flughafen_9557.html",
+  "publisher": "German Customs (Zoll)",
+  "checked": "2026-11-30"
+ },
+ "edds-zoll-office": {
+  "title": "Zoll, Hauptzollamt Stuttgart, Zollamt Flughafen office page (no page date; checked 30 Nov 2026)",
+  "url": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Stuttgart/ZA/ZA_Flughafen_9555/ZA_Flughafen_9555.html",
+  "publisher": "German Customs (Zoll)",
+  "checked": "2026-11-30"
  }
 }
