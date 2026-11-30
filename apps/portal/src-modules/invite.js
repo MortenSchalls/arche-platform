@@ -4,9 +4,9 @@
    company domain. The person opens it, chooses a password and sees step 1, the offer. If the email cannot be sent, the
    owner gets the link to send by WhatsApp or another way. Recent invitations are listed (owner only, intel/invites). */
 (function(){
-  // the default signer of a new invitation: the Director's own name until the careers@ alias is confirmed working
-  // (Morten, 27 Nov 2026, at release: "Release, invites in my name"); then "company"
-  const INV_AS_DEFAULT = "me";
+  // the default signer of a new invitation: Archē Executive, replies to careers@ (Morten, 30 Nov 2026: "careers@archeaviation.com
+  // added as an alias to contact@archeaviation.com now"; his name was the default from 27 Nov until then)
+  const INV_AS_DEFAULT = "company";
   function panel(){
     if (!S.isOwner || S.preview) return "";
     if (!S.subs["intel/invites"]) watchDoc("intel/invites", snap => { S.invites = snap.exists ? (snap.data() || {}).list || [] : []; S.invStAt = 0; render(); });
