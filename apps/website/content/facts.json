@@ -5038,5 +5038,35 @@
   "v": "19–30 March 2027",
   "src": "ras-eastershow-2027",
   "quote": "19–30 March 2027"
+ },
+ "ev.mia_artbasel_2026": {
+  "v": "4–6 December 2026",
+  "src": "artbasel-miami",
+  "quote": "December 4 – 6, 2026"
+ },
+ "ev.mia_gp_2027": {
+  "v": "30 April – 2 May 2027",
+  "src": "f1-2027-schedule",
+  "quote": "30 Apr - 02 May"
+ },
+ "ev.mil_salone_2027": {
+  "v": "13–18 April 2027",
+  "src": "salone-2027",
+  "quote": "from 13 to 18 April 2027"
+ },
+ "ev.par_airshow_2027": {
+  "v": "14–20 June 2027",
+  "src": "siae-2027",
+  "quote": "14•20 June 2027"
+ },
+ "ev.mex_gp_2027": {
+  "v": "29–31 October 2027",
+  "src": "f1-2027-schedule",
+  "quote": "29 - 31 Oct"
+ },
+ "ev.sao_gp_2027": {
+  "v": "5–7 November 2027",
+  "src": "f1-2027-schedule",
+  "quote": "05 - 07 Nov"
  }
 }

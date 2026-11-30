@@ -256,6 +256,54 @@
    "venue": "at Sydney Olympic Park",
    "start": "2027-03-19",
    "end": "2027-03-30"
+  },
+  {
+   "key": "ev.mia_artbasel_2026",
+   "city": "miami",
+   "name": "Art Basel Miami Beach",
+   "venue": "",
+   "start": "2026-12-04",
+   "end": "2026-12-06"
+  },
+  {
+   "key": "ev.mia_gp_2027",
+   "city": "miami",
+   "name": "Miami Grand Prix",
+   "venue": "",
+   "start": "2027-04-30",
+   "end": "2027-05-02"
+  },
+  {
+   "key": "ev.mil_salone_2027",
+   "city": "milan",
+   "name": "Salone del Mobile (Milan Design Week)",
+   "venue": "at Fiera Milano, Rho",
+   "start": "2027-04-13",
+   "end": "2027-04-18"
+  },
+  {
+   "key": "ev.par_airshow_2027",
+   "city": "paris",
+   "name": "Paris Air Show",
+   "venue": "at Paris–Le Bourget",
+   "start": "2027-06-14",
+   "end": "2027-06-20"
+  },
+  {
+   "key": "ev.mex_gp_2027",
+   "city": "mexico-city",
+   "name": "Mexico City Grand Prix",
+   "venue": "",
+   "start": "2027-10-29",
+   "end": "2027-10-31"
+  },
+  {
+   "key": "ev.sao_gp_2027",
+   "city": "sao-paulo",
+   "name": "São Paulo Grand Prix",
+   "venue": "",
+   "start": "2027-11-05",
+   "end": "2027-11-07"
   }
  ]
 }

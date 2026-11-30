@@ -5674,5 +5674,29 @@
   "url": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Stuttgart/ZA/ZA_Flughafen_9555/ZA_Flughafen_9555.html",
   "publisher": "German Customs (Zoll)",
   "checked": "2026-11-30"
+ },
+ "artbasel-miami": {
+  "title": "Art Basel Miami Beach, official page (no page date shown; checked 1 Dec 2026)",
+  "url": "https://www.artbasel.com/miami-beach",
+  "publisher": "Art Basel (MCH Group)",
+  "checked": "2026-12-01"
+ },
+ "siae-2027": {
+  "title": "Paris Air Show 2027, official home page (no page date shown; checked 1 Dec 2026)",
+  "url": "https://www.siae.fr/en/",
+  "publisher": "SIAE, Paris Air Show organiser",
+  "checked": "2026-12-01"
+ },
+ "salone-2027": {
+  "title": "Salone del Mobile.Milano 2027: dates and previews of the 65th edition (organiser's page; checked 1 Dec 2026)",
+  "url": "https://www.salonemilano.it/en/articles/salone-del-mobile-2027-dates",
+  "publisher": "Salone del Mobile.Milano (organiser's site)",
+  "checked": "2026-12-01"
+ },
+ "f1-2027-schedule": {
+  "title": "Formula 1, official 2027 race calendar (calendar published 16 Sep 2026; checked 1 Dec 2026)",
+  "url": "https://www.formula1.com/en/racing/2027",
+  "publisher": "Formula One Group",
+  "checked": "2026-12-01"
  }
 }
