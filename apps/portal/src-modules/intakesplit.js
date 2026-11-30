@@ -32,7 +32,7 @@ function intakeHtml(d){
   const i = intakeOf(d), src = i.source || (S.fromLead ? "From my leads" : S.fromPool ? "Enquiry pool" : "");
   return `<div id="secIntake"><h3>Intake checklist</h3><p class="small muted" style="margin:0 0 8px">Template B.1. Ask what you can on the first call; everything here is optional and used later (lead passenger on the confirmation and in screening, payment method in the price).</p><div class="fgrid">
     ${INTAKE_FIELDS.map(([k, id, label, ph]) => `<label class="f${k === "bags" || k === "booker" || k === "ops" ? " wide" : ""}" for="${id}">${esc(label)}<input id="${id}" value="${esc(i[k] || "")}" ${ph ? `placeholder="${esc(ph)}"` : ""} ${k === "budget" ? 'inputmode="decimal"' : ""}></label>`).join("")}
-    <label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", "Card"].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+    <label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", ...(PAY_CARDS ? ["Card"] : [])].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
     <label class="f" for="e_isrc">Source of enquiry<select id="e_isrc">${INTAKE_SOURCES.map(x => `<option ${src === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
     <p class="small muted" style="margin:6px 0 0">KYC and the trip risk screen are on the trip once it is saved.</p></div>`;
 }
@@ -64,8 +64,8 @@ function avinodeBox(t){
     const intake = $("secIntake");
     // payment method decides "the client pays by card" unless the broker set it on the quote
     const pm = $("e_ipay"), card = $("q_card");
-    if (card && pm && (d.quote || {}).card === undefined && intakeOf(d).pay === "Card") { card.checked = true; if (typeof updatePreview === "function") updatePreview(); }
-    if (pm && card) pm.addEventListener("change", () => { card.checked = pm.value === "Card"; if (typeof updatePreview === "function") updatePreview(); });
+    if (PAY_CARDS && card && pm && (d.quote || {}).card === undefined && intakeOf(d).pay === "Card") { card.checked = true; if (typeof updatePreview === "function") updatePreview(); }
+    if (PAY_CARDS && pm && card) pm.addEventListener("change", () => { card.checked = pm.value === "Card"; if (typeof updatePreview === "function") updatePreview(); });
     const h1 = f.querySelector("h1"), save = f.querySelector('button[type="submit"]');
     f.dataset.part = part;
     // a required field in the hidden part (e.g. the client name) opens that part instead of blocking Save in silence

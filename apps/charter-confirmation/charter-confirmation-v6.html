@@ -213,7 +213,7 @@ fieldset.internal .calc{background:var(--panel)}
       <legend>PRICE AND PAYMENT</legend>
       <label class="full">Charter price (USD, all-in as quoted)<input id="price" type="number" min="0" step="100" data-k="price" data-req="Charter price"></label>
       <div class="calc" id="calc"></div>
-      <label>Payment method (through a payment request)<select id="pay" data-k="pay"><option value="pn_wire">Bank transfer (payment request)</option><option value="pn_instant">Instant payment (payment request)</option><option value="pn_card">Card (payment request, card charges in the price)</option></select></label>
+      <label>Payment method (through a payment request)<select id="pay" data-k="pay"><option value="pn_wire">Bank transfer (payment request)</option><option value="pn_instant">Instant payment (payment request)</option><!-- card option returns when a card provider is live (CLAUDE.md, PAY_CARDS) --></select></label>
       <p class="hint full" style="margin-top:4px"><b>Price breakdown</b> (optional; must add up to the charter price if used)</p>
       <label>Flight and crew<input id="itFlight" type="number" min="0" data-k="items.flight"></label>
       <label>Positioning<input id="itPos" type="number" min="0" data-k="items.pos"></label>
@@ -289,7 +289,7 @@ const PART_A = [
    "Anything asked for during the Trip is arranged only once paid. The Charterer's signatory, or a person the Charterer names in writing, may approve it.",
    "Other costs arising during the Trip are charged the same way. Only the costs listed in B13 are charged at cost, without the Archē fee.",
    "Each cost is due when the Operator or supplier requires payment, and no later than 72 hours after the service is delivered, whichever is earlier.",
-   "Archē Executive may hold an amount on the Charterer's card for costs expected during the Trip, and charge the card for any cost not paid when due. The hold is released once everything is settled.",
+   "Costs expected during the Trip may be added to the balance as an estimate; Archē Executive settles the difference with the Charterer after the Trip.",
    "While any amount is overdue, Archē Executive may stop arranging further services until it is paid."]},
  {n:"A8",t:"Cabin rules.",p:"Smoking and animals are allowed only where the confirmation says so, and with the Operator's written approval for animals."},
  {n:"A9",t:"Cancelling.",p:"Notice must be in writing. The charge depends on how long before the first scheduled departure Archē Executive receives it.",cancel:true,after:"The Charterer pays the higher of two amounts: the charge on this scale, or the Operator's own cancellation charge plus the Archē fee. The Operator's cancellation terms are shown in the confirmation's remarks."},

@@ -762,6 +762,9 @@ function priceOf(op, direct){ const cost = num(op) + num(direct); return cost > 
 // money into the operator's currency when the operator quotes in another currency than USD, and the card fee when the client
 // pays by card. Rates until the payment provider is agreed: config/terms payFx and payCard.
 const PAY_RATES = () => ({fx: num(S.terms.payFx) || 0.004, card: num(S.terms.payCard) || 0.036});
+// card payments wait for a card provider (Morten, 1 Dec 2026: "Wise payment request"; Airwallex refused cards, Wise has a waitlist):
+// until this is true, clients pay by bank transfer through a Wise payment request and no card is offered or held
+const PAY_CARDS = false;
 function payCostOf(op, own, cur, byCard){
   const r = PAY_RATES(), o = num(op), fx = cur && cur !== "USD" && o > 0 ? Math.ceil(o * r.fx) : 0;
   const base = o + num(own) + fx, m = S.terms.margin;
@@ -1374,7 +1377,7 @@ function openEditor(t){
       ${curFields(q)}
       <label class="f" for="q_pr">Operator price (USD)<input id="q_pr" inputmode="decimal" value="${esc(q.opPrice || "")}"></label>
       <label class="f" for="q_dc">Direct trip costs not in the operator price (USD)<input id="q_dc" inputmode="decimal" value="${esc(q.directOwn ?? q.direct ?? "")}"></label>
-      <label class="check" for="q_card"><input type="checkbox" id="q_card" ${q.card ? "checked" : ""}><span>The client pays by card</span></label></div>
+      ${PAY_CARDS ? `<label class="check" for="q_card"><input type="checkbox" id="q_card" ${q.card ? "checked" : ""}><span>The client pays by card</span></label>` : `<input type="checkbox" id="q_card" hidden><p class="small muted">The client pays by bank transfer through a Wise payment request. Card payments open when a card provider is live.</p>`}</div>
       <p class="note info small" id="pricePreview" style="margin-top:10px"></p></div>
     <div class="row"><button class="btn primary" type="submit">Save</button></div></form>`;
   updatePreview();
@@ -1390,7 +1393,7 @@ function updatePreview(){
   const p = $("pricePreview"); if (!p) return;
   const cur = ($("q_cur") || {}).value || "USD", amt = num(($("q_amt") || {}).value), rate = num(($("q_rate") || {}).value);
   const op = cur !== "USD" && amt && rate ? Math.ceil(amt * rate) : num($("q_pr").value), own = num($("q_dc").value);
-  const pc = payCostOf(op, own, cur, ($("q_card") || {}).checked), dc = own + pc.total, pr = priceOf(op, dc);
+  const pc = payCostOf(op, own, cur, PAY_CARDS && ($("q_card") || {}).checked), dc = own + pc.total, pr = priceOf(op, dc);
   const pcTxt = pc.total ? ` Payment and conversion costs ${usd(pc.total)} (${[pc.fx ? `conversion ${usd(pc.fx)}` : "", pc.card ? `card ${usd(pc.card)}` : ""].filter(Boolean).join(", ")}) are added to the direct trip costs.` : "";
   p.textContent = pr ? `Client price ${usd(pr)} · Archē fee ${usd(pr - op - dc)} (${(S.terms.margin * 100).toFixed(0)}% of the client price).${pcTxt}` : "Enter the operator price to see the client price.";
 }
@@ -1401,7 +1404,7 @@ async function saveEditor(f){
   if (APT.list) { for (const [i, l] of legs.entries()) for (const k of ["from", "to"]) { if (!l[k] || APT.by[l[k]]) continue; const hit = aptSearch(l[k]).find(h => h.a.iata === l[k]); if (hit) l[k] = hit.a.icao; else { toast(`Leg ${i + 1}: choose the ${k === "from" ? "departure" : "arrival"} airport from the list (type a city, airport name or code).`); return; } } }
   const cur = $("q_cur").value, quote = {operator:$("q_op").value.trim(), opCountry:($("q_oc") || {}).value || "", aircraft:$("q_ac").value.trim(), tail:$("q_tl").value.trim().toUpperCase(), aoc:(($("q_aoc") || {}).value || "").trim(), yom:(($("q_yom") || {}).value || "").trim(), seats:(($("q_seats") || {}).value || "").trim(), avinode:$("q_av").value.trim(), opPrice:num($("q_pr").value), direct:num($("q_dc").value), cur};
   if (cur !== "USD") { quote.curAmt = num($("q_amt").value); quote.rate = num($("q_rate").value); if (!quote.curAmt || !quote.rate) { toast(`Enter the ${cur} amount and the rate used, or choose USD.`); return; } quote.opPrice = Math.ceil(quote.curAmt * quote.rate); quote.rateAt = ((prev.quote || {}).rate === quote.rate && (prev.quote || {}).rateAt) || now(); }
-  { const pc = payCostOf(quote.opPrice, quote.direct, cur, $("q_card").checked); quote.directOwn = quote.direct; quote.card = $("q_card").checked; quote.payFx = pc.fx; quote.payCard = pc.card; quote.direct = quote.direct + pc.total; }
+  { const pc = payCostOf(quote.opPrice, quote.direct, cur, PAY_CARDS && $("q_card").checked); quote.directOwn = quote.direct; quote.card = PAY_CARDS && $("q_card").checked; quote.payFx = pc.fx; quote.payCard = pc.card; quote.direct = quote.direct + pc.total; }
   const body = {...JSON.parse(JSON.stringify(prev)), created: prev.created || now(), updated: now(),
     client:{name:$("e_cn").value.trim(), company:$("e_co").value.trim(), email:$("e_em").value.trim(), phone:$("e_ph").value.trim(), country:$("e_ct").value.trim(), payer:$("e_py").value.trim()},
     trip:{legs, category:$("e_cat").value, notes:$("e_nt").value.trim()}, quote, intake: typeof intakeRead === "function" ? intakeRead(prev.intake) : (prev.intake || {}),
@@ -1957,7 +1960,7 @@ const PART_A = [
    "Anything asked for during the Trip is arranged only once paid. The Charterer's signatory, or a person the Charterer names in writing, may approve it.",
    "Other costs arising during the Trip are charged the same way. Only the costs listed in B13 are charged at cost, without the Archē fee.",
    "Each cost is due when the Operator or supplier requires payment, and no later than 72 hours after the service is delivered, whichever is earlier.",
-   "Archē Executive may hold an amount on the Charterer's card for costs expected during the Trip, and charge the card for any cost not paid when due. The hold is released once everything is settled.",
+   "Costs expected during the Trip may be added to the balance as an estimate; Archē Executive settles the difference with the Charterer after the Trip.",
    "While any amount is overdue, Archē Executive may stop arranging further services until it is paid."]},
  {n:"A8",t:"Cabin rules.",p:"Smoking and animals are allowed only where the confirmation says so, and with the Operator's written approval for animals."},
  {n:"A9",t:"Cancelling.",p:"Notice must be in writing. The charge depends on how long before the first scheduled departure Archē Executive receives it.",cancel:true,after:"The Charterer pays the higher of two amounts: the charge on this scale, or the Operator's own cancellation charge plus the Archē fee. The table shows the resulting charge for each period of this booking."},
@@ -2316,7 +2319,7 @@ function confDraftFrom(t){
   if (!cf.lead && (t.d.intake || {}).lead) cf.lead = t.d.intake.lead;   // asked once, at intake
   if (!cf.lead && !c.company) cf.lead = c.name || "";
   if (!cf.address && c.address) cf.address = c.address;
-  if (!cf.pay) cf.pay = q.card ? "pn_card" : "pn_wire";   // the card choice is made once, in the quote
+  if (!cf.pay || (!PAY_CARDS && cf.pay === "pn_card")) cf.pay = PAY_CARDS && q.card ? "pn_card" : "pn_wire";   // the card choice is made once, in the quote
   if (!cf.cat && (t.d.trip || {}).category) cf.cat = t.d.trip.category;
   return cf;
 }
@@ -2413,7 +2416,7 @@ function vConf(){
         <div><h3>Itinerary</h3><div class="tbl"><table><thead><tr><th scope=col>Date</th><th scope=col>ETD local</th><th scope=col>From</th><th scope=col>To</th><th scope=col class="n">Pax</th><th scope=col>Positioning</th>${edit ? "<th scope=col></th>" : ""}</tr></thead><tbody>
           ${cf.legs.map((l, i) => `<tr><td><input type="date" id="cl_${i}_date" data-cl="${i}.date" value="${esc(l.date)}" ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} date"></td><td><input type="time" id="cl_${i}_etd" data-cl="${i}.etd" value="${esc(l.etd)}" ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} time"></td><td><input id="cl_${i}_from" class="apt" data-cl="${i}.from" value="${esc(l.from)}" autocomplete="off" ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} from: city, airport or ICAO" style="text-transform:uppercase;width:96px" title="${esc(aptName(l.from))}"></td><td><input id="cl_${i}_to" class="apt" data-cl="${i}.to" value="${esc(l.to)}" autocomplete="off" ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} to: city, airport or ICAO" style="text-transform:uppercase;width:96px" title="${esc(aptName(l.to))}"></td><td><input id="cl_${i}_pax" data-cl="${i}.pax" value="${esc(l.pax)}" inputmode="numeric" ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} passengers" style="width:64px"></td><td><input type="checkbox" id="cl_${i}_pos" data-cl="${i}.pos" ${l.pos ? "checked" : ""} ${edit ? "" : "disabled"} aria-label="Leg ${i + 1} positioning"></td>${edit ? `<td><button class="btn small" type="button" data-act="confDelLeg" data-i="${i}">Remove</button></td>` : ""}</tr>`).join("")}
         </tbody></table></div>${edit ? `<button class="btn small" type="button" data-act="confAddLeg" style="margin-top:8px">Add leg</button>` : ""}</div>
-        <div><h3>Price and payment</h3><p class="small muted">Charter price ${usd(num(data.price))}, set by the portal at ${(S.terms.margin * 100).toFixed(0)}%. Breakdown is optional and must add up to the price.</p><div class="fgrid">${f("items.flight","Flight and crew (USD)")}${f("items.pos","Positioning (USD)")}${f("items.tax","Airport, handling and taxes (USD)")}${f("items.other","Other (USD)")}${f("pay","Payment through a payment request","select",[["pn_wire","Bank transfer (payment request)"],["pn_instant","Instant payment (payment request)"],["pn_card","Card (payment request, card charges in the price)"]])}${f("included","Included","area")}</div></div>
+        <div><h3>Price and payment</h3><p class="small muted">Charter price ${usd(num(data.price))}, set by the portal at ${(S.terms.margin * 100).toFixed(0)}%. Breakdown is optional and must add up to the price.</p><div class="fgrid">${f("items.flight","Flight and crew (USD)")}${f("items.pos","Positioning (USD)")}${f("items.tax","Airport, handling and taxes (USD)")}${f("items.other","Other (USD)")}${f("pay","Payment through a payment request","select",[["pn_wire","Bank transfer (payment request)"],["pn_instant","Instant payment (payment request)"],...(PAY_CARDS ? [["pn_card","Card (payment request, card charges in the price)"]] : [])])}${f("included","Included","area")}</div></div>
         <div><h3>On board and remarks</h3>${f("smoking","Smoking permitted","check")}${f("animals","Animals permitted with the Operator's written approval","check")}${(t.d.opTerms ? "" : f("opScale","The Operator's cancellation scale applies (write it in remarks)","check"))}<div class="fgrid">${f("remarks","Remarks","area")}</div></div>
         ${edit ? `<p class="small muted" id="confSaved">Changes save automatically.</p>` : ""}
       </form>`}
@@ -10489,7 +10492,7 @@ function intakeHtml(d){
   const i = intakeOf(d), src = i.source || (S.fromLead ? "From my leads" : S.fromPool ? "Enquiry pool" : "");
   return `<div id="secIntake"><h3>Intake checklist</h3><p class="small muted" style="margin:0 0 8px">Template B.1. Ask what you can on the first call; everything here is optional and used later (lead passenger on the confirmation and in screening, payment method in the price).</p><div class="fgrid">
     ${INTAKE_FIELDS.map(([k, id, label, ph]) => `<label class="f${k === "bags" || k === "booker" || k === "ops" ? " wide" : ""}" for="${id}">${esc(label)}<input id="${id}" value="${esc(i[k] || "")}" ${ph ? `placeholder="${esc(ph)}"` : ""} ${k === "budget" ? 'inputmode="decimal"' : ""}></label>`).join("")}
-    <label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", "Card"].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+    <label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", ...(PAY_CARDS ? ["Card"] : [])].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
     <label class="f" for="e_isrc">Source of enquiry<select id="e_isrc">${INTAKE_SOURCES.map(x => `<option ${src === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
     <p class="small muted" style="margin:6px 0 0">KYC and the trip risk screen are on the trip once it is saved.</p></div>`;
 }
@@ -10521,8 +10524,8 @@ function avinodeBox(t){
     const intake = $("secIntake");
     // payment method decides "the client pays by card" unless the broker set it on the quote
     const pm = $("e_ipay"), card = $("q_card");
-    if (card && pm && (d.quote || {}).card === undefined && intakeOf(d).pay === "Card") { card.checked = true; if (typeof updatePreview === "function") updatePreview(); }
-    if (pm && card) pm.addEventListener("change", () => { card.checked = pm.value === "Card"; if (typeof updatePreview === "function") updatePreview(); });
+    if (PAY_CARDS && card && pm && (d.quote || {}).card === undefined && intakeOf(d).pay === "Card") { card.checked = true; if (typeof updatePreview === "function") updatePreview(); }
+    if (PAY_CARDS && pm && card) pm.addEventListener("change", () => { card.checked = pm.value === "Card"; if (typeof updatePreview === "function") updatePreview(); });
     const h1 = f.querySelector("h1"), save = f.querySelector('button[type="submit"]');
     f.dataset.part = part;
     // a required field in the hidden part (e.g. the client name) opens that part instead of blocking Save in silence
@@ -10649,7 +10652,7 @@ const FIELD_HELP = {
   e_ipets: "Kind, size and whether it travels in the cabin. Many countries need papers before arrival.",
   e_ipurp: "Some permits ask why the flight is made (leisure, business, government).",
   e_ibudg: "Only if the client gave one. It helps choose the aircraft; never shown to operators.",
-  e_ipay: "Card or bank transfer. Card adds the card fee to the price, and ticks it on the quote.",
+  e_ipay: "How the client will pay: by bank transfer through a Wise payment request. Card payments are added when a card provider is live (then the card fee goes into the price).",
   e_isrc: "How the enquiry reached you. It counts in your figures and the reports.",
   q_op: "The operator's legal name exactly as on its Air Operator Certificate (AOC), not its trading name.",
   q_oc: "The country that issued the operator's AOC. Used for the cabotage check (domestic flights by foreign operators).",
@@ -10664,7 +10667,7 @@ const FIELD_HELP = {
   q_rate: "US dollars for one unit of that currency. The portal suggests the European Central Bank rate of the day.",
   q_pr: "What the operator charges, all in, in US dollars. The client price is worked out from it.",
   q_dc: "Costs Archē pays outside the operator's price (e.g. a supplier's catering). Charged like the price.",
-  q_card: "Ticked when the client pays by card. The card fee (3.6%) goes into the price, never on top.",
+  q_card: "Only when card payments are open: ticked when the client pays by card, and the card fee (3.6%) goes into the price, never on top. Until then clients pay by bank transfer.",
   ck_payref: "The reference of the payment request made in our payment provider. Never a bank or card number.",
   kyc_at: "The day you checked who the client is (and, for a company, its owners).",
   kyc_how: "How you checked: e.g. passport seen on a video call, company register extract.",

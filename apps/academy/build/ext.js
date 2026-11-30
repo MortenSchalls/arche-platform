@@ -122,6 +122,7 @@ const OVR = [
  ["Arche's payment account", "the broker's client payment account"], ["Arche's own", "the broker's own"], ["Only the Arche fee", "Only the broker's fee"], ["only the Arche fee reaches Arche's account", "only the broker's fee reaches its own account"],
  ["Every Arche confirmation", "Every confirmation"], ["the Arche CRM", "the company CRM"], ["Arche CRM", "company CRM"],
  ["Arche's record-keeping rule", "your company's record-keeping rule"], ["Arche charter confirmation", "your company's charter confirmation"],
+ ["Archē's Avinode account (Broker Starter membership) is live since 1 December 2026. ", "Your company's Avinode account must be live before you send requests. "], ["adds you to Archē's account", "adds you to the company's account"], ["Requests go out under Archē's company name and logo", "Requests go out under your company's name and logo"],
 ];
 /* ---- 3. general wording: the company and its manager ---- */
 const RX = [

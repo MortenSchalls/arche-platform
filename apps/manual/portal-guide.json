@@ -122,7 +122,7 @@
     "Enter the client: name, company, email, phone, country of residence and the payer if different.",
     "For each leg type a city, airport name or code (for example London) and pick the airport from the list. The portal stores the ICAO code and shows the airport name.",
     "Add date, local time and passengers per leg, the aircraft category and any requests.",
-    "Fill in the intake checklist (Template B.1) as far as the client can tell you: lead passenger, booker, flexibility, children and infants, nationalities (countries only), luggage and special items, pets, purpose of travel, budget, payment method, source of enquiry and what the operators need to know. All optional; each is used later: the lead passenger goes to the confirmation and the screening, the payment method sets \"The client pays by card\".",
+    "Fill in the intake checklist (Template B.1) as far as the client can tell you: lead passenger, booker, flexibility, children and infants, nationalities (countries only), luggage and special items, pets, purpose of travel, budget, payment method, source of enquiry and what the operators need to know. All optional; each is used later: the lead passenger goes to the confirmation and the screening, the payment method (bank transfer through a Wise payment request; card only once a card provider is live) sets \"The client pays by card\" when cards are open.",
     "Save the enquiry. The trip appears under My trips as Enquiry, with Ask operators on Avinode: the quote request (Template B.2) written from the trip and from For the operators, without the client's name, contacts or your own notes. Press Copy the request and paste it into Avinode.",
     "When the operators reply, press Enter the operator quote on the trip (H.6). Already have the reply on the first call? Press Enter the operator quote now in the enquiry."
    ],
@@ -203,7 +203,7 @@
    "steps": [
     "Press Enter the operator quote on the trip (or Edit the operator quote). Only the quote is shown; Edit client and trip goes back. From Avinode, enter the operator's legal name as on its AOC, aircraft type, registration, AOC number, year built, passenger seats and the Avinode trip ID.",
     "Enter the operator all-in price and any direct trip costs not in it (supplier items Archē buys).",
-    "\"The client pays by card\" is ticked from the payment method in the intake checklist; change it here if needed. The portal adds the payment and conversion costs to the direct trip costs: the card fee (3.6% of the client price) and, when the operator quotes in another currency than USD, the conversion (0.4% of the operator price). The preview shows them.",
+    "Until a card provider is live, clients pay by bank transfer through a Wise payment request and the quote shows no card tick. Once cards are open, \"The client pays by card\" is ticked from the payment method in the intake checklist; change it here if needed. The portal adds the payment and conversion costs to the direct trip costs: the card fee (3.6% of the client price, when paid by card) and, when the operator quotes in another currency than USD, the conversion (0.4% of the operator price). The preview shows them.",
     "Quoted in another currency: choose it; the portal fills in the European Central Bank reference rate of the day and flags a rate more than 3% away from it.",
     "Read the price preview: client price = (operator price + direct costs) ÷ 0.91, rounded up.",
     "Save. The trip moves to Quoted.",
