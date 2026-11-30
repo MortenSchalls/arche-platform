@@ -16,7 +16,7 @@ commit. Never remove one to get a pass.
 | 6 | Processor agreements | DPAs saved: Vercel, Supabase (region checked), Resend, Anthropic, GitHub, mail provider | PDPA s.24, s.26; GDPR Art. 28, 46 | Morten |
 | 7 | Data intermediary agreement with Navoryx | Signed (heads of terms in the policy, Part D) | PDPA s.4(2), s.24; `docs/SEVERANCE.md` | Morten |
 | 8 | EU and UK representatives | Appointed and named in the Privacy notice, or a reasoned decision recorded (policy Part C) | GDPR / UK GDPR Art. 27 | Morten |
-| 9 | Payment provider | Agreed; clients pay only through its secure payment request | CLAUDE.md, Money | Morten |
+| 9 | Payment provider confirmed | Wise payment request chosen (Morten, 1 Dec 2026). Open: Wise confirms in writing that clients may pay charter prices into the account and Archē pays the operator from them (Wise's Acceptable Use Policy, updated 25 Mar 2026, excludes "transmitting money ... on behalf of third parties"); counsel confirms no payment licence is needed; or another provider is agreed | CLAUDE.md, Money | Morten |
 | 10 | Launch day: test data | Test enquiries and records deleted from the portal (after the form test in step 3 below) | Policy A4 | Morten |
 | 11 | Phone and WhatsApp answered | The number answered 24/7 and WhatsApp Business active on it (the launch site says "24/7 charter desk", "Call direct", "Message on WhatsApp") | Website contact routes | Morten |
 

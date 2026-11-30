@@ -82,7 +82,7 @@ Secrets never go into repositories, chats or emails. No passport, ID or bank num
 | Anthropic | AI tools used by the team and the portal; reading receipts in Books (the receipt image only, when a Books user adds one) | USA | Commercial terms and DPA (no training on our data) | Save copy |
 | Mail provider for archeaviation.com | Mailbox | Per provider | Provider DPA | Save copy |
 | GitHub | Code and encrypted backups | USA | GitHub DPA | Save copy |
-| Payment provider | Payment requests | To be agreed | Its DPA | With launch blocker 13 |
+| Wise Asia-Pacific Pte. Ltd. (payment requests) | Client payment requests: Wise receives the payer's name, the amount and the reference we put in the request, and the payer's own bank details when they pay (Morten, 1 Dec 2026: clients pay through a Wise payment request) | Singapore (MAS Major Payment Institution, licence 01412) and Wise group | Wise business terms and Wise privacy notice; save a copy | Save copy (with launch blocker 6) |
 | Sanctions list publishers | Lists downloaded only; no personal data sent | — | None needed | OK |
 | Wise (bank) | Books reads our own Wise statements with a read-only token; nothing is sent to Wise | — | Wise business terms | OK |
 | European Central Bank | Exchange rates downloaded only; nothing sent | — | None needed | OK |

@@ -43,7 +43,7 @@ const FIELD_HELP = {
   q_pr: "What the operator charges, all in, in US dollars. The client price is worked out from it.",
   q_dc: "Costs Archē pays outside the operator's price (e.g. a supplier's catering). Charged like the price.",
   q_card: "Only when card payments are open: ticked when the client pays by card, and the card fee (3.6%) goes into the price, never on top. Until then clients pay by bank transfer.",
-  ck_payref: "The reference of the payment request made in our payment provider. Never a bank or card number.",
+  ck_payref: "The reference of the Wise payment request you created for this booking (Wise Business, Request payment; put the trip reference in it). Never a bank or card number.",
   kyc_at: "The day you checked who the client is (and, for a company, its owners).",
   kyc_how: "How you checked: e.g. passport seen on a video call, company register extract.",
   c24_op: "The operator's operations desk, reachable day and night during the trip.",

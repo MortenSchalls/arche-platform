@@ -17,7 +17,7 @@ def launch_blockers():
         "6 Data processing agreements accepted and a copy saved: Vercel (Pro), Supabase (region checked), Resend, Anthropic, GitHub and the mail provider (policy A6)",
         "7 Data intermediary agreement with the Navoryx company signed (heads of terms: policy Part D)",
         "8 EU and UK representatives appointed and named in the Privacy notice, or a reasoned decision not to recorded and signed off (policy Part C)",
-        "9 Payment provider agreed (clients pay only through its secure payment request)",
+        "9 Payment provider confirmed: Wise payment request chosen (Morten, 1 Dec 2026); Wise confirms in writing that clients may pay charter prices into the account and Archē pays the operator from them (its Acceptable Use Policy excludes transmitting money on behalf of third parties), or another provider is agreed",
         "10 Launch day: test enquiries and test records deleted from the portal (policy A4)",
         "11 Phone and WhatsApp answered: the Singapore number answered 24/7 and WhatsApp Business active on it, confirmed by Morten (the launch site says \"24/7 charter desk\", \"Call direct\" and \"Message on WhatsApp\")",
     ]
