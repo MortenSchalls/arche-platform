@@ -57,6 +57,10 @@ for f, need in LEGAL.items():
     t = open(fp, encoding="utf-8").read() if os.path.exists(fp) else ""
     for w in need:
         if w not in t: problems.append(f"{f}: missing \"{w}\"")
+# the public careers page keeps the broker terms private (Morten, 30 Nov 2026): no commission figures, fee share, targets or joining steps
+_c = open(os.path.join(HERE, "careers.html"), encoding="utf-8").read() if os.path.exists(os.path.join(HERE, "careers.html")) else ""
+for w in ("%", "Archē fee", "no cap", "target", "academy", "Academy", "portal", "assessment"):
+    if w in re.sub(r"<[^>]+>", " ", _c.split("<main>")[-1].split("</main>")[0]): problems.append(f"careers.html: \"{w}\" is broker-terms detail; keep it for the invitation")
 # 3. layout gate: tools/layout_audit.js must have run on exactly these built pages and found nothing
 import hashlib
 h = hashlib.sha256()
