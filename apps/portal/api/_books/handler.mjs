@@ -106,8 +106,10 @@ export function currentFy(s, today) {
   while (C.addMonths(end, -12) >= today) end = C.addMonths(end, -12);
   const start = fixStart(end), inc = s.incorporated || COMPANY.incorporated;
   if (!(inc && inc > start)) return { start, end };
-  const pre = /^\d{4}-\d{2}-\d{2}$/.test(s.preIncorporationFrom || "") ? s.preIncorporationFrom : COMPANY.preIncorporationFrom;
-  return { start: pre && pre < inc ? pre : inc, end, incorporated: inc, first: true };   // the first year: from the first cost paid for the company
+  const real = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return false; const t = new Date(d + "T00:00:00Z"); return !isNaN(t) && t.toISOString().slice(0, 10) === d; };
+  let pre = real(s.preIncorporationFrom) ? s.preIncorporationFrom : COMPANY.preIncorporationFrom;
+  if (pre < C.addMonths(start, -12)) pre = C.addMonths(start, -12);   // at most a year before the first year's own start
+  return { start: pre && pre < inc ? pre : inc, end, incorporated: inc, budgetFrom: inc, first: true };   // the first year: from the first cost paid for the company
 }
 
 export default async function handler(req, res) {
@@ -203,9 +205,9 @@ export default async function handler(req, res) {
         rpc("acct_verify", {}), all("/rest/v1/acct_bank_lines?select=bank_account,bdate,currency,balance,journal_id"), A.todo(db), syncP]);
       const unmatched = openLines.length;
       const pl = C.profitAndLoss(bk.accounts, bk.lines, fy.start, today), bs = C.balanceSheet(bk.accounts, bk.lines, today, fy.start);
-      const bva = budget.length ? C.budgetVsActual(bk.accounts, bk.lines, budget, fy.start, today) : null;
+      const bva = budget.length ? C.budgetVsActual(bk.accounts, bk.lines, budget, fy.budgetFrom || fy.start, today) : null;   // the budget starts with trading, not with the costs before incorporation
       const cancelled = await cancelledWithMoney(bk);
-      const adv = C.advice({ today, fyStart: fy.start, fyEnd: fy.end, sgdPerUsd: +cfg.sgdPerUsd || 0, gstRegistered: !!cfg.gstRegistered, ya: cfg.ya ? +cfg.ya : null, yaIndex: +cfg.yaIndex || 1,
+      const adv = C.advice({ today, fyStart: fy.start, budgetFrom: fy.budgetFrom, fyEnd: fy.end, sgdPerUsd: +cfg.sgdPerUsd || 0, gstRegistered: !!cfg.gstRegistered, ya: cfg.ya ? +cfg.ya : null, yaIndex: +cfg.yaIndex || 1,
         accounts: bk.accounts, lines: bk.lines, budget, errors, bankUnmatched: unmatched, chainOk: !chain.length, cancelledWithMoney: cancelled, grossBooked: grossBooked(bk) });
       const checksNow = A.health({ accounts: bk.accounts, lines: bk.lines, chainOk: !chain.length, bankLines: bankAll, today });
       await log(me.id, "view", { what: "overview" });

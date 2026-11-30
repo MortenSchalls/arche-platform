@@ -184,6 +184,12 @@ ok((await call("tOwner", { mode: "bankSync" }, OS)).status === 503, "the Wise fe
   const f2 = currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16" }, "2027-08-01");
   ok(f2.start === "2027-07-01" && f2.end === "2028-06-30" && !f2.first, "second year: twelve months, nothing taken in");
   ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2026-04-01" }, "2026-12-01").start === "2026-04-01", "a saved start for pre-incorporation costs is used");
-  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2027-01-01" }, "2026-12-01").start === "2026-11-16", "a start after incorporation is ignored"); }
+  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2027-01-01" }, "2026-12-01").start === "2026-11-16", "a start after incorporation is ignored");
+  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2020-01-01" }, "2026-12-01").start === "2025-07-01", "a start more than a year before the first year is limited");
+  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2026-00-00" }, "2026-12-01").start === "2026-01-01", "an impossible date falls back to the default");
+  ok(f1.budgetFrom === "2026-11-16", "the budget is compared from incorporation, not from the costs before it");
+  const acc = [{ code: "5300", name: "Software", kind: "expense" }], lines = [{ account: "5300", debit: 800, credit: 0, jdate: "2026-07-01" }, { account: "5300", debit: 100, credit: 0, jdate: "2026-12-01" }];
+  const adv = C.advice({ today: "2026-12-31", fyStart: f1.start, budgetFrom: f1.budgetFrom, fyEnd: f1.end, accounts: acc, lines, budget: [{ month: "2026-12-01", account: "5300", amount: 100 }], errors: [], bankUnmatched: 0, chainOk: true });
+  ok(!adv.some(a => /Software: /.test(a.text)), "costs before incorporation do not set off a budget warning"); }
 console.log(`books.test: ${n - fails}/${n} passed`);
 if (fails) process.exit(1);

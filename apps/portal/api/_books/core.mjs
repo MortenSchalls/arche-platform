@@ -136,7 +136,7 @@ export function advice(f) {
   }
   // budget variance
   if ((f.budget || []).length) {
-    const ytd = budgetVsActual(acc, lines, f.budget, f.fyStart || today.slice(0, 4) + "-01-01", today);
+    const ytd = budgetVsActual(acc, lines, f.budget, f.budgetFrom || f.fyStart || today.slice(0, 4) + "-01-01", today);
     for (const r of ytd.rows) if (r.budget && Math.abs(r.diff) > Math.max(500, Math.abs(r.budget) * 0.15)) {
       const good = r.kind === "income" ? r.diff > 0 : r.diff < 0;
       add(good ? "low" : "med", "Budget", `${r.name}: ${usd(r.actual)} against ${usd(r.budget)} in the budget this year (${r.diff > 0 ? "+" : ""}${usd(r.diff)}, ${r.pct}%).${good ? "" : " Look at the cause before it repeats."}`);
