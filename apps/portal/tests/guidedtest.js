@@ -27,7 +27,7 @@ ok('back to one step at a time'+W,!(await vis('secTC'))||!(await vis('secAvinode
 await p.click('#secSend [data-act="editQuote"]');await p.waitForTimeout(400);await p.fill('#q_op','Example Air AG');await p.fill('#q_ac','Global 7500');await p.fill('#q_pr','40000');await p.click('#edForm button[type=submit]');await p.waitForTimeout(2000);
 await p.click('#tripStepBar [data-tstep="4"]');await p.waitForTimeout(500);
 ok('Request to Book is the broker\'s, on step 4'+W,await vis('secRtb'));
-const now16=new Date(Date.now()-36e5).toISOString().slice(0,16),hold=new Date(Date.now()+864e5).toISOString().slice(0,16);
+const now16=new Date(Date.now()-36e5).toISOString().slice(0,16),hold=new Date(Date.now()+3*864e5).toISOString().slice(0,16);
 await p.fill('#rb_rtb',now16);await p.press('#rb_rtb','Tab');await p.waitForTimeout(900);await p.fill('#rb_hold',hold);await p.press('#rb_hold','Tab');await p.waitForTimeout(900);
 const bk=await p.evaluate(()=>{const t=tripById(S.sel);return {b:t.d.book,need:bookNeeds(t)}});
 ok('the broker\'s Request to Book and hold are saved and count for the Director'+W,!!(bk.b&&bk.b.rtbAt&&bk.b.holdUntil)&&!bk.need.some(x=>/Request to Book|holds/.test(x)),bk);

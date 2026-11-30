@@ -73,7 +73,7 @@ log.push('   prefilled: '+JSON.stringify(await p.evaluate(()=>({op:(document.get
 log.push('   screen block: '+(await p.evaluate(id=>{const e=document.querySelector('[id^=scr_names_]');const box=e?e.closest('div'):null;return box?box.parentElement.innerText.replace(/\s+/g,' ').slice(0,400):'none'},tid)));
 log.push('   NEXT after save: '+(await p.evaluate(()=>document.getElementById('secNext').innerText.replace(/\s+/g,' '))));
 log.push('   book fields: '+(await p.evaluate(()=>{const s=document.getElementById('secBook');return s?[...s.querySelectorAll('input,select,button')].map(e=>(e.id||'')+'/'+[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join(',')+'/'+e.type+'/'+((e.closest('label')||{}).innerText||e.innerText||'').replace(/\s+/g,' ').slice(0,60)).join('\n'):'none'})));
-const dtl=new Date(Date.now()+864e5).toISOString().slice(0,16), now16=new Date(Date.now()-36e5).toISOString().slice(0,16);
+const dtl=new Date(Date.now()+3*864e5).toISOString().slice(0,16), now16=new Date(Date.now()-36e5).toISOString().slice(0,16);
 await st('Director: Request to Book and hold',async()=>{await p.fill('#bk_rtb',now16);await p.press('#bk_rtb','Tab');await p.waitForTimeout(600);await p.fill('#bk_hold',dtl);await p.press('#bk_hold','Tab');await p.waitForTimeout(800);});
 await st('attach Operator contract',async()=>{await p.setInputFiles('#bkFile','/tmp/ex.pdf');await p.click('[data-bka="doc"]');await p.waitForTimeout(1500);});
 await st('contract matches',async()=>{await p.check('[data-bkc]');await p.waitForTimeout(800);});

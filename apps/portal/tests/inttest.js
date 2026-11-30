@@ -80,7 +80,7 @@ const ok=(k,v)=>console.log((v?'PASS ':'FAIL ')+k);
  const p2=T.profiles.find(x=>x.id===B2); ok('30 days notice: still active, end date set', p2.active!==false&&p2.data.offboard.mode==='notice'&&Date.parse(p2.data.offboard.endDate)>Date.now()+28*864e5);
  // away
  await o.evaluate(()=>{S.alerts.recipients.push({id:'r3',uid:'00000000-0000-0000-0000-0000000000e1',name:'Example Backup',events:{}});S.view='today';render();});await o.waitForTimeout(300);
- await o.click('[data-intake=awayForm]');await o.waitForTimeout(200);await o.fill('#aw_until',new Date(Date.now()+864e5).toISOString().slice(0,16));await o.click('[data-intake=awayOn]');await o.waitForTimeout(400);T=await o.evaluate(()=>window.__T);
+ await o.click('[data-intake=awayForm]');await o.waitForTimeout(200);await o.fill('#aw_until',new Date(Date.now()+3*864e5).toISOString().slice(0,16));await o.click('[data-intake=awayOn]');await o.waitForTimeout(400);T=await o.evaluate(()=>window.__T);
  ok('unavailable saved with backup', !!(T.alert_settings[0].data.away||{})[OWN]&&T.alert_settings[0].data.away[OWN].backup==='00000000-0000-0000-0000-0000000000e1');
  ok('Today shows unavailable banner', (await o.textContent('#main')).includes('You are unavailable until'));
  // 24h contacts
