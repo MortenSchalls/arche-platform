@@ -92,18 +92,22 @@ async function books() {
 export const COMPANY = { uen: "202652508N", incorporated: "2026-11-16", type: "Exempt private company limited by shares",
   registeredOffice: "20 Collyer Quay, #09-01, Singapore 049319", ssic: "52239 Supporting services to air transport n.e.c. (primary); 70209 Management consultancy services n.e.c. (secondary)",
   shareCapital: { issued: 100, paidUp: 100, shares: 100, currency: "SGD", type: "Ordinary", holder: "Morten Schalls Joergensen (100 shares)" },
-  fyEnd: "2027-06-30", gstRegistered: false, ya: 2028, yaIndex: 1, source: "ACRA business profile 16 Nov 2026; incorporation KYC summary (financial year end 2027-06-30)" };
+  fyEnd: "2027-06-30", preIncorporationFrom: "2026-01-01", gstRegistered: false, ya: 2028, yaIndex: 1, source: "ACRA business profile 16 Nov 2026; incorporation KYC summary (financial year end 2027-06-30)" };
 async function settings() { const s = (await setting("company")) || {}, out = { ...COMPANY, ...s };
   for (const k of ["uen", "fyEnd", "ya"]) if (!s[k]) out[k] = COMPANY[k];
   return out; }
 function fixStart(fyEnd) { if (!fyEnd) return null; const t = new Date(fyEnd + "T00:00:00Z"); t.setUTCFullYear(t.getUTCFullYear() - 1); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); }
-// the financial year that holds today, from the year end in Settings
-function currentFy(s, today) {
+// the financial year that holds today, from the year end in Settings. The first financial year also takes in the costs
+// paid for the company before it was incorporated, from preIncorporationFrom (Morten, 30 Nov 2026: "yes 1": pre-incorporation
+// costs in the first accounts, as Singapore first accounts usually show them; the accountant confirms)
+export function currentFy(s, today) {
   if (!s.fyEnd) return { start: today.slice(0, 4) + "-01-01", end: today.slice(0, 4) + "-12-31" };
   let end = s.fyEnd; while (end < today) end = C.addMonths(end, 12);
   while (C.addMonths(end, -12) >= today) end = C.addMonths(end, -12);
   const start = fixStart(end), inc = s.incorporated || COMPANY.incorporated;
-  return { start: inc && inc > start ? inc : start, end };   // the first financial year starts on the day of incorporation
+  if (!(inc && inc > start)) return { start, end };
+  const pre = /^\d{4}-\d{2}-\d{2}$/.test(s.preIncorporationFrom || "") ? s.preIncorporationFrom : COMPANY.preIncorporationFrom;
+  return { start: pre && pre < inc ? pre : inc, end, incorporated: inc, first: true };   // the first year: from the first cost paid for the company
 }
 
 export default async function handler(req, res) {

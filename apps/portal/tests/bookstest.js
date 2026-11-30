@@ -62,7 +62,7 @@ ok(/Clear receipts: 2/.test(await p.locator('#main').innerText()),'clear receipt
 await p.uncheck('.bk_pa[value="rc-4-cccccccc"]');await p.click('[data-bk="recPostAll"]');await p.waitForTimeout(700);
 ok(postAll&&postAll.ids.join()==='rc-3-bbbbbbbb','only the ticked receipts are posted together');
 // the monthly finance register (Excel): sent as it is, the result shown in To do; nothing posted by the import
-await p.setInputFiles('#bk_reg',__dirname+'/fixtures/register-example.xlsx');await p.waitForTimeout(1500);
+await p.setInputFiles('#bk_reg',__dirname+'/fixtures/register-example.xlsx');await p.waitForFunction(()=>/From the register:/.test(document.querySelector('#main').innerText),null,{timeout:8000}).catch(()=>{});
 ok(regBody&&regBody.mode==='registerImport'&&regBody.data.slice(0,4)==='UEsD','the register is sent as the Excel file');
 const rt=await p.locator('#main').innerText();
 ok(/From the register: 3 lines added to To do \(2 clear, ready to tick\), 1 already in Books/.test(rt)&&/line 7 Example Network \(No date yet/.test(rt),'what was added and what was left out, with the reason');

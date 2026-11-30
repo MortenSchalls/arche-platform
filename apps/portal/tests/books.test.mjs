@@ -177,5 +177,13 @@ ok((await call("tOwner", { mode: "receiptPostAll", ids: [] }, OS)).status === 40
     await handler({ method: "POST", body: { mode: "status" }, headers: { authorization: "Bearer " + tok, origin, host: rpId }, query: {} }, r); return st; })()) === 401, "a sign-in whose user id does not match the token is refused"); delete tokens[forged]; }
 ok((await call("tOwner", { mode: "bankSync" }, OS)).status === 503, "the Wise feed says what it needs when no token is set");
 
+// the first financial year takes in the costs paid before incorporation (Morten, 30 Nov 2026)
+{ const { currentFy } = await import("../api/_books/handler.mjs");
+  const f1 = currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16" }, "2026-11-30");
+  ok(f1.start === "2026-01-01" && f1.end === "2027-06-30" && f1.first && f1.incorporated === "2026-11-16", "first year: from the first pre-incorporation cost to the year end");
+  const f2 = currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16" }, "2027-08-01");
+  ok(f2.start === "2027-07-01" && f2.end === "2028-06-30" && !f2.first, "second year: twelve months, nothing taken in");
+  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2026-04-01" }, "2026-12-01").start === "2026-04-01", "a saved start for pre-incorporation costs is used");
+  ok(currentFy({ fyEnd: "2027-06-30", incorporated: "2026-11-16", preIncorporationFrom: "2027-01-01" }, "2026-12-01").start === "2026-11-16", "a start after incorporation is ignored"); }
 console.log(`books.test: ${n - fails}/${n} passed`);
 if (fails) process.exit(1);
