@@ -12,7 +12,7 @@
    - I'm unavailable: alerts go to a backup person for a set time.
    - 24-hour contacts: operator operations line and handler phone on every trip before the confirmation.
    Settings live in config/intake (owner writes). */
-const INTAKE_READY = {company: "Company formed (UEN)", bank: "Business bank account open", payments: "Client payments working (provider live)", avinode: "Avinode subscription active"};
+const INTAKE_READY = {company: "Company formed (UEN)", bank: "Business bank account open", payments: "Client payments working (banking partner confirmed and tested)", avinode: "Avinode subscription active"};
 const intakeCfg = () => S.intake || {};
 const intakeCap = () => Number(intakeCfg().cap) || 6;
 function intakeWatch(){ if (!S.db || S.subs["config/intake"]) return; watchDoc("config/intake", snap => { S.intake = snap.exists ? snap.data() : {}; render(); }); }

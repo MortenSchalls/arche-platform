@@ -61,7 +61,7 @@
   function confItems(t){
     try {
       const ev = CONF.evaluate(confData(t, t.d.conf ? confDraftFrom(t) : confDraftFrom(t), null));
-      const skip = /\(Settings\)|Never-sell|risk screen|KYC|AOC on file|insurance on file|Safety audit|Routing and permits|Operator terms|Payment request|Charter price|Operator price|At least one leg|Date on leg|Aircraft type|Operator legal name|Charterer name|Advisor name|^Registration$|Charterer email/i;
+      const skip = /\(Settings\)|Never-sell|risk screen|KYC|AOC on file|insurance on file|Operator insurance checked|Safety audit|Routing and permits|Operator terms|Payment request|Charter price|Operator price|At least one leg|Date on leg|Aircraft type|Operator legal name|Charterer name|Advisor name|^Registration$|Charterer email/i;
       const miss = ev.ch.missing.filter(m => !skip.test(m));
       return {miss, err: ev.ch.err};
     } catch(e){ return {miss: [], err: []}; }
@@ -107,7 +107,8 @@
       {title: "Flight and follow-up", who: "Broker", items: [
         [!!st.flownDate, "Last leg flown and recorded", "sec|secOps", true],
         [!!d.followUp, "Broker follow-up within 24 hours of landing", "sec|secAfter", true],
-        [!!d.ratingReq, "Rating request sent to the client", "sec|secAfter", true]]}
+        [!!d.ratingReq, "Rating request sent to the client", "sec|secAfter", true],
+        ...(stage === "flown" && typeof tripSettled === "function" ? [[tripSettled(t), "All money settled: the costs after the trip paid, the estimate settled, any refund sent (Director)", "sec|secOps", true]] : [])]}
     ];
     steps.forEach(s => s.done = s.items.filter(x => x[3]).every(x => x[0]) && (s.title !== "Confirmation details" || !cf.miss.length || sent));
     // later steps done means earlier ones are done too (data from before these rules)
@@ -193,7 +194,8 @@
   saveEditor = async function(f){
     await _save(f);
     if (S.editing) return;   // the save did not go through; its own message stays
-    let t = null; for (let k = 0; k < 10 && !(t = tripById(S.sel)); k++) await new Promise(r => setTimeout(r, 100));
+    const was = tripById(S.sel); let t = null;   // wait for the saved trip, not the copy from before the save (walk-through 1 Dec 2026)
+    for (let k = 0; k < 20; k++) { t = tripById(S.sel); if (t && t !== was) break; await new Promise(r => setTimeout(r, 100)); }
     if (!t) return;
     const steps = tripSteps(t), cur = steps.find(s => !s.done);
     const red = typeof tripBlockers === "function" ? tripBlockers(t.d, t.st).red.length : 0;

@@ -96,4 +96,22 @@ do $$ begin if (select name from public.acct_accounts where code = '4000') <> 'A
 do $$ begin if not exists (select 1 from public.acct_accounts where code = '5020' and grp = 'Cost of sales' and kind = 'expense') then raise exception '5020 supervisor reward missing'; end if;
   if (select name from public.acct_accounts where code = '5600') <> 'Insurance' then raise exception '5600 not renamed'; end if; end $$;
 
+-- 0029: the estimate for costs expected during the trip and the refund it leaves (1 Dec 2026)
+insert into public.trip_status (owner_id, id, data) values ('00000000-0000-0000-0000-00000000000b', 'T3',
+  '{"ref":"AE-TEST-3","receipts":[{"date":"2026-12-02","amount":101648,"at":"b1"}],"payouts":[{"date":"2026-12-06","amount":91000,"at":"q1"}]}');
+update public.trip_status set data = data || '{"state":"flown","flownDate":"2026-12-10","estOpen":true}' where id = 'T3';
+do $$ declare n int; begin select count(*) into n from public.acct_journal where source like 'trip:%:T3:margin:%';
+  if n <> 0 then raise exception 'fee booked while the estimate is open (% entries)', n; end if; end $$;
+update public.trip_status set data = data || '{"estSettled":{"at":"2026-12-11","est":1648,"actual":648,"refundDue":1000}}' where id = 'T3';
+do $$ declare n int; begin select count(*) into n from public.acct_journal where source like 'trip:%:T3:margin:%';
+  if n <> 0 then raise exception 'fee booked before the refund was sent (% entries)', n; end if; end $$;
+update public.trip_status set data = data || '{"refunds":[{"date":"2026-12-12","amount":1000,"at":"f1"}]}' where id = 'T3';
+update public.trip_status set data = data || '{"note":"saved again"}' where id = 'T3';
+do $$ declare n int; m numeric; r int; begin
+  select count(*) into r from public.acct_journal where source like 'trip:%:T3:f:%';
+  if r <> 1 then raise exception 'refund postings % not 1', r; end if;
+  select count(*) into n from public.acct_journal where source like 'trip:%:T3:margin:%';
+  select coalesce(sum(l.credit - l.debit), 0) into m from public.acct_lines l join public.acct_journal j on j.id = l.journal_id where j.source like 'trip:%:T3:margin:%' and l.account = '4000';
+  if n <> 1 or m <> 9648 then raise exception 'fee after settling: % entries, % (want 1, 9648)', n, m; end if;
+end $$;
 \echo 'books.sql: all checks passed'

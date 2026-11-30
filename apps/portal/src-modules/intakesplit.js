@@ -18,7 +18,8 @@ const INTAKE_FIELDS = [
   ["pets", "e_ipets", "Pets", "Kind, size, travels in the cabin?"],
   ["purpose", "e_ipurp", "Purpose of travel (if a permit needs it)", "e.g. leisure, business, government"],
   ["budget", "e_ibudg", "Budget (USD, if the client gave one)", ""],
-  ["ops", "e_iops", "For the operators (goes into the Avinode request)", "e.g. catering for 4, car at arrival; no names or health details"]];
+  ["ops", "e_iops", "For the operators (goes into the Avinode request)", "e.g. catering for 4, car at arrival; no names or health details"],
+  ["screen", "e_iscr", "Other travellers, owners of 25% or more, controllers and the aircraft owner (sanctions screening)", "Full names separated by ; (never passport numbers)"]];
 function intakeOf(d){ return (d && d.intake) || {}; }
 function intakeCount(d){ const i = intakeOf(d); return ["flex", "bags", "pets", "purpose", "pay", "source"].filter(k => String(i[k] || "").trim()).length; }
 function intakeRead(prev){
@@ -30,9 +31,9 @@ function intakeRead(prev){
 }
 function intakeHtml(d){
   const i = intakeOf(d), src = i.source || (S.fromLead ? "From my leads" : S.fromPool ? "Enquiry pool" : "");
-  return `<div id="secIntake"><h3>Intake checklist</h3><p class="small muted" style="margin:0 0 8px">Template B.1. Ask what you can on the first call; everything here is optional and used later (lead passenger on the confirmation and in screening, payment method in the price).</p><div class="fgrid">
-    ${INTAKE_FIELDS.map(([k, id, label, ph]) => `<label class="f${k === "bags" || k === "booker" || k === "ops" ? " wide" : ""}" for="${id}">${esc(label)}<input id="${id}" value="${esc(i[k] || "")}" ${ph ? `placeholder="${esc(ph)}"` : ""} ${k === "budget" ? 'inputmode="decimal"' : ""}></label>`).join("")}
-    <label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", ...(PAY_CARDS ? ["Card"] : [])].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+  return `<div id="secIntake"><h3>Intake checklist</h3><p class="small muted" style="margin:0 0 8px">Template B.1. Ask what you can on the first call; everything here is optional and used later (lead passenger on the confirmation and in screening, the other names in screening${PAY_CARDS ? ", payment method in the price" : ""}).</p><div class="fgrid">
+    ${INTAKE_FIELDS.map(([k, id, label, ph]) => `<label class="f${k === "bags" || k === "booker" || k === "ops" || k === "screen" ? " wide" : ""}" for="${id}">${esc(label)}<input id="${id}" value="${esc(i[k] || "")}" ${ph ? `placeholder="${esc(ph)}"` : ""} ${k === "budget" ? 'inputmode="decimal"' : ""}></label>`).join("")}
+    ${PAY_CARDS ? `<label class="f" for="e_ipay">Payment method<select id="e_ipay">${["", "Bank transfer", "Card"].map(x => `<option ${i.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>` : `<p class="small muted wide" id="e_ipayNote">Payment: by bank transfer through a payment request from our banking partner.</p>`}
     <label class="f" for="e_isrc">Source of enquiry<select id="e_isrc">${INTAKE_SOURCES.map(x => `<option ${src === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
     <p class="small muted" style="margin:6px 0 0">KYC and the trip risk screen are on the trip once it is saved.</p></div>`;
 }

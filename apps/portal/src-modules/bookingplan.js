@@ -32,7 +32,11 @@
     return ex && num(ex.pct) > 0 && num(ex.pct) < 0.5 ? (cost > 0 ? Math.ceil(cost / (1 - num(ex.pct))) : 0) : priceOf(op, dc); };
   const figs = t => { const st = t.st || {}, q = t.d.quote || {}; const O = num(st.opPrice ?? q.opPrice), D = num(st.direct ?? q.direct);
     const xs = st.extraCosts || [], X = xs.reduce((a, x) => a + num(x.cost), 0), XC = xs.reduce((a, x) => a + num(x.client), 0);
-    return {O, D, P: num(st.price) || tripPrice(t, O, D), F: typeof xsFixed === "function" ? xsFixed(t.d) : 0, X, XC}; };
+    return {O, D, P: num(st.price) || tripPrice(t, O, D), F: typeof xsFixed === "function" ? xsFixed(t.d) : 0, E: typeof xsEst === "function" ? xsEst(t.d) : 0, X, XC}; };
+  // what the client owes: price, fixed-price items and the costs beyond the price; the estimate stands in for those costs until it is settled after the trip
+  const owed = (f, st) => f.P + f.F - (f.E || 0) + ((st || {}).estSettled ? f.XC : Math.max(f.E || 0, f.XC));
+  window.tripSettled = function(t){ const st = t.st || {}; if (!t.d.opTerms) return !!(st.clientPaid && st.operatorPaid);   // older trips paid with the one-click button keep no receipts
+    const f = figs(t), m = money(t); return m.received >= owed(f, st) - 0.5 && (!(f.E > 0) || !!st.estSettled) && !(m.received > owed(f, st) + 0.5); };
   window.marginOk = function(t){ const st = t.st || {}; if (!num(st.price) || !num(st.opPrice)) return true;
     return num(st.price) === tripPrice(t, st.opPrice, st.direct); };
 
@@ -78,15 +82,24 @@
   };
 
   // ---------- the plan for this booking ----------
+  /* settling the estimate after the trip (Morten, 1 Dec 2026): the real costs replace it, either way */
+  function estBlock(t, f, m, can){
+    const st = t.st || {}, due = m.received - owed(f, st);
+    const head = f.E > 0 ? `<p class="small" style="margin:12px 0 4px"><b>Estimate for costs expected during the trip</b> · ${usd(f.E)} in the balance; charged after the trip so far ${usd(f.XC)}</p>` : "";
+    const settle = f.E > 0 && !st.estSettled ? (st.state === "flown" ? `<p class="small muted">Once every cost of the trip is in, settle it: the client is refunded what was not used or pays what is still owed.</p>${can ? `<button class="btn small" type="button" data-bka="estSettle">Settle the estimate</button>` : ""}` : `<p class="small muted">Settled after the last landing, when every cost of the trip is in.</p>`)
+      : f.E > 0 ? `<p class="small muted">Settled ${esc(fmtT(st.estSettled.at))}: estimate ${usd(st.estSettled.est)}, costs ${usd(st.estSettled.actual)}.</p>` : "";
+    const refund = due > 0.5 && (st.estSettled || !(f.E > 0)) && t.stage !== "cancelled" ? `<p class="small"><b>Owed back to the client:</b> ${usd(due)}. Send it through the banking partner to the account it came from, then record it.</p>${can ? `<div class="row" style="gap:6px;align-items:flex-end"><label class="f" for="bk_fa">Refund sent (USD)<input id="bk_fa" inputmode="decimal" value="${Math.round(due) || ""}"></label><label class="f" for="bk_fd">Sent on<input type="date" id="bk_fd" max="${today()}"></label><button class="btn small" type="button" data-bka="refund">Record the refund</button></div>` : ""}` : "";
+    return head + settle + refund;
+  }
   window.bookingPlan = function(t){
     const d = t.d, st = t.st || {}, o = OT(d), f = figs(t), dep = firstDate(d);
     const issue = st.confIssued ? st.confIssued.at.slice(0, 10) : today();
     const scale = o.cancelNone ? [] : (o.cancel || []), pay = o.pay || [];
     return {f, dep, issue, scale, pay, cancel: BP.cancelTable(f.P, f.O, f.D, scale), sched: BP.schedule({P: f.P, F: f.F, O: f.O, dep, issue, scale, pay})};
   };
-  const money = t => { const st = t.st || {}; return {received: sum(st.receipts), paid: sum(st.payouts)}; };
+  const money = t => { const st = t.st || {}; return {received: sum(st.receipts) - sum(st.refunds), paid: sum(st.payouts)}; };   // refunds to the client come off what was received
   // costs beyond the price are paid out only from what the client has paid on top of the price, never from Archē's margin
-  const xPaidIn = (f, m) => Math.min(f.X || 0, Math.max(0, m.received - f.P - f.F));
+  const xPaidIn = (f, m) => Math.min(f.X || 0, Math.max(0, m.received - f.P - (f.F - (f.E || 0))));   // estimate money pays the costs it was collected for
 
   // ---------- the charter confirmation carries the plan; its ticks come from the records ----------
   const _confData = confData;
@@ -272,11 +285,11 @@
     // after issue
     const dToday = today(), cumDue = BP.dueBy(pl.sched, dToday);
     const schedRows = pl.sched.map((x, i, all) => { const due = x.due === "signature" ? "On signature" : (i === all.length - 1 ? "Balance by " : "By ") + fmtD(x.due);
-      const paid = m.received >= x.cum, late = !paid && (x.due === "signature" ? !!st.signed : x.due < dToday);
+      const paid = m.received >= x.cum, late = !paid && (x.due === "signature" ? !!(st.signed && st.signed.at && Date.now() - Date.parse(st.signed.at) > 24 * 3600e3) : x.due < dToday);   // what is due on signature is late 24 hours after it, as in the server alerts (server/money.mjs)
       return `<tr><td>${due}</td><td class="n">${usd(x.amount)}</td><td>${paid ? `<span class="chip c-flown">Received</span>` : late ? `<span class="chip c-returned">Overdue</span>` : `<span class="chip c-enquiry">Open</span>`}</td><td class="small muted">${esc(x.why.join(", "))}</td></tr>`; }).join("");
     const daysLeft = pl.dep ? BP.diff(dToday, pl.dep) : 999, sign = BP.maySign({O: f.O, scale: pl.scale, pay: pl.pay, received: m.received, daysLeft});
     const exp = b.signedAt ? BP.exposure(f.O, pl.scale, daysLeft) : 0;
-    const total = f.P + f.F + f.XC, room = BP.mayPay({O: f.O + xPaidIn(f, m), received: m.received, paid: m.paid, amount: 0}).room;
+    const total = owed(f, st), room = BP.mayPay({O: f.O + xPaidIn(f, m), received: m.received, paid: m.paid, amount: 0}).room;
     const xs = st.extraCosts || [];
     const extra = !issued ? "" : `<p class="small" style="margin:12px 0 4px"><b>Costs beyond the price</b> (A7) · charged ${usd(f.XC)} on costs of ${usd(f.X)}</p>
       <p class="small muted">Charged like the price, cost ÷ 0.91, rounded up. Only costs on the B13 list (after the first departure, from an event that could not be foreseen then, such as an in-flight diversion) are at cost. De-icing is never on that list. Anything asked for during the trip is arranged only once paid; each cost is due when the operator or supplier wants payment, and no later than 72 hours after the service.</p>
@@ -285,14 +298,15 @@
     const nxt = BP.nextStep({dep: pl.dep, today: dToday, scale: pl.scale, pay: pl.pay});
     const post = !issued ? "" : `<p class="small" style="margin:12px 0 4px"><b>The client pays</b> (this booking's schedule, A3) · received ${usd(m.received)} of ${usd(total)}</p>
       <div class="tbl"><table class="small"><tbody>${schedRows}</tbody></table></div>
-      ${can && m.received < total ? `<div class="row" style="gap:6px;align-items:flex-end"><label class="f" for="bk_ra">Client money cleared (USD)<input id="bk_ra" inputmode="decimal" value="${Math.max(0, cumDue - m.received) || ""}"></label><label class="f" for="bk_rd">Cleared on<input type="date" id="bk_rd" max="${dToday}"></label><button class="btn small" type="button" data-bka="receipt">Record client money</button></div>` : ""}
-      ${(st.receipts || []).length ? `<p class="small muted">${st.receipts.map(r => `${usd(num(r.amount))} cleared ${fmtD(r.date)}`).join(" · ")}</p>` : ""}
+      ${can && m.received < total ? `<div class="row" style="gap:6px;align-items:flex-end"><label class="f" for="bk_ra">Client money cleared (USD)<input id="bk_ra" inputmode="decimal" value="${Math.max(0, cumDue - m.received) || ""}"></label><label class="f" for="bk_rd">Cleared on<input type="date" id="bk_rd" max="${dToday}"></label><label class="f" for="bk_rr">Payment request reference<input id="bk_rr" maxlength="60"></label><button class="btn small" type="button" data-bka="receipt">Record client money</button></div>` : ""}
+      ${(st.receipts || []).length ? `<p class="small muted">${st.receipts.map(r => `${usd(num(r.amount))} cleared ${fmtD(r.date)}${r.ref ? " · request " + esc(r.ref) : ""}`).join(" · ")}${(st.refunds || []).length ? " · refunded " + st.refunds.map(r => `${usd(num(r.amount))} ${fmtD(r.date)}`).join(", ") : ""}</p>` : ""}
+      ${estBlock(t, f, m, can)}
       <p class="small" style="margin:12px 0 4px"><b>The operator's contract</b></p>
       ${b.signedAt ? `<p class="small">Signed on Avinode ${esc(fmtT(b.signedAt))} by ${esc(nm(b.signedBy))}. If cancelled today, Archē would owe the operator ${usd(exp)}; client money held ${usd(m.received - m.paid)} of ${usd(m.received)} received.</p>`
         : `<p class="small">${!st.signed ? "Sign it only after the client has signed the confirmation and paid." : sign.ok ? `<b>Covered:</b> the client money received (${usd(m.received)}) covers what the operator wants at signing and its charge from now (${usd(sign.need)}).` : `<b>Not yet:</b> the operator wants ${usd(sign.need)} at signing or as its charge from now; received ${usd(m.received)}.`}</p>
           ${can ? `<button class="btn small ${st.signed && sign.ok ? "primary" : ""}" type="button" data-bka="signed" ${st.signed && sign.ok ? "" : "disabled"}>Record: operator's contract signed on Avinode</button>` : ""}`}
       ${extra}
-      <p class="small" style="margin:12px 0 4px"><b>The operator is paid</b> · ${usd(m.paid)} of ${usd(f.O + f.X)}${f.X ? ` (costs beyond the price included)` : ""} · can be paid now: ${usd(room)}</p>
+      <p class="small" style="margin:12px 0 4px"><b>The operator and suppliers are paid</b> · ${usd(m.paid)} of ${usd(f.O + f.X)}${f.X ? ` (the operator price plus the costs beyond the price, whoever they are owed to)` : ""} · can be paid now: ${usd(room)}</p>
       ${(pl.pay || []).length ? `<p class="small muted">The operator wants: ${(pl.pay || []).map(r => `${num(r.pct)}% ${r.days === "booking" ? "when its contract is signed" : `by ${fmtD(BP.addDays(pl.dep, -Math.ceil(num(r.days) * (r.unit === "hours" ? 1 / 24 : 1))))}`}`).join(" · ")}</p>` : ""}
       ${can && b.signedAt && m.paid < f.O + f.X ? `<div class="row" style="gap:6px;align-items:flex-end"><label class="f" for="bk_pa">Paid to the operator (USD)<input id="bk_pa" inputmode="decimal" value="${room || ""}"></label><label class="f" for="bk_pd">Paid on<input type="date" id="bk_pd" max="${dToday}"></label><button class="btn small" type="button" data-bka="payout" ${room > 0 ? "" : "disabled"}>Record operator payment</button></div>` : ""}
       ${(st.payouts || []).length ? `<p class="small muted">${st.payouts.map(r => `${usd(num(r.amount))} paid ${fmtD(r.date)}`).join(" · ")}</p>` : ""}
@@ -404,15 +418,25 @@
       if (a === "receipt") { if (st.confIssued && !st.signed) { toast("Save the signed confirmation first."); return; }
         const amt = num(($("bk_ra") || {}).value), d = ($("bk_rd") || {}).value; if (!(amt > 0) || !d) { toast("Enter the amount and the date it cleared."); return; }
         if (await gateHold("pay", t.did + "-client-" + d, "client|" + d + "|" + amt, `Record client money: ${st.ref || t.did}, ${usd(amt)} cleared ${d}`, "", {tripBid: t.bid, tripDid: t.did})) return;
-        const receipts = [...(st.receipts || []), {date: d, amount: amt, at: now(), by: S.uid}], got = sum(receipts), full = got >= f.P + f.F + f.XC;
+        const ref = String(($("bk_rr") || {}).value || "").trim().slice(0, 60);
+        const receipts = [...(st.receipts || []), {date: d, amount: amt, ...(ref ? {ref} : {}), at: now(), by: S.uid}], got = sum(receipts) - sum(st.refunds), full = got >= owed(f, st);
         const patch = {receipts, ...(full ? {state: st.state === "flown" ? "flown" : "clientPaid", clientPaid: true, clientPaidDate: d} : {})};
-        await stWrite(t, patch, `Client money cleared: ${usd(amt)} (${usd(got)} of ${usd(f.P + f.F + f.XC)})`); audit("Client money recorded", `${st.ref || t.did} · ${usd(amt)} · ${d}`); toast(full ? "Paid in full." : "Recorded."); return; }
+        await stWrite(t, patch, `Client money cleared: ${usd(amt)}${ref ? " (request " + ref + ")" : ""} (${usd(got)} of ${usd(owed(f, st))})`); audit("Client money recorded", `${st.ref || t.did} · ${usd(amt)} · ${d}`); toast(full ? "Paid in full." : "Recorded."); return; }
       if (a === "xcost") { const text = (($("bk_xt") || {}).value || "").trim(), cost = num(($("bk_xa") || {}).value), fm = !!(($("bk_xf") || {}).checked);
         if (!text || !(cost > 0)) { toast("Enter what the cost is and its amount."); return; }
         const client = fm ? Math.ceil(cost) : tripPrice(t, cost, 0);   // the same margin as this trip's price
         if (await gateHold("pay", t.did + "-xcost-" + (st.extraCosts || []).length, "xcost|" + text + "|" + cost + "|" + fm, `Cost beyond the price: ${st.ref || t.did}, ${text}, ${usd(cost)} charged ${usd(client)}${fm ? " (B13, at cost)" : ""}`, "", {tripBid: t.bid, tripDid: t.did})) return;
         await stWrite(t, {extraCosts: [...(st.extraCosts || []), {text: text.slice(0, 120), cost, client, fm, at: now(), by: S.uid}]}, `Cost beyond the price: ${text} ${usd(cost)}, charged ${usd(client)}${fm ? " at cost (B13)" : ""}`);
-        audit("Cost beyond the price recorded", `${st.ref || t.did} · ${usd(cost)} → ${usd(client)}`); toast("Added. Send the client a payment request for " + usd(client) + "."); return; }
+        audit("Cost beyond the price recorded", `${st.ref || t.did} · ${usd(cost)} → ${usd(client)}`);
+        { const left = f.E > 0 && !st.estSettled ? Math.max(0, f.XC + client - Math.max(f.E, f.XC)) : client;   // while the estimate is open it covers the costs up to its amount
+          toast(left > 0 ? `Added. Send the client a payment request for ${usd(left)}${left < client ? " (the rest is covered by the estimate in the balance)" : ""}.` : "Added. Covered by the estimate in the balance: no payment request now; the estimate is settled after the trip."); } return; }
+      if (a === "estSettle") { if (st.state !== "flown") { toast("Settle the estimate after the last landing."); return; }
+        const diff = m.received - (f.P + f.F - f.E + f.XC);
+        await stWrite(t, {estSettled: {at: now(), by: S.uid, est: f.E, actual: f.XC, refundDue: Math.max(0, Math.round(diff))}}, `Estimate settled: ${usd(f.E)} in the balance, ${usd(f.XC)} charged after the trip`); audit("Estimate settled", `${st.ref || t.did} · ${usd(f.E)} → ${usd(f.XC)}`); toast(diff > 0.5 ? `Settled. Refund ${usd(diff)} to the client through the banking partner, then record it.` : diff < -0.5 ? `Settled. Send the client a payment request for ${usd(-diff)}.` : "Settled. Nothing more to pay either way."); return; }
+      if (a === "refund") { const amt = num(($("bk_fa") || {}).value), d = ($("bk_fd") || {}).value; if (!(amt > 0) || !d) { toast("Enter the refund and the date it was sent."); return; }
+        const due = m.received - owed(f, st); if (amt > due + 0.5) { toast(`At most ${usd(Math.max(0, due))} is owed back to the client.`); return; }
+        if (await gateHold("pay", t.did + "-refund-" + d, "refund|" + d + "|" + amt, `Record refund to the client: ${st.ref || t.did}, ${usd(amt)} sent ${d}`, "", {tripBid: t.bid, tripDid: t.did})) return;
+        await stWrite(t, {refunds: [...(st.refunds || []), {date: d, amount: amt, at: now(), by: S.uid}]}, `Refund to the client: ${usd(amt)}`); audit("Client refund recorded", `${st.ref || t.did} · ${usd(amt)} · ${d}`); toast("Recorded."); return; }
       if (a === "signed") { const dl = pl.dep ? BP.diff(today(), pl.dep) : 999, s = BP.maySign({O: f.O, scale: pl.scale, pay: pl.pay, received: m.received, daysLeft: dl});
         if (!st.signed) { toast("The client must sign the confirmation first."); return; }
         if (!s.ok) { toast(`Not covered: the operator wants ${usd(s.need)}; client money received ${usd(m.received)}. Collect it first.`); return; }

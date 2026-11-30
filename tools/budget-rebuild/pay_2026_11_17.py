@@ -30,7 +30,7 @@ rows = [
      'trip costs inside the client price (CLAUDE.md, manual 9.3). V2 and V3 only.'),
     (167, 'Conversion of pay sent abroad (% of broker pay, the Director\'s salary and the supervisor reward)', 0.004, '0.0%',
      'Pay to brokers and the Director outside Singapore is converted from USD into the local currency; 0.4% is the '
-     'business-account rate for major currencies (Airwallex, 17 Nov 2026). Lower once the payment provider is agreed.'),
+     'business-account rate for major currencies (a banking partner's published rate, 17 Nov 2026). Lower once the banking partner's rates are agreed.'),
 ]
 for r, a, b, fmt, c in rows:
     I[f'A{r}'] = a; style(I[f'A{r}'], I['A161'] if b is None else I['A162'])

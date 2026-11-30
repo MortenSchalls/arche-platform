@@ -173,7 +173,7 @@ fieldset.internal .calc{background:var(--panel)}
       <label>Bookings email<input id="bEmail" type="email" data-k="broker.email" data-req="Bookings email"></label>
       <label>24/7 operations phone<input id="bPhone" data-k="broker.phone" data-req="24/7 operations phone"></label>
       <label>Website<input id="bWeb" data-k="broker.web"></label>
-      <p class="hint full" style="margin-top:4px"><b>Payments</b> run only through a payment request from our payment provider. No bank details are printed on the confirmation.</p>
+      <p class="hint full" style="margin-top:4px"><b>Payments</b> run only through a payment request from our banking partner. No bank details are printed on the confirmation.</p>
     </fieldset>
 
     <fieldset>
@@ -213,7 +213,7 @@ fieldset.internal .calc{background:var(--panel)}
       <legend>PRICE AND PAYMENT</legend>
       <label class="full">Charter price (USD, all-in as quoted)<input id="price" type="number" min="0" step="100" data-k="price" data-req="Charter price"></label>
       <div class="calc" id="calc"></div>
-      <label>Payment method (through a payment request)<select id="pay" data-k="pay"><option value="pn_wire">Bank transfer (payment request)</option><option value="pn_instant">Instant payment (payment request)</option><!-- card option returns when a card provider is live (CLAUDE.md, PAY_CARDS) --></select></label>
+      <label>Payment method (through a payment request)<select id="pay" data-k="pay"><option value="pn_wire">Bank transfer (payment request)</option><!-- card option returns when a banking partner accepts cards (CLAUDE.md, PAY_CARDS) --></select></label>
       <p class="hint full" style="margin-top:4px"><b>Price breakdown</b> (optional; must add up to the charter price if used)</p>
       <label>Flight and crew<input id="itFlight" type="number" min="0" data-k="items.flight"></label>
       <label>Positioning<input id="itPos" type="number" min="0" data-k="items.pos"></label>
@@ -251,7 +251,7 @@ fieldset.internal .calc{background:var(--panel)}
       <label class="check full"><input type="checkbox" id="ck4" data-k="ck.audit"> Safety audit checked (ARGUS Platinum or Platinum Elite, WYVERN Wingman or Wingman PRO, or IS-BAO Stage 2 or 3; anything else only as an Archē-approved operator or with director approval for the trip)</label>
       <label class="check full"><input type="checkbox" id="ck5" data-k="ck.route"> Routing, permits and continuous journey checked with the Operator</label>
       <label class="check full"><input type="checkbox" id="ck6" data-k="ck.terms"> Operator's own cancellation and payment terms are no softer for Archē Executive than A3, A7 and A9</label>
-      <label class="check full"><input type="checkbox" id="ck7" data-k="ck.pay"> Payment request created in our payment provider for this booking reference</label>
+      <label class="check full"><input type="checkbox" id="ck7" data-k="ck.pay"> Payment request created with our banking partner for this booking reference</label>
     </fieldset>
   </form>
 
@@ -268,7 +268,7 @@ fieldset.internal .calc{background:var(--panel)}
 (() => {
 "use strict";
 const BRAND = "Archē Executive";
-const TERMS_VERSION = "Standard Conditions of Brokerage, version 1.2, November 2026";
+const TERMS_VERSION = "Standard Conditions of Brokerage, version 1.3, December 2026";
 
 /* ---------- Fixed contract text ---------- */
 const PART_A = [
@@ -289,7 +289,7 @@ const PART_A = [
    "Anything asked for during the Trip is arranged only once paid. The Charterer's signatory, or a person the Charterer names in writing, may approve it.",
    "Other costs arising during the Trip are charged the same way. Only the costs listed in B13 are charged at cost, without the Archē fee.",
    "Each cost is due when the Operator or supplier requires payment, and no later than 72 hours after the service is delivered, whichever is earlier.",
-   "Costs expected during the Trip may be added to the balance as an estimate; Archē Executive settles the difference with the Charterer after the Trip.",
+   "Costs expected during the Trip may be added to the balance as an estimate; after the Trip, Archē Executive refunds to the Charterer what was not used, or the Charterer pays what is still owed.",
    "While any amount is overdue, Archē Executive may stop arranging further services until it is paid."]},
  {n:"A8",t:"Cabin rules.",p:"Smoking and animals are allowed only where the confirmation says so, and with the Operator's written approval for animals."},
  {n:"A9",t:"Cancelling.",p:"Notice must be in writing. The charge depends on how long before the first scheduled departure Archē Executive receives it.",cancel:true,after:"The Charterer pays the higher of two amounts: the charge on this scale, or the Operator's own cancellation charge plus the Archē fee. The Operator's cancellation terms are shown in the confirmation's remarks."},
@@ -531,7 +531,7 @@ function clauseHTML(c,cc){
   if(c.after) h+=`<p class="clause">${esc(c.after)}</p>`;
   return h;
 }
-const payLabel = () => S.pay==="pn_card"?"Card (payment request)":S.pay==="pn_instant"?"Instant payment (payment request)":"Bank transfer (payment request)";
+const payLabel = () => S.pay==="pn_card"?"Card (payment request)":"Bank transfer (payment request)";
 function validText(){ return S.valid.date ? `${fmtDate(S.valid.date)}${S.valid.time?" at "+S.valid.time:""}${S.valid.tz?" "+S.valid.tz:""}` : ""; }
 function renderPreview(cc, draft){
   const legsRows = S.legs.map((l,i)=>`<tr><td>${i+1}</td><td>${v(fmtDate(l.date),"date")}</td><td>${l.etd?esc(l.etd):"TBC"}</td><td>${v(l.from,"from")}</td><td>${v(l.to,"to")}</td><td class="num">${esc(l.pax||"–")}</td><td>${l.pos?"Positioning":"Passenger"}</td></tr>`).join("");
@@ -558,7 +558,7 @@ function renderPreview(cc, draft){
     ${cc.full?"":`<tr><td>Balance due by ${cc.balanceDue?fmtDate(cc.balanceDue):"–"}</td><td class="num">${cc.price?usd(cc.balance):"–"}</td></tr>`}
     <tr><td>Included</td><td>${esc(S.included||"As listed above")}<br><span style="color:var(--paper-muted)">Not included: taxes, the Charterer's own bank charges, and the costs charged under A7.</span></td></tr></tbody></table>
   <div class="payment"><div class="lbl" style="margin-bottom:5px">How to pay · ${esc(payLabel())}</div>
-    <div class="grid"><span>Payment</span><span>Through the secure payment request we send you for this booking</span><span>Booking reference</span><span>${esc(S.ref)}</span></div>
+    <div class="grid"><span>Payment</span><span>Through the secure payment request our banking partner sends you for this booking; its secure page shows the account to pay</span><span>Booking reference</span><span>${esc(S.ref)}</span></div>
     <div class="fraud">Archē Executive never sends bank details by email, chat or messaging apps. If you receive payment details any other way, do not pay: call your advisor.</div></div>
   <h3>ON BOARD AND REMARKS</h3>
   <table class="kv"><tbody>
@@ -663,7 +663,7 @@ function docDefinition(cc,logo){
     h("PRICE AND PAYMENT"),
     {table:{widths:["*",110],body:pay.map(([a,b,s])=>[{text:a,color:C.muted,margin:[s?10:0,0,0,0]},{text:b,alignment:"right",color:s?C.muted:C.ink}])},layout:kvLayout},
     kv([["Included",{text:[S.included||"As listed above",{text:"\nNot included: taxes, the Charterer's own bank charges, and the costs charged under A7.",color:C.muted}]}]]),
-    {table:{widths:["*"],body:[[{stack:[label("How to pay · "+payLabel()),{columns:[{width:95,stack:["Payment","Booking reference"],color:C.muted},{stack:["Through the secure payment request we send you for this booking",{text:S.ref,bold:true}]}]},{text:"Archē Executive never sends bank details by email, chat or messaging apps. If you receive payment details any other way, do not pay: call your advisor.",color:C.warn,fontSize:7.6,margin:[0,5,0,0]}]}]]},layout:{hLineWidth:()=>0.6,vLineWidth:()=>0.6,hLineColor:()=>C.rule,vLineColor:()=>C.rule,paddingLeft:()=>9,paddingRight:()=>9,paddingTop:()=>7,paddingBottom:()=>7},margin:[0,7,0,0]},
+    {table:{widths:["*"],body:[[{stack:[label("How to pay · "+payLabel()),{columns:[{width:95,stack:["Payment","Booking reference"],color:C.muted},{stack:["Through the secure payment request our banking partner sends you for this booking; its secure page shows the account to pay",{text:S.ref,bold:true}]}]},{text:"Archē Executive never sends bank details by email, chat or messaging apps. If you receive payment details any other way, do not pay: call your advisor.",color:C.warn,fontSize:7.6,margin:[0,5,0,0]}]}]]},layout:{hLineWidth:()=>0.6,vLineWidth:()=>0.6,hLineColor:()=>C.rule,vLineColor:()=>C.rule,paddingLeft:()=>9,paddingRight:()=>9,paddingTop:()=>7,paddingBottom:()=>7},margin:[0,7,0,0]},
     h("ON BOARD AND REMARKS"),
     kv([["Smoking · Animals",`${S.smoking?"Smoking permitted":"No smoking"} · ${S.animals?"Animals permitted with the Operator's written approval":"No animals"}`],["Cancellation scale",S.opScale?"The Operator's scale in the remarks applies instead of A9":"Standard scale in A9"],["Remarks",S.remarks||"None"]])
   ];

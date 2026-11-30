@@ -14,9 +14,9 @@ const FIGS = (() => {
   F.hero = () => ({svg: svg(150, `<text x="20" y="40" class="t-h">Arche Executive</text><text x="20" y="62" class="t-s t-m">Charter brokerage training</text>`, "Arche Executive"), say:""});
 
   F.who = () => ({html: `<div class="fg-flow">${node("Client","the charterer")}${to("enquiry, contract")}${node("Arche Executive","the broker","key")}${to("request, booking")}${node("Operator","holds the AOC, flies")}</div>
-    <div class="fg-grid3">${node("FBO and handler","at each airport")}${node("Avinode and our payment provider","quotes, bookings, payments","soft")}${node("Crew and aircraft","work for the operator")}</div>
+    <div class="fg-grid3">${node("FBO and handler","at each airport")}${node("Avinode and our banking partner","quotes, bookings, payments","soft")}${node("Crew and aircraft","work for the operator")}</div>
     <p class="fg-note">Safety and operational decisions belong to the operator and its crew.</p>`,
-    cap:"Who does what on a charter flight", say:"Diagram. The client sends the enquiry and signs the contract with Arche, the broker. Arche requests and books the flight with the operator, which holds the air operator certificate and flies the aircraft with its own crew. Quotes, bookings and payments run through Avinode and our payment provider. A handler and FBO look after the aircraft and passengers at each airport."});
+    cap:"Who does what on a charter flight", say:"Diagram. The client sends the enquiry and signs the contract with Arche, the broker. Arche requests and books the flight with the operator, which holds the air operator certificate and flies the aircraft with its own crew. Quotes, bookings and payments run through Avinode and our banking partner. A handler and FBO look after the aircraft and passengers at each airport."});
 
   F.cats = () => {
     const c = [["Light jet","sit","cat_light"],["Midsize","near standing","cat_mid"],["Super-midsize","standing","cat_smid"],["Heavy","standing, galley","cat_heavy"],["Ultra-long-range","zones, crew rest","cat_ulr"]];
@@ -102,9 +102,9 @@ const FIGS = (() => {
       cap:"Cost and client price for three of the worked examples (USD).", say:"Bar chart of three worked examples. One-way: cost 100,000, price 109,891. Multi-leg: cost 180,000, price 197,803. With a supplier item: cost 61,200, price 67,253."};
   };
 
-  F.money = () => ({html: `<div class="fg-flow">${node("Client","pays the request")}${to()}${node("Payment provider","holds client funds","key")}${to()}${node("Operator","paid on its terms")}</div>
-    <div class="fg-down"><div class="fg-to v" aria-hidden="true"></div>${node("Arche account","only the Arche fee")}<span class="fg-aside">Citi Singapore (being set up)</span></div>`,
-    cap:"Operator money never passes through Arche's own account.", say:"Diagram. The client pays the payment request. The payment account holds the funds and the operator is paid on its terms. Only the Arche fee moves to Arche's own account at Citi Singapore."});
+  F.money = () => ({html: `<div class="fg-flow">${node("Client","pays the request")}${to()}${node("Banking partner","holds client funds","key")}${to()}${node("Operator","paid on its terms")}</div>
+    <div class="fg-down"><div class="fg-to v" aria-hidden="true"></div>${node("Arche account","only the Arche fee")}<span class="fg-aside">with a banking partner</span></div>`,
+    cap:"Operator money never passes through Arche's own account.", say:"Diagram. The client pays the payment request. The payment account holds the funds and the operator is paid on its terms. Only the Arche fee moves to Arche's own account with a banking partner."});
 
   F.day = () => {
     const s = [["Before","details to operator, permits and slots confirmed, trip brief sent"],["From 48 h","watch the forecast, warn early"],["Day of flight","track the flight, update the client first"],["Within 72 hours","charge every cost beyond the price, close the file"]];

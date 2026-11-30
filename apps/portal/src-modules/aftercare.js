@@ -25,8 +25,12 @@ document.addEventListener("click", e => {
   const win = window.open(a.href, "archeTrack", `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
   if (win) { e.preventDefault(); window.__trkWin = win; win.focus(); }
 });
+/* a leg time is the airport's local time as typed (no time zone); older records kept UTC (ending in Z) */
+function legTime(at){ return /Z$|[+-]\d\d:\d\d$/.test(at || "") ? fmtT(at) : fmtD(String(at).slice(0, 10)) + " " + String(at).slice(11, 16) + " local"; }
 function allLanded(t){ const ls = legSt(t); return ls.length > 0 && ls.every(x => x.s === "land" || x.s === "canc") && ls.some(x => x.s === "land"); }
-function lastLanding(t){ const ls = legSt(t).filter(x => x.s === "land" && x.at); return ls.length ? ls.map(x => x.at).sort().slice(-1)[0] : null; }
+/* the moment of the last landing: older records kept UTC; a time typed in the airport's local time has no zone, so the moment
+   the landing was recorded stands in for it (the 24-hour follow-up counts from then) */
+function lastLanding(t){ const ls = legSt(t).filter(x => x.s === "land" && x.at).map(x => /Z$|[+-]\d\d:\d\d$/.test(x.at) ? x.at : (x.set || x.at + "Z")); return ls.length ? ls.sort().slice(-1)[0] : null; }
 function acStatus(t){
   const d = t.d, st = t.st || {}; if (t.stage !== "flown") return null;
   const base = lastLanding(t) || (st.flownDate ? st.flownDate + "T12:00:00Z" : null);
@@ -35,7 +39,7 @@ function acStatus(t){
   const low = r && num(r.overall) > 0 && num(r.overall) <= 3, rec = d.recovery || null;
   const sup = isSup(t.bid), db = {t: d.debrief || null, m: (st.debrief || {}).mentor || null, o: (st.debrief || {}).ops || null};
   const dbDone = !sup || (db.t && db.m && db.o);
-  const paid = !!(st.clientPaid && st.operatorPaid);
+  const paid = !!(st.clientPaid && st.operatorPaid) && (typeof tripSettled !== "function" || tripSettled(t));   // costs beyond the price and the estimate count too (walk-through 1 Dec 2026)
   return {due, fu, rq, r, low, rec, sup, db, dbDone, paid, overdue: !fu && due && new Date(due) < new Date(), closed: paid && !!fu && !!rq && (!low || !!rec) && dbDone};
 }
 function rateMail(t){
@@ -63,12 +67,12 @@ function followBlock(t){
   const rows = legs.map((l, i) => { const x = ls[i] || {};
     return `<tr><td><b>${esc(l.from)} → ${esc(l.to)}</b><br><span class="muted small">${fmtD(l.date)} ${esc(l.time || "")}</span></td>
       <td>${canEdit ? `<select id="lg_s${i}" style="width:auto" aria-label="Status, leg ${i + 1}">${LEG_ST.map(s => `<option value="${s[0]}" ${(x.s || "") === s[0] ? "selected" : ""}>${s[1]}</option>`).join("")}</select>` : legChip(x)}</td>
-      <td>${canEdit ? `<input id="lg_t${i}" type="datetime-local" style="width:auto" value="${esc((x.at || "").slice(0, 16))}" aria-label="Time, leg ${i + 1}">` : (x.at ? `<span class="small">${fmtT(x.at)}</span>` : `<span class="muted small">–</span>`)}</td>
+      <td>${canEdit ? `<input id="lg_t${i}" type="datetime-local" style="width:auto" value="${esc((x.at || "").slice(0, 16))}" aria-label="Time, leg ${i + 1}">` : (x.at ? `<span class="small">${legTime(x.at)}</span>` : `<span class="muted small">–</span>`)}</td>
       <td>${canEdit ? `<input id="lg_n${i}" value="${esc(x.note || "")}" placeholder="Note to the broker" aria-label="Note, leg ${i + 1}">` : `<span class="small">${esc(x.note || "")}</span>`}</td></tr>`; }).join("");
   const done = allLanded(t), st = t.st || {};
   return `<div class="panel stack" id="followPanel"><h3 style="margin:0">Flight following</h3><p class="small muted">Follow every leg until the last passenger has landed (manual 11.5). The broker enters the operator's times; tell the client at once about any change.</p>
     ${trackLinks(t)}
-    <div class="tbl"><table class="small"><thead><tr><th scope=col>Leg</th><th scope=col>Status</th><th scope=col>Local time</th><th scope=col>Note</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="tbl"><table class="small"><thead><tr><th scope=col>Leg</th><th scope=col>Status</th><th scope=col>Airport local time</th><th scope=col>Note</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${canEdit ? `<div class="row"><button class="btn small" type="button" data-ac="legSave">Save leg status</button>${done && st.clientPaid && !st.flownDate ? `<button class="btn small primary" type="button" data-ac="legFlown">Last leg landed: record flight</button>` : ""}</div>` : ""}
     ${done && !st.flownDate ? `<p class="small">All legs landed${st.clientPaid ? "" : "; record the client payment first, then the flight"}.</p>` : ""}</div>`;
 }
@@ -122,7 +126,7 @@ function aftercareBlock(t){
   const mine = t.bid === S.uid || S.isOwner, staff = isStaff() && !S.preview, d = t.d, r = a.r || {};
   const chips = [["Payments settled", a.paid], ["Follow-up logged", !!a.fu], ["Rating request sent", !!a.rq], ...(a.low ? [["Service recovery done", !!a.rec]] : []), ...(a.sup ? [["Debrief signed", a.dbDone]] : [])];
   const fu = a.fu ? `<p class="small"><b>Follow-up:</b> ${esc(a.fu.ch)} on ${fmtT(a.fu.at)} by ${esc(nm(a.fu.by))}${a.fu.note ? " · " + esc(a.fu.note) : ""}</p>` : (mine ? `<div class="fgrid"><label class="f" for="ac_ch">How<select id="ac_ch">${AC_CH.map(x => `<option>${x}</option>`).join("")}</select></label><label class="f" for="ac_nt">What the client said<input id="ac_nt" placeholder="Short note, no personal details beyond the trip"></label></div><div class="row"><button class="btn small primary" type="button" data-ac="fuSave">Log follow-up</button></div>` : `<p class="small muted">Waiting for the broker's follow-up.</p>`);
-  const rq = a.rq ? `<p class="small"><b>Rating request:</b> sent ${fmtT(a.rq.at)}</p>` : (mine ? `<div class="row"><a class="btn small" href="${esc(rateMail(t))}" target="_blank" rel="noopener" data-ac="rateSent">Email the rating request</a><button class="btn small" type="button" data-ac="rateCopy">Copy email text</button></div><p class="small muted">Opens your email with template B.10 and one-click 1–5 links that reply to ${esc((S.company || {}).email || "the bookings address in Settings")}.</p>` : "");
+  const rq = a.rq ? `<p class="small"><b>Rating request:</b> sent ${fmtT(a.rq.at)}</p>` : (mine ? `<div class="row"><a class="btn small" href="${esc(rateMail(t))}" target="_blank" rel="noopener" data-ac="rateSent">Email the rating request</a><button class="btn small" type="button" data-ac="rateCopy">Copy email text</button></div><p class="small muted">Opens your email with template B.9 and one-click 1–5 links that reply to ${esc((S.company || {}).email || "the bookings address in Settings")}.</p>` : "");
   const rt = a.r ? `<p class="small"><b>Rating:</b> overall ${esc(r.overall)}/5${r.aircraft ? ` · aircraft ${esc(r.aircraft)}` : ""}${r.crew ? ` · crew ${esc(r.crew)}` : ""}${r.broker ? ` · broker ${esc(r.broker)}` : ""}${r.comment ? `<br>“${esc(r.comment)}”` : ""}${r.consent ? ` <span class="chip c-flown">May be quoted</span>` : ""}</p>`
     : ((mine || staff) && a.rq ? `<div class="fgrid"><label class="f" for="rt_o">Overall${scoreSel("rt_o")}</label><label class="f" for="rt_a">Aircraft${scoreSel("rt_a")}</label><label class="f" for="rt_c">Crew${scoreSel("rt_c")}</label><label class="f" for="rt_b">Broker${scoreSel("rt_b")}</label><label class="f wide" for="rt_m">Comment<textarea id="rt_m"></textarea></label></div><label class="check" for="rt_ok"><input type="checkbox" id="rt_ok"><span>The client has agreed in writing that we may quote this</span></label><div class="row"><button class="btn small" type="button" data-ac="rateSave">Record rating</button></div>` : "");
   const rec = a.low ? (a.rec ? `<div class="note ok small"><b>Service recovery done</b> ${fmtT(a.rec.at)}: ${esc(a.rec.note || "")}</div>` : `<div class="note bad small"><b>Service recovery.</b> Score of 3 or less: call the client by ${fmtT(workDayAfter(r.at || now()))}; the Director has been told.${mine ? `<label class="f" for="rc_n" style="margin-top:6px">What was agreed with the client<input id="rc_n"></label><div class="row"><button class="btn small" type="button" data-ac="recSave">Recovery done</button></div>` : ""}</div>`) : "";
@@ -140,7 +144,7 @@ function dbPart(key, who, v, can){
 }
 function debriefBlock(t, a){
   const staff = isStaff() && !S.preview && t.bid !== S.uid;
-  return `<div class="stack" style="border-top:1px solid var(--line);padding-top:10px"><h3 style="margin:0">Post-trip debrief (supervised booking)</h3><p class="small muted">Trainee, mentor and the Director each score the three measures within 3 working days of the last landing (manual 14.6, template B.9). The booking counts towards sign-off only when all three have signed.</p>
+  return `<div class="stack" style="border-top:1px solid var(--line);padding-top:10px"><h3 style="margin:0">Post-trip debrief (supervised booking)</h3><p class="small muted">Trainee, mentor and the Director each score the three measures within 3 working days of the last landing (manual 14.6, template B.8). The booking counts towards sign-off only when all three have signed.</p>
     ${dbPart("t", "Trainee", a.db.t, t.bid === S.uid)}${dbPart("m", "Mentor", a.db.m, staff && (S.isOwner || S.role === "ops"))}${dbPart("o", "Director", a.db.o, staff && (S.role === "ops" || S.isOwner))}</div>`;
 }
 
@@ -371,10 +375,12 @@ document.addEventListener("click", async e => {
     const a = ac.dataset.ac, t = tripById(S.sel); if (!t) return;
     try {
       if (a === "legSave" || a === "legFlown") {
-        const ls = legsOf(t).map((l, i) => { const s = ($("lg_s" + i) || {}).value || "", tm = ($("lg_t" + i) || {}).value || "", n = ($("lg_n" + i) || {}).value || ""; const was = legSt(t)[i] || {}; return {s, at: tm ? new Date(tm).toISOString() : "", note: n.slice(0, 200), ...(s && s !== (was.s || "") ? {set: now()} : was.set && s === (was.s || "") ? {set: was.set} : {})}; });   // "set": when the status changed, for the flight alert
+        const ls = legsOf(t).map((l, i) => { const s = ($("lg_s" + i) || {}).value || "", tm = ($("lg_t" + i) || {}).value || "", n = ($("lg_n" + i) || {}).value || ""; const was = legSt(t)[i] || {}; return {s, at: tm ? tm.slice(0, 16) : "", note: n.slice(0, 200), ...(s && s !== (was.s || "") ? {set: now()} : was.set && s === (was.s || "") ? {set: was.set} : {})}; });   // "set": when the status changed, for the flight alert
+        // the airport's local time is kept as typed (walk-through 1 Dec 2026); a departure or landing cannot be in the future anywhere on earth (UTC+14)
+        if (ls.some(x => (x.s === "dep" || x.s === "land") && x.at && Date.parse(x.at + "Z") > Date.now() + 14 * 36e5)) { toast("A departure or landing cannot be recorded before it has happened. Enter the airport's local time once it has."); return; }
         const changed = ls.map((x, i) => x.s !== ((legSt(t)[i] || {}).s || "") ? `${legsOf(t)[i].from}→${legsOf(t)[i].to} ${(LEG_ST.find(s => s[0] === x.s) || LEG_ST[0])[1]}` : "").filter(Boolean).join(", ");
         const patch = {legStatus: ls};
-        if (a === "legFlown") { const last = ls.filter(x => x.s === "land" && x.at).map(x => x.at).sort().slice(-1)[0]; if (!last) { toast("Enter the landing time of the last leg."); return; } patch.state = "flown"; patch.flownDate = last.slice(0, 10); }
+        if (a === "legFlown") { const last = ls.filter(x => x.s === "land" && x.at).map(x => x.at).sort().slice(-1)[0]; if (!last) { toast("Enter the landing time of the last leg."); return; } patch.state = "flown"; patch.flownDate = last.slice(0, 10); if (typeof xsEst === "function" && xsEst(t.d) > 0) patch.estOpen = true; }   // Books keeps the estimate as client money until it is settled (SQL 0029)
         await statusWrite(t, patch, a === "legFlown" ? "Last leg landed; trip flown" : `Flight following: ${changed || "times updated"}`);
         if (a === "legFlown") audit("Flight recorded", `${(t.st || {}).ref || t.did} · ${patch.flownDate}`);
         toast(a === "legFlown" ? "Flight recorded. Aftercare opens for the broker." : "Leg status saved."); return; }

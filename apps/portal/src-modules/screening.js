@@ -1,5 +1,6 @@
 /* ---------- Sanctions screening record on every booking (Morten, 27 Oct 2026) ----------
-   Operations (or the Director) lists every name to screen: the charterer, its company, the payer, owners of 25% or more
+   The broker lists the other travellers and owners in the intake (screened with the rest on every save); the Director,
+   or a person the Director has mandated, checks the record at authorisation and may add names. Every name to screen: the charterer, its company, the payer, owners of 25% or more
    and anyone who controls the company, every passenger, the operator and the aircraft owner (manual 3.2).
    "Screen names now" checks them against the official UN, US (OFAC), EU and UK lists (api/screen.mjs, index built
    daily by jobs/screen.mjs). The result is saved on the trip with date, person, lists and outcome.
@@ -8,7 +9,7 @@
 (function(){
   S.scr = S.scr || {};
   // the lead passenger and the charterer's signatory from the confirmation are screened too (workflow audit, 25 Nov 2026)
-  const tripNames = t => { const c = t.d.client || {}, q = t.d.quote || {}, cf = t.d.conf || {}; return [...new Set([c.name, c.company, c.payer, cf.lead || (t.d.intake || {}).lead, cf.cName, q.operator].map(x => x && String(x).trim()).filter(Boolean))]; };
+  const tripNames = t => { const c = t.d.client || {}, q = t.d.quote || {}, cf = t.d.conf || {}; return [...new Set([c.name, c.company, c.payer, cf.lead || (t.d.intake || {}).lead, cf.cName, q.operator, ...String((t.d.intake || {}).screen || "").split(/[;\n]/)].map(x => x && String(x).trim()).filter(x => x && x.length >= 3))]; };
   // the broker's automatic screen (saved with the trip) is reused when it covers the same names and is under 48 hours old,
   // so operations does not run it again; operations adds passengers and owners and saves the record (31 Oct 2026)
   const brokerScreen = (t, names) => { const b = t.d.screen || {}; if (!b.at || !(b.results || []).length) return null;
@@ -32,7 +33,7 @@
       ${live.fromBroker ? `<p class="small muted">Screened automatically when the broker saved the trip. Add passengers, owners of 25% or more and the aircraft owner above if they are not listed yet, then save.</p>` : ""}
       <button class="btn small primary" type="button" data-scr="save|${esc(t.did)}">Save this screening record</button>` : (live.running ? `<p class="small muted">Screening the names…</p>` : "");
     const rec = s ? `<div class="note ${s.outcome === "clear" ? "ok" : "bad"} small" style="margin-top:8px">Recorded ${esc(fmtT(s.at))} by ${esc(nm(s.by))}: <b>${s.outcome === "clear" ? "no match" : "possible match"}</b> · ${s.names.length} names · ${esc((s.lists || []).join(", "))}${s.ownerDecision ? ` · Director decision: <b>${esc(s.ownerDecision.verdict)}</b> (${esc(s.ownerDecision.note)})` : ""}${!ok && s.outcome === "clear" ? " · <b>the charterer or company has changed since: screen again</b>" : ""}</div>` : "";
-    const decide = s && s.outcome === "possible match" && !s.ownerDecision ? (S.isOwner && acting() === "owner" ? `<div class="fgrid" style="margin-top:8px"><label class="f wide" for="scr_note">Owner decision after checking dates of birth, nationality and addresses against the listing<input id="scr_note" placeholder="e.g. different person: listed person born 1961, our client born 1985"></label></div><div class="row"><button class="btn small" type="button" data-scr="proceed|${esc(t.did)}">Not the listed person: proceed</button><button class="btn small danger" type="button" data-scr="stop|${esc(t.did)}">Stop the booking</button></div>` : `<div class="note bad small">Stop. Do not tell the client why and take no payment. The Director decides (manual 3.2).</div>`) : "";
+    const decide = s && s.outcome === "possible match" && !s.ownerDecision ? (S.isOwner && acting() === "owner" ? `<div class="fgrid" style="margin-top:8px"><label class="f wide" for="scr_note">Director decision after checking dates of birth, nationality and addresses against the listing<input id="scr_note" placeholder="e.g. different person: listed person born 1961, our client born 1985"></label></div><div class="row"><button class="btn small" type="button" data-scr="proceed|${esc(t.did)}">Not the listed person: proceed</button><button class="btn small danger" type="button" data-scr="stop|${esc(t.did)}">Stop the booking</button></div>` : `<div class="note bad small">Stop. Do not tell the client why and take no payment. The Director decides (manual 3.2).</div>`) : "";
     return `<div class="panel" style="margin:12px 0;padding:16px"><h3 style="margin-top:0">Sanctions screening</h3>
       <p class="small muted">One name per line: charterer, company, payer, owners of 25% or more and anyone who controls the company, every passenger, the operator and the aircraft owner. Add date of birth after a person's name if known.</p>
       <label class="f wide" for="scr_names_${esc(t.did)}">Names to screen<textarea id="scr_names_${esc(t.did)}" rows="6" data-scrtext="${esc(t.did)}">${esc(pre)}</textarea></label>

@@ -3,7 +3,7 @@ const apOn = () => S.terms.ownerApproval !== false;
 function apFigures(t){
   const st = t.st || {}, q = t.d.quote || {};
   const op = num(st.opPrice ?? q.opPrice), dc = num(st.direct ?? q.direct), price = num(st.price) || priceOf(op, dc);
-  const fixed = (t.d.extras || []).concat(t.d.requests || []).filter(x => x.basis === "fixed" && num(x.amount));
+  const fixed = (t.d.extras || []).concat(t.d.requests || []).filter(x => (x.basis === "fixed" || x.basis === "est") && num(x.amount));
   const fixedClient = fixed.reduce((a, x) => a + Math.ceil(num(x.amount) / (1 - S.terms.margin)), 0);
   const atCost = (t.d.extras || []).concat(t.d.requests || []).filter(x => x.basis === "cost").length;
   const margin = price - op - dc, pct = price ? margin / price : 0;
@@ -11,7 +11,7 @@ function apFigures(t){
   const days = dep ? Math.floor((dep - Date.now()) / 864e5) : null;
   const deposit = days !== null && days < 7 ? price + fixedClient : Math.min(price, Math.max(Math.ceil(price * 0.25), 2500));
   const balDue = dep && days >= 7 ? new Date(dep.getTime() - 7 * 864e5).toISOString().slice(0, 10) : null;
-  return {op, dc, price, margin, pct, fixedClient, nFixed: fixed.length, atCost, days, deposit, balance: price + fixedClient - deposit, balDue, brokerOp: num(q.opPrice)};
+  return {op, dc, price, margin, pct, fixedClient, nFixed: fixed.length, nEst: fixed.filter(x => x.basis === "est").length, atCost, days, deposit, balance: price + fixedClient - deposit, balDue, brokerOp: num(q.opPrice)};
 }
 function apState(t){
   const a = (t.st || {}).approval; if (!a) return {ok:false, why:"Not approved yet"};
@@ -42,9 +42,9 @@ function apCard(t, compact){
   const route = legs.map(l => `${esc(l.from)}→${esc(l.to)} <span class="muted">${fmtD(l.date)}${l.time ? " " + esc(l.time) : ""} · ${esc(l.pax || "?")} pax</span>`).join("<br>");
   const rows = [["Client", `${esc(c.company || c.name || "–")}${c.company && c.name ? ` <span class="muted">(${esc(c.name)})</span>` : ""}${c.country ? ` · ${esc(c.country)}` : ""}${c.payer ? `<br><span class="muted">Payer: ${esc(c.payer)}</span>` : ""}`],
     ["Trip", route || "–"], ["Aircraft", `${esc(q.aircraft || d.trip && d.trip.category || "–")}${q.tail ? ` · ${esc(q.tail)}` : ""}<br><span class="muted">${esc(q.operator || "Operator not set")}</span>`],
-    ["Operator price", usd(f.op) + (f.dc ? ` + direct costs ${usd(f.dc)}` : "")], ["Client price", `<b>${usd(f.price)}</b>${f.nFixed ? ` + ${f.nFixed} fixed extra${f.nFixed > 1 ? "s" : ""} ${usd(f.fixedClient)}` : ""}${f.atCost ? ` · ${f.atCost} after the flight` : ""}`],
+    ["Operator price", usd(f.op) + (f.dc ? ` + direct costs ${usd(f.dc)}` : "")], ["Client price", `<b>${usd(f.price)}</b>${f.nFixed ? ` + ${f.nFixed - f.nEst ? `${f.nFixed - f.nEst} fixed extra${f.nFixed - f.nEst > 1 ? "s" : ""}` : ""}${f.nFixed - f.nEst && f.nEst ? " and " : ""}${f.nEst ? "the estimate for costs during the trip" : ""} ${usd(f.fixedClient)}` : ""}${f.atCost ? ` · ${f.atCost} after the flight` : ""}`],
     ["Archē fee", `<b>${usd(f.margin)}</b> (${(f.pct * 100).toFixed(1)}%)`],
-    ["Payment", `Deposit ${usd(f.deposit)}${f.balDue ? ` · balance ${usd(f.balance)} by ${fmtD(f.balDue)}` : " on signature"}`], ["Broker", `${esc(nm(t.bid))} · win ${winScore(t)}%`]];
+    ["Payment", (() => { const sc = typeof bookingPlan === "function" ? (bookingPlan(t) || {}).sched : null; return sc && sc.length ? sc.map((x, i, a) => `${x.due === "signature" ? "On signature" : (i === a.length - 1 ? "balance by " : "by ") + fmtD(x.due)} ${usd(x.amount)}`).join(" · ") : `Deposit ${usd(f.deposit)}${f.balDue ? ` · balance ${usd(f.balance)} by ${fmtD(f.balDue)}` : " on signature"}`; })()], ["Broker", `${esc(nm(t.bid))} · win ${winScore(t)}%`]];
   return `<div class="panel stack apcard" style="border-left:3px solid ${bad ? "var(--warn)" : "var(--ok)"}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(c.company || c.name || "Trip")} · ${usd(f.price)}</h3><span class="row" style="gap:6px">${ageChip(t)}${s.changed ? `<span class="chip c-returned">Price changed</span>` : ""}<span class="chip ${bad ? "c-review" : "c-flown"}">${bad ? bad + " to check" : "All clear"}</span></span></div>
     <div class="tbl"><table class="small"><tbody>${rows.map(([k, v]) => `<tr><th scope="row" style="width:32%;font-weight:600">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
     <div class="row" style="gap:6px">${chk.map(([ok, l]) => `<span class="chip ${ok ? "c-flown" : "c-returned"}" style="white-space:normal;height:auto;text-align:left">${esc(l)}</span>`).join("")}</div>

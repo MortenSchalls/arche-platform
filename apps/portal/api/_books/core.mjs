@@ -188,7 +188,7 @@ export function bankLines(text) {
   const h = rows[0].map(x => x.trim().toLowerCase()), col = (...names) => h.findIndex(x => names.some(n => x === n || x.startsWith(n)));
   const iDate = col("date", "transaction date", "posting date", "value date"), iAmt = col("amount", "transaction amount"), iDesc = col("description", "details", "payment reference", "narrative", "transaction details"),
         iBal = col("running balance", "balance"), iDr = col("debit", "withdrawal"), iCr = col("credit", "deposit"), iCur = col("currency");
-  if (iDate < 0 || (iAmt < 0 && iDr < 0 && iCr < 0)) throw new Error("Could not find the date and amount columns. Export the statement as CSV from Wise or Citi.");
+  if (iDate < 0 || (iAmt < 0 && iDr < 0 && iCr < 0)) throw new Error("Could not find the date and amount columns. Export the statement as CSV from your banking partner.");
   const num = s => { const t = String(s || "").replace(/[, ]/g, "").replace(/^\((.*)\)$/, "-$1"); return t && !isNaN(+t) ? r2(+t) : 0; };
   const date = s => { const t = String(s || "").trim(); let m;
     if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;

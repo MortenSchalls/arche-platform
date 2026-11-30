@@ -69,7 +69,7 @@ m0:{ intro:"Everything a broker needs before talking to a client or an operator,
    ["Trip support","A company or the operator's own team that obtains permits, slots and flight plans."],
    ["Aviation authority","Each country's regulator, for example the FAA (US), EASA and national authorities (Europe), the UK CAA, the GCAA (UAE), CAAS (Singapore). It licenses operators and approves foreign flights."],
    ["Avinode","The online marketplace where operators list aircraft and brokers request and compare quotes. Arche books every trip through it."],
-   ["Payment request","A secure payment link from our payment provider. Clients pay and operators are paid through our payment account."]]}},
+   ["Payment request","A secure payment link from our banking partner. Clients pay and operators are paid through our payment account."]]}},
   {links:[L.avBroker]}]},
  {h:"0.2 Aircraft categories", b:[
   {p:"Private jets are grouped by cabin size and range. Avinode shows each aircraft's category, seats and range: always use the figures for the actual aircraft, not a general rule."},

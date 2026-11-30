@@ -97,9 +97,9 @@ const OVR = [
  ["9.3 The Arche price formula", "9.3 The price formula"],
  ["Arche charges a fixed fee of 9% of the total booking value, the price the client pays. Because the fee is a share of the selling price, divide the cost by 0.91; do not add 9% to the cost.", "This course uses a fee of 9% of the price the client pays; your company sets its own rate. Because the fee is a share of the selling price, divide the cost by 0.91 for 9%; do not add 9% to the cost."],
  ["The client signs the Arche charter confirmation: booking details, Part A Key Booking Terms and Part B Standard Conditions.", "The client signs your company's charter confirmation with its booking terms and standard conditions."],
- ["The Arche fee is transferred to Arche's operating account at Citi Singapore (account being set up)", "The broker's fee is transferred to the broker's own operating account"],
+ ["The Arche fee is transferred to Arche's own operating account at our banking partner", "The broker's fee is transferred to the broker's own operating account"], ["Banking partner", "Broker's bank"],
  ["Citi Singapore", "Broker's bank"],
- ["Which money enters Arche's Citi account?", "Which money enters the broker's own bank account?"],
+ ["Which money enters Arche's own operating account?", "Which money enters the broker's own bank account?"],
  ["Months 1 to 8: brokers share an on-call rota set by the Director; the on-call broker answers the client line and operator calls out of office hours.", "Until a 24-hour desk is in place, brokers share an on-call rota set by your manager; the on-call broker answers the client line and operator calls out of office hours."],
  ["12.1 The Arche standard", "12.1 The service standard"], ["The Arche standard", "The service standard"],
  ["Meet the Arche service standard on every call", "Meet the service standard on every call"],
@@ -122,7 +122,7 @@ const OVR = [
  ["Arche's payment account", "the broker's client payment account"], ["Arche's own", "the broker's own"], ["Only the Arche fee", "Only the broker's fee"], ["only the Arche fee reaches Arche's account", "only the broker's fee reaches its own account"],
  ["Every Arche confirmation", "Every confirmation"], ["the Arche CRM", "the company CRM"], ["Arche CRM", "company CRM"],
  ["Arche's record-keeping rule", "your company's record-keeping rule"], ["Arche charter confirmation", "your company's charter confirmation"],
- ["Archē's Avinode account (Broker Starter membership) is live since 1 December 2026. ", "Your company's Avinode account must be live before you send requests. "], ["adds you to Archē's account", "adds you to the company's account"], ["Requests go out under Archē's company name and logo", "Requests go out under your company's name and logo"],
+ ["Archē's Avinode account (Broker Starter membership) is live since 1 December 2026. ", "Your company's Avinode account must be live before you send requests. "], ["adds you to Archē's account", "adds you to the company's account"], ["Requests go out under Archē's company name and logo", "Requests go out under your company's name and logo"], ["We say banking partner, never the bank\u2019s name, as Archē may use more than one.", "Say banking partner, never the bank\u2019s name, as a company may use more than one."], ["We say banking partner, never the bank's name, as Archē may use more than one.", "Say banking partner, never the bank's name, as a company may use more than one."],
 ];
 /* ---- 3. general wording: the company and its manager ---- */
 const RX = [

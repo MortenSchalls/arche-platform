@@ -59,7 +59,7 @@ const ASK_LAUNCH = {
   leads: "Leads: the organisations on the list become their own leads at countersignature; first contact within 48 hours; data rules and opt-out",
   tools: "Tools: Archē email, signature, meeting backgrounds, company WhatsApp, LINE and WeChat; the portal on the phone",
   avinode: "Avinode: Archē's membership, the user licence and Avinode's own training; Booking practice until then",
-  launch: "Launch: website preview now, bookings open at launch (target 15 Dec 2026); what is still open (payment provider, Avinode)",
+  launch: "Launch: website preview now, bookings open at launch (target 15 Dec 2026); what is still open (banking partner confirmation, Avinode set-up)",
   agreement: "Agreement walk-through: commission (4.2, Schedule 1), clients and earlier work (2.8), ending and client handover (8.x), Standards of Conduct",
   next: "Next steps and dates agreed, and anything promised written down"
 };
