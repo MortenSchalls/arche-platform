@@ -348,10 +348,10 @@
   "checked": "2026-10-27"
  },
  "cohor-ceq": {
-  "title": "COHOR, Cannes Airport (CEQ/LFMD) (last modified 1 Oct 2026)",
+  "title": "COHOR, Cannes Airport (CEQ/LFMD) (last modified 1 Oct 2026; re-read 1 Dec 2026)",
   "url": "https://cohor.org/en/airports/aeroport-de-cannes-ceq-lfmd",
   "publisher": "COHOR (French airport slot coordinator)",
-  "checked": "2026-10-27"
+  "checked": "2026-12-01"
  },
  "adp-lbg": {
   "title": "Groupe ADP, Paris-Le Bourget – airlines page (page undated; checked 2026-10-27)",
@@ -1686,10 +1686,10 @@
   "checked": "2026-10-28"
  },
  "kfll-faa-aip-fl": {
-  "title": "FAA, United States AIP Part 3 AD 2 Florida (HTML; 29th edition 22 Jan 2026, Amendment 1 dated 9 Jul 2026 published; amendment shown on page not stated): KFLL, KMIA and KPBI (checked 11 Nov 2026)",
+  "title": "FAA, United States AIP Part 3 AD 2 Florida (HTML; no edition or amendment date shown on page): KFLL, KMIA and KPBI (re-checked 1 Dec 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_florida.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-30"
+  "checked": "2026-12-01"
  },
  "kfll-cbp-ga": {
   "title": "CBP, Fort Lauderdale-Hollywood International (KFLL) General Aviation fact sheet, 15 Feb 2024, publication KFLL-0224 (checked 28 Oct 2026)",
@@ -1920,10 +1920,10 @@
   "checked": "2026-11-13"
  },
  "kpwk-cbp-port": {
-  "title": "CBP port page: Chicago Executive Airport, Wheeling, Illinois - 3983 (last modified 19 Mar 2024) (checked 28 Oct 2026)",
+  "title": "CBP port page: Chicago Executive Airport, Wheeling, Illinois - 3983 (last modified 19 Mar 2024)",
   "url": "https://www.cbp.gov/about/contact/ports/chicago-executive-airport-wheeling-illinois-3983",
   "publisher": "U.S. Customs and Border Protection",
-  "checked": "2026-10-28"
+  "checked": "2026-12-01"
  },
  "kbed-740cmr25": {
   "title": "740 CMR 25.00: Special Provisions, L.G. Hanscom Field (Massachusetts regulation; no amendment date shown) (checked 28 Oct 2026)",
@@ -1932,10 +1932,10 @@
   "checked": "2026-10-28"
  },
  "kbed-faa-pilotinfo": {
-  "title": "FAA Laurence G. Hanscom Field (BED) Pilot Handbook (no date shown) (re-checked 7 Nov 2026)",
+  "title": "FAA Laurence G. Hanscom Field (BED) Pilot Handbook (no date shown) (re-checked 1 Dec 2026)",
   "url": "https://www.faa.gov/flight_deck/pilot_info/bed.pdf",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-07"
+  "checked": "2026-12-01"
  },
  "kiad-cbp-ga": {
   "title": "CBP General Aviation Airport Fact Sheet, Washington Dulles (KIAD), 17 Apr 2024, KIAD-0424 (checked 28 Oct 2026)",
@@ -2433,13 +2433,13 @@
   "title": "US CBP, Miami International Airport General Aviation Fact Sheet (KMIA), 5 Sep 2024, publication KMIA-0924",
   "url": "https://cbp.gov/sites/default/files/2024-09/KMIA%20GA%20Airport%20Fact%20Sheet%2020240905.pdf",
   "publisher": "U.S. Customs and Border Protection",
-  "checked": "2026-11-01"
+  "checked": "2026-12-01"
  },
  "kmia-mdad-gac": {
-  "title": "Miami-Dade Aviation Department, General Aviation page (no date shown; read 1 Nov 2026)",
+  "title": "Miami-Dade Aviation Department, General Aviation page (no date shown; footer 2026)",
   "url": "https://www.miami-airport.com/general_aviation.asp",
   "publisher": "Miami-Dade Aviation Department",
-  "checked": "2026-11-30"
+  "checked": "2026-12-01"
  },
  "kege-cbp-ga": {
   "title": "US CBP, Eagle County Regional Airport GA Airport Fact Sheet (KEGE), 25 Oct 2024, publication KEGE-1024",
@@ -2484,10 +2484,10 @@
   "checked": "2026-11-01"
  },
  "kmdw-cbp-ga-2024": {
-  "title": "CBP General Aviation Airport Fact Sheet, Chicago Midway (KMDW), 6 May 2024, KMDW-0524 (newer 4 Mar 2026 sheet not opened) (checked 1 Nov 2026)",
+  "title": "CBP General Aviation Airport Fact Sheet, Chicago Midway (KMDW), 6 May 2024, KMDW-0524 (newer 4 Mar 2026 sheet not opened)",
   "url": "https://cbp.gov/sites/default/files/2024-05/kmdw_ga_airport_fact_sheet_20240506.pdf",
   "publisher": "U.S. Customs and Border Protection",
-  "checked": "2026-11-09"
+  "checked": "2026-12-01"
  },
  "kmdw-cda-fbo": {
   "title": "Fixed Base Operators | Chicago Midway International Airport (no date shown) (checked 1 Nov 2026)",
@@ -2514,10 +2514,10 @@
   "checked": "2026-11-01"
  },
  "kiad-faa-aip-dc": {
-  "title": "FAA, United States AIP Part 3 AD 2 District of Columbia (HTML; no edition date shown on page): KIAD Washington Dulles International (checked 11 Nov 2026)",
+  "title": "FAA, United States AIP Part 3 AD 2 District of Columbia (HTML; no edition date shown on page): KIAD Washington Dulles International (re-checked 1 Dec 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_district_of_columbia.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-11"
+  "checked": "2026-12-01"
  },
  "ksfo-faa-apd": {
   "title": "FAA d-TPP airport diagram, San Francisco Intl (SFO), AL-375, SW-2, 1 Oct 2026 to 29 Oct 2026 (checked 1 Nov 2026)",
@@ -2526,10 +2526,10 @@
   "checked": "2026-11-01"
  },
  "koak-faa-aip-ca": {
-  "title": "FAA, United States AIP Part 3 AD 2 California (HTML; no edition date shown on page): KFAT, KLAX, KOAK, KONT, KSJC (checked 11 Nov 2026)",
+  "title": "FAA, United States AIP Part 3 AD 2 California (HTML; no edition date shown on page): KFAT, KLAX, KOAK, KONT, KPMD, KSMF, KSAN, KSFO, San Jose (KSJC), KSCK (checked 1 Dec 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_california.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-27"
+  "checked": "2026-12-01"
  },
  "ksjc-fbo": {
   "title": "San José Mineta International Airport, Fixed Base Operators page (no date shown) (checked 1 Nov 2026)",
@@ -2803,9 +2803,9 @@
  },
  "nz-customs-nonsched": {
   "title": "Private and non-scheduled flights (page updated 18 Jul 2025)",
-  "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/private-and-non-scheduled-flights",
+  "url": "https://www.customs.govt.nz/personal/travel-to-and-from-nz/private-planes/",
   "publisher": "New Zealand Customs Service",
-  "checked": "2026-11-03"
+  "checked": "2026-12-01"
  },
  "nz-caa-foreign-ops": {
   "title": "Guidance for foreign operators (no date shown; footer 2026)",
@@ -2895,7 +2895,7 @@
   "title": "Dallas Love Field, General Aviation (no date shown)",
   "url": "https://www.dallas-lovefield.com/airport-info/general-aviation",
   "publisher": "City of Dallas, Dallas Love Field",
-  "checked": "2026-11-03"
+  "checked": "2026-12-01"
  },
  "kase-winter-safety": {
   "title": "Aspen/Pitkin County Airport, Winter Safety (page updated 1 Oct 2020)",
@@ -3144,10 +3144,10 @@
   "checked": "2026-11-05"
  },
  "eddb-fbo-a8-v97": {
-  "title": "Aerodrome Manual EDDB, Chapter A.8 General Terms and Conditions of Use (FBO), version 9.7, in force 1 May 2022, as linked on the operator's Regulations page (re-read 7 Nov 2026)",
+  "title": "Aerodrome Manual EDDB, Chapter A.8 General Terms and Conditions of Use (FBO), version 9.7, in force 1 May 2022, as linked on the operator's Regulations page (re-read 1 Dec 2026)",
   "url": "https://corporate.berlin-airport.de/content/dam/corporate/en/geschaeftspartner/ordnungen-antraege/flugplatzhandbuch/eddb-a8-en.pdf",
   "publisher": "Flughafen Berlin Brandenburg GmbH (airport operator)",
-  "checked": "2026-11-07"
+  "checked": "2026-12-01"
  },
  "jmk-ga-2026-11": {
   "title": "Mykonos Airport, General Aviation / Business Aviation page, as read 5 Nov 2026 (no page date or validity dates shown)",
@@ -3516,10 +3516,10 @@
   "checked": "2026-11-09"
  },
  "phnl-faa-aip-hi": {
-  "title": "FAA, United States AIP Part 3 AD 2 Hawaii (HTML; no edition date shown on page): PHNL Honolulu International (checked 11 Nov 2026)",
+  "title": "FAA, United States AIP Part 3 AD 2 Hawaii (HTML; no edition date shown on page): PHNL Honolulu International (checked 1 Dec 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_hawaii.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-11-11"
+  "checked": "2026-12-01"
  },
  "phnl-cbp-ga": {
   "title": "US CBP, Daniel K. Inouye International Airport GA Airport Fact Sheet (PHNL), 25 Oct 2024, publication PHNL-1024",
@@ -3624,10 +3624,10 @@
   "checked": "2026-11-24"
  },
  "ypph-operational-procedures": {
-  "title": "Perth Airport, Operational Procedures page (no date shown, footer 2026)",
+  "title": "Operational Procedures page (no date shown, footer 2026)",
   "url": "https://edit-prod.perthairport.com.au/home/corporate/work-with-us/operating-at-perth-airport/operational-procedures",
   "publisher": "Perth Airport Pty Ltd",
-  "checked": "2026-11-11"
+  "checked": "2026-12-01"
  },
  "ypph-aos003-2025": {
   "title": "Perth Airport Operating Standard AOS003: Aircraft Scheduling & Facilities Allocation (September 2025)",
@@ -3741,7 +3741,7 @@
   "title": "Riyadh Airports, W26 Capacity Declaration, Riyadh (RUH/OERK) King Khalid International Airport (Winter 2026 season, published April 2026)",
   "url": "https://www.acl-uk.org/wp-content/uploads/2026/04/RUH-W26-Capacity-Declaration.pdf",
   "publisher": "Riyadh Airports Company (hosted by Airport Coordination Limited)",
-  "checked": "2026-11-18"
+  "checked": "2026-12-01"
  },
  "ypph-aic-h01-26": {
   "title": "AIC H01/26 Perth Aerodrome (YPPH) 2026 Runway Maintenance Arrangements (effective 2 Jan 2026 2330 UTC; header says published 27 Oct 2026)",
@@ -5697,6 +5697,90 @@
   "title": "Formula 1, official 2027 race calendar (calendar published 16 Sep 2026; checked 1 Dec 2026)",
   "url": "https://www.formula1.com/en/racing/2027",
   "publisher": "Formula One Group",
+  "checked": "2026-12-01"
+ },
+ "kdal-faa-apd-2612": {
+  "title": "FAA d-TPP airport diagram, Dallas Love Fld (DAL), AL-106, SC-2, 26 Nov 2026 to 24 Dec 2026",
+  "url": "https://www.faa.gov/aero_docs/dtpp/2612/00106AD.PDF",
+  "publisher": "Federal Aviation Administration",
+  "checked": "2026-12-01"
+ },
+ "kbed-faa-apd-2612": {
+  "title": "FAA d-TPP airport diagram, Laurence G Hanscom Fld (BED), AL-626, NE-1, 26 Nov 2026 to 24 Dec 2026",
+  "url": "https://www.faa.gov/aero_docs/dtpp/2612/00626AD.PDF",
+  "publisher": "Federal Aviation Administration",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-533-2022": {
+  "title": "ANAC Decisão nº 533, de 7 de junho de 2022 (texto compilado, as amended by Decisão nº 752 of 24 Aug 2026 and Decisão nº 759 of 13 Oct 2026): declares São Paulo/Congonhas (SBSP) a coordinated airport",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2022/decisao-533",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-759-2026": {
+  "title": "ANAC Decisão nº 759, de 13 de outubro de 2026 (DOU 15 Oct 2026, in force on publication): amends Decisão nº 533/2022, general aviation slots and FBO contracting at Congonhas",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2026/decisao-759",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-766-2026": {
+  "title": "ANAC Decisão nº 766, de 16 de novembro de 2026 (DOU 17 Nov 2026, in force 16 Jan 2027): new wording of Art. 1 §2 of Decisão nº 533/2022, contracted FBO requests slots at Congonhas",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2026/decisao-766",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-749-2026": {
+  "title": "ANAC Decisão nº 749, de 6 de julho de 2026 (DOU 9 Jul 2026): limits the number of aircraft fuelling providers at the Congonhas fuel park (pool of three distributors)",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2026/decisao-749",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-756-2026": {
+  "title": "ANAC Decisão nº 756, de 8 de setembro de 2026 (DOU 11 Sep 2026): interpretation of Art. 1, III of Resolução nº 55/2008, Congonhas night ban after 23:00",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2026/decisao-756",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "br-anac-decisao-534-2022": {
+  "title": "ANAC Decisão nº 534, de 7 de junho de 2022 (item XII as amended by Decisão nº 752 of 24 Aug 2026): declares São Paulo/Guarulhos (SBGR) a coordinated airport",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/decisoes/2022/decisao-534",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-01"
+ },
+ "ybbn-quick-facts": {
+  "title": "Brisbane Airport, Quick facts (page changed 02/09/2026)",
+  "url": "https://bne.com.au/corporate/about/quick-facts",
+  "publisher": "Brisbane Airport Corporation",
+  "checked": "2026-12-01"
+ },
+ "ypph-how-operate": {
+  "title": "Perth Airport aircraft noise site, How does Perth Airport operate? (no page date shown)",
+  "url": "https://aircraftnoise.perthairport.com.au/how-does-perth-airport-operate",
+  "publisher": "Perth Airport Pty Ltd",
+  "checked": "2026-12-01"
+ },
+ "nzaa-big-picture": {
+  "title": "Auckland Airport, FutureAKL: The big picture (no page date shown)",
+  "url": "https://corporate.aucklandairport.co.nz/futureakl/the-big-picture",
+  "publisher": "Auckland International Airport Ltd",
+  "checked": "2026-12-01"
+ },
+ "nz-mpi-airports": {
+  "title": "MPI, Biosecurity and Customs requirements: airports (places of first arrival) (no page date shown)",
+  "url": "https://www.mpi.govt.nz/importing/border-clearance/places-of-first-arrival/airports/",
+  "publisher": "Ministry for Primary Industries (NZ)",
+  "checked": "2026-12-01"
+ },
+ "au-syd-ownership": {
+  "title": "Sydney Airport, Ownership page (no page date shown)",
+  "url": "https://sydneyairport.com.au/corporate/about/ownership",
+  "publisher": "Sydney Airport",
+  "checked": "2026-12-01"
+ },
+ "acl-dxb": {
+  "title": "ACL airport information, Dubai International (DXB): IATA Level 3, open 24 hours; lists GA Conditions of Use W25 and capacity declarations to S27 (checked 1 Dec 2026)",
+  "url": "https://www.acl-uk.org/airport-info-details/?aid=14",
+  "publisher": "Airport Coordination Limited",
   "checked": "2026-12-01"
  }
 }

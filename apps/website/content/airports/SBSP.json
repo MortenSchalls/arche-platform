@@ -7,7 +7,7 @@
  "tz": "America/Sao_Paulo",
  "tier": 1,
  "status": "partial",
- "checked": "2026-11-18",
+ "checked": "2026-12-01",
  "rules": {
   "runway": {
    "v": "two runways: 17R/35L 1,883 m × 45 m and 17L/35R 1,495 m × 45 m, asphalt",
@@ -24,7 +24,13 @@
     ]
    ],
    "src": "sbsp-decea-rotaer",
-   "quote": "Para operação entre 0200/0900 UTC, o operador da aeronave deve solicitar"
+   "quote": "Para operação entre 0200/0900 UTC, o operador da aeronave deve solicitar",
+   "also": [
+    {
+     "src": "br-anac-decisao-756-2026",
+     "quote": "veda a operação de aeronaves civis no aeródromo após as 23h00, ressalvadas as hipóteses de natureza humanitária"
+    }
+   ]
   },
   "hours": {
    "v": "aerodrome hours 0900-0200 UTC (06:00-23:00 local)",
@@ -37,22 +43,46 @@
    "quote": "ACFT aviação geral deverá COORD com antecedência mínima de 02 horas da sua operação."
   },
   "slots": {
-   "v": "when the airport is declared coordinated by NOTAM, a slot must be requested in advance",
-   "src": "sbsp-decea-rotaer",
-   "quote": "Mediante ativação de AD COOR por meio de NOTAM, há a necessidade de pedido prévio de SLOT."
+   "v": "ANAC declares Congonhas a coordinated airport every day, 24 hours a day, since the Summer 2023 season. Scheduled and non-scheduled commercial air transport must request slots, except air taxi; all other flights (general aviation and air taxi) are coordinated under the slot rules of the airspace control authority (DECEA) and ANAC's slot resolution 682/2022. Slots may not be passed between different operators. The ROTAER entry also says a slot must be requested in advance when coordination is activated by NOTAM",
+   "src": "br-anac-decisao-533-2022",
+   "quote": "Os demais serviços aéreos não contemplados nos incisos IV e V do caput estarão coordenados sob as regras de alocação de slots definidas pelo responsável pelo controle do espaço aéreo",
+   "also": [
+    {
+     "src": "br-anac-decisao-533-2022",
+     "quote": "serviços de transporte aéreo regular e não regular, exceto táxi aéreo"
+    },
+    {
+     "src": "sbsp-decea-rotaer",
+     "quote": "Mediante ativação de AD COOR por meio de NOTAM, há a necessidade de pedido prévio de SLOT."
+    }
+   ]
   },
   "max_aircraft": {
    "v": "only aircraft able to use both runways for take-off and landing (except scheduled passenger, medical and organ flights); fixed-wing aircraft need two pilots; no fixed-wing VFR flight plans, training or cargo flights; CAT A aircraft barred from 17L/35R at set times; taxiways S and O limited to 24 m wingspan",
    "src": "sbsp-decea-rotaer",
    "quote": "Somente poderão operar ACFT que possam utilizar as duas RWY para decolagem e pouso."
+  },
+  "handling": {
+   "v": "Since 15 Oct 2026 the operator must contract every FBO service the flight needs before it requests a slot; flying without that contract counts as operating outside the allocated slot and can be penalised. From 16 Jan 2027 only the contracted FBO may request the slots, on the operator's behalf. No FBO is named",
+   "src": "br-anac-decisao-759-2026",
+   "quote": "O operador aéreo deverá contratar, previamente à solicitação de slots, todos os serviços de provedor de base fixa (Fixed Base Operator - FBO) necessários à realização da operação pretendida",
+   "also": [
+    {
+     "src": "br-anac-decisao-766-2026",
+     "quote": "cabendo exclusivamente ao FBO contratado proceder à solicitação dos slots em nome do operador aéreo"
+    }
+   ]
+  },
+  "fuel": {
+   "v": "ANAC authorised (9 Jul 2026) a central fuelling system at the Congonhas fuel park run by a pool of three distributors qualified by the airport concessionaire; other fuel companies may still fuel aircraft by contracting the pool's receiving, storage and dispatch services. The authorisation depends on the publication of access terms (not checked). Fuel types are not stated: confirm Jet A-1 with the handler",
+   "src": "br-anac-decisao-749-2026",
+   "quote": "será operado por um pool a ser formado pelas 3 (três) distribuidoras qualificadas pela Concessionária"
   }
  },
  "missing": [
   "iata",
   "customs",
-  "fuel",
-  "handling",
   "noise"
  ],
- "notes": "Read DECEA AISWEB ROTAER entry for SBSP (labelled D-AMDT 43/26; administrator AENA Brasil; UTC-3). ROTAER times are UTC; local times are my conversion with UTC-3 as stated in the entry (Brazil has no summer time). CAT A rule: 'Aeronaves CAT A proibido OPS LDG e TKOF na RWY 17L/35R de MON/TUE TIL FRI/SAT de 1000-1300 e 2200-0000' (UTC), with exceptions incl. MEDEVAC, military and RBAC 121/135. Two-pilot rule has an exception for some airline-pilot flights. SBSP may not be used as an alternate. The ROTAER entry does not list customs or fuel; the eAIP AD 2 SBSP was not read. Trip facts: 23:00-06:00 local closure, two pilots mandatory, 1,883 m runway. 1 Nov 2026: searched for customs and fuel for SBSP; ANAC news page on new general aviation rules at Congonhas (2025) https://www.gov.br/anac/pt-br/noticias/2025/pousos-e-decolagens-da-aviacao-geral-em-congonhas-terao-novas-regras showed a human-verification page and could not be read. Nothing added; eAIP AD 2 SBSP still not read. | 2026-11-04 run: Aena Brasil notice (29 Jul 2025) says ANAC moved slot allocation at Congonhas to Aena in May 2025 and that new general aviation slot rules were in consultation to 7 Sep 2025; the final rules were not found, and the ANAC page shows a human check. | 2026-11-06 run: nothing recorded. Web reading was blocked this run: WebFetch permission requests were not answered, and the network proxy refused downloads (HTTP 403) from every official host tried (caasanwebsitestorage.blob.core.windows.net, aipchile.dgac.gob.cl, gcaa.gov.ae, aisweb.decea.mil.br); only web search worked, which gives no source text. Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (WebFetch permission not answered); search found no official page on customs or fuel. | 8 Nov 2026: nothing new. Searches of gov.br/ANAC and Aena Brasil found no official page on customs, fuel or handling at Congonhas (only press items on a future return of international flights, not used). Could not be opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). | 11 Nov 2026: nothing new. Web reading was blocked: WebFetch permission requests were not answered, and the network proxy refused connections (HTTP 403 on CONNECT) to aisweb.decea.mil.br; web search found no official page on customs, fuel, handling or noise. Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). | 18 Nov 2026: Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). Read the gov.br CONAERO 39th meeting record page (10 Apr 2025): only the file listing, no text on Congonhas. Searches found only press items on Congonhas becoming international from 2028 (not used). Nothing added."
+ "notes": "Read DECEA AISWEB ROTAER entry for SBSP (labelled D-AMDT 43/26; administrator AENA Brasil; UTC-3). ROTAER times are UTC; local times are my conversion with UTC-3 as stated in the entry (Brazil has no summer time). CAT A rule: 'Aeronaves CAT A proibido OPS LDG e TKOF na RWY 17L/35R de MON/TUE TIL FRI/SAT de 1000-1300 e 2200-0000' (UTC), with exceptions incl. MEDEVAC, military and RBAC 121/135. Two-pilot rule has an exception for some airline-pilot flights. SBSP may not be used as an alternate. The ROTAER entry does not list customs or fuel; the eAIP AD 2 SBSP was not read. Trip facts: 23:00-06:00 local closure, two pilots mandatory, 1,883 m runway. 1 Nov 2026: searched for customs and fuel for SBSP; ANAC news page on new general aviation rules at Congonhas (2025) https://www.gov.br/anac/pt-br/noticias/2025/pousos-e-decolagens-da-aviacao-geral-em-congonhas-terao-novas-regras showed a human-verification page and could not be read. Nothing added; eAIP AD 2 SBSP still not read. | 2026-11-04 run: Aena Brasil notice (29 Jul 2025) says ANAC moved slot allocation at Congonhas to Aena in May 2025 and that new general aviation slot rules were in consultation to 7 Sep 2025; the final rules were not found, and the ANAC page shows a human check. | 2026-11-06 run: nothing recorded. Web reading was blocked this run: WebFetch permission requests were not answered, and the network proxy refused downloads (HTTP 403) from every official host tried (caasanwebsitestorage.blob.core.windows.net, aipchile.dgac.gob.cl, gcaa.gov.ae, aisweb.decea.mil.br); only web search worked, which gives no source text. Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (WebFetch permission not answered); search found no official page on customs or fuel. | 8 Nov 2026: nothing new. Searches of gov.br/ANAC and Aena Brasil found no official page on customs, fuel or handling at Congonhas (only press items on a future return of international flights, not used). Could not be opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). | 11 Nov 2026: nothing new. Web reading was blocked: WebFetch permission requests were not answered, and the network proxy refused connections (HTTP 403 on CONNECT) to aisweb.decea.mil.br; web search found no official page on customs, fuel, handling or noise. Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). | 18 Nov 2026: Not opened: https://aisweb.decea.mil.br/?codigo=SBSP&i=aerodromos (permission not answered). Read the gov.br CONAERO 39th meeting record page (10 Apr 2025): only the file listing, no text on Congonhas. Searches found only press items on Congonhas becoming international from 2028 (not used). Nothing added. | 1 Dec 2026: read ANAC Decision 533/2022 (compiled text, SBSP coordinated airport), Decision 759 (13 Oct 2026, DOU 15 Oct 2026, in force on publication: GA paragraphs, FBO contracted before slot request), Decision 766 (16 Nov 2026, in force 16 Jan 2027: only the contracted FBO requests slots), Decision 749 (6 Jul 2026, DOU 9 Jul 2026: fuel pool) and Decision 756 (8 Sep 2026, DOU 11 Sep 2026: confirms Res. 55/2008 bans civil operations after 23:00 except humanitarian; scheduled operations may be completed after a systemic contingency, no new operations, aerodrome hours unchanged). Replaced slots (now ANAC Decision 533 with the ROTAER NOTAM text kept as a second quote), added handling (FBO rule) and fuel (pool; types not stated), added Decision 756 as a second source for the curfew. Quotes taken via a page-reading tool. Not opened: https://aisweb.decea.mil.br/?i=aerodromos&codigo=SBSP (permission not answered) and the ANAC news page https://www.gov.br/anac/pt-br/noticias/2026/congonhas-tera-nova-regra-para-conclusao-excepcional-de-operacoes-apos-as-23h (human check page). Customs, noise and IATA still missing."
 }
