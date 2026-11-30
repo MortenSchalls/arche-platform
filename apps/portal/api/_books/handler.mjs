@@ -9,6 +9,7 @@ import { createHash, randomBytes } from "node:crypto";
 import * as C from "./core.mjs";
 import * as W from "./webauthn.mjs";
 import * as A from "./auto.mjs";
+import * as X from "./xlsx.mjs";
 
 const IDLE = 15 * 60e3, MAX = 8 * 3600e3, ENTITY = "Arche Aviation Pte. Ltd.", TRADING = "Archē Executive";
 const SBU = () => (process.env.SUPABASE_URL || "").replace(/\/$/, ""), KEY = () => process.env.SUPABASE_SECRET_KEY;
@@ -334,6 +335,26 @@ export default async function handler(req, res) {
       const read = await readReceipt(rec, buf, type).catch(e => ({ error: e.message }));
       return res.json({ ok: true, id: rec.id, read });
     }
+    // the monthly finance register (Excel): each line becomes a receipt to check in To do; nothing is posted here.
+    // The same line is never taken twice; lines without a date or amount, share capital and non-cost accounts are listed with the reason.
+    if (mode === "registerImport") {
+      need("receipts"); const buf = Buffer.from(String(b.data || ""), "base64");
+      if (!buf.length || buf.length > 3.2e6) return res.status(400).json({ error: "The Excel file must be under 3 MB." });
+      if (buf.slice(0, 2).toString() !== "PK") return res.status(400).json({ error: "Choose the register as an Excel file (.xlsx)." });
+      let lines; try { lines = X.registerLines(X.readSheet(buf, "Register"), await all("/rest/v1/acct_accounts?select=code,kind,active")); }
+      catch (e) { return res.status(400).json({ error: e.message }); }
+      const out = { added: 0, ready: 0, already: 0, skipped: [] }, take = lines.filter(l => l.take);
+      const known = new Set();
+      for (let i = 0; i < take.length; i += 50) for (const x of await sb(`/rest/v1/acct_receipts?file_hash=in.(${take.slice(i, i + 50).map(l => l.key).join(",")})&select=file_hash`)) known.add(x.file_hash);
+      for (const l of lines) {
+        if (!l.take) { out.skipped.push({ line: l.line, supplier: l.supplier, why: l.why }); continue; }
+        if (known.has(l.key)) { out.already++; continue; }
+        const data = X.registerData(l); await insert("acct_receipts", { file_hash: l.key, file_path: "", file_type: "register", status: "read", data, created_by: me.id });
+        known.add(l.key); out.added++; if (C.receiptReady(data)) out.ready++;
+      }
+      await log(me.id, "register-imported", { added: out.added, ready: out.ready, already: out.already, skipped: out.skipped.length });
+      return res.json({ ok: true, ...out });
+    }
     if (mode === "receiptRead") { need("receipts"); const rec = (await sb(`/rest/v1/acct_receipts?id=eq.${encodeURIComponent(b.id)}&select=*`))[0]; if (!rec) return res.status(404).json({ error: "Not found." });
       const f = await fetch(SBU() + "/storage/v1/object/books/" + rec.file_path, { headers: { apikey: KEY(), authorization: `Bearer ${KEY()}` } }); if (!f.ok) return res.status(502).json({ error: "The file could not be read." });
       return res.json(await readReceipt(rec, Buffer.from(await f.arrayBuffer()), rec.file_type)); }
@@ -348,11 +369,11 @@ export default async function handler(req, res) {
       if (miss) throw new A.Refused(miss);
       const R = x.currency === "USD" ? {} : await A.rates(), fx = C.toUsd(x.total, x.currency, x.date, R, cfg), gfx = x.gst ? C.toUsd(x.gst, x.currency, x.date, R, cfg) : { usd: 0 };
       if (!fx) throw new A.Refused(`No exchange rate for ${x.currency} on ${x.date}. Add the dollar amount by hand as a New entry.`);
-      const paidPersonally = !!(fields || {}).paidPersonally;
+      const paidPersonally = fields && "paidPersonally" in fields ? !!fields.paidPersonally : !!(rec.data && rec.data.read_by === "register" && rec.data.paidPersonally);
       const r = await A.post(db, C.receiptEntry(x, { id: rec.id, usd: fx.usd, gstUsd: gfx.usd, gstRegistered: !!cfg.gstRegistered, paidPersonally }), { ...po, source: "receipt:" + rec.id, confirm, auto });
       if (!r.posted) return r;
       await sb(`/rest/v1/acct_receipts?id=eq.${rec.id}`, { method: "PATCH", body: JSON.stringify({ status: paidPersonally ? "paid" : "posted", journal_id: r.id, decided_by: me.id, decided_at: new Date().toISOString(),
-        data: { ...x, usd: fx.usd, fx: fx.rate, fxSource: fx.source, paidPersonally } }) });
+        data: { ...x, usd: fx.usd, fx: fx.rate, fxSource: fx.source, paidPersonally, ...(rec.data && rec.data.read_by === "register" ? { read_by: "register", registerLine: rec.data.registerLine, paidKnown: true } : {}) } }) });
       await log(me.id, "receipt-posted", { receipt: rec.id, entry: r.id, batch: auto || undefined });
       return r;
     };
