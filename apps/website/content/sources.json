@@ -5782,5 +5782,17 @@
   "url": "https://www.acl-uk.org/airport-info-details/?aid=14",
   "publisher": "Airport Coordination Limited",
   "checked": "2026-12-01"
+ },
+ "lgav-aade-east-attica-2026": {
+  "title": "AADE: Information on the new East Attica Customs Office (Governor decision DORG A 819234 EX 2026 of 15.09.2026, in effect 12 Oct 2026)",
+  "url": "https://aade.gr/en/customs/traders/customs-announcements/information-new-east-attica-customs-office",
+  "publisher": "Independent Authority for Public Revenue (AADE), Greece",
+  "checked": "2026-12-02"
+ },
+ "lgav-aia-env-2024": {
+  "title": "Athens International Airport, 'Φροντίδα για το Περιβάλλον' environmental publication, Issue 26-2024 (2023 data)",
+  "url": "https://aia.gr/getmedia/771327ff-5858-4987-a254-8fd2fe3e6e70/aia-environment-2024.pdf",
+  "publisher": "Athens International Airport S.A.",
+  "checked": "2026-12-02"
  }
 }
