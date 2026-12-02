@@ -43,16 +43,32 @@
    "v": "All IFR and commercial VFR operations need a Lugano-specific qualification for operator and crew, sometimes also aircraft certification",
    "src": "lsza-operator-qualification",
    "quote": "All IFR and commercial VFR procedures require a specific qualification for operators and flight crews members"
+  },
+  "handling": {
+   "v": "Lugano Airport itself is the official handling agent; customs and immigration assistance is part of the GA handling",
+   "names": [
+    "Lugano Airport"
+   ],
+   "src": "lsza-operator-ga",
+   "quote": "Lugano Airport is the official handling agent at Lugano Airport"
+  },
+  "fuel": {
+   "v": "Jet A1 and Avgas 100LL",
+   "src": "lsza-operator-ground-handling",
+   "quote": "JET A1, AVGAS 100LL"
+  },
+  "deicing": {
+   "v": "De-icing available 1 November to 30 April (Type II fluid)",
+   "src": "lsza-operator-ground-handling",
+   "quote": "Service available from 01NOV to 30APR"
   }
  },
  "missing": [
   "iata",
   "customs",
-  "handling",
-  "fuel",
   "noise"
  ],
- "notes": "Read Lugano Airport GA page, airport qualification page and the operator's VFR AD INFO PDF (aerodrome data page dated 25 Mar 2020: older, confirm with current AIP). Swiss AIP (skybriefing) not opened. Short runway in a valley; operator and crew must hold the Lugano qualification. Customs hours not confirmed.",
+ "notes": "Read Lugano Airport GA page, airport qualification page and the operator's VFR AD INFO PDF (aerodrome data page dated 25 Mar 2020: older, confirm with current AIP). Swiss AIP (skybriefing) not opened. Short runway in a valley; operator and crew must hold the Lugano qualification. Customs hours not confirmed. | 3 Dec 2026: GA page re-read (hours, PPR unchanged); ground handling page read: handling by the airport, fuel Jet A1/Avgas 100LL, de-icing 1 Nov-30 Apr. Customs hours still not stated (only 'Customs and Immigration assistance' in the handling); noise and IATA not on these pages. Swiss AIP not searched again.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-03"
 }

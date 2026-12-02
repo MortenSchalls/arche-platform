@@ -4038,10 +4038,10 @@
   "checked": "2026-11-25"
  },
  "lsza-operator-ga": {
-  "title": "Lugano Airport - General Aviation (web page, read 25 Nov 2026)",
+  "title": "Lugano Airport - General Aviation (web page, no date; re-read 3 Dec 2026)",
   "url": "https://www.luganoairport.ch/en/business-partners-2/general-aviation/general-aviation",
   "publisher": "Lugano Airport SA",
-  "checked": "2026-11-25"
+  "checked": "2026-12-03"
  },
  "lsza-operator-vfr-ad-info": {
   "title": "Lugano Airport - VFR AD INFO (aerodrome data page dated 25 Mar 2020; other pages 13 Jul 2023 and 26 Dec 2024)",
@@ -5794,5 +5794,23 @@
   "url": "https://aia.gr/getmedia/771327ff-5858-4987-a254-8fd2fe3e6e70/aia-environment-2024.pdf",
   "publisher": "Athens International Airport S.A.",
   "checked": "2026-12-02"
+ },
+ "nz-aip-nzwn-ad2": {
+  "title": "AIP New Zealand, NZWN AD 2 Wellington aerodrome pages (AD 2.12 effective 28 Nov 2024; AD 2.8, 2.13, 2.20 effective 2 Oct 2025; read 3 Dec 2026)",
+  "url": "https://www.aip.net.nz/assets/AIP/Aerodromes-AD1/AERODROMES/NZWN_AD2.pdf",
+  "publisher": "Aeropath Ltd (AIM unit) for the Civil Aviation Authority of New Zealand",
+  "checked": "2026-12-03"
+ },
+ "lsza-operator-ground-handling": {
+  "title": "Lugano Airport - Ground Handling and facilities (web page, no date; read 3 Dec 2026)",
+  "url": "https://www.luganoairport.ch/en/business-partners-2/flight-ground-operations/ground-handling",
+  "publisher": "Lugano Airport SA",
+  "checked": "2026-12-03"
+ },
+ "au-ersa-yaye-rds-2026": {
+  "title": "AIP Australia ERSA, RDS YAYE Ayers Rock runway distances (page dated 09 Jul 2026; latest page found; read 3 Dec 2026)",
+  "url": "https://www.airservicesaustralia.com/aip/pending/ersa/RDS_YAYE_09JUL2026.pdf",
+  "publisher": "Airservices Australia",
+  "checked": "2026-12-03"
  }
 }

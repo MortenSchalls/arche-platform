@@ -67,7 +67,7 @@
   "handling",
   "noise"
  ],
- "notes": "Austro Control eAIP not opened: the request to eaip.austrocontrol.at was blocked (permission not granted in this run). Read Innsbruck Airport's operating-hours page, GAC FAQ PDF (undated) and pilots-information page. Runway length not confirmed from a source read here. Winter weekend slots and the special-procedure crew training are the key planning points.",
+ "notes": "Austro Control eAIP not opened: the request to eaip.austrocontrol.at was blocked (permission not granted in this run). Read Innsbruck Airport's operating-hours page, GAC FAQ PDF (undated) and pilots-information page. Runway length not confirmed from a source read here. Winter weekend slots and the special-procedure crew training are the key planning points. | 3 Dec 2026: Innsbruck pilots-information pages re-read (only runway 08 named, no length; the page refers to AIP LOWI). Operator's 'RWY after renewal' PDF failed at the site. Austro Control eAIP not found by search. Nothing added.",
  "tier": 2,
  "checked": "2026-11-25"
 }

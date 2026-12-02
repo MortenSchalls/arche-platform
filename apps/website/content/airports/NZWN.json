@@ -1,13 +1,13 @@
 {
  "icao": "NZWN",
- "iata": null,
+ "iata": "WLG",
  "name": "Wellington International Airport",
  "city": "Wellington",
  "country": "NZ",
  "tz": "Pacific/Auckland",
  "tier": 2,
- "status": "partial",
- "checked": "2026-11-25",
+ "status": "verified",
+ "checked": "2026-12-03",
  "rules": {
   "curfew": {
    "v": "Curfew 00:00–06:00 local for domestic flights and international departures; 01:00–06:00 local for international arrivals (11:00–17:00 / 12:00–17:00 UTC in NZDT summer). 30 minutes extra for unforeseen delays; curfew starts 60 minutes later in statutory holiday periods. Exempt: emergencies, medevac, Civil Defence, planned alternates (may not depart until curfew ends), heads of state and senior dignitaries.",
@@ -25,20 +25,50 @@
    "h24": false,
    "src": "nz-customs-private",
    "quote": "If you are arriving outside of working hours, you must get approval at least 5 working days in advance."
+  },
+  "runway": {
+   "v": "One runway, 16/34, 1,815 m × 45 m, grooved bitumen, PCN 64; take-off run available 1,945 m (16) and 1,921 m (34), landing distance 1,815 m",
+   "longest_m": 1815,
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "1815 x 45"
+  },
+  "hours": {
+   "v": "Aerodrome administration, air traffic services, customs and immigration listed H24 in AIP AD 2.3; the airport curfew limits flights at night",
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "Customs and Immigration H24"
+  },
+  "fuel": {
+   "v": "Avgas 100 and Jet A1, by hydrant and tanker; fuelling needs 12 hours' notice outside 17:00–11:00 UTC (16:00–10:00 UTC in NZ summer time), that is overnight local time",
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "12hr PN outside 1700–1100 (1600–1000 DRG NZDT)"
+  },
+  "handling": {
+   "v": "Ground handlers listed in the AIP: Menzies Aviation, Swissport Executive Aviation, Capital Jet Services, Air New Zealand",
+   "names": [
+    "Menzies Aviation",
+    "Swissport Executive Aviation",
+    "Capital Jet Services",
+    "Air New Zealand"
+   ],
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "Aircraft Ground Handlers"
+  },
+  "deicing": {
+   "v": "De-icing limited; arrange with the ground handling agents",
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "De-icing Facilities Limited. Contact ground handling agencies"
+  },
+  "noise": {
+   "v": "Noise abatement procedures are set in Civil Aviation Rules Part 93, Subpart C",
+   "src": "nz-aip-nzwn-ad2",
+   "quote": "The noise abatement procedures for Wellington International Airport are prescribed in CAR Part 93, Subpart C."
   }
  },
  "missing": [
-  "iata",
-  "runway",
-  "hours",
-  "fuel",
-  "handling",
   "ppr",
   "slots",
-  "noise",
   "max_aircraft",
-  "deicing",
   "catering"
  ],
- "notes": "AIP New Zealand (aip.net.nz) could not be read: every AD 2 PDF link returns only the site's conditions-of-use page, so no runway or AD 2 data was recorded. Curfew from Wellington Airport's own curfew page; customs from NZ Customs Service private-planes page. Both pages carry no edition date. Short runway for long-range jets: confirm runway length and performance with the operator from the AIP."
+ "notes": "AIP New Zealand (aip.net.nz) could not be read: every AD 2 PDF link returns only the site's conditions-of-use page, so no runway or AD 2 data was recorded. Curfew from Wellington Airport's own curfew page; customs from NZ Customs Service private-planes page. Both pages carry no edition date. Short runway for long-range jets: confirm runway length and performance with the operator from the AIP. | 3 Dec 2026: AIP New Zealand NZWN AD 2 PDF could be read this time (AD 2.12 effective 28 Nov 2024; latest sections 2 Oct 2025). Added IATA WLG (AD 2.23 'NZWN/WLG'), runway, hours, fuel, handling, de-icing and noise. AD 2.3 lists customs and immigration H24, but NZ Customs still asks for approval 5 working days ahead for arrivals outside working hours, so customs stays marked not H24. AD 2.20 has no night rule; the curfew is the airport's own. Max aircraft not stated as one limit (taxiway wingspan limits 27.5–28 m on taxilanes U and D; Code D/E aircraft use set taxiways). Short runway for long-range jets: performance check with the operator."
 }
