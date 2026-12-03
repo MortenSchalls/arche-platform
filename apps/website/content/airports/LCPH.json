@@ -7,7 +7,7 @@
  "tz": "Asia/Nicosia",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-04",
  "rules": {
   "runway": {
    "v": "one runway, 11/29, 2,699 m",
@@ -25,6 +25,24 @@
    "v": "slot facilitated (IATA Level 2)",
    "src": "cy-hermes-airport-facts",
    "quote": "Slot Facilitated"
+  },
+  "handling": {
+   "v": "the operator lists the ground handling companies working at the airport; it does not say which handle business aviation or whether handling is mandatory (names for the portal only)",
+   "src": "cy-hermes-ground-handling",
+   "quote": "PFO only: Swissport Cyprus - Pafos airport, EDT Hangar Services; LCA & PFO: Skyserv Handling Services, Menzies Aviation Cyprus, ...",
+   "handling_list": [
+    "Swissport Cyprus - Pafos airport",
+    "EDT Hangar Services",
+    "Skyserv Handling Services",
+    "Menzies Aviation Cyprus",
+    "Skylink",
+    "AirTrans",
+    "2-serve",
+    "Abelair",
+    "CTT Aviation",
+    "Orthodoxou Aviation",
+    "SWISSPORT GAP Vassilopoulos"
+   ]
   }
  },
  "missing": [
@@ -33,12 +51,11 @@
   "curfew",
   "ppr",
   "max_aircraft",
-  "handling",
   "noise",
   "fuel",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "AIP Cyprus AD 2 is not published openly online; no official copy found by search (only third-party copies, not used). Facts from the operator's Airport Facts page (no page date). Operator ground handling info page blocked (permission not answered). Hermes Local Ground Handling Rules V1 2023 (Larnaka) read: says nothing on GA/BA, hours or slots. IATA code not printed as a code in any page read."
+ "notes": "AIP Cyprus AD 2 is not published openly online; no official copy found by search (only third-party copies, not used). Facts from the operator's Airport Facts page (no page date). Operator ground handling info page blocked (permission not answered). Hermes Local Ground Handling Rules V1 2023 (Larnaka) read: says nothing on GA/BA, hours or slots. IATA code not printed as a code in any page read. | 4 Dec 2026: handling added from Hermes' Ground Handling Info page (table 'Ground Handling Companies' by airport; the table also lists fuel, catering and technical firms, which are not copied into handling_list). No hours or business-aviation rules on that page."
 }

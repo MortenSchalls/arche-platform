@@ -5235,7 +5235,7 @@
   "title": "Ottawa International Airport, Noise management at YOW (web page, undated)",
   "url": "https://www.yow.ca/about-yow/environmental-social-and-governance-esg/noise-management-program",
   "publisher": "Ottawa International Airport Authority",
-  "checked": "2026-11-27"
+  "checked": "2026-12-04"
  },
  "cyow-oiaa-air-service": {
   "title": "Ottawa International Airport, Business: Air service (web page, undated)",
@@ -5812,5 +5812,29 @@
   "url": "https://www.airservicesaustralia.com/aip/pending/ersa/RDS_YAYE_09JUL2026.pdf",
   "publisher": "Airservices Australia",
   "checked": "2026-12-03"
+ },
+ "kase-faa-adc-2612": {
+  "title": "FAA Terminal Procedures, Airport Diagram Aspen-Pitkin Co/Sardy Field (ASE), cycle SW-1 26 Nov 2026 to 24 Dec 2026",
+  "url": "https://www.faa.gov/aero_docs/dtpp/2612/05889AD.PDF",
+  "publisher": "Federal Aviation Administration",
+  "checked": "2026-12-04"
+ },
+ "lowi-charges-2026": {
+  "title": "Innsbruck Airport, Schedule of Charges version 02 (effective 1 Jan 2026)",
+  "url": "https://www.innsbruck-airport.com/fileadmin/userdaten/bilder/business_aviation/entgeltordnung__zfbb/2026_Schedule_of_Charges_v2.pdf",
+  "publisher": "Tiroler Flughafenbetriebsgesellschaft m.b.H. (airport operator)",
+  "checked": "2026-12-04"
+ },
+ "cy-hermes-ground-handling": {
+  "title": "Hermes Airports, Ground Handling Info: Ground Handling Companies at Larnaka and Pafos (undated, footer 2026)",
+  "url": "https://www.hermesairports.com/corporate/doing-business-with-us/ground-handling/ground-handling-info",
+  "publisher": "Hermes Airports (airport operator)",
+  "checked": "2026-12-04"
+ },
+ "me-tiv-general-aviation": {
+  "title": "Airports of Montenegro, Tivat Airport: General Aviation (last modified 10 Jun 2024)",
+  "url": "https://montenegroairports.com/en/tivat-airport/general-aviation/",
+  "publisher": "Airports of Montenegro (airport operator)",
+  "checked": "2026-12-04"
  }
 }

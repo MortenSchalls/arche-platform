@@ -59,15 +59,23 @@
    "v": "Crew training needed before first use of the instrument approaches below 3,000 ft weather, and for any special approach or departure procedure",
    "src": "lowi-operator-pilots",
    "quote": "is required before first use of the instrument approach procedures in weather conditions of less than 3000 FT"
+  },
+  "handling": {
+   "v": "the airport operator (Tiroler Flughafenbetriebsgesellschaft) carries out the ground handling services and may use subcontractors; self-handlers are recognised in the charges; the source does not say handling is mandatory",
+   "src": "lowi-charges-2026",
+   "quote": "The Tiroler Flughafenbetriebsgesellschaft m.b.H. shall carry out the ground handling services mentioned in Annex 2: Service Specification in the framework of its technical and personnel capacities and shall also be entitled to commission third parties as a subcontractor."
+  },
+  "noise": {
+   "v": "aircraft certified to ICAO Annex 16 Chapter 2 may not land; landing charges are graded by noise class, with a surcharge for Chapter 3 aircraft; flights between 23:45 and 05:15 local pay a 50% surcharge on the extension-of-hours rate and on handling",
+   "src": "lowi-charges-2026",
+   "quote": "Aircraft certified according to ICAO Annex 16, chapter II are not permitted for landing at Innsbruck Airport. ... For flights within the local time period from 11:45 p.m. to 5:15 a.m., a surcharge of 50 % shall be added"
   }
  },
  "missing": [
   "iata",
-  "runway",
-  "handling",
-  "noise"
+  "runway"
  ],
- "notes": "Austro Control eAIP not opened: the request to eaip.austrocontrol.at was blocked (permission not granted in this run). Read Innsbruck Airport's operating-hours page, GAC FAQ PDF (undated) and pilots-information page. Runway length not confirmed from a source read here. Winter weekend slots and the special-procedure crew training are the key planning points. | 3 Dec 2026: Innsbruck pilots-information pages re-read (only runway 08 named, no length; the page refers to AIP LOWI). Operator's 'RWY after renewal' PDF failed at the site. Austro Control eAIP not found by search. Nothing added.",
+ "notes": "Austro Control eAIP not opened: the request to eaip.austrocontrol.at was blocked (permission not granted in this run). Read Innsbruck Airport's operating-hours page, GAC FAQ PDF (undated) and pilots-information page. Runway length not confirmed from a source read here. Winter weekend slots and the special-procedure crew training are the key planning points. | 3 Dec 2026: Innsbruck pilots-information pages re-read (only runway 08 named, no length; the page refers to AIP LOWI). Operator's 'RWY after renewal' PDF failed at the site. Austro Control eAIP not found by search. Nothing added. | 4 Dec 2026: handling and noise added from the operator's Schedule of Charges v02 (effective 1 Jan 2026). The same document refers to operating hours authorised under ZFBO Article 9 without giving them. Runway length still not in an official source read (pilot-info page names only runway 08); IATA not labelled as such.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-04"
 }

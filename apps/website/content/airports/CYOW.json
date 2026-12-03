@@ -7,7 +7,7 @@
  "tz": "America/Toronto",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-04",
  "rules": {
   "customs": {
    "v": "CBSA traveller service 24 hours, every day (airport of entry; US preclearance available)",
@@ -24,11 +24,16 @@
    "v": "FBOs named by the airport: ExpressAir, Execaire (Innotech) Aviation, Skyservice Ottawa",
    "src": "cyow-oiaa-air-service",
    "quote": "aviation services and facilitate charters"
+  },
+  "runway": {
+   "v": "three runways: 14/32 3,048 m (10,000 ft), 07/25 2,438 m (8,000 ft), both commercial, and 04/22 1,005 m (3,300 ft) for general aviation; widths not stated; 07/25 is the preferential runway",
+   "longest_m": 3048,
+   "src": "cyow-oiaa-noise",
+   "quote": "Runway 14/32 | 3,048 m (10,000 ft) | Commercial | North-South; Runway 07/25 | 2,438 m (8,000 ft) | Commercial | East-West; Runway 04/22 | 1,005 m (3,300 ft) | General Aviation"
   }
  },
  "missing": [
   "iata",
-  "runway",
   "curfew",
   "hours",
   "slots",
@@ -38,5 +43,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Runway lengths not verified: the airport's 'Our story' page gives only historic lengths (1961: 14/32 10,000 ft, 07/25 8,000 ft), not current data; 2018 Master Plan executive summary (https://Yow.ca/sites/yow.ca/files/site-specific/2018_ottawa_airport_master_plan_-_executive_summary_-_eng.pdf) failed to open; master plan page and runway news pages give no lengths; NAV CANADA ICAO Type A chart index (Oct 2026) lists 07/25 and 14/32 without lengths; CFS not freely online. No curfew or night rule stated on the noise page (not recorded as none). CBSA open data file offices-bureaux-en.csv is undated; the old CBSA office pages say the directory moved to a new cloud server on 31 Mar 2026, so confirm hours with CBSA before a trip. "
+ "notes": "Runway lengths not verified: the airport's 'Our story' page gives only historic lengths (1961: 14/32 10,000 ft, 07/25 8,000 ft), not current data; 2018 Master Plan executive summary (https://Yow.ca/sites/yow.ca/files/site-specific/2018_ottawa_airport_master_plan_-_executive_summary_-_eng.pdf) failed to open; master plan page and runway news pages give no lengths; NAV CANADA ICAO Type A chart index (Oct 2026) lists 07/25 and 14/32 without lengths; CFS not freely online. No curfew or night rule stated on the noise page (not recorded as none). CBSA open data file offices-bureaux-en.csv is undated; the old CBSA office pages say the directory moved to a new cloud server on 31 Mar 2026, so confirm hours with CBSA before a trip.  | 4 Dec 2026: the operator's noise management page, re-read today, now shows a runway table; runway added from it (operator figures, no widths; confirm against the Canada Flight Supplement). Still no night rule or hours on that page."
 }
