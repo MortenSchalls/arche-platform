@@ -166,7 +166,7 @@ probably apply (Art. 3(2)). Options: (a) appoint an EU and a UK representative (
 a year each; check current prices) and name them in the Privacy notice; or (b) record here a reasoned decision not to,
 signed off by Morten. Recommendation: (a), the same as for Navoryx; one provider can often serve both companies.
 
-4 Dec 2026: Morten chose (b) for launch ("EU/UK representative decision"): the reasoned decision relying on Article 27(2)(a) is drafted (Final versions, Arche_EU_UK_Representative_Decision_2026-12-04.docx) for his signature; review six months after launch or sooner if EU/UK bookings become regular. Launch blocker 8 closes when he has signed it.
+4 Dec 2026: Morten chose (b) for launch ("EU/UK representative decision"): the reasoned decision relying on Article 27(2)(a) is drafted (Arche_EU_UK_Representative_Decision_2026-12-04.docx, sent to Morten) for his signature; review six months after launch or sooner if EU/UK bookings become regular. Launch blocker 8 closes when he has signed it.
 
 ## Part D: Data intermediary agreement with the Navoryx company (draft heads of terms)
 - Arche Aviation Pte. Ltd. keeps the Navoryx investor-relations records only on Navoryx's instructions and for its
