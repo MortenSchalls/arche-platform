@@ -1,6 +1,6 @@
 # Archē Executive: Data Protection Policy and compliance register
 
-Version 1 (draft for Morten's approval), 9 November 2026. Internal; not published. This is the written policy that
+Version 1, 9 November 2026; approved by Morten as Director on 4 December 2026 (counsel review to follow after launch). Internal; not published. This is the written policy that
 PDPA s.12 requires: policies and practices, a complaints process, and information for the people who work with us.
 It matches the public Privacy notice ("Last updated 12 November 2026": Australia added to where data is kept, fonts served from our own site) and follows the same standard as the Navoryx
 policy (Morten, 9 Nov 2026: "ensure we follow same GDPR rules as Navoryx").
@@ -58,12 +58,12 @@ decision first, a consent banner, and an updated Privacy notice before it goes l
   not reached in 12 months (the portal's rotation job already does this), broker applications by email with no agreement
   12 months after last contact (careers@ in the company mailbox), statistics older than 13 months; keep
   bookings and checks for 5 years. Note the run in the log.
-- **Before the website launches**: delete all test enquiries and test records (launch blocker 12).
+- **Before the website launches**: delete all test enquiries and test records (launch blocker 10).
 
 ### A5. Protection (s.24): security baseline
 | Account | Requirement | Status 9 Nov 2026 |
 |---|---|---|
-| Vercel | Pro team (DPA, commercial use) with 2FA | **Open**: Hobby plan (launch blocker 6) |
+| Vercel | Pro team (DPA, commercial use) with 2FA | Done 17 Nov 2026 (Pro and 2FA); DPA copy to save (launch blocker 6) |
 | Supabase | 2FA; row-level security; secret key only in Vercel and GitHub secrets | As built; 2FA to check |
 | GitHub | 2FA; repository private; backups encrypted | Check 2FA |
 | Resend, Anthropic, mail provider | 2FA; keys only in Vercel variables | Check |
@@ -76,7 +76,7 @@ Secrets never go into repositories, chats or emails. No passport, ID or bank num
 ### A6. Processors and transfers (s.4(2), s.26; PDPR 2021 reg. 10-11; GDPR Art. 28, 46)
 | Processor | Role | Country | Contract | Status |
 |---|---|---|---|---|
-| Vercel Inc. | Website and portal hosting, functions (portal functions run in Sydney, syd1, next to the database, since 11 Nov 2026), logs | USA (company); functions in Australia | Vercel DPA, Pro/Enterprise only | **Open**: needs Pro |
+| Vercel Inc. | Website and portal hosting, functions (portal functions run in Sydney, syd1, next to the database, since 11 Nov 2026), logs | USA (company); functions in Australia | Vercel DPA, Pro/Enterprise only | Pro since 17 Nov 2026: save the DPA (launch blocker 6) |
 | Supabase | Portal database and files | Australia (AWS Sydney, ap-southeast-2; found 11 Nov 2026 by the speed check) | Supabase DPA on acceptance | Accept and save the DPA |
 | Resend | Email delivery | USA | Resend DPA with SCCs | Accept and save |
 | Anthropic | AI tools used by the team and the portal; reading receipts in Books (the receipt image only, when a Books user adds one) | USA | Commercial terms and DPA (no training on our data) | Save copy |
@@ -166,6 +166,8 @@ probably apply (Art. 3(2)). Options: (a) appoint an EU and a UK representative (
 a year each; check current prices) and name them in the Privacy notice; or (b) record here a reasoned decision not to,
 signed off by Morten. Recommendation: (a), the same as for Navoryx; one provider can often serve both companies.
 
+4 Dec 2026: Morten chose (b) for launch ("EU/UK representative decision"): the reasoned decision relying on Article 27(2)(a) is drafted (Final versions, Arche_EU_UK_Representative_Decision_2026-12-04.docx) for his signature; review six months after launch or sooner if EU/UK bookings become regular. Launch blocker 8 closes when he has signed it.
+
 ## Part D: Data intermediary agreement with the Navoryx company (draft heads of terms)
 - Arche Aviation Pte. Ltd. keeps the Navoryx investor-relations records only on Navoryx's instructions and for its
   stated purposes (access decisions, sanctions screening, access log).
@@ -173,6 +175,6 @@ signed off by Morten. Recommendation: (a), the same as for Navoryx; one provider
 - Retention as Navoryx instructs; on request or when the agreement ends, the records are exported whole to Navoryx
   and then deleted (`docs/SEVERANCE.md`).
 - Breaches reported to Navoryx without undue delay, at the latest within 24 hours.
-- Sub-processors named (Supabase, Vercel, Resend); Navoryx told before any change.
+- Sub-processors named (Supabase, Vercel, Resend, and GitHub for the encrypted nightly backups kept 90 days); Navoryx told before any change.
 - Help with access and correction requests.
 - Arche is not named on the Navoryx website or in its emails (`docs/IR-PORTAL-CONTRACT.md`).
