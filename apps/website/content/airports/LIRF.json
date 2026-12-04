@@ -11,6 +11,11 @@
    "v": "ADR states the airport accepts general aviation (including company/executive travel and air taxi) subject to the limits in AIP AD 2; ADR's general-aviation category excludes scheduled, charter and cargo commercial transport.",
    "src": "lirf-operator-runway-safety",
    "quote": "General Aviation activities do not include scheduled, charter or cargo commercial transport."
+  },
+  "slots": {
+   "v": "every flight needs a clearance (slot) from Assoclearance, the Italian slot coordinator, including flights coming only for aircraft servicing",
+   "src": "lirf-adr-regs-rev5",
+   "quote": "All flights must be authorised by ASSOCLEARANCE based on the coordinated parameters"
   }
  },
  "missing": [
@@ -19,13 +24,12 @@
   "curfew",
   "customs",
   "hours",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "noise"
  ],
- "notes": "ENAV AIP Italia not opened (registration required; ADR's own page says the same). ADR pages read gave no runway, hours or customs figures. Only ADR's general-aviation acceptance text was found. Check AIP AD 2 LIRF and NOTAM before quoting.",
+ "notes": "ENAV AIP Italia not opened (registration required; ADR's own page says the same). ADR pages read gave no runway, hours or customs figures. Only ADR's general-aviation acceptance text was found. Check AIP AD 2 LIRF and NOTAM before quoting. | 5 Dec 2026: read ADR's Fiumicino Airport Regulations rev. 5 (17 Mar 2026, English translation; Italian prevails): slot rule 8.1.8 added. The regulations refer hours to AIP Italia and give no runway, customs or general-aviation data. The Airport Manual Part A rev. 64 (29 Jul 2026, adr.it) could not be opened (site robots error).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-05"
 }

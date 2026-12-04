@@ -5,21 +5,34 @@
  "city": "Catania",
  "country": "IT",
  "tz": "Europe/Rome",
- "status": "unavailable",
- "rules": {},
+ "status": "partial",
+ "rules": {
+  "slots": {
+   "v": "every flight needs a clearance; general aviation aircraft of ICAO category C or D need an airport slot from Assoclearance, smaller aircraft (category A or B) an hourly-band approval from the SAC operations office (AOS)",
+   "src": "licc-sac-rds",
+   "quote": "devono ottenere SLOT aeroportuale da Assoclearance"
+  },
+  "ppr": {
+   "v": "general aviation needs a PPR number from the SAC operations office (AOS), entered in item 18 of the flight plan; for stays over two hours ask at least 24 hours ahead; the PPR lapses 15 minutes after the planned arrival time and cannot be transferred; the ground handler must first confirm it accepts the flight",
+   "src": "licc-sac-rds",
+   "quote": "deve essere inserita nell’item 18 del piano di volo"
+  },
+  "fuel": {
+   "v": "Jet A1 from two suppliers, around the clock for scheduled flights; for non-scheduled flights night fuelling must be arranged by 16:00 local the day before; no Avgas 100LL",
+   "src": "licc-sac-rds",
+   "quote": "Non disponibile"
+  }
+ },
  "missing": [
   "iata",
   "runway",
   "curfew",
   "customs",
   "hours",
-  "slots",
-  "ppr",
-  "handling",
-  "fuel",
-  "noise"
+  "noise",
+  "handling (the regulation requires the handler to accept the flight; no verbatim line recorded)"
  ],
- "notes": "ENAV AIP not opened (registration). Tried the SAC Regolamento di Scalo on the ENAC site (https://www.enac.gov.it/app/uploads/2026/09/Regolamento_di_Scalo.pdf, first 100,000 characters; refers hours to AIP Italia) and the Catania service charter 2026 (https://www.enac.gov.it/app/uploads/2026/07/Carta-Servizi-Catania-2026.pdf, first part): no runway, aerodrome hours or customs hours.",
+ "notes": "ENAV AIP not opened (registration). Tried the SAC Regolamento di Scalo on the ENAC site (https://www.enac.gov.it/app/uploads/2026/09/Regolamento_di_Scalo.pdf, first 100,000 characters; refers hours to AIP Italia) and the Catania service charter 2026 (https://www.enac.gov.it/app/uploads/2026/07/Carta-Servizi-Catania-2026.pdf, first part): no runway, aerodrome hours or customs hours. | 5 Dec 2026: read further into the SAC Regolamento di Scalo on the ENAC site (sections 4.6.2.4, 4.6.2.6.1 and 4.6.3.2.1): slots, PPR, handling and fuel added; status unavailable -> partial. Section 4 is revision 03 of October 2016, the edition ENAC publishes; confirm with AIP Italia. Only runway designation 08/26 is given, no length.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-05"
 }

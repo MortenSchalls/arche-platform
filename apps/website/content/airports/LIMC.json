@@ -17,6 +17,11 @@
    "v": "Open 24 hours. Nightly runway closures for ground-light maintenance: 35R/17L 01:00–02:00 local (00:00–01:00 UTC), 35L/17R 02:00–03:00 local (01:00–02:00 UTC).",
    "src": "limc-operator-tech",
    "quote": "Operational hours: H24"
+  },
+  "noise": {
+   "v": "night capacity is limited for noise abatement: at most 18 movements an hour from 00:00 to 06:29 local and 44 an hour from 23:00 to 23:59; the airport is H24 for aircraft certified to ICAO Annex 16 Chapter III",
+   "src": "limc-sea-rds-5-1",
+   "quote": "Scenario notturno limitato per procedure antirumore 18 movimenti/ora dalle ore 00:00 LT alle ore 06:29 LT"
   }
  },
  "missing": [
@@ -26,10 +31,9 @@
   "slots",
   "ppr",
   "handling",
-  "fuel",
-  "noise"
+  "fuel"
  ],
- "notes": "Read SEA's Malpensa data sheet and technical data pages. ENAV AIP not opened (registration). H24 is stated, but the source does not say there are no night restrictions, so curfew is left missing. Customs hours and the Prime business-aviation terminal were not confirmed from an official page.",
+ "notes": "Read SEA's Malpensa data sheet and technical data pages. ENAV AIP not opened (registration). H24 is stated, but the source does not say there are no night restrictions, so curfew is left missing. Customs hours and the Prime business-aviation terminal were not confirmed from an official page. | 5 Dec 2026: read SEA's Malpensa Regolamento di Scalo Ed. 5.1 (July 2024), section 4.1.1: night movement caps added under noise (a capacity limit, not a curfew). General aviation terminal section 5.3.2 not reached in the text read.",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-05"
 }

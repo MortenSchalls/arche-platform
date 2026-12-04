@@ -5836,5 +5836,29 @@
   "url": "https://montenegroairports.com/en/tivat-airport/general-aviation/",
   "publisher": "Airports of Montenegro (airport operator)",
   "checked": "2026-12-04"
+ },
+ "lirf-adr-regs-rev5": {
+  "title": "Aeroporti di Roma, Leonardo da Vinci Airport (Fiumicino) Airport Regulations, English translation, Revision 5 (last update 17 Mar 2026)",
+  "url": "https://www.adr.it/documents/d/aeroporti-di-roma-en/regolamento-fco-inglese_17-03-2026-pdf",
+  "publisher": "Aeroporti di Roma S.p.A. (airport operator)",
+  "checked": "2026-12-05"
+ },
+ "liee-sogaer-rds-ed2": {
+  "title": "SOGAER, Regolamento di Scalo, Aeroporto di Cagliari Elmas, Edizione n. 2 (cover dated December 2024; page headers 'Edizione 2021')",
+  "url": "https://www.sogaer.it/sites/default/files/Regolamento_di_Scalo.pdf",
+  "publisher": "SOGAER S.p.A. (airport operator)",
+  "checked": "2026-12-05"
+ },
+ "limc-sea-rds-5-1": {
+  "title": "SEA, Regolamento di Scalo Milano Malpensa, Ed. 5.1 (RS/MXP/5.1, valid from July 2024)",
+  "url": "https://milanairports.com/sites/default/files/RdS%205.1_1_3.pdf",
+  "publisher": "SEA S.p.A. (airport operator)",
+  "checked": "2026-12-05"
+ },
+ "licc-sac-rds": {
+  "title": "SAC, Regolamento di Scalo, Aeroporto di Catania Fontanarossa (Section 3 rev. 03 July 2018; Section 4 Airside rev. 03 October 2016; file published on the ENAC site September 2026)",
+  "url": "https://www.enac.gov.it/app/uploads/2026/09/Regolamento_di_Scalo.pdf",
+  "publisher": "Società Aeroporto Catania S.p.A. (airport operator), published by ENAC",
+  "checked": "2026-12-05"
  }
 }
