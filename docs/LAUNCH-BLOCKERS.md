@@ -10,7 +10,7 @@ commit. Never remove one to get a pass.
 
 | # | Item | Done when | Rule or source | Who |
 |---|---|---|---|---|
-| 2 | Phone | Singapore business number in `company.py`, written `+65 6123 4567` (`check_site.py` checks the format) | Website contact routes | Morten |
+| 2 | Phone | Singapore business number in `company.py`, written `+65 6123 4567` (`check_site.py` checks the format) | Website contact routes | Closed 4 Dec 2026: +65 6817 7923 from SipTel (contract signed by Morten 4 Dec) |
 | 4 | Approvals | (Privacy notice and Website terms of use approved by Morten 17 Nov 2026) Terms of business and `docs/DATA-PROTECTION-POLICY.md` (drafted 9 Nov 2026) approved, or reviewed by counsel **Closed 4 Dec 2026 (Morten):** approved by Morten as Director ("I approve them myself now"); counsel review follows after launch (Today step Counsel). | PDPA s.12, s.20 | Morten |
 | 5 | 2FA on the other accounts | 2FA on Supabase, GitHub, Resend, Anthropic and the mailbox; Vercel DPA accepted (Vercel Pro and Vercel 2FA done: Morten, 17 Nov 2026) | Vercel DPA only on Pro/Enterprise; Hobby is non-commercial | Morten |
 | 6 | Processor agreements | DPAs saved: Vercel, Supabase (region checked), Resend, Anthropic, GitHub, mail provider | PDPA s.24, s.26; GDPR Art. 28, 46 | Morten |

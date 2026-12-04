@@ -7,7 +7,7 @@ ADDRESS = "20 Collyer Quay, #09-01, Singapore 049319"
 UEN = "202652508N"   # ACRA registration, incorporated 16 Nov 2026 (statutory registers from the corporate secretary)
 EMAIL = "contact@archeaviation.com"   # public enquiry address (Morten, 26 Oct 2026; was charter@archeexecutive.com)
 PRIVACY = "privacy@archeaviation.com"   # data protection requests (alias on contact@, 26 Oct 2026)
-PHONE = ""       # Singapore business number, e.g. "+65 6123 4567"; also used for WhatsApp. Until set, the preview shows no phone or WhatsApp (email only) and launch blocker 2 stays open; check_site.py checks the format
+PHONE = "+65 6817 7923"       # Singapore business number, e.g. "+65 6123 4567"; also used for WhatsApp. Until set, the preview shows no phone or WhatsApp (email only) and launch blocker 2 stays open; check_site.py checks the format
 LINE_ID = ""     # e.g. "@archeexecutive" once the LINE Official Account exists; until then the LINE card is left out
 WECHAT_ID = ""   # e.g. "ArcheExecutive" once the WeChat account exists; until then the WeChat card is left out
 # The website switch (Morten, 27 Oct 2026: "ensure nothing is live before we switch the website on").
