@@ -7,7 +7,7 @@
  "tz": "Asia/Manila",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
    "v": "one runway, 04/22, 3,300 m x 45 m",
@@ -41,5 +41,5 @@
   "deicing",
   "catering"
  ],
- "notes": "From the Mactan-Cebu International Airport Authority (MCIAA) data sheet (page last modified 26 Feb 2024). The Philippine eAIP (ais.caap.gov.ph) is a paid subscription and was not readable; GMCAC (mactancebuairport.com) advisory page returned no content. Customs, curfew and other rules not verified."
+ "notes": "From the Mactan-Cebu International Airport Authority (MCIAA) data sheet (page last modified 26 Feb 2024). The Philippine eAIP (ais.caap.gov.ph) is a paid subscription and was not readable; GMCAC (mactancebuairport.com) advisory page returned no content. Customs, curfew and other rules not verified. | 6 Dec 2026: MCIAA news 'MCIAA Opens Second Parallel Runway with Inaugural Flights' (18 Jul 2025, https://mciaa.gov.ph/2025/07/18/mciaa-opens-second-parallel-runway-with-inaugural-flights/, source rpvm-mciaa-runway2-2025) says 'The parallel runway has a total length of 2,560 meters' and 'It will be used when the main runway is closed during emergencies, runway closures, maintenance, etc.'; no designation or width, so the runway rule (longest 3,300 m) is unchanged. GMCAC customs policy page (https://mactancebuairport.com/airport-policies?id=customs) returned no content. Customs, curfew and the rest still not verified."
 }

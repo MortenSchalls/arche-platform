@@ -7,18 +7,22 @@
  "tz": "Asia/Dubai",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
    "v": "runway 16/34, 3,760 m x 45 m, asphalt",
    "longest_m": 3760,
    "src": "uae-aip-omrk-adc",
    "quote": "RWY 16 163° 3760 x 45 604/F/D/W/T Asphalt"
+  },
+  "hours": {
+   "v": "Airport operations 24/7, as stated by the airport operator (headline figure on its website, undated); this is not a customs or immigration hours statement",
+   "src": "omrk-operator-home",
+   "quote": "24/7"
   }
  },
  "missing": [
   "iata",
-  "hours",
   "customs",
   "curfew",
   "slots",
@@ -29,5 +33,5 @@
   "permits",
   "deicing"
  ],
- "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMRK AD 2-21, AIRAC 01/2026 (effective 22 Jan 2026); a newer chart may exist in later packages. Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart."
+ "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMRK AD 2-21, AIRAC 01/2026 (effective 22 Jan 2026); a newer chart may exist in later packages. Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart. | 6 Dec 2026: RAK Airport website (https://www.rakairport.com/operations.html, which now shows the home page; '© 2026 RAK Airport', no page date) states '24/7' for 'Airport operations'; added as hours. Other rakairport.com pages (landing_permission, corporate_aviation, business_facilities) show the same home page with no rules. UAE AIP AD 2 text still not readable: GCAA package index lists AIRAC AMDT 12/2026 (effective 26 Nov 2026), but the AD 2 PDF path (pattern seen for OMDB) was refused (permission not answered). Customs, curfew and handling still not verified."
 }

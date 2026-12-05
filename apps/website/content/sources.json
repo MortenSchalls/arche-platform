@@ -945,7 +945,7 @@
   "title": "ビジネスジェット機（外国籍機）の各種申請手続き (Application procedures for foreign-registered business jets, 1 Oct 2026; designated-airport table as of R8.10)",
   "url": "https://www.mlit.go.jp/koku/content/001762020.pdf",
   "publisher": "Civil Aviation Bureau, International Aviation Division, MLIT",
-  "checked": "2026-11-11"
+  "checked": "2026-12-06"
  },
  "jp-mlit-press-2023": {
   "title": "MLIT press release: shorter application deadline for foreign business jets for tourism (1 Jun 2023)",
@@ -5860,5 +5860,71 @@
   "url": "https://www.enac.gov.it/app/uploads/2026/09/Regolamento_di_Scalo.pdf",
   "publisher": "Società Aeroporto Catania S.p.A. (airport operator), published by ENAC",
   "checked": "2026-12-05"
+ },
+ "nzch-operator-aero-dev": {
+  "title": "Christchurch Airport, Aeronautical Development page 'Climbing to greater heights' (no page date shown; footer 2026; checked 6 Dec 2026)",
+  "url": "https://christchurchairport.co.nz/about-us/doing-business-with-us/aeronautical-development/",
+  "publisher": "Christchurch International Airport Limited",
+  "checked": "2026-12-06"
+ },
+ "nzch-operator-aero-terms-2022": {
+  "title": "Christchurch Airport Aeronautical Prices and Terms and Conditions (effective 1 Jul 2022)",
+  "url": "https://www.ChristchurchAirport.co.nz/globalassets/about-us/doing-business-with-us/aeronautical-development/aeronautical-prices-and-terms-and-conditions---1-july-2022.pdf",
+  "publisher": "Christchurch International Airport Limited",
+  "checked": "2026-12-06"
+ },
+ "mdpc-pc-fbo-faq-2021": {
+  "title": "Punta Cana International Airport, FBO AIPC FAQ 2021 (PDF, no date printed; file dated 2021)",
+  "url": "https://www.puntacanainternationalairport.com/images/pdf/2021/FBO-AIPC-FAQ-2021.pdf",
+  "publisher": "Grupo Puntacana (Punta Cana International Airport)",
+  "checked": "2026-12-06"
+ },
+ "vn-aip-vvdn-2023": {
+  "title": "AIP Viet Nam AD 2 VVDN Da Nang International (edition effective 15 Jul 2023, published 20 Jun 2023; expired)",
+  "url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2023-07-15/html/eAIP/VV-AD-2.VVDN-en-GB.html",
+  "publisher": "Civil Aviation Authority of Viet Nam / VATM Aeronautical Information Management",
+  "checked": "2026-12-06"
+ },
+ "vn-aip-vvcr-2025": {
+  "title": "AIP Viet Nam AD 2 VVCR Khanh Hoa/Cam Ranh International (AIRAC effective 7 Aug 2025, Vietnamese)",
+  "url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2025-08-07-AIRAC/html/eAIP/VV-AD-2.VVCR-vi-VN.html",
+  "publisher": "Civil Aviation Authority of Viet Nam / VATM Aeronautical Information Management",
+  "checked": "2026-12-06"
+ },
+ "vn-aip-vvpq-2024": {
+  "title": "AIP Viet Nam AD 2 VVPQ Kien Giang/Phu Quoc International (edition effective 30 Apr 2024, Vietnamese; superseded)",
+  "url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-04-30/html/eAIP/VV-AD-2.VVPQ-vi-VN.html",
+  "publisher": "Civil Aviation Authority of Viet Nam / VATM Aeronautical Information Management",
+  "checked": "2026-12-06"
+ },
+ "vn-aip-vvnb-2024": {
+  "title": "AIP Viet Nam AD 2 VVNB Noi Bai International (AIRAC effective 28 Nov 2024; superseded)",
+  "url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-11-28-AIRAC/html/eAIP/VV-AD-2.VVNB-en-GB.html",
+  "publisher": "Civil Aviation Authority of Viet Nam / VATM Aeronautical Information Management",
+  "checked": "2026-12-06"
+ },
+ "rpvm-mciaa-runway2-2025": {
+  "title": "MCIAA Opens Second Parallel Runway with Inaugural Flights (18 Jul 2025)",
+  "url": "https://mciaa.gov.ph/2025/07/18/mciaa-opens-second-parallel-runway-with-inaugural-flights/",
+  "publisher": "Mactan-Cebu International Airport Authority",
+  "checked": "2026-12-06"
+ },
+ "omrk-operator-home": {
+  "title": "Ras Al Khaimah International Airport website, home page 'Airport operations 24/7' (undated, © 2026)",
+  "url": "https://www.rakairport.com/operations.html",
+  "publisher": "RAK Airport",
+  "checked": "2026-12-06"
+ },
+ "omal-adairports-page": {
+  "title": "Abu Dhabi Airports, Al Ain International Airport page (undated)",
+  "url": "https://adairports.ae/en/OurExpertise/AlAinInternationalAirport",
+  "publisher": "Abu Dhabi Airports",
+  "checked": "2026-12-06"
+ },
+ "omsj-saa-gama-2026": {
+  "title": "Sharjah Airport Authority and Gama Aviation announce 95% completion of Gama Aviation Private and Business Aviation Centre (27 Jan 2026)",
+  "url": "https://www.sharjahairport.ae/en/?p=18022",
+  "publisher": "Sharjah Airport Authority",
+  "checked": "2026-12-06"
  }
 }

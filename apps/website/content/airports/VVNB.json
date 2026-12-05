@@ -7,29 +7,39 @@
  "tz": "Asia/Ho_Chi_Minh",
  "tier": 1,
  "status": "partial",
- "checked": "2026-12-02",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
-   "v": "two runways; the longest, 11R/29L, is 3,800 m long and 45 m wide",
-   "src": "vn-aip-vvnb-2023",
+   "v": "two runways; the longest, 11R/29L, is 3,800 m x 45 m; 11L/29R is 3,200 m x 45 m (AIP AIRAC 28 Nov 2024, superseded)",
+   "src": "vn-aip-vvnb-2024",
    "longest_m": 3800,
-   "quote": "11R: 3 800 x 45; 29L: 3 800 x 45"
+   "quote": "11R: 3 800 x 45; 29L: 3 800 x 45; 11L: 3 200 x 45; 29R: 3 200 x 45"
   },
   "customs": {
-   "v": "customs and immigration open 24 hours",
-   "src": "vn-aip-vvnb-2023",
+   "v": "customs and immigration open 24 hours (AIP AIRAC 28 Nov 2024, superseded)",
+   "src": "vn-aip-vvnb-2024",
    "h24": true,
-   "quote": "Customs and Immigration: H24"
+   "quote": "Customs and immigration: H24"
   },
   "hours": {
-   "v": "open 24 hours",
-   "src": "vn-aip-vvnb-2023",
-   "quote": "Aerodrome Administration: H24"
+   "v": "aerodrome operator, air traffic services, fuelling and handling H24 (AIP AIRAC 28 Nov 2024, superseded)",
+   "src": "vn-aip-vvnb-2024",
+   "quote": "Aerodrome Operator: H24; ATS: H24; Fuelling: H24; Handling: H24"
   },
   "slots": {
    "v": "Noi Bai is a Level 3 coordinated airport under the CAAV decision reported on 13 Jul 2026; the page does not define Level 3 or say how non-scheduled or business flights are treated",
    "src": "vn-caa-slot-levels-2026",
    "quote": "các cảng hàng không được điều phối theo cấp độ 3 bao gồm: ... Cảng hàng không quốc tế Nội Bài; Cảng hàng không quốc tế Tân Sơn Nhất."
+  },
+  "noise": {
+   "v": "no noise abatement procedures published",
+   "src": "vn-aip-vvnb-2024",
+   "quote": "NIL"
+  },
+  "deicing": {
+   "v": "no de-icing facilities",
+   "src": "vn-aip-vvnb-2024",
+   "quote": "De-icing facilities: NIL"
   }
  },
  "missing": [
@@ -38,8 +48,7 @@
   "ppr",
   "max_aircraft",
   "handling",
-  "noise",
-  "current AIP AD 2 (runway, customs and hours on file are from an expired edition)"
+  "current AIP AD 2 (runway, customs, hours, noise and de-icing on file are from the superseded 28 Nov 2024 AIRAC edition)"
  ],
- "notes": "Runway, hours and coordinate quotes are AIP table cells joined with their row labels, not running text. Only the 2023 AIP edition (effective 30 Mar 2023) could be opened; newer editions exist but were blocked or redirected. Re-check before publishing. The end of AD 2.20 and AD 2.21 were not read. AD 2.4 names no handling agents. Checked 2026-10-27. 1 Nov 2026: nothing added. The web page reader was refused for every official URL this run (permission not given), so no AIP page could be read. Tried: aim.vatm.vn AD 2 VVNB (not attempted after the VATM site was refused). Rules above unchanged; still needs the current AD 2 pages. | 2026-11-02 run: aim.vatm.vn 2023 edition re-read: page text ends inside AD 2.20 (stand 2H, hangar apron table), so AD 2.21-2.23 cannot be read there; no curfew, slot or PPR text in the part read. vnaic.vn is robots-blocked. Nothing new. 5 Nov 2026: added slots. The CAAV eAIP history page shows the current edition is 29 Oct 2026 and says expired issues are not to be used in operations, so the 2023 rules on file must be re-checked; no VVNB page in a 2026 edition surfaced in search. GEN 1.2 Edition 01 (30 Mar 2022, superseded) says private flights apply to CAAV at least 3 working days before departure; not recorded as a rule because the current GEN 1.2 could not be read. CAAV's slot article of 15 Jul 2026 gives a temporary 44 flights/hour runway limit for 06:00 to 23:59 in stated periods to 6 Sep 2026; it mentions no curfew. | 7 Nov 2026: IATA code HAN added from the Noi Bai International Airport website overview ('+ IATA code: HAN'; page footer 'Copyright @ 2020', undated otherwise); the same page says 'Service hours: 24/24', which matches the hours on file but is not used to replace the AIP rule. No 2026 VVNB AD 2 page surfaced in search; vietnamairport.vn redirects to acv.vn (not followed). Curfew, PPR and current AD 2 still missing. | 10 Nov 2026: nothing new. CAAV English page 'AIP Viet Nam' (https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm) only links to vnaic.vn (robots-blocked earlier); no 2026 AD 2 VVNB page surfaced in search. | 15 Nov 2026: nothing new. Search found only the 2024-04-30 VVNB page (Vietnamese) and 2026-05-14 AIRAC pages for other aerodromes; no current VVNB AD 2. | 1 Dec 2026: nothing added. Search found no 2026 AD 2 VVNB page. Ministry of Construction news on revised slot parameters at Noi Bai and Tan Son Nhat (https://moc.gov.vn/vn/tin-tuc/1335/95628/cuc-hkvn-dieu-chinh-tham-so-dieu-phoi-slot-tai-cang-hang-khong-quoc-te-noi-bai-va-tan-son-nhat.aspx) not opened (robots.txt unreachable). Circular 48/2026/TT-BXD on air transport (30 Jun 2026, in force 1 Jul 2026) read: its slot rules cover airlines and scheduled flights only; nothing on general aviation or non-scheduled slots or permits. | 2 Dec 2026: nothing new. Search found no 2026 AD 2 VVNB page on aim.vatm.vn or vnaic.vn (only older eAIP files and AIP SUPs). Current AD 2 VVNB (29 Oct 2026 edition) still needs a manual download."
+ "notes": "Runway, hours and coordinate quotes are AIP table cells joined with their row labels, not running text. Only the 2023 AIP edition (effective 30 Mar 2023) could be opened; newer editions exist but were blocked or redirected. Re-check before publishing. The end of AD 2.20 and AD 2.21 were not read. AD 2.4 names no handling agents. Checked 2026-10-27. 1 Nov 2026: nothing added. The web page reader was refused for every official URL this run (permission not given), so no AIP page could be read. Tried: aim.vatm.vn AD 2 VVNB (not attempted after the VATM site was refused). Rules above unchanged; still needs the current AD 2 pages. | 2026-11-02 run: aim.vatm.vn 2023 edition re-read: page text ends inside AD 2.20 (stand 2H, hangar apron table), so AD 2.21-2.23 cannot be read there; no curfew, slot or PPR text in the part read. vnaic.vn is robots-blocked. Nothing new. 5 Nov 2026: added slots. The CAAV eAIP history page shows the current edition is 29 Oct 2026 and says expired issues are not to be used in operations, so the 2023 rules on file must be re-checked; no VVNB page in a 2026 edition surfaced in search. GEN 1.2 Edition 01 (30 Mar 2022, superseded) says private flights apply to CAAV at least 3 working days before departure; not recorded as a rule because the current GEN 1.2 could not be read. CAAV's slot article of 15 Jul 2026 gives a temporary 44 flights/hour runway limit for 06:00 to 23:59 in stated periods to 6 Sep 2026; it mentions no curfew. | 7 Nov 2026: IATA code HAN added from the Noi Bai International Airport website overview ('+ IATA code: HAN'; page footer 'Copyright @ 2020', undated otherwise); the same page says 'Service hours: 24/24', which matches the hours on file but is not used to replace the AIP rule. No 2026 VVNB AD 2 page surfaced in search; vietnamairport.vn redirects to acv.vn (not followed). Curfew, PPR and current AD 2 still missing. | 10 Nov 2026: nothing new. CAAV English page 'AIP Viet Nam' (https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm) only links to vnaic.vn (robots-blocked earlier); no 2026 AD 2 VVNB page surfaced in search. | 15 Nov 2026: nothing new. Search found only the 2024-04-30 VVNB page (Vietnamese) and 2026-05-14 AIRAC pages for other aerodromes; no current VVNB AD 2. | 1 Dec 2026: nothing added. Search found no 2026 AD 2 VVNB page. Ministry of Construction news on revised slot parameters at Noi Bai and Tan Son Nhat (https://moc.gov.vn/vn/tin-tuc/1335/95628/cuc-hkvn-dieu-chinh-tham-so-dieu-phoi-slot-tai-cang-hang-khong-quoc-te-noi-bai-va-tan-son-nhat.aspx) not opened (robots.txt unreachable). Circular 48/2026/TT-BXD on air transport (30 Jun 2026, in force 1 Jul 2026) read: its slot rules cover airlines and scheduled flights only; nothing on general aviation or non-scheduled slots or permits. | 2 Dec 2026: nothing new. Search found no 2026 AD 2 VVNB page on aim.vatm.vn or vnaic.vn (only older eAIP files and AIP SUPs). Current AD 2 VVNB (29 Oct 2026 edition) still needs a manual download. | 6 Dec 2026: read AIP Viet Nam AD 2 VVNB, AIRAC edition effective 28 Nov 2024 (newer than the 2023 edition on file, still superseded): https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-11-28-AIRAC/html/eAIP/VV-AD-2.VVNB-en-GB.html (whole page read in three parts). Runway, customs and hours re-sourced to it (same values; second runway 11L/29R 3,200 m added to the text); added noise (AD 2.21 'NIL') and de-icing (NIL). AD 2.20 covers taxi and stand rules only (code F, wingspan from 68.5 m, taxis only via TWY V3/V4/V5; stand 43 not for aircraft 70.8 m long or more); no curfew, slot, PPR or general-aviation text. A-CDM in use since 31 Jan 2024. AD 2.4 names no handling agents."
 }

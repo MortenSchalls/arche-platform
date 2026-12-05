@@ -6,8 +6,8 @@
  "country": "NZ",
  "tz": "Pacific/Auckland",
  "tier": 2,
- "status": "partial",
- "checked": "2026-11-25",
+ "status": "verified",
+ "checked": "2026-12-06",
  "rules": {
   "curfew": {
    "v": "No curfew: the airport operates 24 hours a day, 7 days a week.",
@@ -25,19 +25,45 @@
    "h24": false,
    "src": "nz-customs-private",
    "quote": "If you are arriving outside of working hours, you must get approval at least 5 working days in advance."
+  },
+  "runway": {
+   "v": "Main runway 3,300 m × 45 m, paved (operator page; runway designation and declared distances need the AIP)",
+   "longest_m": 3300,
+   "src": "nzch-operator-aero-dev",
+   "quote": "featuring a 3,300m x 45m paved main runway"
+  },
+  "max_aircraft": {
+   "v": "Airfield parking for aircraft up to ICAO Code F (Airbus A380 / Boeing 747-8 size)",
+   "src": "nzch-operator-aero-dev",
+   "quote": "Airfield parking for aircraft up to ICAO Code F"
+  },
+  "fuel": {
+   "v": "Aviation refuelling by Air BP and Z Energy (fuel grades not stated)",
+   "src": "nzch-operator-aero-dev",
+   "quote": "Aviation refuelling services provided by Air BP and Z Energy"
+  },
+  "handling": {
+   "v": "Ground handlers named by the airport: Planebiz (Menzies), Swissport, Air New Zealand",
+   "names": [
+    "Planebiz (Menzies)",
+    "Swissport",
+    "Air New Zealand"
+   ],
+   "src": "nzch-operator-aero-dev",
+   "quote": "Several of the world's leading ground handling providers operate at Christchurch: Planebiz (Menzies), Swissport, and Air New Zealand"
+  },
+  "ppr": {
+   "v": "Itinerant (visiting) aircraft need Christchurch International Airport Ltd's prior consent to use the airport, including parking (Aeronautical Prices and Terms and Conditions, clause 4.1, effective 1 Jul 2022)",
+   "src": "nzch-operator-aero-terms-2022",
+   "quote": "Use of the Airport (including parking) by Itinerant Aircraft may only occur with the prior consent of CIAL."
   }
  },
  "missing": [
   "iata",
-  "runway",
-  "fuel",
-  "handling",
-  "ppr",
   "slots",
   "noise",
-  "max_aircraft",
   "deicing",
   "catering"
  ],
- "notes": "AIP New Zealand could not be read (AD 2 PDFs return only the conditions-of-use page), so no runway data. 24-hour operation from Christchurch Airport's own noise page (no edition date). The airport is open 24 hours, but NZ Customs still wants arrivals in working hours unless approved 5 working days ahead. | 3 Dec 2026: the NZWN AIP PDF could be read today, but no search result linked the NZCH AD 2 PDF, and the direct address could not be opened (permission not answered). Nothing added."
+ "notes": "AIP New Zealand could not be read (AD 2 PDFs return only the conditions-of-use page), so no runway data. 24-hour operation from Christchurch Airport's own noise page (no edition date). The airport is open 24 hours, but NZ Customs still wants arrivals in working hours unless approved 5 working days ahead. | 3 Dec 2026: the NZWN AIP PDF could be read today, but no search result linked the NZCH AD 2 PDF, and the direct address could not be opened (permission not answered). Nothing added. | 6 Dec 2026: NZ AIP NZCH_AD2.pdf (https://www.aip.net.nz/assets/AIP/Aerodromes-AD1/AERODROMES/NZCH_AD2.pdf) again not opened (permission not answered) and the CAA booklet 'In, out and around Christchurch' returned only a bot-protection page. Read the operator's Aeronautical Development page (https://christchurchairport.co.nz/about-us/doing-business-with-us/aeronautical-development/, undated, footer 2026): added runway (3,300 m x 45 m main runway; the page also says 'non-curfewed', which agrees with the curfew rule), max_aircraft (parking up to ICAO Code F), fuel (Air BP and Z Energy) and handling (Planebiz (Menzies), Swissport, Air New Zealand). Read the operator's Aeronautical Prices and Terms and Conditions (effective 1 Jul 2022, the latest found by search): added ppr (clause 4.1, prior consent for itinerant aircraft); it has no slot, curfew, hours or size clauses. Status now verified (runway, curfew and customs recorded); runway designation, declared distances, fuel grades and de-icing still need the AIP."
 }

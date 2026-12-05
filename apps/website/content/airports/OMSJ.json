@@ -7,13 +7,21 @@
  "tz": "Asia/Dubai",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
    "v": "runway 12/30, 4,060 m x 60 m",
    "longest_m": 4060,
    "src": "uae-aip-omsj-adc",
    "quote": "4060 x 60"
+  },
+  "handling": {
+   "v": "Sharjah Airport Authority announced on 27 Jan 2026 that the Gama Aviation Private and Business Aviation Centre, designed as an FBO for private and business aircraft, was 95% built; no opening date given. Confirm the current business-aviation handler before booking",
+   "names": [
+    "Gama Aviation"
+   ],
+   "src": "omsj-saa-gama-2026",
+   "quote": "Designed as a Fixed Base Operator (FBO) for private and business aircraft"
   }
  },
  "missing": [
@@ -23,11 +31,10 @@
   "curfew",
   "slots",
   "ppr",
-  "handling",
   "fuel",
   "noise",
   "permits",
   "deicing"
  ],
- "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMSJ AD 2-21A, AIRAC 08/2026 (effective 6 Aug 2026). An airport authority news item of 20 Jul 2017 calls Gama Aviation the sole ground service provider to general aviation at Sharjah; too old to record as a rule, confirm before use. Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart."
+ "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMSJ AD 2-21A, AIRAC 08/2026 (effective 6 Aug 2026). An airport authority news item of 20 Jul 2017 calls Gama Aviation the sole ground service provider to general aviation at Sharjah; too old to record as a rule, confirm before use. Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart. | 6 Dec 2026: Sharjah Airport Authority news of 27 Jan 2026 (https://www.sharjahairport.ae/en/?p=18022) read: Gama Aviation private and business aviation centre (FBO) 95% complete, no opening date; added as handling. No hours, customs, curfew or IATA code on the page. UAE AIP AD 2 text still not readable (AD 2 OMSJ PDF in AIRAC package 2026-P12 refused, permission not answered)."
 }

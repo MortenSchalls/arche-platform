@@ -6,24 +6,52 @@
  "country": "VN",
  "tz": "Asia/Ho_Chi_Minh",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-27",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-12-06",
+ "rules": {
+  "runway": {
+   "v": "two runways; the longest, 17L/35R, is 3,500 m x 45 m (concrete); 17R/35L is 3,049 m x 45 m (AIP edition effective 15 Jul 2023, expired)",
+   "longest_m": 3500,
+   "src": "vn-aip-vvdn-2023",
+   "quote": "17L/35R: 3 500 x 45; 17R/35L: 3 049 x 45"
+  },
+  "hours": {
+   "v": "aerodrome operator, air traffic services, fuelling and handling H24 (AIP edition effective 15 Jul 2023, expired)",
+   "src": "vn-aip-vvdn-2023",
+   "quote": "Aerodrome Operator: H24; ATS: H24; Fuelling: H24; Handling: H24"
+  },
+  "customs": {
+   "v": "customs and immigration open 24 hours (AIP edition effective 15 Jul 2023, expired)",
+   "h24": true,
+   "src": "vn-aip-vvdn-2023",
+   "quote": "Customs and immigration: H24"
+  },
+  "fuel": {
+   "v": "Jet A1, fuelling H24 by truck (AIP edition effective 15 Jul 2023, expired)",
+   "src": "vn-aip-vvdn-2023",
+   "quote": "JET A1"
+  },
+  "deicing": {
+   "v": "no de-icing facilities",
+   "src": "vn-aip-vvdn-2023",
+   "quote": "De-icing facilities: NIL"
+  },
+  "noise": {
+   "v": "no noise abatement procedures published",
+   "src": "vn-aip-vvdn-2023",
+   "quote": "NIL"
+  }
+ },
  "missing": [
-  "runway",
   "curfew",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
   "handling",
-  "noise",
-  "fuel",
-  "hours",
   "permits",
-  "deicing",
   "catering",
-  "iata"
+  "iata",
+  "current AIP AD 2 (rules on file are from the expired 15 Jul 2023 edition)"
  ],
- "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/cang-hang-khong-quoc-te-da-nang (vietnamairport.vn/danangairport redirects to acv.vn)."
+ "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/cang-hang-khong-quoc-te-da-nang (vietnamairport.vn/danangairport redirects to acv.vn). | 6 Dec 2026: read AIP Viet Nam AD 2 VVDN, edition effective 15 Jul 2023 (published 20 Jun 2023; expired, superseded) at https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2023-07-15/html/eAIP/VV-AD-2.VVDN-en-GB.html. Added runway, hours, customs, fuel, de-icing and noise; quotes are AIP table cells joined with their row labels. AD 2.20 refers to a local regulations manual at the Da Nang ATS Reporting Office and has no curfew, slot or PPR text; AD 2.23 says the taxiway E section between E1 and E2 takes aircraft up to 65 m wingspan (code E). IATA code not stated. The 20 Mar 2025 AIRAC page (2025-03-20-AIRAC/.../VV-AD-2.VVDN-en-GB.html) was refused (permission not answered). Re-check against the current edition before publishing."
 }

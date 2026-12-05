@@ -6,24 +6,47 @@
  "country": "VN",
  "tz": "Asia/Ho_Chi_Minh",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-27",
- "rules": {},
+ "status": "verified",
+ "checked": "2026-12-06",
+ "rules": {
+  "runway": {
+   "v": "two parallel runways: 02L/20R 3,051 m x 45 m (longest) and 02R/20L 3,048 m x 45 m, operated as dependent runways (one runway direction at a time; no simultaneous departures) (AIP AIRAC 7 Aug 2025)",
+   "longest_m": 3051,
+   "src": "vn-aip-vvcr-2025",
+   "quote": "02L/20R: 3 051 x 45; 02R/20L: 3 048 x 45"
+  },
+  "hours": {
+   "v": "aerodrome operator, air traffic services, fuelling, handling and security H24 (AIP AIRAC 7 Aug 2025)",
+   "src": "vn-aip-vvcr-2025",
+   "quote": "Nhà chức trách/khai thác sân bay: H24; Dịch vụ không lưu: H24; Nhiên liệu: H24; Dịch vụ bốc dỡ: H24"
+  },
+  "customs": {
+   "v": "customs and immigration open 24 hours (AIP AIRAC 7 Aug 2025)",
+   "h24": true,
+   "src": "vn-aip-vvcr-2025",
+   "quote": "Hải quan và xuất nhập cảnh: H24"
+  },
+  "fuel": {
+   "v": "Jet A1",
+   "src": "vn-aip-vvcr-2025",
+   "quote": "JET A1"
+  },
+  "noise": {
+   "v": "no noise abatement procedures published",
+   "src": "vn-aip-vvcr-2025",
+   "quote": "Không"
+  }
+ },
  "missing": [
-  "runway",
   "curfew",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
   "handling",
-  "noise",
-  "fuel",
-  "hours",
   "permits",
   "deicing",
   "catering",
   "iata"
  ],
- "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/vi/cxr."
+ "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/vi/cxr. | 6 Dec 2026: read AIP Viet Nam AD 2 VVCR (Vietnamese page), AIRAC edition effective 7 Aug 2025, the newest found (later AIRACs may exist): https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2025-08-07-AIRAC/html/eAIP/VV-AD-2.VVCR-vi-VN.html. Added runway, hours, customs, fuel and noise; quotes are AIP table cells joined with their row labels (Vietnamese: 'Hải quan và xuất nhập cảnh' = customs and immigration; 'Không' = none). AD 2.1 name 'KHANH HOA/CAM RANH INTL'. Part of AD 2.20 read: only stand limits by aircraft code (code E up to 65 m wingspan on some stands); no curfew, slot or PPR text in the part read. AD 2.4 has no de-icing row. IATA code not stated. Re-check against the current edition before publishing."
 }

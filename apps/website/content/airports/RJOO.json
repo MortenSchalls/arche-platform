@@ -7,7 +7,7 @@
  "tz": "Asia/Tokyo",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
    "v": "two runways: A 1,828 m and B 3,000 m",
@@ -35,6 +35,11 @@
    "v": "congested airport: flights need an MLIT congested-airport operating permit; coordination standard of 370 movements a day (07:00-21:00) and 36 an hour",
    "src": "rjoo-mlit-congested-2024",
    "quote": "１日の発着回数"
+  },
+  "permits": {
+   "v": "Itami is not on MLIT's list of airports designated by the Minister (list as of Oct 2026). A foreign-registered aircraft landing or taking off there in connection with an international flight needs MLIT permission under Article 126(5) of the Civil Aeronautics Act: apply at least 10 days before; 72 hours for commercial, tourism or medical flights or refuelling; 24 hours for those purposes when unavoidable",
+   "src": "jp-mlit-bizjet",
+   "quote": "国土交通大臣の指定する空港等（一覧表参照）以外において、国際航行に接続する着陸又は離陸する場合 ... 着陸又は離陸の予定期日の１０日前まで（法施行規則第230条の2） ... 着陸又は離陸の予定期日の３日(72時間)前まで"
   }
  },
  "missing": [
@@ -45,9 +50,8 @@
   "handling",
   "noise",
   "fuel",
-  "permits",
   "deicing",
   "catering"
  ],
- "notes": "Read MLIT Civil Aviation Bureau 'Supplementary explanatory material for congested-airport operating permit applications, Osaka International Airport' (混雑空港運航許可申請事案補足説明資料【大阪国際空港】, 19 Nov 2024). It notes international flights ended when Kansai opened in Sep 1994; it says nothing on international business jets or customs. Jet and low-noise movement splits in the table could not be read clearly and are not recorded. The MLIT business-jet procedures PDF could not be fetched."
+ "notes": "Read MLIT Civil Aviation Bureau 'Supplementary explanatory material for congested-airport operating permit applications, Osaka International Airport' (混雑空港運航許可申請事案補足説明資料【大阪国際空港】, 19 Nov 2024). It notes international flights ended when Kansai opened in Sep 1994; it says nothing on international business jets or customs. Jet and low-noise movement splits in the table could not be read clearly and are not recorded. The MLIT business-jet procedures PDF could not be fetched. | 6 Dec 2026: re-read MLIT 'ビジネスジェット機（外国籍機）の各種申請手続き' (1 Oct 2026, https://www.mlit.go.jp/koku/content/001762020.pdf): its table 'Airports designated by the Minister (airfields not needing permission under Art. 126(5)), as of R8.10' lists KIX and Kobe but not Itami, and section II-3 requires Art. 126(5) permission for international landings or take-offs at airports not on the list; added as permits. No IATA code, CIQ or business-jet facility text for Itami. MLIT Kansai airspace paper (Nov 2022, koku/content/001520599.pdf) repeats 07:00-21:00 and the 370 (jet 200) cap from the 2005 three-airports agreement; not added. Operator site osaka-airport.co.jp gave no airport-rules page in search."
 }

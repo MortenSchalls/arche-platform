@@ -7,12 +7,32 @@
  "tz": "America/Santo_Domingo",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-06",
  "rules": {
   "handling": {
    "v": "private aircraft use the Executive Terminal (FBO), operated by Grupo Puntacana; e-ticket form 24 hours ahead",
    "src": "mdpc-pc-private",
    "quote": "Operated by Grupo Puntacana"
+  },
+  "hours": {
+   "v": "Executive Terminal (FBO) regular hours 07:00-19:00 local (11:00-23:00 UTC); after 19:00 operations are assisted by on-call staff. Flights 23:00-06:59 local are 'off hour' operations with an extra charge (US$125), not a ban. These are FBO hours, not aerodrome or customs hours.",
+   "src": "mdpc-pc-fbo-faq-2021",
+   "quote": "Our regular operating hours are from 07:00 hrs – 19:00 hrs; operations after 19:00 hours will be assisted by our on call personnel."
+  },
+  "ppr": {
+   "v": "Off-hour flights need prior notice to the FBO at least 24 hours before the trip",
+   "src": "mdpc-pc-fbo-faq-2021",
+   "quote": "In case your flight is off hours, we require prior notification at least 24 hours before your trip."
+  },
+  "fuel": {
+   "v": "Jet A and Avgas available at the FBO (prices in the document are from 2021 and not recorded)",
+   "src": "mdpc-pc-fbo-faq-2021",
+   "quote": "Jet A price per gallon"
+  },
+  "catering": {
+   "v": "The FBO refers catering to Caribbean Catering Services",
+   "src": "mdpc-pc-fbo-faq-2021",
+   "quote": "Caribbean Catering Services"
   }
  },
  "missing": [
@@ -20,14 +40,10 @@
   "curfew",
   "customs",
   "slots",
-  "ppr",
   "max_aircraft",
   "noise",
-  "fuel",
-  "hours",
   "permits",
-  "deicing",
-  "catering"
+  "deicing"
  ],
- "notes": "Read: Grupo Puntacana airport site 'Private Aviation' page (states 'Punta Cana International Airport (PUJ)', runways 09/27 and 08/26, IFR/VFR; no lengths, hours or customs) and its airport fact sheet PDF (undated, pre-2017; ramp 14 positions; no runway data). IDAC Dominican Republic AIP not found online. Runway lengths, hours, customs not available from an official open source."
+ "notes": "Read: Grupo Puntacana airport site 'Private Aviation' page (states 'Punta Cana International Airport (PUJ)', runways 09/27 and 08/26, IFR/VFR; no lengths, hours or customs) and its airport fact sheet PDF (undated, pre-2017; ramp 14 positions; no runway data). IDAC Dominican Republic AIP not found online. Runway lengths, hours, customs not available from an official open source. | 6 Dec 2026: read Grupo Puntacana's 'FBO AIPC FAQ 2021' PDF on the airport's own site (https://www.puntacanainternationalairport.com/images/pdf/2021/FBO-AIPC-FAQ-2021.pdf; no date printed, file named 2021, magnetic variation dated 2015). Added hours (FBO 07:00-19:00 local, on-call after; off-hour charge 23:00-06:59), PPR (24 h notice for off-hour flights), fuel (Jet A, Avgas) and catering. It also says 'Handling services are mandatory' and lists customs and immigration as a service without hours, so customs stays missing; no runway lengths. The airport's FAQ and Immigration pages hold no hours. IDAC AIP AD 2 MDPC still not found online. Document is about five years old: confirm hours with the FBO."
 }

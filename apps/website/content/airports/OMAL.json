@@ -1,13 +1,13 @@
 {
  "icao": "OMAL",
- "iata": null,
+ "iata": "AAN",
  "name": "Al Ain International Airport",
  "city": "Al Ain",
  "country": "AE",
  "tz": "Asia/Dubai",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-06",
  "rules": {
   "runway": {
    "v": "runway 01/19, 4,005 m x 45 m; back-track and 180° turns on the runway are not allowed",
@@ -17,7 +17,6 @@
   }
  },
  "missing": [
-  "iata",
   "hours",
   "customs",
   "curfew",
@@ -29,5 +28,5 @@
   "permits",
   "deicing"
  ],
- "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMAL AD 2-21, AIRAC 03/2026 (effective 19 Mar 2026). Remark on the chart: 'Back track and 180° turns on the runway not allowed.' Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart."
+ "notes": "Only the UAE AIP aerodrome chart could be read; the AD 2 text pages are not reachable through the research tool (GCAA AIP HTML/PDF text pages refused in earlier runs, and search surfaced no text page for this airport). Chart OMAL AD 2-21, AIRAC 03/2026 (effective 19 Mar 2026). Remark on the chart: 'Back track and 180° turns on the runway not allowed.' Customs, hours, night rules, slots and handling are not verified. IATA code not printed on the chart. | 6 Dec 2026: Abu Dhabi Airports' Al Ain page (https://adairports.ae/en/OurExpertise/AlAinInternationalAirport, undated) states 'The International airport code is AAN' (added as IATA) and 'A 4,000m runway and a parallel 4,000m taxiway that can double as a runway as needed' (runway kept at the AIP chart's 4,005 m). Abu Dhabi Airports' AAN Conditions of Use PDF (https://adairports.ae/english/media/AAN_Conditions%20of%20Use_tcm8-41113.pdf) failed at the site. UAE AIP AD 2 text still not readable."
 }

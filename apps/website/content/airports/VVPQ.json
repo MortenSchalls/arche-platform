@@ -6,24 +6,44 @@
  "country": "VN",
  "tz": "Asia/Ho_Chi_Minh",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-27",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-12-06",
+ "rules": {
+  "runway": {
+   "v": "one runway, 10/28, 3,000 m x 45 m, asphalt (AIP edition effective 30 Apr 2024, superseded)",
+   "longest_m": 3000,
+   "src": "vn-aip-vvpq-2024",
+   "quote": "10: 3 000 x 45; 28: 3 000 x 45"
+  },
+  "hours": {
+   "v": "aerodrome operator, air traffic services, fuelling, handling and security H24 (AIP edition effective 30 Apr 2024, superseded)",
+   "src": "vn-aip-vvpq-2024",
+   "quote": "Nhà chức trách/khai thác sân bay: H24; Dịch vụ không lưu: H24; Nhiên liệu: H24; Dịch vụ bốc dỡ: H24"
+  },
+  "customs": {
+   "v": "customs and immigration open 24 hours (AIP edition effective 30 Apr 2024, superseded)",
+   "h24": true,
+   "src": "vn-aip-vvpq-2024",
+   "quote": "Hải quan và xuất nhập cảnh: H24"
+  },
+  "fuel": {
+   "v": "Jet A1",
+   "src": "vn-aip-vvpq-2024",
+   "quote": "Jet A1"
+  }
+ },
  "missing": [
-  "runway",
   "curfew",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
   "handling",
   "noise",
-  "fuel",
-  "hours",
   "permits",
   "deicing",
   "catering",
-  "iata"
+  "iata",
+  "current AIP AD 2 (rules on file are from the superseded 30 Apr 2024 edition)"
  ],
- "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/phuquocairport/tin-tuc/gioi-thieu/co-so-ha-tan."
+ "notes": "No official source could be read. The Vietnam AIP (VATM AIM / vnaic.vn) could not be opened: https://www.vnaic.vn/ blocked; the only indexed eAIP page (https://www.vnaic.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-08-08-AIRAC/html/VV-cover-en-GB.html) shows no AIP content; CAAV page https://english.caa.gov.vn/doc-detail/aip-viet-nam-29078.htm only links to vnaic.vn. Operator (ACV) pages load by script and return no content: https://acv.vn/phuquocairport/tin-tuc/gioi-thieu/co-so-ha-tan. | 6 Dec 2026: read AIP Viet Nam AD 2 VVPQ (Vietnamese page), edition effective 30 Apr 2024 (superseded; newest found by search): https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2024-04-30/html/eAIP/VV-AD-2.VVPQ-vi-VN.html (first 100,000 of 123,204 characters read). Added runway, hours, customs and fuel; quotes are AIP table cells joined with their row labels. AD 2.20 only refers to a local operating manual; no curfew, slot or PPR text in the part read; AD 2.4 has no de-icing row. Page text also carried embedded instructions to the reader, ignored. AIP SUP 31/26 (taxiway and apron works at VVPQ, https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIP-SUP/17-11/2026/vv-esup-31-26-approvedbycaav.pdf) seen in search, not read. IATA code not stated. Re-check against the current edition before publishing."
 }
