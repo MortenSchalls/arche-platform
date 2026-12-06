@@ -68,18 +68,18 @@ def dates(P):
     if not os.path.exists(f): return ""
     F = json.load(open(os.path.join(CONTENT, "facts.json"), encoding="utf-8")); today = datetime.date.today().isoformat()
     city = {p.get("events"): p for p in P if p.get("events")}
-    ev = sorted([e for e in json.load(open(f, encoding="utf-8"))["events"] if e["end"] >= today and e["city"] in city], key=lambda e: e["start"])
+    ev = sorted([e for e in json.load(open(f, encoding="utf-8"))["events"] if e["start"] >= today and e["city"] in city], key=lambda e: e["start"])   # not yet started (Morten, 6 Dec 2026)
     seen, top = set(), []
     for e in ev:
         if e["name"] in seen: continue
         seen.add(e["name"]); top.append(e)
-        if len(top) == 3: break
+        if len(top) == 8: break   # eight candidates; the page shows the next three still to come
     if not top: return ""
-    item = lambda e: f'<a href="{city[e["city"]]["path"]}" style="{CARD}"><span style="{EYE};font-size:11.5px">{html.escape(F[e["key"]]["v"])}</span><span style="display:block;margin-top:8px;color:#f3f5f8;font-family:Prata,Georgia,serif;font-size:19px;line-height:1.3">{html.escape(e["name"])}</span><span style="display:block;margin-top:4px;font-size:14px">{html.escape(re.sub(r"^Private flights (to and from |to )", "", city[e["city"]]["h1"]))}</span></a>'
+    item = lambda e: f'<a data-start="{e["start"]}" href="{city[e["city"]]["path"]}" style="{CARD}"><span style="{EYE};font-size:11.5px">{html.escape(F[e["key"]]["v"])}</span><span style="display:block;margin-top:8px;color:#f3f5f8;font-family:Prata,Georgia,serif;font-size:19px;line-height:1.3">{html.escape(e["name"])}</span><span style="display:block;margin-top:4px;font-size:14px">{html.escape(re.sub(r"^Private flights (to and from |to )", "", city[e["city"]]["h1"]))}</span></a>'
     return f'''<!--ae:home--><section id="dates" data-ae="home" style="{LINE}"><div style="{WRAP}">
 <span style="{EYE}">Dates ahead</span><h2 style="{H2}">Events fill airports and parking early.</h2>
 <p style="{TXT}">The next dates confirmed by the organisers. If you plan to travel for one of them, tell us early.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px">{"".join(item(e) for e in top)}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px">{"".join(item(e).replace('style="', 'style="display:none;', 1) if i >= 3 else item(e) for i, e in enumerate(top))}</div>
 <p style="margin:14px 0 0;font-size:13px;color:#a3a9b1">Dates from each organiser; the source is on the city page.</p>
 </div></section><!--/ae:home-->'''
 
@@ -99,6 +99,22 @@ def alerts():
 </div><!--/ae:home-->'''
 
 ALERT_JS = """<!--ae:home--><script data-ae="home">
+// "Dates ahead": only events not yet started, the next three, by today's date in Singapore; applied again whenever the page
+// redraws, so a past event never shows as upcoming even between builds (Morten, 6 Dec 2026)
+(function () {
+  function apply() {
+    var sec = document.getElementById('dates'); if (!sec) return;
+    var t = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), n = 0;
+    sec.querySelectorAll('[data-start]').forEach(function (a) {
+      var show = a.getAttribute('data-start') >= t && n < 3; if (show) n++;
+      if (show) { if (a.style.getPropertyValue('display')) a.style.removeProperty('display'); }
+      else if (a.style.getPropertyPriority('display') !== 'important') a.style.setProperty('display', 'none', 'important');
+    });
+    if (!n) { if (sec.style.getPropertyPriority('display') !== 'important') sec.style.setProperty('display', 'none', 'important'); }
+  }
+  apply(); document.addEventListener('DOMContentLoaded', apply);
+  new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
+})();
 document.addEventListener('submit', function (e) {
   var f = e.target.closest && e.target.closest('form[data-ae-alert]'); if (!f) return; e.preventDefault();
   var em = (f.email.value || '').trim(), m = document.querySelector('[data-ae-alert-msg]');

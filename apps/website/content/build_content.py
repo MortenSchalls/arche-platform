@@ -176,6 +176,10 @@ def page_html(p, F, S, P):
     refs = []
     body = []
     for s in p["sections"]:
+        if s.get("_ev"):   # dated events: each line carries its last day; the page hides lines whose day has passed (EVENTS_JS)
+            ends = s["_ends"]
+            body.append(f"<div data-ev><h2>{html.escape(s['h'])}</h2>" + "".join(f"<p{' data-end=\"' + ends[i] + '\"' if ends[i] else ''}>{fill(x, F, S, refs)}</p>" for i, x in enumerate(s["p"])) + "</div>" + EVENTS_JS)
+            continue
         body.append(f"<h2>{html.escape(s['h'])}</h2>" + "".join(f"<p>{fill(x, F, S, refs)}</p>" for x in s["p"]))
     glance = ""
     if p.get("glance"):
@@ -265,6 +269,12 @@ def page_html(p, F, S, P):
 </html>
 """
 
+# Past events never show as upcoming, even if the site is not rebuilt for a while (Morten, 6 Dec 2026): each dated line
+# carries its last day, and this hides lines whose day has passed in Singapore time, and the whole block when none is left.
+EVENTS_JS = ("<script>(function(){var t=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);"
+             "document.querySelectorAll('[data-ev]').forEach(function(b){var n=0;b.querySelectorAll('[data-end]').forEach(function(p){"
+             "if(p.getAttribute('data-end')<t)p.hidden=true;else n++;});if(!n)b.hidden=true;});})();</script>")
+
 def add_events(P):
     """Dated events on city pages (events.json): only those not yet over; past ones drop off at the next build."""
     f = os.path.join(HERE, "events.json")
@@ -276,7 +286,7 @@ def add_events(P):
         p["sections"] = [s for s in p["sections"] if not s.get("_ev")]
         if not xs: continue
         sec = {"_ev": True, "h": "Dates ahead", "p": ["Large events fill airports, slots and parking early. These are the next dates confirmed by the organisers; if you plan to travel for one of them, tell us as early as you can."] +
-               [f"{e['name']}{' ' + e['venue'] if e.get('venue') else ''}: {{{{{e['key']}}}}}." for e in xs]}
+               [f"{e['name']}{' ' + e['venue'] if e.get('venue') else ''}: {{{{{e['key']}}}}}." for e in xs], "_ends": [None] + [e["end"] for e in xs]}
         i = next((k for k, s in enumerate(p["sections"]) if s["h"].startswith("How we plan")), len(p["sections"]))
         p["sections"].insert(i, sec)
 
