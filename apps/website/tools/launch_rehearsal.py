@@ -106,7 +106,7 @@ def main():
         lines = out.splitlines()
         b12 = any(l.startswith("launch blocker: 12 ") for l in lines)
         for line in lines:
-            if not line.strip() or line.startswith(("NOTE", "launch blocker:", "OK")) or "layout audit" in line: continue
+            if not line.strip() or line.startswith(("NOTE", "launch blocker:", "OK", "Website ready")) or "layout audit" in line: continue
             if b12 and "every page is still a draft" in line: blocked.append(line.strip() + " (launch blocker 12)"); continue
             fails.append("check_site: " + line.strip())
         blocked += ["launch blocker " + l[len("launch blocker: "):][:100] for l in lines if l.startswith("launch blocker:")]

@@ -18,7 +18,7 @@ WECHAT_ID = ""   # e.g. "ArcheExecutive" once the WeChat account exists; until t
 #   Morten can use the whole site (with PREVIEW = True drafts are left out, see PUBLIC); every page also says "noindex, nofollow" and robots.txt shuts search engines out, in case the
 #   login is ever off. True (launch day): search engines welcome; only approved pages are built and linked; drafts
 #   are not published at all.
-LAUNCHED = False
+LAUNCHED = True
 # Public preview before the launch (Morten, 17 Nov 2026: "ok for me, do it and show me"): the banks and Avinode need a
 #   website now. True: preview.py adds the "Remove before flight" tag and the opening line, and turns every form into
 #   the email address (no personal data collected); drafts are left out as at launch; search engines stay shut out

@@ -1,3 +1,5 @@
-# Test website: not switched on yet (company.LAUNCHED = False). No search engine may read it.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+
+Sitemap: https://archeaviation.com/sitemap.xml
