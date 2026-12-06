@@ -122,7 +122,7 @@ CSP = ("default-src 'self'; "
        "font-src 'self' data:; "
        "img-src 'self' data: blob:; "
        "connect-src 'self'; "
-       "frame-src mailto: tel:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "   # Chrome hands email and phone links to the Mac or phone as a frame: with frame-src 'none' they did nothing (Morten, 6 Dec 2026)
+       "frame-src https: mailto: tel:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "   # Chrome checks email links against frame-src, and with a web mail handler (Outlook on the web) against its https address too: anything narrower and the click did nothing (Morten, 6 Dec 2026)
        "manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests")
 SECURITY = [
     {"key": "Content-Security-Policy", "value": CSP},
