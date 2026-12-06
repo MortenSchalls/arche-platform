@@ -9,7 +9,7 @@ advisor." and airport facts ("open at any hour") are not touched. The Thai, Chin
 (english_only.py) and are revised with the translator's check. Set DESK_24_7 = True when SipTel forwarding and outgoing
 calls work and the number is answered at any hour; then the original wording comes back unchanged.
 """
-import os
+import os, re
 import company
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,23 +21,26 @@ def pairs():
     h = company.OFFICE_HOURS
     return [
         ("24/7 · " + company.PHONE, company.PHONE),
-        ("24/7 charter desk", "Charter desk · Mon–Fri 09:00–18:00 SGT"),
+        ("24/7 charter desk", "Charter desk · " + company.OFFICE_HOURS_SHORT),
         ("Reach an advisor, any hour.", "Reach an advisor directly."),
-        ("Call or message at any hour.", "Call or message us; written requests are answered within the hour."),
+        ("Call or message at any hour.", "Call us in office hours, or write at any time: we reply within the hour."),
         ("Call or message directly, at any hour.", "Call or message us directly."),
         ("Replies within the hour, 24/7.", "Replies within the hour."),
-        ("One call. Any hour.", "One call. One advisor."),
-        ('"t3": "Any hour, any day"', '"t3": "One team, one advisor"'),
-        (">Any hour, any day<", ">One team, one advisor<"),
-        ('aria-label="Any hour, any day"', 'aria-label="One team, one advisor"'),
-        ("One team that answers at any hour, wherever you are.", "One team that knows your trip, wherever you are."),
+        ("One call. Any hour.", "One call. Every detail arranged."),
+        ("For departures in the next 24 hours.", "For departures in the next 24 hours. Outside these hours, email us: we reply within the hour."),
+        ("Call, message or write to our private client desk, day or night, wherever you are.",
+         f"Call or message our private client desk, {h}, or write at any time, wherever you are."),
+        ('"t3": "Any hour, any day"', '"t3": "Wherever you are"'),
+        (">Any hour, any day<", ">Wherever you are<"),
+        ('aria-label="Any hour, any day"', 'aria-label="Wherever you are"'),
+        ("One team that answers at any hour, wherever you are.", "One team that knows your trip, your people and your preferences."),
         ("At your service, at any hour.", "At your service."),
         ("Reach Archē Executive's private client desk at any hour by phone, WhatsApp or email, or ask for a call back.",
          f"Reach Archē Executive's private client desk by phone or WhatsApp, {h}, or by email at any time."),
     ]
 
 
-OLD = ("24/7", "any hour", "Any hour, any day", "One call. Any hour.")
+EXTRA = ("day or night", "24/7 ·", "answered at any hour")   # other wording that promises the phone round the clock
 
 
 def run(verbose=True):
@@ -65,6 +68,7 @@ def leftovers():
         for fn in fs:
             if not fn.endswith(".html"): continue
             p = os.path.join(root, fn); t = open(p, encoding="utf-8").read()
-            for a, _ in pairs():
-                if a in t: out.append(f"{os.path.relpath(p, SITE)}: \"{a[:50]}\" (office hours, office_hours.py)")
+            vis = re.sub(r"<script.*?</script>", " ", t, flags=re.S)   # visible English text, not the switched-off translations
+            for a in [x for x, y in pairs() if x not in y and not x.startswith(("\"t3\"", "aria-"))] + list(EXTRA):
+                if a in vis and a != company.PHONE: out.append(f"{os.path.relpath(p, SITE)}: \"{a[:50]}\" (office hours, office_hours.py)")
     return out

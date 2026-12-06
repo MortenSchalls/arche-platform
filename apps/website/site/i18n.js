@@ -20,7 +20,7 @@ const ROWS = [
 ['How private jet charter works','การเช่าเหมาลำเครื่องบินส่วนตัวทำงานอย่างไร','私人飞机包机如何运作','プライベートジェット・チャーターの流れ'],
 ['From first message to landing in five steps: tell us the trip, we source and vet, you confirm, we handle the details, you fly.','จากข้อความแรกจนถึงการลงจอดในห้าขั้นตอน: บอกเราเรื่องการเดินทาง เราจัดหาและตรวจสอบ ท่านยืนยัน เราดูแลรายละเอียด และท่านออกเดินทาง','从第一条消息到落地共五步：告诉我们行程，我们寻找并审核，您确认，我们处理细节，您启程。','最初のご連絡から着陸まで5つのステップ。旅程をお知らせいただき、私たちが探して確認し、お客様が確定し、私たちが細部を手配し、ご出発です。'],
 ['At your service.','พร้อมให้บริการท่าน ทุกเวลา','随时为您效劳。','いつでも、お客様のために。'],
-['Call, message or write to our private client desk, day or night, wherever you are.','โทร ส่งข้อความ หรือเขียนถึงฝ่ายดูแลลูกค้าส่วนตัวของเรา ทั้งกลางวันและกลางคืน ไม่ว่าท่านจะอยู่ที่ใด','无论您身在何处，白天或夜晚，都可致电、发消息或写信给我们的私人客户服务台。','昼夜を問わず、どこからでも、お電話、メッセージ、メールでプライベートクライアントデスクへ。'],
+['Call or message our private client desk, Monday to Friday, 09:00 to 18:00 Singapore time, or write at any time, wherever you are.','โทร ส่งข้อความ หรือเขียนถึงฝ่ายดูแลลูกค้าส่วนตัวของเรา ทั้งกลางวันและกลางคืน ไม่ว่าท่านจะอยู่ที่ใด','无论您身在何处，白天或夜晚，都可致电、发消息或写信给我们的私人客户服务台。','昼夜を問わず、どこからでも、お電話、メッセージ、メールでプライベートクライアントデスクへ。'],
 ['Contact the private client desk','ติดต่อฝ่ายดูแลลูกค้าส่วนตัว','联系私人客户服务台','プライベートクライアントデスクへのお問い合わせ'],
 ['Reach Archē Executive\'s private client desk at any hour by phone, WhatsApp or email, or ask for a call back.','ติดต่อฝ่ายดูแลลูกค้าส่วนตัวของ Archē Executive ได้ทุกเวลา ทางโทรศัพท์ WhatsApp หรืออีเมล หรือขอให้เราโทรกลับ','可随时通过电话、WhatsApp 或电子邮件联系 Archē Executive 私人客户服务台，或请我们回电。','Archē Executiveのプライベートクライアントデスクへは、電話、WhatsApp、メールでいつでもご連絡いただけます。折り返しのお電話も承ります。'],
 // /ae:pages
@@ -304,7 +304,7 @@ const ROWS = [
 ['Reach an advisor directly.','ติดต่อที่ปรึกษาได้ทุกเวลา','随时联系顾问。','いつでもアドバイザーへ。'],
 ['We speak English, Thai, Mandarin and Japanese. Use whichever channel suits you.','เราสื่อสารได้ทั้งภาษาอังกฤษ ไทย จีนกลาง และญี่ปุ่น เลือกช่องทางที่สะดวกสำหรับท่าน','我们可使用英语、泰语、普通话和日语沟通。请选择您方便的方式。','英語、タイ語、中国語、日本語で対応いたします。ご都合のよい方法でどうぞ。'],
 ['Charter desk · Mon–Fri 09:00–18:00 SGT','ฝ่ายเช่าเหมาลำ 24 ชั่วโมง','24 小时包机服务台','24時間チャーターデスク'],
-['For departures in the next 24 hours.','สำหรับการออกเดินทางภายใน 24 ชั่วโมง','适用于 24 小时内出发。','24時間以内のご出発に。'],
+['For departures in the next 24 hours. Outside these hours, email us: we reply within the hour.','สำหรับการออกเดินทางภายใน 24 ชั่วโมง','适用于 24 小时内出发。','24時間以内のご出発に。'],
 ['Message an advisor','ส่งข้อความถึงที่ปรึกษา','给顾问发消息','アドバイザーにメッセージ'],
 ['Send a route and date; we reply with options.','ส่งเส้นทางและวันที่ เราจะตอบกลับพร้อมตัวเลือก','发送航线和日期，我们回复可选方案。','ルートと日程を送っていただければ、選択肢をお返しします。'],
 
@@ -361,7 +361,7 @@ const ROWS = [
 ["Before we recommend an aircraft, we take the time to understand who will fly it, how it is maintained, and exactly what you are paying for.","ก่อนแนะนำเครื่องบินใด เราใช้เวลาทำความเข้าใจว่าใครเป็นผู้ทำการบิน เครื่องบินได้รับการซ่อมบำรุงอย่างไร และท่านกำลังจ่ายเพื่ออะไรอย่างแท้จริง","在推荐任何一架飞机之前，我们都会花时间弄清楚：由谁执飞、飞机如何维护，以及您究竟为什么付费。","機材をご提案する前に、誰が運航するのか、どのように整備されているのか、そして何に対して支払うのかを、時間をかけて確かめます。"],
 ["Every charter and every piece of advice rests on our own checks, not just what a booking screen shows. We scrutinise every available source and look at how each operator manages safety and how reliably its aircraft leave on time, to make sure your aircraft is airworthy in practice as well as on paper.","ทุกการเช่าเหมาลำและทุกคำแนะนำ ตั้งอยู่บนการตรวจสอบของเราเอง ไม่ใช่เพียงสิ่งที่หน้าจอการจองแสดง เราตรวจสอบทุกแหล่งข้อมูลที่มี และพิจารณาว่าผู้ให้บริการแต่ละรายบริหารความปลอดภัยอย่างไร และเครื่องบินออกตรงเวลาเพียงใด เพื่อให้มั่นใจว่าเครื่องบินของท่านพร้อมบินจริง ทั้งในทางปฏิบัติและบนเอกสาร","每一次包机、每一条建议，都基于我们自己的核查，而不仅仅是预订系统上显示的信息。我们仔细审查所有可获得的信息来源，考察每家运营商如何管理安全、其飞机准点起飞的可靠程度，以确保您的飞机不仅在文件上、而且在实际中真正适航。","すべてのチャーターと助言は、予約画面の情報だけでなく、私たち自身の確認に基づいています。入手できるあらゆる情報を精査し、各運航会社の安全管理と定時出発の確かさを確認して、ご利用の機材が書類上だけでなく実際にも耐空性を備えていることを確かめます。"],
 ["Private client desk","ฝ่ายดูแลลูกค้าส่วนบุคคล","私人客户服务台","プライベートクライアント・デスク"],
-["One team that knows your preferences, your people and your schedule. Call or message us; written requests are answered within the hour.","ทีมเดียวที่รู้จักความชอบ ผู้ร่วมเดินทาง และตารางเวลาของท่าน โทรหรือส่งข้อความได้ทุกเวลา","由同一支团队了解您的偏好、随行人员和日程安排。任何时候都可致电或发消息。","お客様のご希望、ご同行の方々、ご予定を把握した一つのチームが対応します。いつでもお電話・メッセージでどうぞ。"],
+["One team that knows your preferences, your people and your schedule. Call us in office hours, or write at any time: we reply within the hour.","ทีมเดียวที่รู้จักความชอบ ผู้ร่วมเดินทาง และตารางเวลาของท่าน โทรหรือส่งข้อความได้ทุกเวลา","由同一支团队了解您的偏好、随行人员和日程安排。任何时候都可致电或发消息。","お客様のご希望、ご同行の方々、ご予定を把握した一つのチームが対応します。いつでもお電話・メッセージでどうぞ。"],
 ["Message on WhatsApp","ส่งข้อความทาง WhatsApp","通过 WhatsApp 发消息","WhatsApp でメッセージ"],
 ["Broker login","เข้าสู่ระบบสำหรับโบรกเกอร์","经纪人登录","ブローカー・ログイン"],
 ["Privacy notice","ประกาศความเป็นส่วนตัว","隐私声明","プライバシー通知"],

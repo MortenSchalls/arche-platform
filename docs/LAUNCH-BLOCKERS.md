@@ -56,7 +56,7 @@ languages, the search-engine files and the draft pages all come back from `apps/
 
 | Switch in `company.py` | Preview | Launch | What it brings back |
 |---|---|---|---|
-| `PHONE` | `""` | the Singapore number, `+65 6123 4567` form (items 2 and 11) | phone and WhatsApp links, the header "24/7 charter desk", "Call direct", the call-back wording, the number in the business details for search engines |
+| `PHONE` | `"+65 6817 7923"` (set 4 Dec 2026) | the same | phone and WhatsApp links, "Call direct", the call-back wording, the number in the business details for search engines (item 2) |
 | `PREVIEW` | `True` | `False` | quote, call-back and empty-leg forms with their consent ticks (sent to `/api/enquiry`), "Request a quote" buttons and the journey map's quote button; the band under the top menu goes |
 | `LAUNCHED` | `False` | `True` | search engines let in: robots.txt open with the sitemap, sitemap.xml, no noindex on pages or in vercel.json (the build refuses while any item above is open) |
 | `DESK_24_7` | `False` | `False` until the number is answered at any hour (Today task "24-7-desk") | the header "24/7", "24/7 charter desk", "Call or message at any hour", "Reach an advisor, any hour." and the contact page's "at any hour"; while `False` the contact desk shows `OFFICE_HOURS` |

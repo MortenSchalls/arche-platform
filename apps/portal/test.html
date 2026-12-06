@@ -1291,7 +1291,7 @@ function vSettings(){
     <label class="f" for="co_reg">Registration (UEN)<input id="co_reg" value="${esc(S.company.reg || "202652508N")}"></label>
     <label class="f wide" for="co_addr">Registered address<textarea id="co_addr">${esc(S.company.address || "20 Collyer Quay, #09-01\nSingapore 049319")}</textarea></label>
     <label class="f" for="co_email">Bookings email<input id="co_email" value="${esc(S.company.email || "contact@archeaviation.com")}"></label>
-    <label class="f" for="co_phone">24/7 phone<input id="co_phone" value="${esc(S.company.phone || "")}"></label>
+    <label class="f" for="co_phone">Phone (office hours)<input id="co_phone" value="${esc(S.company.phone || "")}"></label>
     <label class="f" for="co_web">Website<input id="co_web" value="${esc(S.company.web || "")}"></label>
     <label class="f" for="co_priv">Data protection (privacy) email, used in email signatures<input id="co_priv" value="${esc(S.company.privacy || "privacy@archeaviation.com")}"></label>
     <label class="f" for="co_logo">Email signature logo address (optional)<input id="co_logo" value="${esc(S.company.sigLogo || "")}" placeholder="https://…/img/arche-email-logo.png"></label>
@@ -2057,7 +2057,7 @@ const todayISO = () => { const d=new Date(); return new Date(d.getTime()-d.getTi
 const addDaysISO = (iso,n) => { const d=new Date(iso+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
 const newRef = (iso) => "AE-" + iso.slice(2,4)+iso.slice(5,7)+iso.slice(8,10) + "-" + String(Math.floor(Math.random()*900)+100);
 const get = (o,path) => path.split(".").reduce((a,k)=>a==null?a:a[k], o);
-const REQ=[["valid.date","Offer expiry date"],["adv.name","Advisor name"],["broker.name","Archē Executive legal entity name (Settings)"],["broker.address","Registered address (Settings)"],["broker.reg","Company registration UEN (Settings)"],["broker.email","Bookings email (Settings)"],["broker.phone","24/7 phone (Settings)"],["charterer.name","Charterer name"],["charterer.address","Charterer address"],["charterer.kyc","KYC reference"],["charterer.email","Charterer email"],["charterer.lead","Lead passenger"],["ac.type","Aircraft type"],["ac.reg","Registration"],["ac.yom","Year of manufacture"],["ac.seats","Passenger seats"],["op.name","Operator legal name"],["op.aoc","Operator AOC number"],["op.state","AOC state"],["price","Charter price"],["sign.oName","Archē Executive signatory (Settings)"],["sign.cName","Charterer signatory"],["opNet","Operator price"]];
+const REQ=[["valid.date","Offer expiry date"],["adv.name","Advisor name"],["broker.name","Archē Executive legal entity name (Settings)"],["broker.address","Registered address (Settings)"],["broker.reg","Company registration UEN (Settings)"],["broker.email","Bookings email (Settings)"],["broker.phone","Phone (Settings)"],["charterer.name","Charterer name"],["charterer.address","Charterer address"],["charterer.kyc","KYC reference"],["charterer.email","Charterer email"],["charterer.lead","Lead passenger"],["ac.type","Aircraft type"],["ac.reg","Registration"],["ac.yom","Year of manufacture"],["ac.seats","Passenger seats"],["op.name","Operator legal name"],["op.aoc","Operator AOC number"],["op.state","AOC state"],["price","Charter price"],["sign.oName","Archē Executive signatory (Settings)"],["sign.cName","Charterer signatory"],["opNet","Operator price"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmtDate = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${+d} ${MON[+m-1]} ${y}`; };
 const usd = n => "USD " + Math.round(n).toLocaleString("en-US");
@@ -2152,7 +2152,7 @@ function renderPreview(cc, draft){
   <div class="band"><img src="${LOGO_URL}" alt="Archē Executive"><div class="doc"><div class="t">CHARTER CONFIRMATION</div><div class="ref">${v(S.ref,"reference")}</div><div class="lbl2">Issued ${v(fmtDate(S.issueDate),"date")}${S.btype==="emptyleg"?" · Empty leg":""}</div></div></div>
   <div class="inner">
   <div class="parties">
-    <div class="party"><div class="lbl">Broker</div><div class="name">${v(S.broker.name,"legal entity")}</div><div>trading as Archē Executive</div><div>${v(S.broker.address,"registered address")}</div><div>UEN ${v(S.broker.reg,"registration")}</div><div style="margin-top:4px">Your advisor: ${v(S.adv.name,"advisor")}${S.adv.phone?" · "+esc(S.adv.phone):""}</div><div>${v(S.broker.email,"email")} · 24/7 ${v(S.broker.phone,"phone")}</div></div>
+    <div class="party"><div class="lbl">Broker</div><div class="name">${v(S.broker.name,"legal entity")}</div><div>trading as Archē Executive</div><div>${v(S.broker.address,"registered address")}</div><div>UEN ${v(S.broker.reg,"registration")}</div><div style="margin-top:4px">Your advisor: ${v(S.adv.name,"advisor")}${S.adv.phone?" · "+esc(S.adv.phone):""}</div><div>${v(S.broker.email,"email")} · ${v(S.broker.phone,"phone")}</div></div>
     <div class="party"><div class="lbl">Charterer</div><div class="name">${v(S.charterer.name,"charterer")}</div><div>${v(S.charterer.address,"address")}</div><div style="margin-top:4px">${S.charterer.contact?esc(S.charterer.contact)+" · ":""}${v(S.charterer.email,"email")}${S.charterer.phone?" · "+esc(S.charterer.phone):""}</div><div>Lead passenger: ${v(S.charterer.lead,"lead passenger")}</div><div>KYC ref. ${v(S.charterer.kyc,"KYC")}</div></div>
   </div>
   <h3>AIRCRAFT AND OPERATOR</h3>
@@ -2228,7 +2228,7 @@ function docDefinition(cc,logo){
   const draft=DRAFT;
   const legsBody=[[th("Leg"),th("Date"),th("ETD local"),th("From"),th("To"),th("Pax",1),th("Sector")]].concat(S.legs.map((l,i)=>[String(i+1),t(fmtDate(l.date),"date"),l.etd||"TBC",{stack:[t(l.from,"from"),(S.legNames||[])[i]&&S.legNames[i][0]?{text:S.legNames[i][0],fontSize:6.6,color:C.muted}:""]},{stack:[t(l.to,"to"),(S.legNames||[])[i]&&S.legNames[i][1]?{text:S.legNames[i][1],fontSize:6.6,color:C.muted}:""]},{text:String(l.pax||"–"),alignment:"right"},l.pos?"Positioning":"Passenger"]));
   const party=(title,lines)=>({stack:[label(title)].concat(lines),fillColor:C.fill});
-  const bl=[{text:t(S.broker.name,"legal entity"),bold:true,fontSize:9.5},"trading as Archē Executive",t(S.broker.address,"registered address"),{text:["UEN ",t(S.broker.reg,"registration")]},{text:["Your advisor: ",t(S.adv.name,"advisor"),S.adv.phone?" · "+S.adv.phone:""],margin:[0,3,0,0]},{text:[t(S.broker.email,"email")," · 24/7 ",t(S.broker.phone,"phone")]}];
+  const bl=[{text:t(S.broker.name,"legal entity"),bold:true,fontSize:9.5},"trading as Archē Executive",t(S.broker.address,"registered address"),{text:["UEN ",t(S.broker.reg,"registration")]},{text:["Your advisor: ",t(S.adv.name,"advisor"),S.adv.phone?" · "+S.adv.phone:""],margin:[0,3,0,0]},{text:[t(S.broker.email,"email")," · ",t(S.broker.phone,"phone")]}];
   const cl=[{text:t(S.charterer.name,"charterer"),bold:true,fontSize:9.5},t(S.charterer.address,"address"),{text:[S.charterer.contact?S.charterer.contact+" · ":"",t(S.charterer.email,"email"),S.charterer.phone?" · "+S.charterer.phone:""],margin:[0,3,0,0]},{text:["Lead passenger: ",t(S.charterer.lead,"lead passenger")]},{text:["KYC ref. ",t(S.charterer.kyc,"KYC")]}];
   const pay=[["Charter price",cc.price?usd(cc.price):"–"]];
   if(cc.itemsUsed) [["  Flight and crew","flight"],["  Positioning","pos"],["  Airport, handling and taxes","tax"],["  Other","other"]].forEach(([l,k])=>{ if(num(S.items[k])) pay.push([l,usd(num(S.items[k])),"sub"]); });
@@ -3304,7 +3304,7 @@ function sigText(t, reminder){
     "", "TO CONFIRM YOUR BOOKING", "1. Check the itinerary, aircraft, operator and price in the attached confirmation.", "2. Sign and date it where marked \"For the Charterer\".",
     `3. Return the signed PDF by reply to this email${valid ? " before " + valid : ""}. The aircraft is held for you until then${valid ? "" : " as stated in the confirmation"}.`,
     "The cancellation terms are set out in the confirmation.",
-    "", "Kind regards,", ...[co.signName, [co.signTitle, co.name || "Archē Executive"].filter(Boolean).join(", "), co.phone ? `24/7: ${co.phone}` : "", co.email, data.adv && data.adv.name ? `Your charter advisor: ${data.adv.name}` : ""].filter(Boolean)].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    "", "Kind regards,", ...[co.signName, [co.signTitle, co.name || "Archē Executive"].filter(Boolean).join(", "), co.phone ? `Phone: ${co.phone}` : "", co.email, data.adv && data.adv.name ? `Your charter advisor: ${data.adv.name}` : ""].filter(Boolean)].join("\n").replace(/\n{3,}/g, "\n\n").trim();
   const stops = []; (data.legs || []).forEach(l => [l.from, l.to].forEach(c => { if (c && stops[stops.length - 1] !== c) stops.push(c); }));
   return {to: (($("sg_to") || {}).value || st.sigTo || "").trim(), cc: (co.email || "").trim(), subject: `${reminder ? "Reminder: " : ""}Charter confirmation ${ref} for signature${stops.length ? " · " + stops.join("–") + ", " + dl(data.legs[0].date) : ""}`, body};
 }
