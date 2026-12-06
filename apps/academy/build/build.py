@@ -87,6 +87,9 @@ def build(ed, content, out, test):
         print("ext: Arche mentions outside branding:", len(left)); [print("   ", x) for x in left[:20]]
         left2=re.findall(r'.{0,40}\bdirector\b(?!s).{0,40}', re.sub(r'/\*.*?\*/|//[^\n]*','',s))
         print("ext: 'director' mentions:", len(left2)); [print("   ", x) for x in left2[:20]]
+        s=re.sub(r'/\*(?:(?!\*/).)*?\(Morten, \d(?:(?!\*/).)*?\*/', '/* */', s, flags=re.S)   # code comments quoting the owner are left out of the served file
+        notes=re.findall(r'.{0,50}\(Morten, \d.{0,40}', s)   # the owner's dated decisions are Archē-internal (audit, 6 Dec 2026)
+        if notes: [print("   ", x) for x in notes[:20]]; raise SystemExit("ext: internal decision notes left: %d" % len(notes))
     s=archē(s)
     s=s.replace('/*__PHOTOS__*/',photos_js(),1)
     open(out,'w').write(s)

@@ -1,4 +1,4 @@
-// Sign out (Morten, 14 Nov 2026: "cannot sign out as Steen, so crete a sign out button on the portal"): a Sign out button
+// Sign out (Morten, 14 Nov 2026: "cannot sign out as a test user, so crete a sign out button on the portal"): a Sign out button
 // in the top bar on every screen (in Menu on a phone), on the "choose your password" screen and on the screen shown when the
 // portal cannot open; it ends the sign-in on this device only and returns to the sign-in screen. Example data only.
 const {chromium}=require('playwright');const fs=require('fs');

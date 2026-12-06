@@ -7,7 +7,7 @@
 //                                   keeps the login, leads, trips and training records (same as Team > Start joining again)
 //   ACTION=reset-next-login EMAIL=… or NAME=…   the same reset, done the next time the person signs in (api/resetcheck.mjs)
 //   ACTION=cancel-reset-next EMAIL=…  takes the person off that list again
-//   ACTION=trim-leads EMAIL=… [KEEP=10]   starter pace (Morten, 29 Oct 2026, for Natalia): keep KEEP open leads (her base
+//   ACTION=trim-leads EMAIL=… [KEEP=10]   starter pace (Morten, 29 Oct 2026, for a broker): keep KEEP open leads (her base
 //                                   country first, then Thailand, Singapore, the rest of Asia), the others back to the pool,
 //                                   and the first-contact clock restarts on the ones kept
 //   ACTION=people-status              read only: everyone with a login (masked email), last sign-in, joining step, team
@@ -68,7 +68,7 @@ export async function trimLeads(sb, u, keep = 10, now = Date.now()) {
   let returned = 0;
   for (const l of back) {
     const p = ck(await sb.from("prospects").select("data").eq("id", l.id).maybeSingle(), "prospects");
-    if (p) { const d = { ...p.data, status: "new", assignedTo: null, history: [...((p.data || {}).history || []), { t: at, restart: true, reason: "Starter pace: back to the pool (owner's decision)" }] };
+    if (p) { const d = { ...p.data, status: "new", assignedTo: null, history: [...((p.data || {}).history || []), { t: at, restart: true, reason: "Starter pace: back to the pool (the Director's decision)" }] };
       ck(await sb.from("prospects").update({ data: d, updated_at: at }).eq("id", l.id).select(), "prospects"); }
     ck(await sb.from("leads").delete().eq("owner_id", u.id).eq("id", l.id).select(), "leads"); returned++;
   }
@@ -210,7 +210,7 @@ export async function closeTestEnquiries(sb, before, why) {
   return { before, closed: rows.length, received: rows.map(r => String(r.at || "").slice(0, 10)) };
 }
 
-/* read only (Morten, 25 Nov 2026: "check log on Sandro and evaluate what is not working"): one person's activity in the last
+/* read only (Morten, 25 Nov 2026: "check log on a broker and evaluate what is not working"): one person's activity in the last
    N hours: audit lines by or about them, their trips and trip status, training runs, step requests, and every audit line
    of the owners in the same window (the four-eyes side of a test booking). No emails; client contact fields are dropped. */
 async function activityLog(sb, u, hours){

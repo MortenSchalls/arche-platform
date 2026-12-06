@@ -1,5 +1,5 @@
 /* ---------- See as a person (Morten, 28 Oct 2026, training findings 1 and 2: "consistency between what the brokers see
-   and what I see when I switch", "Natalia should have prospects assigned but she cannot see them") ----------
+   and what I see when I switch", "a broker should have prospects assigned but she cannot see them") ----------
    Owner only. The preview menu in the header lists every team member: choosing one shows the portal exactly as that
    person sees it (their Today, leads, trips, training), not a generic broker screen built on the Director's own data.
    Strictly read-only: while seeing as someone, every save, delete, upload and server action is refused, so nothing can

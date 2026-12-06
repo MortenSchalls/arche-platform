@@ -120,10 +120,11 @@ def build():
     # 2. forms send to /api/enquiry
     old_submit = "this.setState(ok ? { step: 'done', detailsError: false } : { detailsError: true });"
     assert s.count(old_submit) == 1
-    s = s.replace(old_submit, "if (ok) window.archeSend({ type: 'quote', trip: s.trip, legs: s.legs, returnDate: s.returnDate, pax: s.pax, name: s.name, reach: s.reach, reply: s.reply, lang: s.lang, consent: !!s.consentQ });\n        " + old_submit)
+    # the thank-you shows only once the server has the enquiry; otherwise the page says how to reach us (6 Dec 2026)
+    s = s.replace(old_submit, "if (ok) { window.archeSend({ type: 'quote', trip: s.trip, legs: s.legs, returnDate: s.returnDate, pax: s.pax, name: s.name, reach: s.reach, reply: s.reply, lang: s.lang, consent: !!s.consentQ }).then(sent => { if (sent) this.setState({ step: 'done', detailsError: false }); }); return; }\n        " + old_submit)
     old_cb = "cbSubmit: () => s.cbPhone.trim() && this.setState({ cbDone: true }),"
     assert s.count(old_cb) == 1
-    s = s.replace(old_cb, "cbSubmit: () => { if (!s.cbPhone.trim()) return; if (!s.cbConsent) { this.setState({ cbConsentErr: true }); return; } window.archeSend({ type: 'callback', phone: s.cbPhone, lang: s.lang, consent: !!s.cbConsent }); this.setState({ cbDone: true }); },")
+    s = s.replace(old_cb, "cbSubmit: () => { if (!s.cbPhone.trim()) return; if (!s.cbConsent) { this.setState({ cbConsentErr: true }); return; } window.archeSend({ type: 'callback', phone: s.cbPhone, lang: s.lang, consent: !!s.cbConsent }).then(sent => { if (sent) this.setState({ cbDone: true }); }); },")
 
     # 3. privacy line and broker login
     notice = ('<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:12px;line-height:1.6;color:{{ consentFg }};cursor:pointer">'
@@ -175,7 +176,23 @@ def build():
     # 4. sender (plain script, after the page)
     s = s.replace("</body>", """<script>
 window.archeSend = function (data) {
-  try { fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, page: location.pathname, consent: data.consent === true }) }); } catch (e) {}
+  // resolves true only when the server has the enquiry; otherwise a notice says how to reach us, so no lead is lost
+  var fail = function () {
+    var n = document.getElementById('ae-send-fail');
+    if (!n) { n = document.createElement('div'); n.id = 'ae-send-fail'; n.setAttribute('role', 'alert');
+      n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000;max-width:min(560px,92vw);padding:16px 20px;background:#2c2f34;border:1px solid #e6a3a3;color:#f3f5f8;font:15px/1.6 Hanken Grotesk,system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.4)';
+      n.innerHTML = 'Your request was not sent. Please email <a href="mailto:contact@archeaviation.com" style="color:#f3f5f8;text-decoration:underline">contact@archeaviation.com</a>; we reply within the hour.';
+      n.addEventListener('click', function (e) { if (e.target === n) n.remove(); }); document.body.appendChild(n); }
+    return false;
+  };
+  // one send at a time: a second click while the first is on its way is ignored, so no request goes twice
+  if (window.__aeSending) return new Promise(function () {});
+  window.__aeSending = true;
+  var done = function (v) { window.__aeSending = false; return v; };
+  try {
+    return fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, page: location.pathname, consent: data.consent === true }) })
+      .then(function (r) { if (r.ok) { var n = document.getElementById('ae-send-fail'); if (n) n.remove(); return done(true); } return done(fail()); }, function () { return done(fail()); });
+  } catch (e) { return Promise.resolve(done(fail())); }
 };
 </script>
 </body>""")
@@ -240,6 +257,7 @@ window.archeSend = function (data) {
     import english_only; english_only.run()   # English only until a translator has checked (17 Nov 2026)
     import preview; preview.run()   # public preview: tag, opening line, forms off (17 Nov 2026)
     import office_hours; office_hours.run()   # phone and WhatsApp in office hours until the desk is 24/7 (6 Dec 2026)
+    import not_found; not_found.run()   # a page for unknown addresses (6 Dec 2026)
     import portal_preview; portal_preview.run()   # private copy of the site for the owner inside the portal (30 Oct 2026)
 
 

@@ -520,7 +520,7 @@ function renderLegs(){
 $("addLeg").addEventListener("click",()=>{ const last=S.legs[S.legs.length-1]||{}; S.legs.push({date:last.date||"",from:last.to||"",to:"",etd:"",pax:last.pax||"",pos:false}); renderLegs(); update(); });
 $("useAsMine").addEventListener("click",()=>{ S.example=false; fillForm(); update(); flash("Marked as a real booking. Check every field before issuing."); });
 $("startBlank").addEventListener("click",()=>{ S=blankBooking(); fillForm(); update(); flash("Blank booking ready."); });
-$("newBooking").addEventListener("click",()=>{ const keep=S.example?null:{broker:S.broker,adv:S.adv,sign:S.sign}; S=blankBooking(keep); fillForm(); update(); flash("New booking started. Your company, bank and advisor details were kept."); });
+$("newBooking").addEventListener("click",()=>{ const keep=S.example?null:{broker:S.broker,adv:S.adv,sign:S.sign}; S=blankBooking(keep); fillForm(); update(); flash("New booking started. Your company and advisor details were kept."); });
 
 /* ---------- Preview ---------- */
 const v = (s,label) => String(s||"").trim() ? esc(s) : `<span class="gap">${esc(label)}</span>`;

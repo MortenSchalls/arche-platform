@@ -152,7 +152,7 @@ def page_of(rel):
     if rel == "terms.html": return "terms", "en", lambda l: url("home", l) if l != "en" else "/terms.html"
     if rel == "privacy.html": return "privacy", "en", lambda l: url("home", l) if l != "en" else "/privacy.html"
     if rel == "website-terms.html": return "privacy", "en", lambda l: url("home", l) if l != "en" else "/website-terms.html"
-    if rel == "careers.html": return "privacy", "en", lambda l: url("home", l) if l != "en" else "/careers.html"
+    if rel == "careers.html": return "careers", "en", lambda l: url("home", l) if l != "en" else "/careers.html"
     page = "destinations" if parts[0] == "destinations" else "content"
     me = "/" + "/".join(parts[:-1]) + "/"
     return page, "en", lambda l: me if l == "en" else url("home", l)
@@ -202,7 +202,7 @@ def run(verbose=True):
             t = speed(t, page, lang)
             t = t.replace("</head>", '<link rel="stylesheet" href="/nav.css"></head>', 1)
             m = re.search(r"<body[^>]*>", t)
-            pad = '<div class="ae-nav-pad"></div>' if page in ("terms", "privacy") else ""
+            pad = '<div class="ae-nav-pad"></div>' if page in ("terms", "privacy", "careers") else ""
             t = t[:m.end()] + header(page, lang, here) + '<!--ae:nav--><div class="ae-wm" aria-hidden="true"><i></i></div><!--/ae:nav-->' + pad + t[m.end():]
             open(p, "w", encoding="utf-8").write(t); n += 1
     if verbose: print(f"  menu: the same fixed top menu on {n} pages")

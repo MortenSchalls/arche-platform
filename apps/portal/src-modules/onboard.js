@@ -6,7 +6,7 @@
    4. On first sign-in the portal shows only the package: Archē email, email signature (they type only their name and
       direct phone), Standards of Conduct, meeting backgrounds. Confirming it opens the desk.
    Passwords are never part of the package: the email service sends the new mailbox's sign-in (address and temporary
-   password) to the person's private email, set by the Director in GoDaddy "Send account info to" (Sandro, 28 Nov 2026:
+   password) to the person's private email, set by the Director in GoDaddy "Send account info to" (a broker, 28 Nov 2026:
    "Where should the one time link appear?" - the package promised a set-up link that GoDaddy does not send).
    Confirmation is kept in train/<uid>/runs/onboarding (people see their own; owner and operations see everyone's). */
 const OB_CONDUCT = [

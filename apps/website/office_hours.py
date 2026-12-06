@@ -29,6 +29,7 @@ def pairs():
         ("One call. Any hour.", "One call. Every detail arranged."),
         ("For departures in the next 24 hours.", company.OFFICE_HOURS_SHORT + ". Outside these hours, email us: we reply within the hour."),
         ("An advisor calls back within the hour.", "An advisor calls you back in office hours."),
+        ("shortly.</span></sc-if>", "in office hours (" + company.OFFICE_HOURS_SHORT + ").</span></sc-if>"),
         ("For departures in the next 24 hours, please call.", "For departures in the next 24 hours, call us in office hours (" + company.OFFICE_HOURS_SHORT + ") or email us."),
         ("Call, message or write to our private client desk, day or night, wherever you are.",
          f"Call or message our private client desk, {h}, or write at any time, wherever you are."),
@@ -37,6 +38,13 @@ def pairs():
         ('aria-label="Any hour, any day"', 'aria-label="Wherever you are"'),
         ("One team that answers at any hour, wherever you are.", "One team that knows your trip, your people and your preferences."),
         ("At your service, at any hour.", "At your service."),
+        # the hidden Thai, Chinese and Japanese texts (audit, 6 Dec 2026); the translator checks them before languages come back
+        ("ทีมงานพร้อมดูแล 24/7", "ไม่ว่าคุณจะอยู่ที่ใด"), ("ทีมเดียวที่พร้อมตอบทุกเวลา ไม่ว่าคุณจะอยู่ที่ใด", "ทีมเดียวที่รู้จักการเดินทาง ผู้ร่วมเดินทาง และความต้องการของคุณ"),
+        ("โทรครั้งเดียว ได้ทุกเวลา", "โทรครั้งเดียว ทุกรายละเอียดพร้อม"),
+        ("全天候服务", "无论您身在何处"), ("无论您身在何处，同一团队随时为您回应。", "同一团队了解您的行程、同行人员和需求。"),
+        ("一个电话，随时待命。", "一个电话，细节全安排。"),
+        ("24時間対応", "どこにいても"), ("どこにいても、いつでも同じチームが対応します。", "旅程、ご同行の方、ご希望を把握した同じチームが対応します。"),
+        ("一本の電話で、いつでも。", "一本の電話で、すべて手配。"),
         ("Reach Archē Executive's private client desk at any hour by phone, WhatsApp or email, or ask for a call back.",
          f"Reach Archē Executive's private client desk by phone or WhatsApp, {h}, or by email at any time."),
     ]

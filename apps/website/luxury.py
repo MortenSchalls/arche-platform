@@ -25,11 +25,11 @@ ITEM = "display:block;padding:12px 0;border-bottom:1px solid rgba(243,245,248,0.
 
 SERVICES = [
     ("01", "Private Charter", "One trip or a full season of travel.", "#svc-charter", [
-        "The whole market searched for your dates, not a preferred fleet.",
+        "A wide search of licensed operators for your dates, not a preferred fleet.",
         "Every operator checked against our standard before you see a quote.",
-        "One fixed price for the agreed services, with the operator named.",
+        "One agreed price for the agreed services, with the operator named and every other cost set out in your terms.",
         "Catering, cars, private terminal, passports and manifests arranged.",
-        "Your advisor reachable throughout, and a call after you land.",
+        "Your advisor by message throughout, by phone in office hours, and a call after you land.",
     ]),
     ("02", "Aviation Advisory", "For flight departments, family offices and principals.", "#svc-advisory", [
         "Which aircraft suits the way you travel, and why.",

@@ -211,7 +211,7 @@ function leaveTodayFlags(){
 /* ---------- Onboarding page and qualification checklist (Morten, 26 Oct 2026) ----------
    Team stays about the team. Joining and leaving live on their own page: requests to join with the qualification
    checklist, ready to sign, the supervision limit and leaving files. The checklist is kept in assessments (SQL 0015),
-   seen only by owners and assessors; the agreement cannot be sent until every minimum item is ticked and no red
+   seen only by the Director and assessors; the agreement cannot be sent until every minimum item is ticked and no red
    flag is ticked. */
 const QUAL_MIN = {
   english: "Fluent business English, written and spoken",

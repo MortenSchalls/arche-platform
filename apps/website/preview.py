@@ -141,7 +141,7 @@ def forms(t):
     # no "Request a quote" while trip requests are not taken: the buttons read "Contact" (same page)
     t, c = re.subn(r'(<a\b[^>]*>)Request a quote(</a>)', r'\1Contact us\2', t); n += c
     # the sender sends nothing
-    t, c = re.subn(r"window\.archeSend = function \(data\) \{.*?\n\};", "window.archeSend = function () {};   // preview: no form sends (preview.py)", t, flags=re.S); n += c
+    t, c = re.subn(r"window\.archeSend = function \(data\) \{.*?\n\};", "window.archeSend = function () { return Promise.resolve(false); };   // preview: no form sends (preview.py)", t, flags=re.S); n += c
     return t, n
 
 def run(verbose=True):

@@ -1,5 +1,5 @@
 /* ---------- Booking plan: money and cancellation, the arithmetic (Morten, 29 Oct 2026: "failure proof procedure where it is
-   always the higher fee of the operator"; "we can only pay when money is received from client"; "minimum margin is 9%").
+   always the higher fee of the operator"; "we can only pay when money is received from client"; "minimum margin is 9%"; since 16 Nov 2026 a fixed 9% Archē fee).
    Pure functions, no screen: used by the trip file, the charter confirmation, Today and the tests.
    Times are "days before the first departure". An operator row {days: 14, pct: 50} means: cancelled less than 14 days
    before departure, the operator keeps 50% of its price. days = Infinity means from booking (signing its contract).
@@ -112,7 +112,7 @@
   }
   function cancelText({name, ref, reason, missing, missingDue, charge, period, received, phone, email, noticeDate}){
     const diffAmt = n(received) - n(charge);
-    const money = diffAmt > 0 ? `We will refund ${money$(diffAmt)} through the payment account, to the account it came from.` : diffAmt < 0 ? `Still due: ${money$(-diffAmt)}, payable within 10 calendar days.` : "Nothing further is due either way.";
+    const money = diffAmt > 0 ? `We will refund ${money$(diffAmt)} through our banking partner, to the account it came from, within 5 bank days of the money being with us.` : diffAmt < 0 ? `Still due: ${money$(-diffAmt)}, payable within 3 bank days through the payment request we send you.` : "Nothing further is due either way.";
     return {subject: `Cancellation: charter confirmation ${ref}`, text: [
       `Dear ${name || "Sir or Madam"},`, "",
       reason === "client" ? `We confirm the cancellation of charter confirmation ${ref}, received in writing on ${longDate(noticeDate)}.`

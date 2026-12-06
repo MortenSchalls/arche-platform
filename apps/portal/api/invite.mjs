@@ -341,7 +341,7 @@ export default async function handler(req, res) {
         extra.push(x); out[x.email] = await gather(u, x, pr);
       }
       // team members too, so the Director can compare everyone's progress in one list (Morten, 24 Nov 2026: "As for
-      // Natalia, I want to se her in the list as the others for comparison reasons"); no reminders, no Send again, no Delete
+      // a broker, I want to see her in the list as the others for comparison reasons"); no reminders, no Send again, no Delete
       const team = arr((await sb("/rest/v1/profiles?select=id,role,active,contract_name,data&active=eq.true&role=neq.owner")).body);
       for (const pr of team.slice(0, 60)) {
         const u = users.find(z => z.id === pr.id); if (!u || !u.email) continue;

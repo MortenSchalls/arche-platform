@@ -690,7 +690,7 @@ async function boot(){
   decideRole(); render();
 }
 function bootFail(msg){ $("main").innerHTML = `<div class="panel empty"><p><b>The portal could not open here.</b></p><p class="small">${esc(msg || "Sign in again, or ask the Director to approve your access.")}</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" type="button" onclick="location.reload()">Try again</button><button class="btn" type="button" onclick="signOutNow()">Sign out</button></div></div>`; }
-/* Sign out (Morten, 14 Nov 2026: "cannot sign out as Steen, so crete a sign out button on the portal"): ends the sign-in on
+/* Sign out (Morten, 14 Nov 2026: "cannot sign out as a test user, so crete a sign out button on the portal"): ends the sign-in on
    this device only (another person's other devices stay signed in), clears what this browser kept of it and returns to the
    sign-in screen. Shown in the top bar on every screen (in Menu on a phone) and on the screen shown when the portal cannot open. */
 async function signOutNow(){
@@ -2107,7 +2107,7 @@ function confEditable(t){
   if (isStaff() && r !== "broker") return !issued || S.confRevise;
   return t.bid === S.uid && !["review","issued","clientPaid","flown","cancelled"].includes(t.stage);
 }
-/* time zones for "Offer valid until" (Sandro's test booking, 26 Nov 2026: "a drag down option of the time zones"); the offset
+/* time zones for "Offer valid until" (a broker's test booking, 26 Nov 2026: "a drag down option of the time zones"); the offset
    is worked out for the offer date, so summer time is right */
 const CONF_TZ = [["Singapore","Asia/Singapore"],["Kuala Lumpur","Asia/Kuala_Lumpur"],["Bangkok","Asia/Bangkok"],["Jakarta","Asia/Jakarta"],["Manila","Asia/Manila"],["Hong Kong","Asia/Hong_Kong"],["Taipei","Asia/Taipei"],["Shanghai","Asia/Shanghai"],["Seoul","Asia/Seoul"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"],["Delhi","Asia/Kolkata"],["Dubai","Asia/Dubai"],["Riyadh","Asia/Riyadh"],["Istanbul","Europe/Istanbul"],["Athens","Europe/Athens"],["Geneva","Europe/Zurich"],["Paris","Europe/Paris"],["London","Europe/London"],["Johannesburg","Africa/Johannesburg"],["New York","America/New_York"],["Chicago","America/Chicago"],["Los Angeles","America/Los_Angeles"],["Honolulu","Pacific/Honolulu"],["Mexico City","America/Mexico_City"],["São Paulo","America/Sao_Paulo"]];
 function confTzOptions(dateISO, cur){
@@ -5376,7 +5376,7 @@ document.addEventListener("click", async ev => {
    4. On first sign-in the portal shows only the package: Archē email, email signature (they type only their name and
       direct phone), Standards of Conduct, meeting backgrounds. Confirming it opens the desk.
    Passwords are never part of the package: the email service sends the new mailbox's sign-in (address and temporary
-   password) to the person's private email, set by the Director in GoDaddy "Send account info to" (Sandro, 28 Nov 2026:
+   password) to the person's private email, set by the Director in GoDaddy "Send account info to" (a broker, 28 Nov 2026:
    "Where should the one time link appear?" - the package promised a set-up link that GoDaddy does not send).
    Confirmation is kept in train/<uid>/runs/onboarding (people see their own; owner and operations see everyone's). */
 const OB_CONDUCT = [
@@ -6540,7 +6540,7 @@ function leaveTodayFlags(){
 /* ---------- Onboarding page and qualification checklist (Morten, 26 Oct 2026) ----------
    Team stays about the team. Joining and leaving live on their own page: requests to join with the qualification
    checklist, ready to sign, the supervision limit and leaving files. The checklist is kept in assessments (SQL 0015),
-   seen only by owners and assessors; the agreement cannot be sent until every minimum item is ticked and no red
+   seen only by the Director and assessors; the agreement cannot be sent until every minimum item is ticked and no red
    flag is ticked. */
 const QUAL_MIN = {
   english: "Fluent business English, written and spoken",
@@ -7137,7 +7137,7 @@ document.addEventListener("change", async e => {
     const row = x => { const done = x.sev === "amber" && acks[x.key]; return `<div class="flag tc-${done ? "green" : x.sev}"><span class="sev ${DOT[done ? "green" : x.sev] || ""}" aria-hidden="true" style="${done || x.sev === "green" ? "background:#5fa37a" : x.sev === "grey" ? "background:#8a9099" : ""}"></span><div><p><b>${x.sev === "red" ? "Stop" : done ? "Confirmed ✓" : x.sev === "amber" ? "Confirm" : x.sev === "grey" ? "Not checked" : "Checked"}</b> · ${x.text}</p>
       ${x.sev === "amber" ? (acks[x.key] ? `<p class="small muted">Confirmed with the operator by ${esc(nm(acks[x.key].by))}, ${esc(fmtT(acks[x.key].at))}: ${esc(acks[x.key].note || "")}</p>` : (mine || isStaff()) ? `<p class="small"><button class="btn small" type="button" data-tc="ack|${esc(t.bid)}|${esc(t.did)}|${esc(x.key)}">Confirmed with the operator</button></p>` : "") : ""}</div></div>`; };
     const nameRed = red.some(x => x.key.startsWith("name|"));
-    const release = nameRed && S.isOwner && acting() === "owner" ? `<div class="fgrid"><label class="f wide" for="tc_rel">Owner: after checking dates of birth, nationality and addresses against the listing<input id="tc_rel" placeholder="e.g. different person: listed person born 1961, our client born 1985"></label></div><div class="row"><button class="btn small" type="button" data-tc="release|${esc(t.bid)}|${esc(t.did)}">Not the listed person: release</button></div>` : "";
+    const release = nameRed && S.isOwner && acting() === "owner" ? `<div class="fgrid"><label class="f wide" for="tc_rel">Director: after checking dates of birth, nationality and addresses against the listing<input id="tc_rel" placeholder="e.g. different person: listed person born 1961, our client born 1985"></label></div><div class="row"><button class="btn small" type="button" data-tc="release|${esc(t.bid)}|${esc(t.did)}">Not the listed person: release</button></div>` : "";
     const head = red.length ? `<div class="note bad small"><b>This trip is stopped.</b> ${red.length} red item${red.length > 1 ? "s" : ""} below. It cannot go for authorisation, be approved or be issued until ${red.some(x => !x.key.startsWith("name|")) ? "the trip is changed" : "the Director releases it"}.</div>` : amberOpen.length ? `<div class="note warn small">${amberOpen.length} item${amberOpen.length > 1 ? "s" : ""} to confirm with the operator before the trip goes for authorisation.</div>` : "";
     return `<div class="panel" id="secTC" style="padding:16px;margin:8px 0"><h3 style="margin-top:0">Trip checks</h3>${head}${["red", "amber", "grey", "green"].flatMap(s => all.filter(x => x.sev === s)).map(row).join("")}${release}
       <p class="small muted">Red stops the trip. Amber must be confirmed with the operator. Grey: not checked yet; the operator confirms. Rules come from official sources, each with its check date.</p></div>`;
@@ -8124,42 +8124,42 @@ const OWNER_TODO = [
   {id:"bp2-docs", sev:"high", title:"Second banking partner: send the account opening email with the documents", due:"2026-12-04",
     why:"The second banking partner takes a month or more to open the account, and its merchant services team assesses card acceptance only after that (its account manager, 1 Dec 2026). A second banking partner and the long-term card route.", how:"The reply to its account manager is in your Outlook Drafts. Attach the five files in the Final versions folder for this account opening (3 Dec 2026) and your specimen signature (sign a blank sheet, photo as JPEG), then send."},
   {id:"twofa", sev:"high", title:"Two-step sign-in on Supabase, GitHub, Resend, Anthropic and the mailboxes", due:"2026-12-05",
-    why:"Launch blocker 5 (docs/LAUNCH-BLOCKERS.md). Vercel is done.", how:"Turn on two-step sign-in (authenticator app or passkey) in each account's security settings; for the mailboxes in Microsoft 365 for every user. Tell Claude when done to close the blocker."},
+    why:"Was launch blocker 5, closed 6 Dec 2026: GitHub, Supabase, Resend, Vercel and Microsoft 365 done; Anthropic in task anthropic-login. Tick when done.", how:"Turn on two-step sign-in (authenticator app or passkey) in each account's security settings; for the mailboxes in Microsoft 365 for every user. Tell Claude when done to close the blocker."},
   {id:"bp-sourcing", sev:"med", title:"Business plan: add the operator sourcing line", due:"2026-12-05",
     why:"Agreed 2 Dec 2026: operators are found on Avinode and checked against the audit registries and our standard before every booking.", how:"Open this chat in the desktop app on your Mac (the plan is only in Final versions there) and ask Claude to add the line; the old copy goes to Archive."},
   {id:"dpa", sev:"high", title:"Processor agreements accepted and a copy saved", due:"2026-12-08",
-    why:"Launch blocker 6: Vercel (Pro), Supabase, Resend, Anthropic, GitHub and the mail provider (policy A6).", how:"Accept each provider's data processing agreement in its settings or download the signed copy; save all in the Finance folder (Agreements)."},
+    why:"Was launch blocker 6, closed 6 Dec 2026 (all six agreements in Final versions/DPAs): Vercel (Pro), Supabase, Resend, Anthropic, GitHub and the mail provider (policy A6).", how:"Accept each provider's data processing agreement in its settings or download the signed copy; save all in the Finance folder (Agreements)."},
   {id:"eu-uk-rep", sev:"med", title:"EU and UK representatives: appoint, or record the decision not to", due:"2026-12-08",
-    why:"Launch blocker 8 (policy Part C).", how:"Read policy Part C with Claude; either appoint a representative service and name it in the Privacy notice, or sign off the recorded decision."},
-  {id:"avinode-training", sev:"med", title:"Avinode training with Avinode (you, Chayanun, Sandro)", due:"2026-12-08",
+    why:"Was launch blocker 8, closed 6 Dec 2026 (decision signed; policy Part C).", how:"Read policy Part C with Claude; either appoint a representative service and name it in the Privacy notice, or sign off the recorded decision."},
+  {id:"avinode-training", sev:"med", title:"Avinode training with Avinode (you, the other owner and the first broker)", due:"2026-12-08",
     why:"Tuesday 8 Dec. Answers decide what we build next for quotes (operators asked, missing items, the API).", how:"Ask: does an aircraft with no insurance entered fall out of the insurance filter; can operators be asked to keep insurance and audit fields current; is there a message length limit; can a search open from a link with the route filled in; what the API costs and from which plan; the Request to Book and hold."},
   {id:"counsel", sev:"med", title:"Counsel review after launch: terms of business, Data Protection Policy and the payment licence question", due:"2026-12-31",
     why:"Launch blockers 4 and 9 were closed on the Director's approval on 4 Dec 2026 (\"I approve them myself now\"); counsel's review follows after launch, as a check on the terms, the policy and whether passing client money to operators needs a Singapore payment licence.", how:"Send counsel the terms of business (charter confirmation Part B), docs/DATA-PROTECTION-POLICY.md and the payment question; save the answers in the Finance folder (Agreements) and tell Claude what changes, if any."},
   {id:"di-agreement", sev:"med", title:"Data intermediary agreement with the Navoryx company signed", due:"2026-12-10",
-    why:"Launch blocker 7 (heads of terms in policy Part D).", how:"Ask Claude to draft it from Part D; sign for both sides."},
+    why:"Was launch blocker 7, closed 6 Dec 2026 (agreement signed; policy Part D).", how:"Ask Claude to draft it from Part D; sign for both sides."},
   {id:"live-test", sev:"high", title:"Full test booking on the live portal", due:"2026-12-11",
-    why:"Rehearsal of the real flow before the first client.", how:"Sandro as broker, you as Director: enquiry, Avinode request and quote, authorisation, confirmation, payment request (test payment), flight followed to the last landing and follow-up. Delete the test trip afterwards (Remove example data)."},
+    why:"Rehearsal of the real flow before the first client.", how:"A broker on the team, you as Director: enquiry, Avinode request and quote, authorisation, confirmation, payment request (test payment), flight followed to the last landing and follow-up. Delete the test trip afterwards (Remove example data)."},
   {id:"launch-go", sev:"high", title:"Launch go or no-go", due:"2026-12-14",
     why:"Launch target 15 December 2026.", how:"Every launch blocker closed (check_site), Ready for bookings all ticked in Onboarding, launch rehearsal READY with the real phone number."},
   {id:"launch-day", sev:"high", title:"Launch day: switch the website on", due:"2026-12-15",
     why:"The steps in docs/LAUNCH-BLOCKERS.md (launch-day order).", how:"Delete test enquiries and records (blocker 10), set PREVIEW off and LAUNCHED on with Claude, release, check the live site and the portal; submit the sitemap in Google Search Console."},
   {id:"avinode-seats", sev:"low", title:"Avinode users: decide before a fourth broker starts", due:"2026-12-15", later:true,
-    why:"The Starter plan allows three users (you, Chayanun, Sandro); each extra user is USD 118 a month.", how:"Add a user or move to a higher plan when the next broker is signed."},
+    why:"The Starter plan allows three users (you, the other owner and the first broker); each extra user is USD 118 a month.", how:"Add a user or move to a higher plan when the next broker is signed."},
   {id:"apply-avinode", sev:"high", title:"Join Avinode (registration, agreement, KYB about 2 weeks)", due:"2026-11-17",
     why:"No access until every step is done: registration form, membership agreement, company check (KYB, about 2 weeks after submitting), invoice, payment. Submitting the KYB on 17 Nov gives access around 1 Dec, the launch date: do not wait. Offer from Avinode (Brenton Melville, APAC, 26 Oct 2026): Starter Broker USD 740 a month with 1 user, USD 118 a month per extra user, white-label web app USD 500 a month; 6 months prepaid (USD 4,440 for one user, USD 5,148 with a second).",
     how:"1) Fill in avinode.com/registration-new-company and tell Brenton it is done. 2) Sign the membership agreement. 3) Submit the KYB with the documents on Avinode's KYB list (company registration, directors, shareholders, IDs, proof of address) as soon as the UEN and company papers arrive. 4) Pay the invoice. 5) Onboarding and training. Tell Brenton you aim for access before 1 Dec (he plans to follow up mid-December). Decide later on the white-label web app. Tick Ready for bookings > Avinode in Onboarding when active."},
   {id:"dpo-bizfile", sev:"high", title:"Data Protection Officer filed on BizFile+", due:"2026-11-18",
     why:"Singapore's PDPA requires the DPO's business contact on ACRA's register; it was website launch blocker 3 (docs/LAUNCH-BLOCKERS.md).",
-    how:"Done: the company information on the CorporateServices.com dashboard lists Morten Schalls Joergensen as DPO from 16 Nov 2026 (filed by Ottavia with the incorporation; seen 17 Nov 2026; ACRA confirmation asked from Ottavia). Launch blocker 3 is closed.", check: () => true},
+    how:"Done: the company information on the CorporateServices.com dashboard lists Morten Schalls Joergensen as DPO from 16 Nov 2026 (filed by the corporate secretary with the incorporation; seen 17 Nov 2026; ACRA confirmation asked from the corporate secretary). Launch blocker 3 is closed.", check: () => true},
   {id:"anthropic-login", sev:"med", title:"Anthropic console: sign in with msj@archeaviation.com, then remove the Gmail login", due:"2026-12-13",
     why:"The console that runs the portal's AI checks is in the name of Arche Aviation Pte. Ltd. but is still reached with a Gmail login that has no two-step sign-in. An invitation to msj@archeaviation.com is pending (6 Dec 2026); Morten launched before it arrived.", how:"1. Accept the invitation from Anthropic in the msj@archeaviation.com inbox (check Junk). 2. Sign in at platform.claude.com with that address. 3. Settings, Members: remove mortenschalls@gmail.com or set it to the lowest role. The API key in Vercel stays as it is."},
   {id:"24-7-desk", sev:"med", title:"Singapore number answered at any hour (24/7 desk)", due:"2026-12-31",
-    why:"The number +65 6817 7923 works for calls in and WhatsApp Business (tested 6 Dec 2026). Until someone answers at any hour, the website shows phone hours Monday to Friday, 09:00 to 18:00 Singapore time and no \"24/7\" (Morten, 6 Dec 2026). Not a launch blocker.", how:"1. SipTel: get calls out working and call forwarding set (asked Tejal 4 Dec). 2. Decide who answers outside office hours: forwarding to a second phone, or a second SipTel user. 3. Test a call at night. 4. Tell Claude: set DESK_24_7 = True in apps/website/company.py, which brings back the 24/7 wording, and update the intro deck's last slide."},
+    why:"The number +65 6817 7923 works for calls in and WhatsApp Business (tested 6 Dec 2026). Until someone answers at any hour, the website shows phone hours Monday to Friday, 09:00 to 18:00 Singapore time and no \"24/7\" (Morten, 6 Dec 2026). Not a launch blocker.", how:"1. SipTel: get calls out working and call forwarding set (asked the phone provider 4 Dec). 2. Decide who answers outside office hours: forwarding to a second phone, or a second SipTel user. 3. Test a call at night. 4. Tell Claude: set DESK_24_7 = True in apps/website/company.py, which brings back the 24/7 wording, and update the intro deck's last slide."},
   {id:"insurance-quote", sev:"med", title:"Ask for a broker insurance quote", due:"2026-11-21",
     why:"Insurance follows 1 to 3 months after launch; knowing the price and conditions now avoids surprises.", how:"Ask a broker for professional liability and non-owned aircraft liability. When bound, tick it in Onboarding and tell signed brokers in writing (the agreement's Insurance clause)."},
   {id:"payments-live", sev:"high", title:"Client payments working: one test payment end to end", due:"2026-12-05",
     why:"The first client must be able to pay on day one.", how:"With the banking partner that said yes, create a payment request for SGD 1 with the reference TEST-PAY and pay it from your private account; check it arrives, that the request page shows no card option, and that the reference reaches Books. Refund it. Then tick client payments in Onboarding > Ready for bookings."},
-  {id:"group1", sev:"med", title:"Sign group 1: 3 to 5 brokers (Sandro and Natalia are on the team)", due:"2026-12-15",
+  {id:"group1", sev:"med", title:"Sign group 1: 3 to 5 brokers (two brokers are on the team)", due:"2026-12-15",
     why:"Launch target 15 December 2026. Candidates can finish the academy and assessment before the company is ready.", how:"Onboarding: complete the checklists, send agreements, countersign, issue the packages; bookings open when Ready for bookings is all ticked."},
   {id:"aca", sev:"low", title:"Apply for Air Charter Association membership", due:"2026-12-15", later:true,
     why:"Its Seal of Accreditation is what peers show clients.", how:"Apply after launch with the company documents and references."},
@@ -8178,7 +8178,7 @@ const OWNER_TODO = [
   {id:"sql-0009", sev:"high", title:"Run SQL: agreements signed in the portal (0009)", sql:"0009", table:"agreements",
     why:"Brokers sign their agreement in the portal; you countersign there.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
   {id:"sql-0010", sev:"high", title:"Run SQL: trust and performance history (0010)", sql:"0010", table:"member_scores",
-    why:"Keeps every weekly snapshot of the matrix for good, readable by owners only. Until it runs, weeks are held safely and move across by themselves.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
+    why:"Keeps every weekly snapshot of the matrix for good, readable by the Director only. Until it runs, weeks are held safely and move across by themselves.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
   {id:"sql-0011", sev:"high", title:"Run SQL: supervised steps (0011)", sql:"0011", table:"step_requests",
     why:"Lets supervised members ask for your OK on each step, and you approve or send back on Today. Until it runs, nothing is held back.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
   {id:"sql-0012", sev:"med", title:"Run SQL: supervisor rights (0012), after 0011", sql:"0012", after:"sql-0011", rpc:"has_right",
@@ -8199,7 +8199,7 @@ const OWNER_TODO = [
     why:"Phone alerts are free and arrive even when the portal is closed.",
     how:"iPhone: open portal.archeaviation.com in Safari, tap Share > Add to Home Screen, open Archē from the Home Screen and sign in. Then Team > Alerts > Turn on alerts on this device, and Send a test alert. Add yourself in Alerts with msj@archeaviation.com as email and your SMS number for later."},
   {id:"sql-0015", sev:"high", title:"Run SQL: assessments (0015)", sql:"0015", table:"assessments",
-    why:"Keeps the qualification checklist for each candidate, seen only by owners and assessors. Agreements wait for a complete checklist.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
+    why:"Keeps the qualification checklist for each candidate, seen only by the Director and assessors. Agreements wait for a complete checklist.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice."},
   {id:"sql-0016", sev:"med", title:"Run SQL: supervisor reward (0016)", sql:"0016",
     why:"Lets a supervisor see the bookings that pay them a supervision share on their commission page.", how:"Supabase > SQL Editor > New query > paste > Run. Safe to run twice. Mark as done once it has run."},
   {id:"sql-0017", sev:"high", title:"Run SQL: website statistics (0017)", sql:"0017", table:"site_events",
@@ -8742,7 +8742,7 @@ function trustMatrix(){
   };
 })();
 /* ---------- See as a person (Morten, 28 Oct 2026, training findings 1 and 2: "consistency between what the brokers see
-   and what I see when I switch", "Natalia should have prospects assigned but she cannot see them") ----------
+   and what I see when I switch", "a broker should have prospects assigned but she cannot see them") ----------
    Owner only. The preview menu in the header lists every team member: choosing one shows the portal exactly as that
    person sees it (their Today, leads, trips, training), not a generic broker screen built on the Director's own data.
    Strictly read-only: while seeing as someone, every save, delete, upload and server action is refused, so nothing can
@@ -8856,7 +8856,7 @@ function trustMatrix(){
   const _nav = navItems; navItems = function(){ const items = _nav(); return items.length && !items.some(i => i[0] === "profile") ? [...items, ["profile", "My profile"]] : items; };
 })();
 /* ---------- Booking plan: money and cancellation, the arithmetic (Morten, 29 Oct 2026: "failure proof procedure where it is
-   always the higher fee of the operator"; "we can only pay when money is received from client"; "minimum margin is 9%").
+   always the higher fee of the operator"; "we can only pay when money is received from client"; "minimum margin is 9%"; since 16 Nov 2026 a fixed 9% Archē fee).
    Pure functions, no screen: used by the trip file, the charter confirmation, Today and the tests.
    Times are "days before the first departure". An operator row {days: 14, pct: 50} means: cancelled less than 14 days
    before departure, the operator keeps 50% of its price. days = Infinity means from booking (signing its contract).
@@ -8969,7 +8969,7 @@ function trustMatrix(){
   }
   function cancelText({name, ref, reason, missing, missingDue, charge, period, received, phone, email, noticeDate}){
     const diffAmt = n(received) - n(charge);
-    const money = diffAmt > 0 ? `We will refund ${money$(diffAmt)} through the payment account, to the account it came from.` : diffAmt < 0 ? `Still due: ${money$(-diffAmt)}, payable within 10 calendar days.` : "Nothing further is due either way.";
+    const money = diffAmt > 0 ? `We will refund ${money$(diffAmt)} through our banking partner, to the account it came from, within 5 bank days of the money being with us.` : diffAmt < 0 ? `Still due: ${money$(-diffAmt)}, payable within 3 bank days through the payment request we send you.` : "Nothing further is due either way.";
     return {subject: `Cancellation: charter confirmation ${ref}`, text: [
       `Dear ${name || "Sir or Madam"},`, "",
       reason === "client" ? `We confirm the cancellation of charter confirmation ${ref}, received in writing on ${longDate(noticeDate)}.`
@@ -9540,7 +9540,7 @@ document.addEventListener("click", async ev => {
   window.AUTO_CHECKS = Object.keys(AUTO).concat(["ins", "terms"]);
   window.autoTickState = function(t){ const out = {}; for (const k in AUTO) { const v = AUTO[k].ok(t); if (v !== null) out[k] = !!v; } return out; };
   // ins and terms follow Operator terms and insurance whenever that record changes, also when it becomes complete through
-  // another section (insurance amount under Operator safety, the quote, an option swap): Sandro's test booking, 26 Nov 2026,
+  // another section (insurance amount under Operator safety, the quote, an option swap): a broker's test booking, 26 Nov 2026,
   // showed every box ticked on screen while two were never saved, so "5 of 7" and no Send for authorisation
   const termsTick = t => typeof opTermsDone === "function" ? !!opTermsDone(t.d) : null;
   const editable = t => (t.bid === S.uid || (typeof isStaff === "function" && isStaff())) && ["enquiry", "quoted", "returned"].includes(t.stage);
@@ -9757,7 +9757,7 @@ document.addEventListener("click", async ev => {
     {id: "compliance", title: "Compliance", about: "KYC, sanctions screening, trip checks, insurance and audit per trip.", rows: rs => rs.filter(r => r.stageKey !== "cancelled"),
       cols: [C("Reference", r => r.ref), C("Trip id", r => r.id), C("Stage", r => r.stage), C("Client", r => r.client), C("KYC", r => r.kyc), C("Screened", r => r.screened), C("Screening result", r => r.screenResult), C("Lists", r => r.lists), C("Red items", r => r.red), C("Amber open", r => r.amber), C("Insurance verified", r => r.insVerified), C("Safety audit", r => r.audit), C("Operator", r => r.operator)]},
     {id: "oplib", title: "Operator library", about: "Each operator's trips, terms and insurance on file (no client data).", rows: () => opRows(),
-      cols: [C("Operator", r => r.name), C("Trips", r => r.trips), C("Flown", r => r.flown), C("Cancelled", r => r.cancelled), C("Average margin %", r => r.margin), C("Registrations", r => r.regs), C("Insurer", r => r.insurer), C("Insurance expiry", r => r.expiry), C("Last booking", r => r.last)]},
+      cols: [C("Operator", r => r.name), C("Trips", r => r.trips), C("Flown", r => r.flown), C("Cancelled", r => r.cancelled), C("Average Archē fee %", r => r.margin), C("Registrations", r => r.regs), C("Insurer", r => r.insurer), C("Insurance expiry", r => r.expiry), C("Last booking", r => r.last)]},
     {id: "routelib", title: "Route library", about: "Legs our clients have flown, by airport pair: filed routes, block times and fuel stops (no client data, no prices).", rows: () => routeRows(),
       cols: [C("From", r => r.from), C("To", r => r.to), C("Legs flown", r => r.n), C("Usual block time", r => r.block), C("Fuel stops", r => r.stops), C("Aircraft", r => r.aircraft), C("Latest filed route", r => r.route), C("Last month flown", r => r.month)]},
   ];

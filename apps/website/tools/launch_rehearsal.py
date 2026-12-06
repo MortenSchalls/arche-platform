@@ -59,12 +59,12 @@ def main():
                          ("Online requests open with our launch", "quote form still email-only"),
                          ("Call-backs open with our launch", "call-back still email-only"),
                          ("Empty-leg alerts start with our launch", "alert sign-up still email-only"),
-                         ("window.archeSend = function () {};", "form sender still switched off"),
+                         ("window.archeSend = function () { return Promise.resolve(false); };", "form sender still switched off"),
                          ("0000 0000", "placeholder phone number"), ("6500000000", "placeholder phone link"),
                          ('name="robots" content="noindex', "noindex left on a page"),
                          ('class="draft"', "draft marker published"), ("class=draft", "draft marker published"),
                          ("Draft · waiting", "draft bar published"), ("og:locale:alternate", "other languages offered to link previews")]:
-            n = sum(1 for t in html.values() if bad in t)
+            n = sum(1 for k, t in html.items() if bad in t and not (k == "404.html" and "noindex" in bad))   # the not-found page stays out of search
             if n: fails.append(f"{why}: {n} pages")
         for pg in ("index.html", "contact/index.html", "services/index.html", "aircraft/index.html", "how-it-works/index.html"):
             t = html.get(pg, "")
@@ -144,6 +144,15 @@ try{const c=await b.newPage({viewport:{width:1280,height:900}});const sent=[];
  await box.first().check();await c.click('button:has-text("Call me")');await c.waitForTimeout(500);
  out.callback={without,with:sent.length-without,consent:sent.length?sent[sent.length-1].consent:null};await c.close();
 }catch(e){out.callback={error:e.message}}
+// a request the server refuses is never shown as sent: the visitor is told to email instead (audit, 6 Dec 2026)
+try{const c=await b.newPage({viewport:{width:1280,height:900}});
+ await c.route('**/api/enquiry',r=>r.fulfill({status:500,body:'{}'}));
+ await c.goto('http://localhost:8794/contact/',{waitUntil:'networkidle'});await c.waitForTimeout(1000);
+ await c.fill('input[placeholder="Your number"]','+65 6123 4567');
+ await c.locator('input[placeholder="Your number"]').locator('xpath=ancestor::div[2]').locator('input[type=checkbox]').first().check();
+ await c.click('button:has-text("Call me")');await c.waitForTimeout(800);
+ out.failed=await c.evaluate(()=>({notice:!!document.getElementById('ae-send-fail'),form:!!document.querySelector('input[placeholder="Your number"]')}));await c.close();
+}catch(e){out.failed={error:e.message}}
 console.log(JSON.stringify(out));await b.close();})();
 """ % json.dumps(["/"] + sorted({"/" + (k[:-len("index.html")] if k.endswith("index.html") else k) for k in html} - {"/", "/404.html"}))
             open(os.path.join(web, "tools", "rehearsal_browser.js"), "w").write(js)
@@ -157,6 +166,9 @@ console.log(JSON.stringify(out));await b.close();})();
                 cb = r.get("callback") or {}
                 if cb.get("error") or cb.get("without") != 0 or cb.get("with") != 1 or cb.get("consent") is not True: fails.append(f"call-back consent: {cb}")
                 else: notes.append("call-back: nothing sent without the tick; sent once with consent true after ticking")
+                fl = r.get("failed") or {}
+                if fl.get("error") or not fl.get("notice") or not fl.get("form"): fails.append(f"refused request shown as sent: {fl}")
+                else: notes.append("refused request: visitor told to email, form kept")
             except Exception as e:
                 fails.append("browser check did not run: " + out[-500:])
         finally:

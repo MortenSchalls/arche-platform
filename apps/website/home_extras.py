@@ -118,10 +118,13 @@ ALERT_JS = """<!--ae:home--><script data-ae="home">
 document.addEventListener('submit', function (e) {
   var f = e.target.closest && e.target.closest('form[data-ae-alert]'); if (!f) return; e.preventDefault();
   var em = (f.email.value || '').trim(), m = document.querySelector('[data-ae-alert-msg]');
-  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(em)) { if (m) m.textContent = 'Please enter a valid email.'; return; }
+  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$/.test(em)) { if (m) m.textContent = 'Please enter a valid email.'; return; }
   if (!f.consent.checked) { if (m) m.textContent = 'Please tick the box to agree to the alerts.'; f.consent.focus(); return; }
-  window.archeSend && window.archeSend({ type: 'alert', email: em, route: f.route.value, website: f.website.value, lang: document.documentElement.lang || 'en', consent: f.consent.checked === true });
-  f.reset(); if (m) m.textContent = 'Thank you. We will email you when an empty leg fits. You can unsubscribe at any time.';
+  if (!window.archeSend) return;
+  window.archeSend({ type: 'alert', email: em, route: f.route.value, website: f.website.value, lang: document.documentElement.lang || 'en', consent: f.consent.checked === true }).then(function (sent) {
+    if (sent) { f.reset(); if (m) m.textContent = 'Thank you. We will email you when an empty leg fits. You can unsubscribe at any time.'; }
+    else if (m) m.textContent = 'Not sent. Please email contact@archeaviation.com.';
+  });
 });
 </script><!--/ae:home-->"""
 

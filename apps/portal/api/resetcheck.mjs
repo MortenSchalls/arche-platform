@@ -1,4 +1,4 @@
-// Reset at next sign-in (Morten, 28 Oct 2026, about Natalia: "wait for her next log in … so next time she logs in, it
+// Reset at next sign-in (Morten, 28 Oct 2026, about a broker: "wait for her next log in … so next time she logs in, it
 // should be reset"). The owner, or Claude on the owner's request (Admin actions: reset-next-login), puts a person on the
 // list intel/resetnext. When that person opens the portal after signing in again, the portal calls this function with
 // their own sign-in token; if they signed in after being put on the list, their joining starts again from step 1 (the
