@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 30 Nov – 6 Dec 2026
 
+- 6 Dec (internal): launch blocker 6 closed: the data processing agreements of all six providers are saved (Vercel, Supabase, Resend, Anthropic, GitHub, Microsoft 365). Two-step sign-in on for GitHub, Supabase, Resend, Vercel and every Archē mailbox; the Anthropic account is now in the name of Arche Aviation Pte. Ltd.
 - 6 Dec: Our Singapore number +65 6817 7923 (calls and WhatsApp) is answered in office hours: Monday to Friday, 09:00 to 18:00 Singapore time. With the next release the website shows these hours and no "24/7", "any hour" or "day or night"; charter confirmations and client emails show the number without "24/7". Do not promise clients 24/7 phone cover. Written requests are still answered within the hour, and during a trip you stay reachable on your own number as before. The intro deck dated 6 Dec shows the same hours.
 - 5 Dec: Extras on the charter confirmation: the "cost ÷ 0.91" shown in A7 and in the extras table is intentional and stays (Morten, 5 Dec). It shows the client exactly how every extra is charged, so there is nothing to dispute later. If a client asks, explain it is the Archē fee, applied the same way as on the charter price.
 - 4 Dec: Singapore business number +65 6817 7923 (SipTel) is active. It goes on the website, signatures and portal Settings with the next release (hours: see 6 Dec).

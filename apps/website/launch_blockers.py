@@ -13,7 +13,7 @@ def launch_blockers():
     if not company.PHONE: b.append("2 Phone: Singapore business number set in company.py (also used for WhatsApp)")
     b += [
         "5 Two-factor sign-in on Supabase, GitHub, Resend, Anthropic and the mailbox (Vercel Pro with two-factor sign-in done, Morten 17 Nov 2026)",
-        "6 Data processing agreements accepted and a copy saved: Vercel (Pro), Supabase (region checked), Resend, Anthropic, GitHub and the mail provider (policy A6)",
+        # 6 closed 6 Dec 2026 (Morten): DPAs of Vercel, Supabase (region ap-southeast-2 checked), Resend, Anthropic, GitHub and Microsoft 365 saved in Final versions/DPAs.
         "7 Data intermediary agreement with the Navoryx company signed (heads of terms: policy Part D)",
         "8 EU and UK representatives appointed and named in the Privacy notice, or a reasoned decision not to recorded and signed off (policy Part C)",
         "10 Launch day: test enquiries and test records deleted from the portal (policy A4)",

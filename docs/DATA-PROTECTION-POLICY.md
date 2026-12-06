@@ -76,12 +76,12 @@ Secrets never go into repositories, chats or emails. No passport, ID or bank num
 ### A6. Processors and transfers (s.4(2), s.26; PDPR 2021 reg. 10-11; GDPR Art. 28, 46)
 | Processor | Role | Country | Contract | Status |
 |---|---|---|---|---|
-| Vercel Inc. | Website and portal hosting, functions (portal functions run in Sydney, syd1, next to the database, since 11 Nov 2026), logs | USA (company); functions in Australia | Vercel DPA, Pro/Enterprise only | Pro since 17 Nov 2026: save the DPA (launch blocker 6) |
-| Supabase | Portal database and files | Australia (AWS Sydney, ap-southeast-2; found 11 Nov 2026 by the speed check) | Supabase DPA on acceptance | Accept and save the DPA |
-| Resend | Email delivery | USA | Resend DPA with SCCs | Accept and save |
-| Anthropic | AI tools used by the team and the portal; reading receipts in Books (the receipt image only, when a Books user adds one) | USA | Commercial terms and DPA (no training on our data) | Save copy |
-| Mail provider for archeaviation.com | Mailbox | Per provider | Provider DPA | Save copy |
-| GitHub | Code and encrypted backups | USA | GitHub DPA | Save copy |
+| Vercel Inc. | Website and portal hosting, functions (portal functions run in Sydney, syd1, next to the database, since 11 Nov 2026), logs | USA (company); functions in Australia | Vercel DPA, Pro/Enterprise only | Saved 6 Dec 2026 (Final versions/DPAs) |
+| Supabase | Portal database and files | Australia (AWS Sydney, ap-southeast-2; found 11 Nov 2026 by the speed check) | Supabase DPA on acceptance | Saved 6 Dec 2026 (Final versions/DPAs) |
+| Resend | Email delivery | USA | Resend DPA with SCCs | Saved 6 Dec 2026 (Final versions/DPAs) |
+| Anthropic | AI tools used by the team and the portal; reading receipts in Books (the receipt image only, when a Books user adds one) | USA | Commercial terms and DPA (no training on our data) | Saved 6 Dec 2026 (Final versions/DPAs) |
+| Mail provider for archeaviation.com (Microsoft 365) | Mailbox | Per provider | Microsoft Products and Services DPA | Saved 6 Dec 2026 (Final versions/DPAs) |
+| GitHub | Code and encrypted backups | USA | GitHub DPA | Saved 6 Dec 2026 (Final versions/DPAs) |
 | Wise Asia-Pacific Pte. Ltd. (payment requests) | Client payment requests: Wise receives the payer's name, the amount and the reference we put in the request, and the payer's own bank details when they pay (our banking partner for client payment requests, chosen 1 Dec 2026; named here because the law requires processors to be listed) | Singapore (MAS Major Payment Institution, licence 01412) and Wise group | Wise business terms and Wise privacy notice; save a copy | Save copy (with launch blocker 6) |
 | Sanctions list publishers | Lists downloaded only; no personal data sent | — | None needed | OK |
 | Wise (bank) | Books reads our own Wise statements with a read-only token; nothing is sent to Wise | — | Wise business terms | OK |
