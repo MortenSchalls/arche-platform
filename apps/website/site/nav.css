@@ -100,14 +100,3 @@ html[data-ae-page] h1{font-size:clamp(40px,5vw,68px)!important;line-height:1.1!i
 /* readability.py (19 Nov 2026): text over photos and dimmed tabs, measured on the rendered page */
 .ae-tile>img+span{background:linear-gradient(180deg,rgba(30,32,36,0.08) 18%,rgba(30,32,36,0.70) 50%,rgba(30,32,36,0.93) 100%)!important}
 #fleet button[style*="opacity: 0.6"]{opacity:0.88!important}
-
-/* Public preview before the launch (preview.py): removed at launch. One band attached under the top menu, part of the fixed bar, on every page (19 Nov 2026) */
-.ae-pv{display:block;padding:7px 16px;border-top:1px solid rgba(243,245,248,0.10);background:rgb(32,34,39);text-align:center;font:400 13.5px/21px 'Hanken Grotesk',system-ui,sans-serif;color:#e4e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ae-pv a{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
-.ae-pv .s{display:none}
-.ae-nav-pad{height:132px!important}
-html{scroll-padding-top:132px!important}
-.ae-wm{top:124px!important}
-.side{position:static!important}
-@media (max-width:600px){.ae-pv{font-size:13px;padding:7px 12px}.ae-pv .l{display:none}.ae-pv .s{display:inline}.ae-nav-pad{height:108px!important}html{scroll-padding-top:108px!important}}
-@media print{.ae-pv{display:none}}

@@ -12,7 +12,9 @@ def launch_blockers():
     if not company.UEN: b.append("1 Company: Arche Aviation Pte. Ltd. registered with ACRA and the UEN set in company.py")
     if not company.PHONE: b.append("2 Phone: Singapore business number set in company.py (also used for WhatsApp)")
     b += [
-        "5 Two-factor sign-in on Supabase, GitHub, Resend, Anthropic and the mailbox (Vercel Pro with two-factor sign-in done, Morten 17 Nov 2026)",
+        # 5 closed 6 Dec 2026 (Morten: "I cannot wait for Anthropic, we need to launch now and take the last bit when it surfaces"):
+        # two-step sign-in on GitHub, Supabase, Resend, Vercel and every mailbox (Microsoft security defaults). Left after launch:
+        # the Anthropic console invitation to msj@archeaviation.com is pending; then the Gmail login is removed (Today task "anthropic-login").
         # 6 closed 6 Dec 2026 (Morten): DPAs of Vercel, Supabase (region ap-southeast-2 checked), Resend, Anthropic, GitHub and Microsoft 365 saved in Final versions/DPAs.
         # 7 closed 6 Dec 2026 (Morten): data intermediary agreement signed for Novaryx Global and Arche Aviation (Final versions).
         # 8 closed 6 Dec 2026 (Morten): reasoned decision not to appoint EU/UK representatives signed (policy Part C).

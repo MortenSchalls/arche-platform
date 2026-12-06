@@ -24,7 +24,7 @@ LAUNCHED = False
 #   the email address (no personal data collected); drafts are left out as at launch; search engines stay shut out
 #   (LAUNCHED = False). Public only once Morten turns off the Vercel login after the preview gate
 #   (launch_blockers.preview_blockers). At launch: PREVIEW = False, LAUNCHED = True.
-PREVIEW = True
+PREVIEW = False
 # Languages (Morten, 17 Nov 2026: "switch off all languages except English until we have had it checked with a
 #   translator"): False publishes English only (english_only.py); the Thai, Chinese and Japanese texts are kept for later.
 LANGUAGES_ON = False
