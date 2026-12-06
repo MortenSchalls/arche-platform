@@ -1851,7 +1851,7 @@
   "title": "Dallas Love Field, Voluntary Noise Program (no date shown) (checked 28 Oct 2026)",
   "url": "https://www.dallas-lovefield.com/airport-info/environmental/voluntary-noise-program",
   "publisher": "City of Dallas Department of Aviation",
-  "checked": "2026-10-28"
+  "checked": "2026-12-07"
  },
  "kdal-noise-pdf": {
   "title": "Dallas Love Field, Voluntary Noise Control Program leaflet (no date shown) (checked 28 Oct 2026)",
@@ -1917,7 +1917,7 @@
   "title": "Chicago Executive Airport: Noise Abatement page (last modified 29 Jan 2026) (checked 28 Oct 2026)",
   "url": "https://chiexec.com/noise-abatement/",
   "publisher": "Chicago Executive Airport",
-  "checked": "2026-11-13"
+  "checked": "2026-12-07"
  },
  "kpwk-cbp-port": {
   "title": "CBP port page: Chicago Executive Airport, Wheeling, Illinois - 3983 (last modified 19 Mar 2024)",
@@ -1965,7 +1965,7 @@
   "title": "San José Mineta International Airport, Curfew Information page (no date shown; programme revised Oct 2003; Schedule of Authorized Aircraft rev. Nov 2022) (checked 7 Nov 2026)",
   "url": "https://www.flysanjose.com/noise/curfew",
   "publisher": "City of San José, Airport Department",
-  "checked": "2026-11-07"
+  "checked": "2026-12-07"
  },
  "ksjc-cbp-ga": {
   "title": "CBP General Aviation Airport Fact Sheet, San Jose (KSJC), 25 Jul 2024, KSJC-0724 (checked 28 Oct 2026)",
@@ -2919,7 +2919,7 @@
   "title": "Chicago Department of Aviation, Facility Data (no date shown)",
   "url": "https://www.flychicago.com/business/CDA/factsfigures/Pages/facility.aspx",
   "publisher": "Chicago Department of Aviation",
-  "checked": "2026-11-03"
+  "checked": "2026-12-07"
  },
  "kpwk-cea-rules": {
   "title": "Chicago Executive Airport Primary Guiding Documents, Rules and Regulations (09/15/06)",
@@ -3555,7 +3555,7 @@
   "title": "Hawaii DOT Airports, Issuance of a Revocable Permit for Paved, Improved Land to Construct and Operate a Temporary Fixed-Based Operations Facility, Signature Flight Support LLC, Daniel K. Inouye International Airport (board item, 27 Mar 2026)",
   "url": "https://hidot.hawaii.gov/administration/files/2026/03/03-27-26-MTG-C-6-HNL-Signature-Flight-Support-LLC-RP-for-Paved-Imprvd-Land-for-FBO-Facility-009-107D_a_final.pdf",
   "publisher": "State of Hawaii Department of Transportation, Airports Division",
-  "checked": "2026-11-10"
+  "checked": "2026-12-07"
  },
  "kpwk-cea-minstd": {
   "title": "Chicago Executive Airport, Primary Guiding Documents, General Aviation Minimum Standards (12/13/23)",
@@ -4737,7 +4737,7 @@
   "title": "Malaysia AIRAC AIP AMDT 03/26, effective 6 Aug 2026 (published 28 May 2026)",
   "url": "https://aip.caam.gov.my/aip/eAIP/2026-08-06-AIRAC/pdf/WM-amdt-en-MS.pdf",
   "publisher": "Civil Aviation Authority of Malaysia (CAAM)",
-  "checked": "2026-11-27"
+  "checked": "2026-12-07"
  },
  "vohs-ghial-factsheet": {
   "title": "Hyderabad International Airport fact sheet (GMR Hyderabad International Airport Ltd, undated, traffic figures Apr 2023-Mar 2024)",
@@ -5926,5 +5926,89 @@
   "url": "https://www.sharjahairport.ae/en/?p=18022",
   "publisher": "Sharjah Airport Authority",
   "checked": "2026-12-06"
+ },
+ "au-abf-nppc-guide-2026-07": {
+  "title": "NPPC Airport Guide (July 2026)",
+  "url": "https://www.abf.gov.au/crossing/files/nppc-airport-guide-july-2026.pdf",
+  "publisher": "Australian Border Force",
+  "checked": "2026-12-07"
+ },
+ "lowi-aip-ad2-2026-12-24": {
+  "title": "AIP Austria AD 2 LOWI Innsbruck (AIRAC AMDT 316, pages dated 24 DEC 2026)",
+  "url": "https://eaip.austrocontrol.at/lo/261224/PART_3/AD_2/PRI/AD_2_LOWI/LO_AD_2_LOWI_en.pdf",
+  "publisher": "Austro Control GmbH",
+  "checked": "2026-12-07"
+ },
+ "lsza-tariff-2025-07": {
+  "title": "Lugano Airport Tariff Regulations, 8.1 (valid from 01 JUL 2025, AMDT 007 2025 of 10 JUL 2025)",
+  "url": "https://luganoairport.ch/wp-content/uploads/2025/10/Tariff-Regulations-last-update-10JUL2025.pdf",
+  "publisher": "Lugano Airport (airport operator)",
+  "checked": "2026-12-07"
+ },
+ "lebl-aip-ad2-2026-11-26": {
+  "title": "ENAIRE AIP España, AD 2 LEBL Barcelona-El Prat (consolidated page, WEF 26-NOV-26 / 01-OCT-26, AIRAC AMDT 11/26)",
+  "url": "https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEBL/LE_AD_2_LEBL_en.html",
+  "publisher": "ENAIRE (Spanish AIS)",
+  "checked": "2026-12-07"
+ },
+ "leib-aip-ad2-2026-11-26": {
+  "title": "ENAIRE AIP España, AD 2 LEIB Ibiza (consolidated page, WEF 26-NOV-26 / 09-JUL-26, AIRAC AMDT 11/26)",
+  "url": "https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEIB/LE_AD_2_LEIB_en.html",
+  "publisher": "ENAIRE (Spanish AIS)",
+  "checked": "2026-12-07"
+ },
+ "lepa-aip-ad2-2026-11-26": {
+  "title": "ENAIRE AIP España, AD 2 LEPA/LESJ Palma de Mallorca (consolidated page, WEF 26-NOV-26 / 29-OCT-26)",
+  "url": "https://aip.enaire.es/AIP/contenido_AIP/AD/AD2/LEPA_LESJ/LE_AD_2_LEPA_LESJ_en.html",
+  "publisher": "ENAIRE (Spanish AIS)",
+  "checked": "2026-12-07"
+ },
+ "eddb-lubb-permit-2026-04-27": {
+  "title": "Änderung der Genehmigung für den Flughafen Berlin Brandenburg (BER), operating permit as amended (27.04.2026)",
+  "url": "https://lubb.berlin-brandenburg.de/wp-content/uploads/260422-Anpassungsgenehmigung.pdf",
+  "publisher": "Gemeinsame Obere Luftfahrtbehörde Berlin-Brandenburg (LuBB)",
+  "checked": "2026-12-07"
+ },
+ "fa-sacaa-sup-index-2026-12": {
+  "title": "SACAA Aeronautical Information, Index of AIP Supplements (as read 7 Dec 2026)",
+  "url": "https://www.caa.co.za/?p=13282",
+  "publisher": "South African Civil Aviation Authority",
+  "checked": "2026-12-07"
+ },
+ "lfmn-sia-sup-117-26": {
+  "title": "SIA SUP AIP 117/26, Monaco Grand Prix ZRT GPM (published 21 May 2026, valid 5-8 Jun 2026)",
+  "url": "https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/15055128/",
+  "publisher": "Service de l'Information Aéronautique (SIA), DGAC",
+  "checked": "2026-12-07"
+ },
+ "othh-operator-alert-2026-04-21": {
+  "title": "Hamad International Airport alert: airline partners resume flights (from 21 April 2026)",
+  "url": "https://dohahamadairport.com/alert/airline-partners-resume-flights-hamad-international-airport",
+  "publisher": "Hamad International Airport (airport operator)",
+  "checked": "2026-12-07"
+ },
+ "kbed-massport-740cmr21": {
+  "title": "Massachusetts Port Authority, 740 CMR 21.00: Boston-Logan International Airport, Laurence G. Hanscom Field, and Worcester Regional Airport - General Provisions (no amendment date in text; mass.gov file of 30 Oct 2017)",
+  "url": "https://www.mass.gov/files/documents/2017/10/30/740cmr21.pdf",
+  "publisher": "Massachusetts Port Authority (published on mass.gov)",
+  "checked": "2026-12-07"
+ },
+ "vecc-aai-airport-page": {
+  "title": "Airports Authority of India, Kolkata Airport page reproducing VECC AD 2 (no AIRAC date shown; page date 9 Sep 2020 is an advertisement due date)",
+  "url": "https://www.aai.aero/hi/node/2883",
+  "publisher": "Airports Authority of India",
+  "checked": "2026-12-07"
+ },
+ "vohs-ghial-ga-terminal-2024-09-02": {
+  "title": "Rajiv Gandhi International Airport Launches Exclusive General Aviation Terminal facility for Private Aircraft Users (2 Sep 2024)",
+  "url": "https://hyderabad.aero/rajiv-gandhi-international-airport-launches-exclusive-general-aviation-terminal-facility-for-private-aircraft-users.aspx",
+  "publisher": "GMR Hyderabad International Airport Ltd (airport operator)",
+  "checked": "2026-12-07"
+ },
+ "vidp-gmr-ga-terminal-2020-10-09": {
+  "title": "Delhi Airport now houses India's first General Aviation terminal facility for Private Jets (9 Oct 2020)",
+  "url": "https://www.gmrgroup.in/blog/Indias-first-General-Aviation-terminal-facility-for-Private-Jets-launched-at-Delhi-Airport.aspx",
+  "publisher": "GMR Group (parent of the airport operator Delhi International Airport Ltd)",
+  "checked": "2026-12-07"
  }
 }

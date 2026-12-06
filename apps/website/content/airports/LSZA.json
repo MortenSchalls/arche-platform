@@ -61,14 +61,18 @@
    "v": "De-icing available 1 November to 30 April (Type II fluid)",
    "src": "lsza-operator-ground-handling",
    "quote": "Service available from 01NOV to 30APR"
+  },
+  "noise": {
+   "v": "Noise surcharge on landing by noise class (jets classes I to V); +50% on Saturdays, Sundays and local holidays; noise charge doubled for all aircraft 2101-0559 (2001-0459 in summer, times as printed, read as UTC); no aircraft barred on noise grounds in this document. Reverse thrust only for safety or operational reasons (operator's aerodrome info).",
+   "src": "lsza-tariff-2025-07",
+   "quote": "Jet-propelled ACFT shall be assigned to one of the noise classes I to V. ... Between 2101-0559 (2001-0459), the noise charge is increased by 100% for all ACFT."
   }
  },
  "missing": [
   "iata",
-  "customs",
-  "noise"
+  "customs"
  ],
- "notes": "Read Lugano Airport GA page, airport qualification page and the operator's VFR AD INFO PDF (aerodrome data page dated 25 Mar 2020: older, confirm with current AIP). Swiss AIP (skybriefing) not opened. Short runway in a valley; operator and crew must hold the Lugano qualification. Customs hours not confirmed. | 3 Dec 2026: GA page re-read (hours, PPR unchanged); ground handling page read: handling by the airport, fuel Jet A1/Avgas 100LL, de-icing 1 Nov-30 Apr. Customs hours still not stated (only 'Customs and Immigration assistance' in the handling); noise and IATA not on these pages. Swiss AIP not searched again.",
+ "notes": "Read Lugano Airport GA page, airport qualification page and the operator's VFR AD INFO PDF (aerodrome data page dated 25 Mar 2020: older, confirm with current AIP). Swiss AIP (skybriefing) not opened. Short runway in a valley; operator and crew must hold the Lugano qualification. Customs hours not confirmed. | 3 Dec 2026: GA page re-read (hours, PPR unchanged); ground handling page read: handling by the airport, fuel Jet A1/Avgas 100LL, de-icing 1 Nov-30 Apr. Customs hours still not stated (only 'Customs and Immigration assistance' in the handling); noise and IATA not on these pages. Swiss AIP not searched again. | 7 Dec 2026: read the operator's Tariff Regulations (AIP-format 8.1, valid from 01 JUL 2025, AMDT 007 2025 of 10 JUL 2025; https://luganoairport.ch/wp-content/uploads/2025/10/Tariff-Regulations-last-update-10JUL2025.pdf): noise added (noise classes and surcharges; times as printed, no basis stated, bracketed figures read as summer). No IATA code and no customs text in it. Re-read the operator's VFR AD INFO PDF (https://luganoairport.ch/wp-content/uploads/2025/08/VFR-AD-INFO.pdf; pages dated 24 DEC 26, 25 MAR 20, 23 JUL 13, 21 SEP 09, 23 MAY 18): customs only 'OPR HO' (no fixed hours), so customs stays missing; it also says reverse thrust 'can be used only for safety or operational reasons' and 'all PPR requests 48 HR notice before ETA/ETD' for movements outside operating hours. IATA LUG not printed. Swiss AIP (skybriefing) not found by search.",
  "tier": 2,
- "checked": "2026-12-03"
+ "checked": "2026-12-07"
 }
