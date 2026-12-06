@@ -3,7 +3,7 @@
  "rewrites": [],
  "headers": [
   {
-   "source": "/(.*)",
+   "source": "/((?!mt-b).*)",
    "headers": [
     {
      "key": "Content-Security-Policy",
