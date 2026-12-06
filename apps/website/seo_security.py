@@ -131,7 +131,7 @@ SECURITY = [
     {"key": "X-Frame-Options", "value": "DENY"},
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
     {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"},
-    {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+    # Cross-Origin-Opener-Policy taken off on 6 Dec 2026 for a test: email links did nothing in Chrome on Morten's Mac (works on other sites)
 ]
 def vercel():
     p = os.path.join(SITE, "vercel.json")
