@@ -7,7 +7,6 @@ in plain words for brokers: what changed and what they do differently. Internal-
 ## Week of 30 Nov – 6 Dec 2026
 
 - 6 Dec: Website "Dates ahead" shows only events still to come: past events drop off by themselves on the date, also between site updates (home page: the next three not yet started; city pages: until the last day).
-- 6 Dec: Email links on the website now open the visitor's mail app in Chrome on a Mac (a security setting had blocked them).
 - 6 Dec: Website tidied: the quote form's second step (your details) lays out cleanly on phones and computers; the contact cards show "Charter desk" with the office hours in the text; call-backs are promised "in office hours"; the lone "Singapore" office button is gone.
 - 6 Dec: "Request a quote" on the journey map and on every city and airport page now opens the quote form on the Contact page with the trip filled in, instead of the top of the home page.
 - 6 Dec: Website forms are back on the test site: quote request, call-back and empty-leg alerts, each with its consent tick, arriving in the portal. Going live with the next release, after the form test.
