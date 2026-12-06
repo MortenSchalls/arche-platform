@@ -249,7 +249,7 @@ def page_html(p, F, S, P):
 <span class="eyebrow">Archē Executive</span>
 <div class="t">Tell us the trip. We do the rest.</div>
 <p>We are a broker: we find the right aircraft for your trip, check the operator behind it and stay with you until you land.</p>
-<a class="btn p" href="/#top">Request a quote</a><a class="btn" href="{wa}">WhatsApp</a><a class="btn" href="mailto:{company.EMAIL}">{html.escape(company.EMAIL)}</a>
+<a class="btn p" href="/contact/#top">Request a quote</a><a class="btn" href="{wa}">WhatsApp</a><a class="btn" href="mailto:{company.EMAIL}">{html.escape(company.EMAIL)}</a>
 <p class="rule">Any aircraft, any route, upon availability.</p>
 </section></div></main>
 <footer class="ft"><div class="wrap"><div class="fin">

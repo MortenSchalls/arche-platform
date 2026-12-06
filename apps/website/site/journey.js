@@ -95,7 +95,7 @@ function draw(){
     var st = Object.keys(f.stops || {}), bt = f.block ? Math.floor(f.block / 60) + ' h ' + ('0' + f.block % 60).slice(-2) + ' min' : '';
     return '<p class="d">Flown by our clients: ' + f.legs + ' leg' + (f.legs === 1 ? '' : 's') + (bt ? ', usual block time ' + bt : '') + (st.length ? ', fuel stop at ' + st.map(esc).join(' or ') : '') + '. The line shows the indicative route along the published corridors.</p>';
   }
-  var q = '/?from=' + encodeURIComponent(a.name) + '&to=' + encodeURIComponent(b.name) + '#top';
+  var q = '/contact/?from=' + encodeURIComponent(a.name) + '&to=' + encodeURIComponent(b.name) + '#top';
   out.innerHTML = '<p class="r">' + esc(a.name) + ' to ' + esc(b.name) + '</p><p class="d">' + nmS.toLocaleString('en') + ' nm (' + km.toLocaleString('en') + ' km)' + (best.stop ? ' with a fuel stop in ' + esc(best.stop) : '') + (['', ', routed around restricted airspace', ', routed around the Himalaya', ', routed around restricted airspace and the Himalaya'][+best.detour || 0] || '') + '. Suggested: ' + esc(best.m.name) + ', ' + (t > 11 && best.m.len ? 'the longest cabin' : 'the largest cabin') + ' among the right-sized example aircraft that fly it ' + (best.stop ? 'with one fuel stop' : 'nonstop') + '.</p>' +
     flownLine(a, b) +
     '<p class="d">Example aircraft from our guide that fly it nonstop or with one fuel stop, for reference only. We are not limited to these types and models: we find whatever fits your trip, upon availability.</p>' +

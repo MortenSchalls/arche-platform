@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 30 Nov – 6 Dec 2026
 
+- 6 Dec: "Request a quote" on the journey map and on every city and airport page now opens the quote form on the Contact page with the trip filled in, instead of the top of the home page.
 - 6 Dec: Website forms are back on the test site: quote request, call-back and empty-leg alerts, each with its consent tick, arriving in the portal. Going live with the next release, after the form test.
 - 6 Dec (internal): launch blockers 7 and 8 closed: the data intermediary agreement with the Navoryx company and the EU/UK representative decision are signed (Final versions).
 - 6 Dec (internal): launch blocker 6 closed: the data processing agreements of all six providers are saved (Vercel, Supabase, Resend, Anthropic, GitHub, Microsoft 365). Two-step sign-in on for GitHub, Supabase, Resend, Vercel and every Archē mailbox; the Anthropic account is now in the name of Arche Aviation Pte. Ltd.
