@@ -52,15 +52,15 @@ section#fleet, section#journey, section#contact { padding-top: clamp(64px, 7vw, 
   section#top > .hero-content > div:last-child > div:first-child { padding: 0 14px !important; }
   section#top > .hero-content > div:last-child > div:first-child button { padding: 10px 0 !important; min-height: 40px; font-size: 11px !important; letter-spacing: .2em !important; }
   section#top > .hero-content > div:last-child > div:first-child > div { gap: 20px !important; }
-  section#top > .hero-content > div:last-child div[style*="grid-template-columns"] { grid-template-columns: 1fr 1fr !important; }
-  section#top > .hero-content > div:last-child div[style*="grid-template-columns"] > * { padding: 8px 14px !important; gap: 2px !important; min-width: 0; border-bottom: 1px solid rgba(243,245,248,.12); }
-  section#top > .hero-content > div:last-child div[style*="grid-template-columns"] > *:nth-child(2n) { border-right: 0 !important; }
+  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) { grid-template-columns: 1fr 1fr !important; }
+  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) > * { padding: 8px 14px !important; gap: 2px !important; min-width: 0; border-bottom: 1px solid rgba(243,245,248,.12); }
+  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) > *:nth-child(2n) { border-right: 0 !important; }
   section#top > .hero-content > div:last-child label { gap: 2px !important; }
   section#top > .hero-content > div:last-child input:not([type="range"]) { min-height: 34px !important; font-size: 16px !important; min-width: 0; }
   section#top > .hero-content > div:last-child input::placeholder { font-size: 13px; }
-  section#top > .hero-content > div:last-child div[style*="grid-template-columns"] button:not(.scp0) { width: 34px !important; height: 34px !important; min-width: 34px; min-height: 34px; }
+  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) button:not(.scp0) { width: 34px !important; height: 34px !important; min-width: 34px; min-height: 34px; }
   section#top > .hero-content > div:last-child button.scp0 { order: 99; }
-  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:has(> :last-child:nth-child(odd)) > button.scp0 { grid-column: 1 / -1; }
+  section#top > .hero-content > div:last-child div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])):has(> :last-child:nth-child(odd)) > button.scp0 { grid-column: 1 / -1; }
   section#top > .hero-content > div:last-child button.scp0 { min-height: 52px !important; padding: 0 12px !important; border-bottom: 0 !important; }
 
   section#top + section { gap: 24px !important; }
@@ -131,4 +131,18 @@ section#top .hero-content > div:last-child:has(> div:nth-child(3):last-child inp
 @media (max-width: 760px) {
   #fleet div:has(> label > input[type="range"]) { top: 90px; padding: 14px 0 !important; gap: 14px !important; }
   #fleet div:has(> label > input[type="range"]) > :not(:has(input[type="range"])) { display: none !important; }
+}
+
+
+section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) { grid-template-columns: 1fr 1fr 1.3fr !important; }
+section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) > label:last-child { grid-column: 2 / -1; align-self: center; margin: 0 !important; padding: 10px 18px; }
+@media (max-width: 760px) {
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) { grid-template-columns: 1fr !important; }
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) > * { border-right: 0 !important; border-bottom: 1px solid rgba(243,245,248,.12); min-width: 0; }
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) > label:last-child { grid-column: auto; order: 98; border-bottom: 0; }
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) > button:last-of-type { order: 99; width: 100%; }
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) button { width: auto !important; height: auto !important; min-height: 36px; }
+  section#top .hero-content div[style*="grid-template-columns"]:has(input[type="checkbox"]) [data-ae] { flex-direction: column; align-items: flex-start !important; }
+  section#top .hero-content div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) > * > span:first-child { letter-spacing: .1em !important; white-space: nowrap; }
+  section#top .hero-content div[style*="grid-template-columns"]:not(:has(input[type="checkbox"])) > * > span:first-child::before { width: 14px !important; margin-right: 8px !important; }
 }

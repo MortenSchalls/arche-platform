@@ -22,11 +22,15 @@ PAIRS = [
     ("シンガポール · バンコク", "シンガポール · 世界各地"),
     # the Bangkok office in the page script
     ("    { city: 'Bangkok', entity: '[Legal entity, Co., Ltd.]', address: '[Office address, Bangkok]', phone: '+66 0 0000 0000' },\n", ""),
+    # one office left: no office switcher with a single "Singapore" button (Morten, 6 Dec 2026: "this section looks messy")
+    ('<button onClick="{{ o.onClick }}" style="border:0;', '<button onClick="{{ o.onClick }}" style="display:{{ o.tab }};border:0;'),
+    ("offices: this.offices.map((o, i) => ({ city: o.city,", "offices: this.offices.map((o, i) => ({ tab: this.offices.length > 1 ? 'inline-block' : 'none', city: o.city,"),
 ]
 # the Bangkok office tab and address in the ready-made page copy (any language)
 CITY = r"(?:Bangkok|กรุงเทพฯ|曼谷|バンコク)"
 RX = [re.compile(r'<button[^>]*>\s*<span class="sc-interp">' + CITY + r'</span>\s*</button>'),
-      re.compile(r'<div style="display:flex;flex-direction:column;gap:4px"><span[^>]*>' + CITY + r'</span><span>\[Office address\]</span></div>')]
+      re.compile(r'<div style="display:flex;flex-direction:column;gap:4px"><span[^>]*>' + CITY + r'</span><span>\[Office address\]</span></div>'),
+      re.compile(r'<button[^>]*>\s*<span class="sc-interp">Singapore</span>\s*</button>')]   # the single office tab, prerendered
 def apply_text(t):
     for a, b in PAIRS: t = t.replace(a, b)
     for rx in RX: t = rx.sub("", t)

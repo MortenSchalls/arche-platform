@@ -21,13 +21,15 @@ def pairs():
     h = company.OFFICE_HOURS
     return [
         ("24/7 · " + company.PHONE, company.PHONE),
-        ("24/7 charter desk", "Charter desk · " + company.OFFICE_HOURS_SHORT),
+        ("24/7 charter desk", "Charter desk"),
         ("Reach an advisor, any hour.", "Reach an advisor directly."),
         ("Call or message at any hour.", "Call us in office hours, or write at any time: we reply within the hour."),
         ("Call or message directly, at any hour.", "Call or message us directly."),
         ("Replies within the hour, 24/7.", "Replies within the hour."),
         ("One call. Any hour.", "One call. Every detail arranged."),
-        ("For departures in the next 24 hours.", "For departures in the next 24 hours. Outside these hours, email us: we reply within the hour."),
+        ("For departures in the next 24 hours.", company.OFFICE_HOURS_SHORT + ". Outside these hours, email us: we reply within the hour."),
+        ("An advisor calls back within the hour.", "An advisor calls you back in office hours."),
+        ("For departures in the next 24 hours, please call.", "For departures in the next 24 hours, call us in office hours (" + company.OFFICE_HOURS_SHORT + ") or email us."),
         ("Call, message or write to our private client desk, day or night, wherever you are.",
          f"Call or message our private client desk, {h}, or write at any time, wherever you are."),
         ('"t3": "Any hour, any day"', '"t3": "Wherever you are"'),
