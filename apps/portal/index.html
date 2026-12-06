@@ -471,6 +471,16 @@ label.f > span.small,label.f > .apthint,label.f > .muted{text-transform:none;let
   body:has(.bar.open){overflow:hidden}
   body:has(.bar.open) .tabbar{display:none}
 }
+/* Phone forms (Morten, 7 Dec 2026): one field per row, the ? at the end of its label line, labels less spaced so they fit on one line */
+@media (max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr)!important}
+  .fgrid > *{grid-row:auto!important}
+  .fgrid > label.f{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;row-gap:6px}
+  .fgrid > label.f > .flab{flex:0 1 auto;min-width:0}
+  .fgrid > label.f > input,.fgrid > label.f > select,.fgrid > label.f > textarea,.fgrid > label.f > .bkqt,.fgrid > label.f > span.small,.fgrid > label.f > .apthint,.fgrid > label.f > .muted,.fgrid > label.f > div{flex:1 1 100%;min-width:0}
+  label.f{letter-spacing:.1em!important}
+  label.f > .bkq.fh{width:24px;height:24px;margin-left:8px}
+}
 </style>
 
 <header class="bar"><div class="in">
