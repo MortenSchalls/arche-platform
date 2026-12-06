@@ -8,6 +8,8 @@ UEN = "202652508N"   # ACRA registration, incorporated 16 Nov 2026 (statutory re
 EMAIL = "contact@archeaviation.com"   # public enquiry address (Morten, 26 Oct 2026; was charter@archeexecutive.com)
 PRIVACY = "privacy@archeaviation.com"   # data protection requests (alias on contact@, 26 Oct 2026)
 PHONE = "+65 6817 7923"       # Singapore business number, e.g. "+65 6123 4567"; also used for WhatsApp. Until set, the preview shows no phone or WhatsApp (email only) and launch blocker 2 stays open; check_site.py checks the format
+DESK_24_7 = False     # Morten, 6 Dec 2026: "lets start with normal office hours, soften the wording now and keep item open"; True only once SipTel forwarding and outgoing calls work and someone answers at any hour (office_hours.py)
+OFFICE_HOURS = "Monday to Friday, 09:00 to 18:00 Singapore time"   # phone and WhatsApp hours shown while DESK_24_7 is False
 LINE_ID = ""     # e.g. "@archeexecutive" once the LINE Official Account exists; until then the LINE card is left out
 WECHAT_ID = ""   # e.g. "ArcheExecutive" once the WeChat account exists; until then the WeChat card is left out
 # The website switch (Morten, 27 Oct 2026: "ensure nothing is live before we switch the website on").

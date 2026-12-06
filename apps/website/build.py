@@ -239,6 +239,7 @@ window.archeSend = function (data) {
     import readability; readability.run()   # muted greys lifted so text reads over the watermark (19 Nov 2026)
     import english_only; english_only.run()   # English only until a translator has checked (17 Nov 2026)
     import preview; preview.run()   # public preview: tag, opening line, forms off (17 Nov 2026)
+    import office_hours; office_hours.run()   # phone and WhatsApp in office hours until the desk is 24/7 (6 Dec 2026)
     import portal_preview; portal_preview.run()   # private copy of the site for the owner inside the portal (30 Oct 2026)
 
 

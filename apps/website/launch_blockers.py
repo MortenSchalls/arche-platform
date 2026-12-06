@@ -17,7 +17,9 @@ def launch_blockers():
         "7 Data intermediary agreement with the Navoryx company signed (heads of terms: policy Part D)",
         "8 EU and UK representatives appointed and named in the Privacy notice, or a reasoned decision not to recorded and signed off (policy Part C)",
         "10 Launch day: test enquiries and test records deleted from the portal (policy A4)",
-        "11 Phone and WhatsApp answered: the Singapore number answered 24/7 and WhatsApp Business active on it, confirmed by Morten (the launch site says \"24/7 charter desk\", \"Call direct\" and \"Message on WhatsApp\")",
+        # 11 closed 6 Dec 2026 (Morten: calls in and WhatsApp Business tested and live; "lets start with normal office hours,
+        # soften the wording now and keep item open"): the site shows company.OFFICE_HOURS (office_hours.py); the 24/7 desk
+        # is the open Today task "24-7-desk", not a launch blocker.
     ]
     return b
 

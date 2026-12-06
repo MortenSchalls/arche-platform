@@ -71,6 +71,8 @@ def _walk(d):
         elif f.endswith((".html", ".css", ".js")): h.update(os.path.relpath(p, HERE).replace(os.sep, "/").encode()); h.update(open(p, "rb").read())
 _walk(HERE)
 stamp = os.path.join(os.path.dirname(HERE), "audit", "layout.json")
+import office_hours
+problems += office_hours.leftovers()   # no 24/7 phone promise until the desk is answered at any hour (6 Dec 2026)
 if not os.path.exists(stamp): problems.append("layout audit not run: NODE_PATH=$(npm root -g) node apps/website/tools/layout_audit.js")
 else:
     L = json.load(open(stamp))
