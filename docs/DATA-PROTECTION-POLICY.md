@@ -166,9 +166,10 @@ probably apply (Art. 3(2)). Options: (a) appoint an EU and a UK representative (
 a year each; check current prices) and name them in the Privacy notice; or (b) record here a reasoned decision not to,
 signed off by Morten. Recommendation: (a), the same as for Navoryx; one provider can often serve both companies.
 
-4 Dec 2026: Morten chose (b) for launch ("EU/UK representative decision"): the reasoned decision relying on Article 27(2)(a) is drafted (Arche_EU_UK_Representative_Decision_2026-12-04.docx, sent to Morten) for his signature; review six months after launch or sooner if EU/UK bookings become regular. Launch blocker 8 closes when he has signed it.
+4 Dec 2026: Morten chose (b) for launch ("EU/UK representative decision"): the reasoned decision relying on Article 27(2)(a) is drafted (Arche_EU_UK_Representative_Decision_2026-12-04.docx, sent to Morten) for his signature; review six months after launch or sooner if EU/UK bookings become regular. Signed by Morten as Director and DPO on 6 Dec 2026 (Final versions: Arche_EU_UK_Representative_Decision_signed_2026-12-06.pdf); launch blocker 8 closed.
 
 ## Part D: Data intermediary agreement with the Navoryx company (draft heads of terms)
+Signed 6 Dec 2026 by Morten for Novaryx Global Pte. Ltd. (UEN 202516776Z) and Arche Aviation Pte. Ltd. (Final versions: Arche_Data_Intermediary_Agreement_Navoryx_signed_2026-12-06.pdf); launch blocker 7 closed. The heads of terms below are the summary.
 - Arche Aviation Pte. Ltd. keeps the Navoryx investor-relations records only on Navoryx's instructions and for its
   stated purposes (access decisions, sanctions screening, access log).
 - Protection to the PDPA s.24 standard; access for the Director only; no investor names in shared logs.

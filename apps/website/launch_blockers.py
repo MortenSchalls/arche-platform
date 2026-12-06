@@ -14,8 +14,8 @@ def launch_blockers():
     b += [
         "5 Two-factor sign-in on Supabase, GitHub, Resend, Anthropic and the mailbox (Vercel Pro with two-factor sign-in done, Morten 17 Nov 2026)",
         # 6 closed 6 Dec 2026 (Morten): DPAs of Vercel, Supabase (region ap-southeast-2 checked), Resend, Anthropic, GitHub and Microsoft 365 saved in Final versions/DPAs.
-        "7 Data intermediary agreement with the Navoryx company signed (heads of terms: policy Part D)",
-        "8 EU and UK representatives appointed and named in the Privacy notice, or a reasoned decision not to recorded and signed off (policy Part C)",
+        # 7 closed 6 Dec 2026 (Morten): data intermediary agreement signed for Novaryx Global and Arche Aviation (Final versions).
+        # 8 closed 6 Dec 2026 (Morten): reasoned decision not to appoint EU/UK representatives signed (policy Part C).
         "10 Launch day: test enquiries and test records deleted from the portal (policy A4)",
         # 11 closed 6 Dec 2026 (Morten: calls in and WhatsApp Business tested and live; "lets start with normal office hours,
         # soften the wording now and keep item open"): the site shows company.OFFICE_HOURS (office_hours.py); the 24/7 desk
