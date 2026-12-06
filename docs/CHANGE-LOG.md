@@ -4,6 +4,10 @@ The record of every change that brokers should know about. It feeds the weekly n
 (format, layout and standards to be agreed with Morten; read log per broker). One line per change, newest first,
 in plain words for brokers: what changed and what they do differently. Internal-only items are marked (internal).
 
+## Week of 7 – 13 Dec 2026
+
+- 7 Dec: The portal now fits your phone screen properly: no more zooming in. Menu covers the screen with every section in one place (theme and Sign out at the top); tap a section to open it, or Close. The same Menu now works on tablets and on a phone turned sideways. The academy also fits the phone screen.
+
 ## Week of 30 Nov – 6 Dec 2026
 
 - 6 Dec (internal): Director's Today and Team > To do for you brought up to date after the launch: two-step sign-in, processor agreements, EU/UK decision, data intermediary agreement, go/no-go, launch day, bank account and Avinode marked done; new steps: Ready for bookings (ticks itself when all four are ticked), the Citi call on 9 Dec and the Search Console check on 20 Dec.

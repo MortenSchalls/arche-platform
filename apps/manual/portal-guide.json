@@ -88,7 +88,7 @@
    "who": "Director",
    "purpose": "Everything that needs the Director, on one page, from any device.",
    "steps": [
-    "On a computer the menu has six headings: Today, Trips (enquiries, trips, authorisation, supplier quotes), Clients and prospects, Team (team, onboarding, training), Money (commission, reports, Books, control) and More. Click, point at or tab to a heading to see its pages; on a phone every page shows under its heading in Menu.",
+    "On a computer the menu has six headings: Today, Trips (enquiries, trips, authorisation, supplier quotes), Clients and prospects, Team (team, onboarding, training), Money (commission, reports, Books, control) and More. Click, point at or tab to a heading to see its pages; on a phone Menu shows every page under its heading, in two columns on one screen.",
     "Read Your decisions: trips waiting for authorisation, late payments and other red flags, prospects that went cold with three brokers, and join requests.",
     "Restart a cold prospect's rotation, mark it Do not contact, or open it to assign it yourself.",
     "Check Prospect rotation: last round, what moved and the figures per broker. Use Preview to see the next round, Run now to run it.",
@@ -939,7 +939,7 @@
    "purpose": "The portal works one-handed on a phone: the main sections at the bottom, everything else under Menu.",
    "steps": [
     "The bar at the bottom holds your main sections. A red number shows how many things are waiting there.",
-    "Press Menu at the top for every other section. Choosing a section closes the menu.",
+    "Press Menu at the top for every other section: it covers the screen, with the colour theme and Sign out at the top (the Director also sees the view choice and Website, and the sections in two columns under their headings). Choosing a section closes it, as does Close. On a tablet or a phone turned sideways, Menu works the same way.",
     "Each screen has its own address, so the phone's Back button and bookmarks work, and a link to a trip opens that trip.",
     "Colour theme: choose Day, Night or Follow device in the header (under Menu on a phone). Your choice is remembered on that device.",
     "Sign out: press Sign out in the header (under Menu on a phone). It signs you out on this device only and returns to the sign-in screen. Point at it to see whose sign-in is open."

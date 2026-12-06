@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Archē">
 <meta name="theme-color" content="#1b1e23">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Inter:wght@300;400;500;600&family=Cinzel:wght@600&family=Hanken+Grotesk:ital,wght@0,400;0,600;1,400&display=swap">
@@ -708,6 +709,28 @@ label.f > span.small,label.f > .apthint,label.f > .muted{text-transform:none;let
 .agrdoc p,.agrdoc li{max-width:75ch}.agrdoc .lead{font-size:16px;line-height:1.55;margin:0 0 12px}.agrdoc ol{list-style:lower-alpha;padding-left:24px}.agrdoc ul{padding-left:20px}
 .agrdoc table{border-collapse:collapse;width:100%;min-width:0!important;table-layout:fixed;margin:6px 0 12px}.agrdoc th,.agrdoc td{overflow-wrap:anywhere;white-space:normal!important}.agrdoc th,.agrdoc td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.agrdoc td input{width:100%}
 @media print{body.printing-agr *{visibility:hidden}body.printing-agr #agrDoc,body.printing-agr #agrDoc *{visibility:visible}body.printing-agr #agrDoc{position:absolute;left:0;top:0;width:100%;color:#000}}
+/* Phone menu, one screen (Morten, 7 Dec 2026: "I really need a better way to navigate on the phone ... adjust better only for mobile views"):
+   the open menu covers the page, two columns under the section headings, normal-case text, controls at the top, tab bar hidden */
+@media (min-width:761px) and (max-width:1024px){
+  .menubtn{display:inline-block}
+  .bar:not(.open) nav#nav,.bar:not(.open) .who{display:none!important}
+}
+@media (max-width:1024px){
+  .bar.open{position:fixed;inset:0;overflow-y:auto;z-index:60;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .bar.open .in{align-content:flex-start;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .bar.open .who{order:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;align-items:center;padding:2px 0 12px;border-bottom:1px solid var(--hdr-line)}
+  .bar.open nav#nav{order:4;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  .bar.open nav#nav>button{grid-column:1/-1}
+  .bar.open nav#nav button{font:400 15px var(--body)!important;letter-spacing:0!important;text-transform:none!important;padding:9px 2px!important;border-bottom:0!important;min-height:40px;text-align:left}
+  .bar.open nav#nav button[aria-current="page"]{color:var(--hdr-strong)!important;font-weight:600!important}
+  .bar.open #nav .ngrp{width:auto;min-width:0}
+  .bar.open #nav .nghead{font:500 10.5px var(--body)!important;letter-spacing:.16em!important;text-transform:uppercase!important;margin:14px 0 2px!important;padding:0 2px!important;min-height:0!important}
+  .bar.open #nav .ngrp[data-ng="more"]{grid-column:1/-1}
+  .bar.open #nav .ngrp[data-ng="more"] .ngpop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}
+  .bar.open nav#nav .ngpop button{padding:7px 2px!important;min-height:38px}
+  body:has(.bar.open){overflow:hidden}
+  body:has(.bar.open) .tabbar{display:none}
+}
 </style>
 
 <header class="bar"><div class="in">
@@ -3169,7 +3192,7 @@ document.addEventListener("click", async e => {
   const re = e.target.closest("[data-reactivate]"); if (re) { try { await S.db.doc("roster/" + re.dataset.reactivate).update({active:true}); audit("Access restored", nm(re.dataset.reactivate)); toast("Access restored"); } catch(err){ toast("Could not change access."); } return; }
   const pay = e.target.closest("[data-pay]"); if (pay) { S.payAsk = pay.dataset.pay; render(); return; }
 });
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".item[data-open], tr[data-psel], .item[data-psel]")) { e.preventDefault(); e.target.click(); } if (e.key === "Escape" && S.menuOpen) { S.menuOpen = false; renderShell(navItems()); } });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".item[data-open], tr[data-psel], .item[data-psel]")) { e.preventDefault(); e.target.click(); } if (e.key === "Escape" && S.menuOpen) { S.menuOpen = false; renderShell(navItems()); const mb = $("menuBtn"); if (mb) mb.focus(); } });
 document.addEventListener("change", async e => {
   if (S.view === "conf" && e.target.closest && e.target.closest("#confForm")) { confField(e); return; }
   if (await rqChange(e)) return;
@@ -3260,7 +3283,7 @@ function renderShell(items){
   const prim = (PRIMARY[r] || []).filter(k => items.some(i => i[0] === k));
   const tb = $("tabbar"); if (tb) tb.innerHTML = prim.map(k => `<button type="button" data-view="${k}" ${S.view === k ? 'aria-current="page"' : ""}>${label(k, SHORT[k] || k)}</button>`).join("") + (items.length > prim.length ? `<button type="button" data-act="menu" aria-expanded="${!!S.menuOpen}">More</button>` : "");
   document.querySelector(".bar").classList.toggle("open", !!S.menuOpen);
-  const mb = $("menuBtn"); if (mb) mb.setAttribute("aria-expanded", !!S.menuOpen);
+  const mb = $("menuBtn"); if (mb) { mb.setAttribute("aria-expanded", !!S.menuOpen); mb.innerHTML = S.menuOpen ? 'Close <span aria-hidden="true">✕</span>' : "Menu"; }
 }
 /* address routing: #/view/id, so Back, refresh and links work */
 function routeHash(){ const id = S.view === "prospects" || S.view === "leads" ? S.pSel : S.sel; return "#/" + S.view + (id ? "/" + encodeURIComponent(id) : ""); }
