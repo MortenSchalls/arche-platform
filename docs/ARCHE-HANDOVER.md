@@ -77,7 +77,7 @@ repository.
 | Database and sign-in | Supabase project `zqsogqfbkftujvcgrtok` |
 | Domain and DNS | GoDaddy. A @ 76.76.21.21; www CNAME cname.vercel-dns.com; portal CNAME to Vercel |
 | Scheduled jobs | GitHub Actions "Portal jobs" (no AI): rotation every 3 h, nightly encrypted backup 02:17 Bangkok kept 90 days, daily sanctions screen and audit checks, agent-plan and agent-import for the research agent (Claude scheduled task "Daily Archē research agent", 06:23 Bangkok, works only when switched on in Prospects > Research agent) |
-| Final documents (Word, PDF, Excel) | Mac: `Downloads/New Business/Navoryx Executive/Pipeline layers/Arche Executive/Final versions` |
+| Final documents (Word, PDF, Excel) | Mac: `Downloads/New Business/Arche Executive/Final versions` |
 | Launch plan (Morten updates it with Claude) | Final versions/`Arche_Launch_Plan.xlsx` (13 Nov 2026; also the Sheet artifact "Archē Launch Plan") |
 | Planning notes | claude.ai project docs `claude/*.md` (see section 9) |
 | Roadmap (single to-do list) | `docs/ROADMAP.md` in the repository |
