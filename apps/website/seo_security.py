@@ -122,7 +122,7 @@ CSP = ("default-src 'self'; "
        "font-src 'self' data:; "
        "img-src 'self' data: blob:; "
        "connect-src 'self'; "
-       "frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+       "frame-src mailto: tel:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "   # Chrome hands email and phone links to the Mac or phone as a frame: with frame-src 'none' they did nothing (Morten, 6 Dec 2026)
        "manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests")
 SECURITY = [
     {"key": "Content-Security-Policy", "value": CSP},
