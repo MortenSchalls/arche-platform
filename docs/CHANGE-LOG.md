@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 30 Nov – 6 Dec 2026
 
+- 6 Dec: Website ready for search engines at launch: every page scores 100 for search, accessibility and best practice in Google's own page check; titles fit in search results, every page has its own link preview (also when shared in WhatsApp or email), links in text are underlined, fonts, scripts and styles are cached by browsers, and a branded page catches mistyped addresses.
 - 6 Dec: Website forms now check that the request really arrived. If it did not, the visitor sees "Your request was not sent. Please email contact@archeaviation.com" and the form stays, so no request is lost silently. The call-back thank-you now says we call back in office hours.
 - 6 Dec: Website wording made exact: "a wide search of licensed operators", "one agreed price for the agreed services, with the operator named and every other cost set out in your terms", "your advisor by message throughout, by phone in office hours".
 - 6 Dec: Client cancellation email: refunds go back through our banking partner to the account the money came from, within 5 bank days; a charge is payable within 3 bank days through the payment request we send.

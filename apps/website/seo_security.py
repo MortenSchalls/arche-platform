@@ -140,6 +140,12 @@ def vercel():
     import company
     hs.insert(0, {"source": "/(.*)", "headers": SECURITY + ([] if company.LAUNCHED else [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}])})
     hs.append({"source": "/api/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}, {"key": "X-Robots-Tag", "value": "noindex"}]})
+    # browser caching for files that rarely change (launch SEO and speed, 6 Dec 2026): fonts for a year; scripts and
+    # styles for a week and refreshed in the background, so a changed file reaches visitors within days; pages stay fresh
+    week = "public, max-age=604800, stale-while-revalidate=86400"
+    hs.append({"source": "/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]})
+    for src in ("/(.*).js", "/(.*).css"):   # pictures already have 30 days above
+        hs.append({"source": src, "headers": [{"key": "Cache-Control", "value": week}]})
     seen, out = set(), []
     for h in hs:
         k = json.dumps(h, sort_keys=True)

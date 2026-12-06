@@ -84,7 +84,7 @@ CSS = """
 :root{--bg:#3b3f46;--ink:#f3f5f8;--text:#c6cbd2;--muted:#b1b6bd;--accent:#a9bdd4;--line:rgba(243,245,248,.12)}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}p a,.src li a,td a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 40px}
 header.top{position:absolute;top:0;left:0;right:0;z-index:3}
 header.top .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:28px 0}
