@@ -7,7 +7,7 @@
  "tz": "Asia/Riyadh",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "handling": {
    "v": "Jetex is licensed by GACA for ground handling and business aviation support (announced 16 Dec 2025)",
@@ -30,5 +30,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Only the GACA news item of 16 Dec 2025 (gaca.gov.sa/en/News/Jetex-ground-handling-at-Red-Sea-Airport) gave an official fact. No operator rules page, conditions of use or AIP page found; the Saudi eAIP (aimss.sans.com.sa) could not be opened. 'RSI' appears in the GACA item only as an abbreviation, not stated as the IATA code."
+ "notes": "Only the GACA news item of 16 Dec 2025 (gaca.gov.sa/en/News/Jetex-ground-handling-at-Red-Sea-Airport) gave an official fact. No operator rules page, conditions of use or AIP page found; the Saudi eAIP (aimss.sans.com.sa) could not be opened. 'RSI' appears in the GACA item only as an abbreviation, not stated as the IATA code. | 8 Dec 2026: nothing added. An RSI presentation to an ICAO MID meeting (April 2025, https://www2023.icao.int/MID/Documents/2025/ASPIG-7/AI2%20-%20WP17%20-%20PPT%20-%20Introduction%20of%20PCR%20at%20Red%20Sea%20International%20Airport.pdf) names runway '15L/33R (CAT4F)' in a pavement table but gives no length, so no runway rule recorded. Saudi eAIP (https://aimss.sans.com.sa/) and https://www.redseaairport.com/ refused by the network proxy (HTTP 403)."
 }

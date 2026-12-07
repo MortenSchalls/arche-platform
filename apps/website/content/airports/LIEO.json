@@ -11,6 +11,11 @@
    "v": "Private-flight handling runs 24 hours a day, 7 days a week, on a 10-hectare apron for private flights",
    "src": "lieo-service-charter-2026",
    "quote": "Handling operations are managed 24 hours a day, 7 days a week on a 10-hectare apron"
+  },
+  "slots": {
+   "v": "ENAC lists Olbia as a coordinated airport in the summer season only: slots needed in summer",
+   "src": "enac-slot",
+   "quote": "ha classificato come aeroporti coordinati gli scali di: ... Olbia (relativamente alla sola stagione estiva)"
   }
  },
  "missing": [
@@ -19,12 +24,11 @@
   "curfew",
   "customs",
   "hours",
-  "slots",
   "ppr",
   "fuel",
   "noise"
  ],
- "notes": "Read the Olbia Service Charter 2026 (ENAC site, information updated to 26 Mar 2026). It gives the passenger terminal as open 05:00–23:00, which is not the aerodrome's operating hours, and says customs offices are in the arrivals area, without hours. ENAV AIP not opened (registration). No runway data from an official source.",
+ "notes": "Read the Olbia Service Charter 2026 (ENAC site, information updated to 26 Mar 2026). It gives the passenger terminal as open 05:00–23:00, which is not the aerodrome's operating hours, and says customs offices are in the arrivals area, without hours. ENAV AIP not opened (registration). No runway data from an official source. | 8 Dec 2026: slots added from ENAC's coordinated-airports page (last updated 14 Nov 2024). No operator page with runway, hours or customs found by search; Eccelsa Aviation pages found only on broker and press sites (not used). ENAV AIP not opened (operations.enav.it needs registration).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-08"
 }

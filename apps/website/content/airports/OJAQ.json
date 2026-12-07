@@ -7,7 +7,7 @@
  "tz": "Asia/Amman",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "runway 01/19, 3,000 m x 45 m, asphalt",
@@ -50,5 +50,5 @@
   "ppr",
   "handling"
  ],
- "notes": "The AD 2 OJAQ text read is old: CARC AIP pages dated 1 Feb 2011 (AMDT 59/2011) to 1 Feb 2014 (AMDT 71/2014), so hours, customs and fuel may have changed. The aerodrome chart AD 2.24.1-1 (carc.gov.jo, aerodrome-chart-icao-ojaq_1.pdf) shows runway 3000 x 45 with magnetic variation 2025; its date prints as '30 OCT 20' and 'AIRAC AMDT 3 / 2' (partly garbled in extraction). An older AD2_OJAQ_0.pdf (AMDT 49/2008) was not used. No curfew stated. AD 2.20 gives no PPR, GA or slot rules. IATA code not printed."
+ "notes": "The AD 2 OJAQ text read is old: CARC AIP pages dated 1 Feb 2011 (AMDT 59/2011) to 1 Feb 2014 (AMDT 71/2014), so hours, customs and fuel may have changed. The aerodrome chart AD 2.24.1-1 (carc.gov.jo, aerodrome-chart-icao-ojaq_1.pdf) shows runway 3000 x 45 with magnetic variation 2025; its date prints as '30 OCT 20' and 'AIRAC AMDT 3 / 2' (partly garbled in extraction). An older AD2_OJAQ_0.pdf (AMDT 49/2008) was not used. No curfew stated. AD 2.20 gives no PPR, GA or slot rules. IATA code not printed. | 8 Dec 2026: CARC AIP files read: AD2_OJAQ.pdf in inline-files (AMDT 46/2007, 1 Aug 2007; older than the 2011-2014 pages already used, so not used); AIP SUP 02/26 (effective 8 Mar 2026 to 8 Mar 2027: AIS division and ATS reporting office at OJAQ work 0500-1200 UTC SUN-THU, otherwise Amman AIS); AIP SUP 03/26 (declared distances with stopways unavailable, 7 May to 7 Nov 2026, now expired). No current AD 2 OJAQ text found; AIRAC AIP AMDT 27-2026 (https://carc.gov.jo/sites/default/files/inline-files/AIRAC%20AIP%20AMDT%2027-2026.pdf) not opened (site robots.txt unreachable). Nothing added."
 }

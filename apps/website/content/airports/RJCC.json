@@ -7,7 +7,7 @@
  "tz": "Asia/Tokyo",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "two parallel runways, 01R/19L and 01L/19R, each 3,000 m x 60 m",
@@ -24,19 +24,56 @@
    "v": "business aircraft centre use is applied for through the operator's portal; prior registration needed",
    "src": "rjcc-hap-bj-cts",
    "quote": "Applications are accepted through the portal site. Prior registration is required to apply."
+  },
+  "curfew": {
+   "v": "22:00-07:00 local: take-offs and landings limited to 30 in that period (noise), except emergencies and unavoidable cases; stopovers not for transport and training flights are not allowed then. Hokkaido Government page (footer 24 Nov 2026) confirms the 30-slot limit for 22:00-07:00",
+   "windows_local": [
+    [
+     "22:00",
+     "07:00"
+    ]
+   ],
+   "approval": true,
+   "src": "rjcc-mlit-kyoyo-2018",
+   "src_extra": [
+    "rjcc-hkd-pref-24h"
+   ],
+   "quote": "但し、騒音軽減のため、２２時から７時までの間の離着陸は、次のとおり制限する。… 離着陸は、緊急その他やむを得ない状況にある航空機を除き、３０回に限定する。… 輸送目的外の寄港及び訓練飛行は許可しない。"
+  },
+  "slots": {
+   "v": "Level 2 (schedules facilitated) airport under Japan Schedule Coordination (JSC)",
+   "src": "jsc-faqs",
+   "quote": "JSC is in charge of Narita International Airport (NRT), Tokyo International Airport (Haneda) (HND), Fukuoka Airport (FUK) and Kansai International Airport (KIX) for level 3 aiport, and New Chitose Airport (CTS) for level 2 airport."
+  },
+  "handling": {
+   "v": "business aviation centre (HBAC) with its own CIQ; CIQ is included in the basic fee but CIQ must be contacted directly; reception 08:00-20:00",
+   "src": "rjcc-hap-bj-faq",
+   "quote": "CIQ procedures are included in the facility usage fee (basic service).",
+   "parking": {
+    "v": "overnight parking is generally restricted in winter; the HBAC hangar takes one aircraft, up to a G650",
+    "src": "rjcc-hap-bj-service",
+    "quote": "At New Chitose Airport during the winter, there are generally restrictions on overnight parking, but by using hangars"
+   }
+  },
+  "fuel": {
+   "v": "fuel is bought separately from a fuel supplier, not from HBAC",
+   "src": "rjcc-hap-bj-faq",
+   "quote": "Fuel must be purchased separately from a fuel supplier."
+  },
+  "catering": {
+   "v": "HBAC arranges in-flight meals, prepared by the hotel next to the airport",
+   "src": "rjcc-hap-bj-service",
+   "quote": "Our in-flight meals are prepared by Portom International Hokkaido, a luxury hotel adjacent to New Chitose Airport."
   }
  },
  "missing": [
-  "curfew",
-  "customs",
-  "slots",
+  "customs hours (HBAC CIQ exists; hours not stated)",
+  "slot lead time",
   "max_aircraft",
-  "handling",
-  "noise",
-  "fuel",
+  "noise (beyond the 22:00-07:00 limit)",
   "permits",
   "deicing",
-  "catering"
+  "current status of the 2018 MLIT operating regulations after the 2020 concession"
  ],
- "notes": "Read Hokkaido Airports' business aviation pages 'ABOUT RJCC / CTS' and FAQ (undated; read 26 Nov 2026). The FAQ says CIQ is included in the HBAC basic fee but CIQ must be contacted directly; no CIQ hours given; fuel bought separately from a fuel supplier. Night-time (22:00-07:00) slot limits are not stated by the operator or MLIT pages read; the MLIT Tokyo Regional Civil Aviation Bureau page (cab.mlit.go.jp/tcab/conditions/01_hokkaido/04.Shinchitose.pdf) shows runway A 3,000 m x 60 m but its hours field was unclear. The MLIT business-jet procedures PDF (mlit.go.jp/koku/content/001762020.pdf) could not be fetched (permission not answered)."
+ "notes": "Read Hokkaido Airports' business aviation pages 'ABOUT RJCC / CTS' and FAQ (undated; read 26 Nov 2026). The FAQ says CIQ is included in the HBAC basic fee but CIQ must be contacted directly; no CIQ hours given; fuel bought separately from a fuel supplier. Night-time (22:00-07:00) slot limits are not stated by the operator or MLIT pages read; the MLIT Tokyo Regional Civil Aviation Bureau page (cab.mlit.go.jp/tcab/conditions/01_hokkaido/04.Shinchitose.pdf) shows runway A 3,000 m x 60 m but its hours field was unclear. The MLIT business-jet procedures PDF (mlit.go.jp/koku/content/001762020.pdf) could not be fetched (permission not answered). | 8 Dec 2026: read MLIT New Chitose Airport Operating Regulations (新千歳空港供用規程, cab.mlit.go.jp, latest amendment 1 Feb 2018): 24 hours, 22:00-07:00 limited to 30 movements, added as curfew (approval/quota, amber); the Hokkaido Government page on 24-hour operation (footer 24 Nov 2026) says the night limit went from 6 to 30 slots (memoranda with Tomakomai 19 Mar 2015 and Chitose 22 Aug 2015). Read Hokkaido Airports business aviation service and FAQ pages (undated): added handling (CIQ in basic fee, contact CIQ directly), winter parking/hangar (one aircraft, up to G650), fuel and catering. Slots from the JSC FAQ (read 11 Nov 2026, not re-read today). Could not be opened: https://www.mlit.go.jp/koku/content/001762020.pdf (permission not answered). CIQ hours still not stated."
 }

@@ -7,7 +7,7 @@
  "tz": "Asia/Riyadh",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "hours": {
    "v": "open 24 hours a day, 7 days a week",
@@ -20,9 +20,9 @@
    "quote": "General Aviation requests, diverted flights, slots requests during weekends, holidays or within less than 24 hours shall be managed and approved by Dammam Airports."
   },
   "handling": {
-   "v": "ground handling by third-party providers; users may self-handle under an agreement with Dammam Airports",
-   "src": "oedf-daco-cou-2025",
-   "quote": "The ground handling services are available through third party service providers."
+   "v": "ground handling by third-party providers; users may self-handle under an agreement with Dammam Airports. GACA licensed Universal Aviation (16 Feb 2026) to provide ground handling at the private aviation terminal and to operate and manage that terminal, once it meets the economic requirements",
+   "src": "oedf-gaca-universal-2026-02",
+   "quote": "the company will be able to provide ground handling services and operate and manage the private aviation terminal"
   }
  },
  "missing": [
@@ -37,5 +37,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read the Dammam Airports Company 'Condition of Use for King Fahd International Airport', Version 1, published 9 Oct 2025, effective 60 days after publication (daco.sa; first 100,000 of 109,671 characters), which states 'KFIA is a Slot coordinated airport (Level 3)' and that ad hoc and charter flights are only permitted for users holding slots in the same season; and the Dammam Airports W26 Capacity Declaration dated 29 Apr 2026 (hosted by ACL), which states 'Two (2) Runways 24H Operations' and the GA rule quoted. Neither gives runway lengths, customs hours or a night restriction. Saudi eAIP (aimss.sans.com.sa) could not be opened (permission not answered on the AMDT 02/26 page)."
+ "notes": "Read the Dammam Airports Company 'Condition of Use for King Fahd International Airport', Version 1, published 9 Oct 2025, effective 60 days after publication (daco.sa; first 100,000 of 109,671 characters), which states 'KFIA is a Slot coordinated airport (Level 3)' and that ad hoc and charter flights are only permitted for users holding slots in the same season; and the Dammam Airports W26 Capacity Declaration dated 29 Apr 2026 (hosted by ACL), which states 'Two (2) Runways 24H Operations' and the GA rule quoted. Neither gives runway lengths, customs hours or a night restriction. Saudi eAIP (aimss.sans.com.sa) could not be opened (permission not answered on the AMDT 02/26 page). | 8 Dec 2026: handling updated from the GACA news item of 16 Feb 2026 (economic licence for Universal Aviation at the King Fahd International Airport private aviation terminal); the earlier third-party/self-handling fact (Condition of Use) is kept in the text. Saudi eAIP (https://aimss.sans.com.sa/) and daco.sa refused by the network proxy (HTTP 403); search found no AD 2 OEDF page. Runway, customs and night rules still missing."
 }

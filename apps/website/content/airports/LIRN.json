@@ -11,6 +11,11 @@
    "v": "From 19:00 to 06:00 local, landings use RWY 24 (Casoria side), and night take-offs 23:00–06:00 too, when safe and tailwind is 5 kt or less",
    "src": "lirn-operator-environment",
    "quote": "during evening and night hours (19.00 – 06.00), all landings are to be operated from Casoria (RWY24)"
+  },
+  "slots": {
+   "v": "ENAC lists Naples as a coordinated airport: a slot is needed for every movement",
+   "src": "enac-slot",
+   "quote": "ha classificato come aeroporti coordinati gli scali di: ... Napoli"
   }
  },
  "missing": [
@@ -18,13 +23,12 @@
   "runway",
   "customs",
   "hours",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "curfew (operator pages conflict: 23:00-06:00 on one page, 22:30-03:30 in the site footer)"
  ],
- "notes": "GESAC Environment page read. Its footer gives a different closure (22:30–03:30, \"except for exceptional flight delays\"); confirm with AIP/NOTAM. ENAC said in Jul 2025 that runway works would start in November 2026, and press reports say the airport is closed for all of November 2026: not confirmed from an official notice, so check NOTAM before any November or early December trip. ENAV AIP not opened (registration). Night closure not recorded as a rule: the operator site states \"normally closed to air traffic from 23:00 to 06:00\" on one page and 22:30-03:30 in its footer; confirm by NOTAM.",
+ "notes": "GESAC Environment page read. Its footer gives a different closure (22:30–03:30, \"except for exceptional flight delays\"); confirm with AIP/NOTAM. ENAC said in Jul 2025 that runway works would start in November 2026, and press reports say the airport is closed for all of November 2026: not confirmed from an official notice, so check NOTAM before any November or early December trip. ENAV AIP not opened (registration). Night closure not recorded as a rule: the operator site states \"normally closed to air traffic from 23:00 to 06:00\" on one page and 22:30-03:30 in its footer; confirm by NOTAM. | 8 Dec 2026: slots added from ENAC's coordinated-airports page (last updated 14 Nov 2024). GESAC airport-regulations page read (no hours, slots or GA rules). ENAC news of 1 Jul 2025 says runway works were moved to start in November 2026; reopening date not found in an official source, so check NOTAM. ENAV AIP not opened (operations.enav.it needs registration).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-08"
 }

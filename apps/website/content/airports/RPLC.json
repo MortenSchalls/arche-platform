@@ -7,13 +7,28 @@
  "tz": "Asia/Manila",
  "tier": 1,
  "status": "partial",
- "checked": "2026-11-12",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "main runway 02R/20L, 3,200 m long and 61 m wide",
    "src": "ciac-overview",
    "longest_m": 3200,
    "quote": "CRK's primary runway (Runway 02R/20L) has a length of 3,200 meters and a width of 61 meters."
+  },
+  "handling": {
+   "v": "ground handling at Clark by Clark Airport Service Support Corporation (CASSC)",
+   "src": "rplc-ciac-ccac",
+   "quote": "Clark Airport Service Support Corporation (CASSC), for ground handling facility to name a few."
+  },
+  "fuel": {
+   "v": "into-plane fuel by Lubwell Corporation",
+   "src": "rplc-ciac-ccac",
+   "quote": "into plane fuel service provider"
+  },
+  "catering": {
+   "v": "in-flight catering by Gate Gourmet",
+   "src": "rplc-ciac-ccac",
+   "quote": "the world’s largest in-flight catering service provider"
   }
  },
  "missing": [
@@ -23,9 +38,8 @@
   "slots",
   "ppr",
   "max_aircraft",
-  "handling",
   "hours",
   "noise"
  ],
- "notes": "No AIP data (Philippine AIP login-only). CIAC's overview is undated (file posted 2020-09, text refers to events up to Nov 2022). The 'one hour from Metro Manila' is CIAC's travel-time claim, not a distance. | 2026-11-06 run: Searched CAAP and the operator site clarkinternationalairport.com: news (5 Jul 2024) and flights pages use 'CRK' but never call it the IATA code, and give no hours, customs, GA or slot text; Philippine AIP still not public (CAAP AIS portal login). Nothing added. | 8 Nov 2026: IATA code CRK added from the CIAC page on the Clark Civil Aviation Complex (rplc-ciac-ccac, undated): 'Clark International Airport (IATA Code: CRK)'. Same page and the CIAC operator site (clarkinternationalairport.com/?p=12658) give no hours, customs, curfew, slot or GA rules. Philippine AIP still login-only. | 12 Nov 2026: nothing new. CIAC FAQ page (https://ciac.gov.ph/frequently-asked-questions/) has no hours, customs, GA, curfew or runway text. Philippine AIP still login-only."
+ "notes": "No AIP data (Philippine AIP login-only). CIAC's overview is undated (file posted 2020-09, text refers to events up to Nov 2022). The 'one hour from Metro Manila' is CIAC's travel-time claim, not a distance. | 2026-11-06 run: Searched CAAP and the operator site clarkinternationalairport.com: news (5 Jul 2024) and flights pages use 'CRK' but never call it the IATA code, and give no hours, customs, GA or slot text; Philippine AIP still not public (CAAP AIS portal login). Nothing added. | 8 Nov 2026: IATA code CRK added from the CIAC page on the Clark Civil Aviation Complex (rplc-ciac-ccac, undated): 'Clark International Airport (IATA Code: CRK)'. Same page and the CIAC operator site (clarkinternationalairport.com/?p=12658) give no hours, customs, curfew, slot or GA rules. Philippine AIP still login-only. | 12 Nov 2026: nothing new. CIAC FAQ page (https://ciac.gov.ph/frequently-asked-questions/) has no hours, customs, GA, curfew or runway text. Philippine AIP still login-only. | 8 Dec 2026: re-read the CIAC Clark Civil Aviation Complex page (https://ciac.gov.ph/?p=1912, undated, refers to events to Nov 2022): added handling (CASSC), fuel (Lubwell Corporation) and catering (Gate Gourmet) from its list of airline support services; no general aviation, hours, customs, curfew or slot text. Search found no official GA, hours or customs page; Philippine AIP still login-only. Handling, fuel and catering names should be re-checked before use (page about 2022)."
 }

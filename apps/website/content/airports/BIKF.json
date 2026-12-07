@@ -7,7 +7,7 @@
  "tz": "Atlantic/Reykjavik",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "two runways, 01/19 and 10/28; longest take-off run 3,065 m (runway 10/28)",
@@ -36,6 +36,11 @@
    "v": "the operator lists four FBO/service providers: Airport Associates, Iceland Jet Center, South Air, Iceland Aero Agents",
    "src": "is-kef-airport-info",
    "quote": "Iceland Jet Center"
+  },
+  "max_aircraft": {
+   "v": "aircraft up to A380 / B747-8 (code letter F) can operate; aircraft above code letter E must be coordinated with ATC",
+   "src": "is-kef-aerodrome-manual-v13",
+   "quote": "Scope of aircraft operations with a higher aerodrome reference code letter is A380 / B747-8."
   }
  },
  "missing": [
@@ -43,12 +48,11 @@
   "customs",
   "curfew",
   "ppr",
-  "max_aircraft",
   "noise",
   "fuel",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "AIP Iceland AD 2 BIKF (eaip.isavia.is, AIRAC A 09/2026 effective 1 Oct 2026) could not be opened: the HTML page failed at the site (client error) in every form tried, and the Latin-1 encoded URL was blocked (permission not answered). Isavia AIP SUP 15/2026 (effective 14 May 2026) was read: terminal apron works for about three years from 26 May 2026, stands 1, 3 and 5 closed; it says nothing on GA/BA. Rules here come from the operator's Aerodrome Manual v13.0 (29 Jun 2026; declared distances section 6.10: RWY 10 TORA 3065 m, RWY 01/19 TORA 3054 m; night operations section states no restriction but is not a statement that there is none, so curfew stays missing) and the kefairport.com airport information page. The manual says runway physical data are in AIP AD 2.12, not read. Customs/immigration hours not stated in any page read."
+ "notes": "AIP Iceland AD 2 BIKF (eaip.isavia.is, AIRAC A 09/2026 effective 1 Oct 2026) could not be opened: the HTML page failed at the site (client error) in every form tried, and the Latin-1 encoded URL was blocked (permission not answered). Isavia AIP SUP 15/2026 (effective 14 May 2026) was read: terminal apron works for about three years from 26 May 2026, stands 1, 3 and 5 closed; it says nothing on GA/BA. Rules here come from the operator's Aerodrome Manual v13.0 (29 Jun 2026; declared distances section 6.10: RWY 10 TORA 3065 m, RWY 01/19 TORA 3054 m; night operations section states no restriction but is not a statement that there is none, so curfew stays missing) and the kefairport.com airport information page. The manual says runway physical data are in AIP AD 2.12, not read. Customs/immigration hours not stated in any page read. | 8 Dec 2026: Aerodrome Manual v13.0 re-read in full (section 28: 'Scope of aircraft operations with a higher aerodrome reference code letter is A380 / B747-8.' and 'Aircrafts of higher code letter than E shall be coordinated with ATC.'; section 26: 'The aerodrome is equipped for night operations.'; section 15.2 names no fuel type; no de-icing, customs or GA parking text). max_aircraft added. Isavia eAIP AD 2 BIKF (AIRAC A 09/2026, effective 1 Oct 2026) still not opened: HTML https://eaip.isavia.is/A_09-2026_2026_10_01/eAIP/BI-AD%20BIKF%20KEFLAV%C3%8DK%20-%20KEFLAVIK%201-en-GB.html failed at the site (also the A 07/2026 edition), and the PDF https://eaip.isavia.is/A_09-2026_2026_10_01/documents/PDF/BI-AD%20BIKF%20KEFLAV%C3%8DK%20-%20KEFLAVIK%201.pdf was blocked (permission not answered); the BIRK PDF in the same folder pattern does open, so the BIKF PDF should be downloadable. kefairport.com airport-information page blocked this run (permission not answered)."
 }

@@ -17,6 +17,11 @@
    "v": "Mon–Fri 05:45–23:30, Sat 05:45–22:00, Sun 07:00–23:30 local",
    "src": "lowk-operator-ga",
    "quote": "MO to FR: 05:45 a.m. to 11:30 p.m."
+  },
+  "fuel": {
+   "v": "Jet A-1 (tax-free only with a valid AOC and approved application; pay only by authorised fuel card) and Avgas 100LL (fully taxed); refuelling daily 08:00-18:00 local, outside that on request at least 24 hours ahead",
+   "src": "lowk-operator-refuelling",
+   "quote": "Refuelling hours: daily 08:00 - 18:00 l.t."
   }
  },
  "missing": [
@@ -26,10 +31,9 @@
   "slots",
   "ppr",
   "handling",
-  "fuel",
   "noise"
  ],
- "notes": "Austro Control eAIP not opened (eaip.austrocontrol.at blocked in this run). Read Klagenfurt Airport location and business-aviation pages (no edition date). Customs and border-control hours not stated on these pages; the GAC offers escort through passport and customs control. The airport has published separate winter operating-hours notices before (Jan–Feb 2025), so check current NOTAM. | 3 Dec 2026: business-aviation and handling-request pages re-read: hours Mon-Fri 05:45-23:30, Sat 05:45-22:00, Sun 07:00-23:30; PPR, customs and fuel listed only as services, no details; surcharges after 23:30. Nothing added (hours already recorded).",
+ "notes": "Austro Control eAIP not opened (eaip.austrocontrol.at blocked in this run). Read Klagenfurt Airport location and business-aviation pages (no edition date). Customs and border-control hours not stated on these pages; the GAC offers escort through passport and customs control. The airport has published separate winter operating-hours notices before (Jan–Feb 2025), so check current NOTAM. | 3 Dec 2026: business-aviation and handling-request pages re-read: hours Mon-Fri 05:45-23:30, Sat 05:45-22:00, Sun 07:00-23:30; PPR, customs and fuel listed only as services, no details; surcharges after 23:30. Nothing added (hours already recorded). | 8 Dec 2026: fuel added from the airport's Refuelling page (Avgas price dated 5 Nov 2026). Business-aviation and ZFBB & fees pages re-read (hours only); the ZFBB user conditions and 2026 Fees and Charges PDFs could not be opened (link too long for the fetch tool; linked from https://www.klagenfurt-airport.at/en/business-aviation/zfbb-fees?cid=2231). Austro Control eAIP AD 2 LOWK not opened: https://eaip.austrocontrol.at/lo/261224/PART_3/AD_2/PRI/AD_2_LOWK/LO_AD_2_LOWK_en.pdf (permission not answered).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-08"
 }

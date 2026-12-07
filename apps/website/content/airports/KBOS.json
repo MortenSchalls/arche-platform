@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "six runways; the longest, 15R/33L, is 10,083 ft x 150 ft (about 3,073 m)",
@@ -34,18 +34,27 @@
    "v": "100LL and Jet A",
    "src": "kbos-faa-aip-ma",
    "quote": "2.4.2 Fuel Types: 100LL A"
+  },
+  "customs": {
+   "v": "CBP inspection for arriving aircraft 24 hours, 7 days a week; landing permission from CBP at least 24 hours before arrival, valid for plus or minus 30 minutes of the ETA; GA aircraft park at the Signature FBO ramp, where CBP officers meet them",
+   "h24": true,
+   "src": "kbos-cbp-ga-2024",
+   "quote": "Inspection services for the entrance/arrival of aircraft at Boston Logan International Airport are available 7 days per week, 24 hours per day."
+  },
+  "handling": {
+   "v": "international GA arrivals park at the Signature FBO ramp (CBP fact sheet)",
+   "src": "kbos-cbp-ga-2024",
+   "quote": "Aircraft will park at Signature FBO ramp."
   }
  },
  "missing": [
   "iata",
   "curfew",
-  "customs",
   "slots",
   "max_aircraft",
-  "handling",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "FAA US AIP AD 2.0 Massachusetts HTML page read (no amendment date shown). Massport pages (noise FAQ, EDR noise chapter) were blocked by bot protection; CBP KBOS GA fact sheet (Dec 2025 PDF and details page) could not be read, so customs is not recorded. Current Chart Supplement could not be opened. FAA identifier BOS. | 29 Nov 2026: re-read the FAA US AIP AD 2.0 Massachusetts HTML page: no customs, curfew, de-icing or wingspan entry; nothing added. Massport search surfaced no GA customs page. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "FAA US AIP AD 2.0 Massachusetts HTML page read (no amendment date shown). Massport pages (noise FAQ, EDR noise chapter) were blocked by bot protection; CBP KBOS GA fact sheet (Dec 2025 PDF and details page) could not be read, so customs is not recorded. Current Chart Supplement could not be opened. FAA identifier BOS. | 29 Nov 2026: re-read the FAA US AIP AD 2.0 Massachusetts HTML page: no customs, curfew, de-icing or wingspan entry; nothing added. Massport search surfaced no GA customs page. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 8 Dec 2026: CBP KBOS General Aviation Airport Fact Sheet (29 May 2024, publication KBOS-0524) read: customs 24/7, permission to land 'at least 24 hours in advance of the anticipated arrival time at KBOS', tolerance plus or minus 30 minutes, Signature FBO ramp; customs and handling added. The FAA summer 2027 schedule-information notice (Federal Register 2026-20784, 9 Oct 2026) names only ORD, JFK, LAX, EWR and SFO; BOS is not in it (slots left missing, as that notice does not cover GA). Massport pages not found by search; FAA Chart Supplement not opened."
 }

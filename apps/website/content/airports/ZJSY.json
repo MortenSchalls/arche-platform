@@ -7,7 +7,7 @@
  "tz": "Asia/Shanghai",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "max_aircraft": {
    "v": "airfield code 4E, takes a Boeing 747-400 at full load",
@@ -30,5 +30,5 @@
   "deicing",
   "catering"
  ],
- "notes": "China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Read the operator's pages sanyaairport.com/jcjs.jhtml (airport introduction, route data dated 9 Oct 2026) and /jcss.jhtml (facilities): no runway length, hours, night rules, customs or business aviation facts. sanyaairport.com home page was not opened (permission not granted). IATA code not printed."
+ "notes": "China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Read the operator's pages sanyaairport.com/jcjs.jhtml (airport introduction, route data dated 9 Oct 2026) and /jcss.jhtml (facilities): no runway length, hours, night rules, customs or business aviation facts. sanyaairport.com home page was not opened (permission not granted). IATA code not printed. | 8 Dec 2026: nothing added. A search for the operator's runway figures found only Wikipedia copies, airline and travel pages (not used). China eAIP https://www.eaipchina.cn/ not opened (permission not answered)."
 }

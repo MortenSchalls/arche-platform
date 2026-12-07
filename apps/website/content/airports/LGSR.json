@@ -7,7 +7,7 @@
  "tz": "Europe/Athens",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "hours": {
    "v": "airport open every day 05:45-22:45 local; terminal 04:00-23:00; may be extended on specific dates for individual flights",
@@ -53,5 +53,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No AIP page could be read (Greek eAIP AD 2 LGSR not found). Hours conflict on the operator's own site: the Airport information page and site footer show airport 'Every Day 05:45 – 22:45' and terminal 'Every Day 04:00 – 23:00' (recorded, no dates shown; probably winter 2026/27), while the GA page still shows 'Every Day 00:00 – 23:59'. Outside the hours is not recorded as a curfew because no source calls it one; check before any early or late slot. HSCA operating-hours PDF JTROPHRS.pdf read: S26 only (14 Sep to 24 Oct 2026, 00:00-23:59 UTC), expired. Fraport Greece W26 runway operating hours PDF (Version 2) refused by proxy (URL too long); PPR Handbook v11 PDF blocked (permission not answered), so lead time and ground-time rules are not recorded."
+ "notes": "No AIP page could be read (Greek eAIP AD 2 LGSR not found). Hours conflict on the operator's own site: the Airport information page and site footer show airport 'Every Day 05:45 – 22:45' and terminal 'Every Day 04:00 – 23:00' (recorded, no dates shown; probably winter 2026/27), while the GA page still shows 'Every Day 00:00 – 23:59'. Outside the hours is not recorded as a curfew because no source calls it one; check before any early or late slot. HSCA operating-hours PDF JTROPHRS.pdf read: S26 only (14 Sep to 24 Oct 2026, 00:00-23:59 UTC), expired. Fraport Greece W26 runway operating hours PDF (Version 2) refused by proxy (URL too long); PPR Handbook v11 PDF blocked (permission not answered), so lead time and ground-time rules are not recorded. | 8 Dec 2026: nothing added. Greek eAIP AD 2 LGSR (aisgr.hasp.gov.gr) still not found by search (only third-party copies, not used).  HSCA GA/BA page https://hsca.gr/general-business-aviation/ and S27 timetables https://hsca.gr/hsca-files/timetables_s27.pdf blocked (permission not answered). Fraport Greece search shows only expired runway-hours PDFs (W24, S24, S25) and an old PPR Handbook v8.1; the W26 runway-hours PDF and PPR Handbook v11 were not found."
 }

@@ -7,7 +7,7 @@
  "tz": "Europe/Zagreb",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "one runway, 11/29, 3,230 m x 45 m",
@@ -35,18 +35,43 @@
    "v": "before take-off to Dubrovnik the captain must e-mail a general declaration with all passenger identity data to the airport's border control",
    "src": "hr-dbv-border-notification",
    "quote": "The Captain must transmit, prior to take off to DBV - LDDU, to e-mail adress:"
+  },
+  "customs": {
+   "v": "customs and immigration 24 hours",
+   "h24": true,
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "Customs and immigration | H24"
+  },
+  "ppr": {
+   "v": "outside the aerodrome operator's hours only with its approval, request sent via SITA DBVAPXH by 20:00 local (19:00 UTC winter, 18:00 UTC summer)",
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "Outside AD HR SER, upon AD Operator approval only, request sent via SITA DBVAPXH till 1900 (1800)."
+  },
+  "fuel": {
+   "v": "Jet A-1 and Avgas 100LL; fuelling H24",
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "A1, AVGAS 100LL"
+  },
+  "deicing": {
+   "v": "one de-icing vehicle (maximum working height 11 m), Type I fluid",
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "1 aircraft de-icing vehicle, maximum working height 11 M De/anti-icing fluid: TYPE I"
+  },
+  "noise": {
+   "v": "operators follow the aircraft maker's noise abatement procedures up to FL100, or the published RWY 29 procedure",
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "Aircraft operators shall follow aircraft manufacturer's noise abatement recommended procedures up to FL 100"
+  },
+  "max_aircraft": {
+   "v": "taxilane H limited to 31 m wingspan and taxilane J to 52 m; the RWY 29 turn pad is closed to aircraft with a wheelbase over 22.8 m",
+   "src": "hr-aip-lddu-2025-04",
+   "quote": "MAX wingspan for TXL (taxilane) H is 31 M and MAX wingspan for TXL J is 52 M."
   }
  },
  "missing": [
-  "customs",
   "curfew",
-  "ppr",
-  "max_aircraft",
   "handling",
-  "noise",
-  "fuel",
-  "deicing",
   "catering"
  ],
- "notes": "Operator pages read (no page dates; footer © 2026). The technical-data page links an AIRAC 2025-02-20 eAIP document. Croatian eAIP: the latest public HTML found is AIRAC 4 Sep 2025; the AIRAC 29 Oct 2026 LDDU page was blocked (permission not answered), and Croatia Control's AIM page says the AIM Portal needs registration. Local times converted from UTC: summer CEST (UTC+2), winter CET (UTC+1). Outside opening hours is not recorded as a curfew because no source calls it one. The operator's GA handling page names its own team for arrivals but does not say handling is mandatory. Customs hours not stated."
+ "notes": "Operator pages read (no page dates; footer © 2026). The technical-data page links an AIRAC 2025-02-20 eAIP document. Croatian eAIP: the latest public HTML found is AIRAC 4 Sep 2025; the AIRAC 29 Oct 2026 LDDU page was blocked (permission not answered), and Croatia Control's AIM page says the AIM Portal needs registration. Local times converted from UTC: summer CEST (UTC+2), winter CET (UTC+1). Outside opening hours is not recorded as a curfew because no source calls it one. The operator's GA handling page names its own team for arrivals but does not say handling is mandatory. Customs hours not stated. | 8 Dec 2026: Croatian eAIP AD 2 LDDU read from the AIRAC 17 Apr 2025 package (latest public LDDU page found; newer 2026 pages need the AIM Portal registration), so customs, out-of-hours PPR, fuel, de-icing, noise and size limits must be checked against the current AIP before use. That page gives AD operator 0500-2100 (0400-2100) UTC, matching the operator's hours; customs, immigration, ATS and fuelling H24; fire category 9 (CAT 6 winter, CAT 7 summer schedules); engine start forbidden at stands 22-27. Operator ground-handling page re-read (handling on request, not stated as mandatory). Not opened: https://www.crocontrol.hr/usluge/upravljanje-zrakoplovnim-informacijama/ (permission not answered)."
 }

@@ -7,7 +7,7 @@
  "tz": "Asia/Tokyo",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "one runway, 18/36, 3,500 m x 60 m",
@@ -34,5 +34,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read Central Japan International Airport Co. 'Outline' page (undated, footer (c) 2019; read 26 Nov 2026), which prints 'NGO/RJGG'. The operator's business-jet pages (centrair.jp/en/corporate/business/business-jet/ and the Japanese feature page) failed at the site (client error). An MLIT page (mlit.go.jp/koku/15_hf_000034.html, 2012 figures) also states 3,500 m x 1 and 24 hours. A 24-hour airport is not recorded as 'no curfew' because no source says so in those words."
+ "notes": "Read Central Japan International Airport Co. 'Outline' page (undated, footer (c) 2019; read 26 Nov 2026), which prints 'NGO/RJGG'. The operator's business-jet pages (centrair.jp/en/corporate/business/business-jet/ and the Japanese feature page) failed at the site (client error). An MLIT page (mlit.go.jp/koku/15_hf_000034.html, 2012 figures) also states 3,500 m x 1 and 24 hours. A 24-hour airport is not recorded as 'no curfew' because no source says so in those words. | 8 Dec 2026: nothing added. Centrair business-jet pages failed at the site (client error): https://www.centrair.jp/en/corporate/business/business-jet/index.html, .../service/index.html, .../hangar/ and the Japanese https://www.centrair.jp/corporate/business/business-jet/index.html and .../hangar/index.html. The Aichi Prefecture business-jet page (pref.aichi.jp/soshiki/kouku/bj-e.html) covers Nagoya Airport (RJNA), not Centrair. MLIT 1 Oct 2026 procedures (https://www.mlit.go.jp/koku/content/001762020.pdf) not opened (permission not answered)."
 }

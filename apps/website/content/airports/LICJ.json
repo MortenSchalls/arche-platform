@@ -5,21 +5,26 @@
  "city": "Palermo",
  "country": "IT",
  "tz": "Europe/Rome",
- "status": "unavailable",
- "rules": {},
+ "status": "partial",
+ "rules": {
+  "slots": {
+   "v": "ENAC lists Palermo as a coordinated airport: a slot is needed for every movement",
+   "src": "enac-slot",
+   "quote": "ha classificato come aeroporti coordinati gli scali di: ... Palermo"
+  }
+ },
  "missing": [
   "iata",
   "runway",
   "curfew",
   "customs",
   "hours",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "noise"
  ],
- "notes": "ENAV AIP not opened (registration). Tried the ENAC-published Palermo service charter 2026 (https://www.enac.gov.it/app/uploads/2026/10/CDS-2026-PALERMO.pdf), GESAP certification page (https://aeroportodipalermo.it/en/gesap-spa/certifications) and ENAC ordinance 05/2026 PMO (road traffic only): no runway, aerodrome hours or customs hours.",
+ "notes": "ENAV AIP not opened (registration). Tried the ENAC-published Palermo service charter 2026 (https://www.enac.gov.it/app/uploads/2026/10/CDS-2026-PALERMO.pdf), GESAP certification page (https://aeroportodipalermo.it/en/gesap-spa/certifications) and ENAC ordinance 05/2026 PMO (road traffic only): no runway, aerodrome hours or customs hours. | 8 Dec 2026: slots added from ENAC's coordinated-airports page (last updated 14 Nov 2024). Also read: GESAP 2025 charges (1 Jul-31 Dec 2025, fuelling area rent only) and GESAP Annual Information Document 2025 (19 Sep 2025; a general-aviation terminal is in the 2024-2027 investment plan); neither gives runway, hours, handling or customs. ENAV AIP not opened (operations.enav.it needs registration).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-08"
 }

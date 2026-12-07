@@ -7,7 +7,7 @@
  "tz": "Europe/Athens",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "hours": {
    "v": "terminal and airport open 00:00-23:59 every day (round the clock)",
@@ -48,5 +48,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No AIP page could be read (Greek eAIP AD 2 LGRP not found). Hours from the operator's GA page (no page date) and home page (same 'Every Day 00:00 – 23:59'). HSCA RHOOPHRS.pdf read: S26 only (14 Sep to 24 Oct 2026, 00:00-23:59 UTC), expired. Fraport Greece Rhodes profile page gives no runway length. Fraport Greece W26 runway hours PDF refused by proxy (URL too long); PPR Handbook v11 blocked (permission not answered)."
+ "notes": "No AIP page could be read (Greek eAIP AD 2 LGRP not found). Hours from the operator's GA page (no page date) and home page (same 'Every Day 00:00 – 23:59'). HSCA RHOOPHRS.pdf read: S26 only (14 Sep to 24 Oct 2026, 00:00-23:59 UTC), expired. Fraport Greece Rhodes profile page gives no runway length. Fraport Greece W26 runway hours PDF refused by proxy (URL too long); PPR Handbook v11 blocked (permission not answered). | 8 Dec 2026: nothing added. Greek eAIP AD 2 LGRP (aisgr.hasp.gov.gr) still not found by search (only third-party copies, not used). Operator GA page https://www.rho-airport.gr/en/category-detailed/ctg_id-578/nd_id-1631 blocked (permission not answered); Fraport Greece RHO Environmental Bulletins 2022 and 2023 (fraport-greece.com/uploads/sys_node/...) failed at the site. HSCA GA/BA page https://hsca.gr/general-business-aviation/ and S27 timetables https://hsca.gr/hsca-files/timetables_s27.pdf blocked (permission not answered). Fraport Greece search shows only expired runway-hours PDFs (W24, S24, S25) and an old PPR Handbook v8.1; the W26 runway-hours PDF and PPR Handbook v11 were not found."
 }

@@ -7,7 +7,7 @@
  "tz": "Asia/Shanghai",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "two independent runways, 4,000 m and 4,500 m long (widths not stated)",
@@ -35,5 +35,5 @@
   "deicing",
   "catering"
  ],
- "notes": "China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Read the operator's overview page km.ynairport.com/general.jhtml (no date shown). It gives no hours, night rules, customs, slots or business aviation facts. IATA code not printed."
+ "notes": "China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Read the operator's overview page km.ynairport.com/general.jhtml (no date shown). It gives no hours, night rules, customs, slots or business aviation facts. IATA code not printed. | 8 Dec 2026: not retried beyond the China eAIP https://www.eaipchina.cn/, which was not opened (permission not answered). Nothing added."
 }

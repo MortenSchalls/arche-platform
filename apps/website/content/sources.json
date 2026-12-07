@@ -1071,7 +1071,7 @@
   "title": "ENAC, Bande orarie (slot) (last updated 14 Nov 2024)",
   "url": "https://www.enac.gov.it/trasporto-aereo/compagnie-aeree/bande-orarie-slot/",
   "publisher": "ENAC (Italian Civil Aviation Authority)",
-  "checked": "2026-10-27"
+  "checked": "2026-12-08"
  },
  "adr-cia-regs": {
   "title": "Aeroporti di Roma, Ciampino Airport Regulations, English translation, rev. 2 (updated 16 Oct 2025)",
@@ -3429,7 +3429,7 @@
   "title": "Clark Civil Aviation Complex, CIAC website page (undated; refers to events to 7 Nov 2022)",
   "url": "https://ciac.gov.ph/?p=1912",
   "publisher": "Clark International Airport Corporation",
-  "checked": "2026-11-08"
+  "checked": "2026-12-08"
  },
  "vdti-op-about-2026": {
   "title": "About Techo International Airport (About Us, undated; airport officially opened 9 Sep 2025)",
@@ -3516,10 +3516,10 @@
   "checked": "2026-11-09"
  },
  "phnl-faa-aip-hi": {
-  "title": "FAA, United States AIP Part 3 AD 2 Hawaii (HTML; no edition date shown on page): PHNL Honolulu International (checked 1 Dec 2026)",
+  "title": "FAA, United States AIP Part 3 AD 2 Hawaii (HTML; no edition date shown on page): PHNL Honolulu International (checked 8 Dec 2026)",
   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_hawaii.html",
   "publisher": "Federal Aviation Administration",
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
  "phnl-cbp-ga": {
   "title": "US CBP, Daniel K. Inouye International Airport GA Airport Fact Sheet (PHNL), 25 Oct 2024, publication PHNL-1024",
@@ -4377,7 +4377,7 @@
   "title": "Isavia, Aerodrome Manual - Keflavik Airport (FH700 01), version 13.0, published 29 Jun 2026",
   "url": "https://eu-assets.contentstack.com/v3/assets/bltde8e98ee10782d85/blte6d05044e7c58f8f/6a428fce74904e674a3793c7/Aerodrome_Manual_-_Keflavik_Airport_v13.pdf",
   "publisher": "Isavia (airport operator)",
-  "checked": "2026-11-26"
+  "checked": "2026-12-08"
  },
  "is-kef-airport-info": {
   "title": "Keflavík Airport, Airport information (page read 26 Nov 2026)",
@@ -4572,10 +4572,10 @@
   "checked": "2026-11-26"
  },
  "rjcc-hap-bj-cts": {
-  "title": "New Chitose Airport business aviation: ABOUT RJCC / CTS (page read 26 Nov 2026)",
+  "title": "New Chitose Airport business aviation: ABOUT RJCC / CTS (undated, read 8 Dec 2026)",
   "url": "https://www.hokkaido-airports.com/en/new-chitose/special/businessjet/cts/",
   "publisher": "Hokkaido Airports Co., Ltd.",
-  "checked": "2026-11-26"
+  "checked": "2026-12-08"
  },
  "rjff-mlit-committee-2026-09": {
   "title": "第1回 福岡空港の機能向上に係る技術的検討委員会 事務局説明資料 (Sep 2026)",
@@ -6027,6 +6027,66 @@
   "title": "National Cherry Blossom Festival, FAQs (no page date shown; checked 8 Dec 2026)",
   "url": "https://nationalcherryblossomfestival.org/faqs/",
   "publisher": "National Cherry Blossom Festival, Inc.",
+  "checked": "2026-12-08"
+ },
+ "rjcc-mlit-kyoyo-2018": {
+  "title": "新千歳空港供用規程 (New Chitose Airport Operating Regulations, latest amendment effective 1 Feb 2018)",
+  "url": "https://www.cab.mlit.go.jp/tcab/img/information/kitei/kiteichitose20180131.pdf",
+  "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Tokyo Regional Civil Aviation Bureau",
+  "checked": "2026-12-08"
+ },
+ "rjcc-hkd-pref-24h": {
+  "title": "新千歳空港周辺対策グループ: 新千歳空港の24時間運用 (Hokkaido Government page, footer 24 Nov 2026)",
+  "url": "https://www.pref.hokkaido.lg.jp/ss/kkk/newchitose24_unyou.html",
+  "publisher": "Hokkaido Government",
+  "checked": "2026-12-08"
+ },
+ "rjcc-hap-bj-service": {
+  "title": "Business Aircraft Facility at New Chitose Airport: services (undated, read 8 Dec 2026)",
+  "url": "https://www.hokkaido-airports.com/en/new-chitose/special/businessjet/service/",
+  "publisher": "Hokkaido Airports Co., Ltd.",
+  "checked": "2026-12-08"
+ },
+ "rjcc-hap-bj-faq": {
+  "title": "Business Aircraft Facility at New Chitose Airport: FAQ (undated, read 8 Dec 2026)",
+  "url": "https://www.hokkaido-airports.com/en/new-chitose/special/businessjet/faq/",
+  "publisher": "Hokkaido Airports Co., Ltd.",
+  "checked": "2026-12-08"
+ },
+ "hkjk-ke-masterplan-2026-02": {
+  "title": "Consultancy Services for Preparation of Integrated Master Plans for JKIA & Wilson Airport, Final Report (KE25032-0100D-RPT-PM-04 REV00, February 2026), prepared for the Kenya Airports Authority",
+  "url": "https://www.transport.go.ke/sites/default/files/2026-03/Final%20Master%20Plan%20Report_0.pdf",
+  "publisher": "Kenya government transport website (transport.go.ke), for the Kenya Airports Authority",
+  "checked": "2026-12-08"
+ },
+ "oedf-gaca-universal-2026-02": {
+  "title": "GACA news: economic licence for Universal Aviation Arabia to provide ground handling and operate the private aviation terminal at King Fahd International Airport, Dammam (16 Feb 2026)",
+  "url": "https://gaca.gov.sa/en/News/economic-license-universal-aviation-arabia-dammam",
+  "publisher": "General Authority of Civil Aviation (GACA), Saudi Arabia",
+  "checked": "2026-12-08"
+ },
+ "fr-miac-lfkb": {
+  "title": "MIAC 1 Bastia, copy of AIP France AD 2 LFKB (pages AIRAC AMDT 12/20 to 06/25, latest effective 12 Jun 2025; old edition)",
+  "url": "https://www.dircam.dsae.defense.gouv.fr/images/Stories/Doc/MIAC1/miac1_bastia_lfkb.pdf",
+  "publisher": "DIRCAM, French Ministry of the Armed Forces",
+  "checked": "2026-12-08"
+ },
+ "lowk-operator-refuelling": {
+  "title": "Klagenfurt Airport, Refuelling at Klagenfurt Airport (no page date; Avgas price from 5 Nov 2026)",
+  "url": "https://www.klagenfurt-airport.at/en/Refuelling",
+  "publisher": "Kärntner Flughafen Betriebsgesellschaft (Klagenfurt Airport)",
+  "checked": "2026-12-08"
+ },
+ "hr-aip-lddu-2025-04": {
+  "title": "AIP Croatia AD 2 LDDU Dubrovnik/Rudjer Boskovic, eAIP AIRAC 17 Apr 2025 package (latest public edition found; old edition)",
+  "url": "https://www.crocontrol.hr/UserDocsImages/AIS%20produkti/eAIP/2025-04-17-AIRAC/html/eAIP/LD-AD-2.LDDU-en-HR.html",
+  "publisher": "Croatia Control (Hrvatska kontrola zračne plovidbe)",
+  "checked": "2026-12-08"
+ },
+ "kbos-cbp-ga-2024": {
+  "title": "CBP General Aviation Airport Fact Sheet: Boston Logan International Airport (KBOS), publication KBOS-0524, 29 May 2024",
+  "url": "https://cbp.gov/sites/default/files/2024-10/kbos_ga_airport_fact_sheet_20240529.pdf",
+  "publisher": "U.S. Customs and Border Protection",
   "checked": "2026-12-08"
  }
 }

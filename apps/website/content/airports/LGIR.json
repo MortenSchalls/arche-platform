@@ -7,7 +7,7 @@
  "tz": "Europe/Athens",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "hours": {
    "v": "open 24/7 (slot coordinator's airport list; operator H.A.S.P.)",
@@ -40,5 +40,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No AIP page could be read: Greek eAIP AD 2 LGIR at aisgr.hasp.gov.gr not returned by search (only third-party copies, not used). Operator page on ypa.gr (http://www.ypa.gr/en/our-airports/kratikos-aerolimenas-hrakleioy-n-kazantzakhs) was blocked (permission not answered). Facts from the Hellenic Slot Coordination Authority airports page (last modified 19 Nov 2026: 'W26 Level: 1 – Not Coordinated') and its levels table (14 Jun 2025; GA/BA allocation 'Υes'). IATA HER is printed in the HSCA table."
+ "notes": "No AIP page could be read: Greek eAIP AD 2 LGIR at aisgr.hasp.gov.gr not returned by search (only third-party copies, not used). Operator page on ypa.gr (http://www.ypa.gr/en/our-airports/kratikos-aerolimenas-hrakleioy-n-kazantzakhs) was blocked (permission not answered). Facts from the Hellenic Slot Coordination Authority airports page (last modified 19 Nov 2026: 'W26 Level: 1 – Not Coordinated') and its levels table (14 Jun 2025; GA/BA allocation 'Υes'). IATA HER is printed in the HSCA table. | 8 Dec 2026: nothing added. Greek eAIP AD 2 LGIR (aisgr.hasp.gov.gr) still not found by search (only third-party copies, not used). HCAA/ypa.gr and hcaa.gov.gr pages for Heraklion not returned by search. HSCA GA/BA page https://hsca.gr/general-business-aviation/ and S27 timetables https://hsca.gr/hsca-files/timetables_s27.pdf blocked (permission not answered). Fraport Greece search shows only expired runway-hours PDFs (W24, S24, S25) and an old PPR Handbook v8.1; the W26 runway-hours PDF and PPR Handbook v11 were not found."
 }

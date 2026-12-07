@@ -5,21 +5,26 @@
  "city": "Florence",
  "country": "IT",
  "tz": "Europe/Rome",
- "status": "unavailable",
- "rules": {},
+ "status": "partial",
+ "rules": {
+  "slots": {
+   "v": "ENAC lists Florence as a coordinated airport: a slot is needed for every movement",
+   "src": "enac-slot",
+   "quote": "ha classificato come aeroporti coordinati gli scali di: ... Firenze"
+  }
+ },
  "missing": [
   "iata",
   "runway",
   "curfew",
   "customs",
   "hours",
-  "slots",
   "ppr",
   "handling",
   "fuel",
   "noise"
  ],
- "notes": "ENAV AIP not opened (registration). Tried the ENAC 2026 service charter (https://www.enac.gov.it/app/uploads/2026/07/Carta-Servizi-Firenze-ITA-2026.pdf): it gives only terminal opening for the public (from 04:00 until the last flight) and phone listings, no runway, aerodrome hours or customs hours. ENAC page https://www.enac.gov.it/node/35315/ holds only obstacle data. No Toscana Aeroporti operator page with aerodrome data was found.",
+ "notes": "ENAV AIP not opened (registration). Tried the ENAC 2026 service charter (https://www.enac.gov.it/app/uploads/2026/07/Carta-Servizi-Firenze-ITA-2026.pdf): it gives only terminal opening for the public (from 04:00 until the last flight) and phone listings, no runway, aerodrome hours or customs hours. ENAC page https://www.enac.gov.it/node/35315/ holds only obstacle data. No Toscana Aeroporti operator page with aerodrome data was found. | 8 Dec 2026: slots added from ENAC's coordinated-airports page (last updated 14 Nov 2024). No Toscana Aeroporti page with aerodrome data found by search; ENAC airport page https://www.enac.gov.it/?p=15016 failed at its site. ENAV AIP not opened (operations.enav.it needs registration).",
  "tier": 2,
- "checked": "2026-11-25"
+ "checked": "2026-12-08"
 }

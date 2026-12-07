@@ -6,21 +6,27 @@
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-25",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-12-08",
+ "rules": {
+  "runway": {
+   "v": "one runway, 16/34, concrete, 2,520 m × 45 m",
+   "longest_m": 2520,
+   "src": "fr-miac-lfkb",
+   "quote": "2520 x 45"
+  }
+ },
  "missing": [
   "iata",
-  "runway",
-  "curfew",
-  "customs",
+  "curfew (only in a superseded AIP edition; current edition not read)",
+  "customs (only in a superseded AIP edition; current edition not read)",
   "hours",
   "slots",
-  "ppr",
-  "handling",
+  "ppr (only in a superseded AIP edition; current edition not read)",
+  "handling (only in a superseded AIP edition; current edition not read)",
   "noise",
-  "fuel",
+  "fuel (only in a superseded AIP edition; current edition not read)",
   "deicing"
  ],
- "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_29_OCT_2026 Atlas-VAC AD-2.LFKB.pdf and eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKB.pdf (permission request timed out, not sent; curl to the SIA host refused by the session proxy); SIA eAIP_29_OCT_2026 html FR-AD-2.LFKB-fr-FR.html (blocked, not sent); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKB-fr-FR.html (site error, edition removed). Search did not surface the 29 Oct 2026 PDF. Re-run once the SIA site is allowed for this session. | 30 Nov 2026: nothing new. Not opened: https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/Atlas-VAC/PDF_AIPparSSection/VAC/AD/AD-2.LFKB.pdf (an earlier permission request was not answered, so it was not sent) and https://www.bastia.aeroport.fr/ (same). SIA download links found by search return no text. Status stays unavailable."
+ "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_29_OCT_2026 Atlas-VAC AD-2.LFKB.pdf and eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKB.pdf (permission request timed out, not sent; curl to the SIA host refused by the session proxy); SIA eAIP_29_OCT_2026 html FR-AD-2.LFKB-fr-FR.html (blocked, not sent); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKB-fr-FR.html (site error, edition removed). Search did not surface the 29 Oct 2026 PDF. Re-run once the SIA site is allowed for this session. | 30 Nov 2026: nothing new. Not opened: https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/Atlas-VAC/PDF_AIPparSSection/VAC/AD/AD-2.LFKB.pdf (an earlier permission request was not answered, so it was not sent) and https://www.bastia.aeroport.fr/ (same). SIA download links found by search return no text. Status stays unavailable. | 8 Dec 2026: read the DIRCAM MIAC 1 copy of AIP France AD 2 LFKB (pages AMDT 12/20 to 06/25; runway page 12 JUN 2025), an old edition. As for LFLB, only the runway was recorded from it. For the owner's review only, that edition reads: customs 'from 01/04 to 30/09 H24 from 01/10 to 31/03 HJ (HN O/R before 17 H)'; police and ATS H24; fuel '100LL/JET A1 - 0600-1800. Other times O/R before 1500 for JET A1' (UTC winter, one hour earlier in summer); 'Mandatory PPR with PN 48HR for all general aviation and business flights by e-mail : ppr@satab.aero'; general and business aviation handling 'provided by the handling agent \"SATAB\" with compulsory shuttle'; AD 2.21 empty; take-offs prohibited if RVR below 550 m. Confirm all of this against the current SIA edition. Also read: the ministry's LFKB threat sheet (ecologie.gouv.fr Bastia_en.pdf, revalidated 3 Jun 2025: VFR stands booked by PPR to the CCI) and the operator's 2026 extra-aeronautical fee sheet (no operating facts). Not opened: SIA AIRAC 26 NOV 2026 edition (not tried after the LFKJ page of the same edition was refused today, https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/html/eAIP/FR-AD-2.LFKJ-fr-FR.html)."
 }

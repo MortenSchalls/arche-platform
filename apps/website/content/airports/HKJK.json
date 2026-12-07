@@ -1,17 +1,27 @@
 {
  "icao": "HKJK",
- "iata": null,
+ "iata": "NBO",
  "name": "Jomo Kenyatta International Airport",
  "city": "Nairobi",
  "country": "KE",
  "tz": "Africa/Nairobi",
  "tier": 1,
- "status": "unavailable",
- "checked": "2026-11-14",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-12-08",
+ "rules": {
+  "runway": {
+   "v": "one runway, 06/24, 4,117 m long and 45 m wide (code 4E); from the Kenya Airports Authority master plan report, not the AIP",
+   "longest_m": 4117,
+   "src": "hkjk-ke-masterplan-2026-02",
+   "quote": "JKIA Runway 06/24, classified as code 4E ... with a length of 4117 meters and a width of 45 meters."
+  },
+  "hours": {
+   "v": "airport operates 24 hours a day",
+   "src": "hkjk-ke-masterplan-2026-02",
+   "quote": "The airport began operations in May 1958 and operates 24 hours a day."
+  }
+ },
  "missing": [
-  "iata",
-  "runway",
   "curfew",
   "customs",
   "slots",
@@ -19,7 +29,7 @@
   "max_aircraft",
   "handling",
   "fuel",
-  "hours"
+  "AIP AD 2 HKJK (to confirm runway and hours)"
  ],
- "notes": "Kenya eAIP (KCAA portal https://eaip.kcaa.or.ke/Home/index.html) is sold by purchase/subscription; no free AD 2 HKJK found. Kenya Airports Authority page https://www.kaa.go.ke/jomo-kenyatta-international/ could not be opened (site error); the KAA page https://www.kaa.go.ke/airports-our-airports-jomo-kenyatta-international/ has no runway, hours or customs facts. Owner may need to buy the KCAA AIP AD 2 HKJK. | 2026-11-03 run: nothing new. KAA page https://www.kaa.go.ke/jomo-kenyatta-international/?v=518f4a738816 failed at its site; the KCAA eAIP search shows only a 2022 GEN page. AD 2 HKJK still needs buying from KCAA. | 2026-11-06 run: nothing recorded. Web reading was blocked this run: WebFetch permission requests were not answered, and the network proxy refused downloads (HTTP 403) from every official host tried (caasanwebsitestorage.blob.core.windows.net, aipchile.dgac.gob.cl, gcaa.gov.ae, aisweb.decea.mil.br); only web search worked, which gives no source text. Not re-read: https://eaip.kcaa.or.ke (paid) and https://www.kaa.go.ke/jomo-kenyatta-international/. | 8 Nov 2026: nothing new. KAA JKIA page (kaa.go.ke/airports-our-airports-jomo-kenyatta-international/?v=be7f575c3bc9) read: no runway, hours, customs or fuel facts. Could not be opened: https://www.kaa.go.ke/airports/jkia/ (site error). | 11 Nov 2026: nothing new. Web reading was blocked: WebFetch permission for https://www.kaa.go.ke/airports-our-airports-jomo-kenyatta-international/ was not answered, and the network proxy refused www.kaa.go.ke and eaip.kcaa.or.ke (HTTP 403 on CONNECT); web search returned no official KAA or KCAA page with runway, hours or customs facts. AD 2 HKJK still needs buying from KCAA (https://eaip.kcaa.or.ke/Home/index.html). | 14 Nov 2026: search again found only the paid KCAA eAIP portal (https://eaip.kcaa.or.ke/Home/index.html). Still needs buying AD 2 HKJK. | 3 Dec 2026: searches found no Kenya Airports Authority or KCAA page with JKIA runway, hours or customs facts (only Wikipedia copies and trip-support sites, not used). Still unavailable."
+ "notes": "Kenya eAIP (KCAA portal https://eaip.kcaa.or.ke/Home/index.html) is sold by purchase/subscription; no free AD 2 HKJK found. Kenya Airports Authority page https://www.kaa.go.ke/jomo-kenyatta-international/ could not be opened (site error); the KAA page https://www.kaa.go.ke/airports-our-airports-jomo-kenyatta-international/ has no runway, hours or customs facts. Owner may need to buy the KCAA AIP AD 2 HKJK. | 2026-11-03 run: nothing new. KAA page https://www.kaa.go.ke/jomo-kenyatta-international/?v=518f4a738816 failed at its site; the KCAA eAIP search shows only a 2022 GEN page. AD 2 HKJK still needs buying from KCAA. | 2026-11-06 run: nothing recorded. Web reading was blocked this run: WebFetch permission requests were not answered, and the network proxy refused downloads (HTTP 403) from every official host tried (caasanwebsitestorage.blob.core.windows.net, aipchile.dgac.gob.cl, gcaa.gov.ae, aisweb.decea.mil.br); only web search worked, which gives no source text. Not re-read: https://eaip.kcaa.or.ke (paid) and https://www.kaa.go.ke/jomo-kenyatta-international/. | 8 Nov 2026: nothing new. KAA JKIA page (kaa.go.ke/airports-our-airports-jomo-kenyatta-international/?v=be7f575c3bc9) read: no runway, hours, customs or fuel facts. Could not be opened: https://www.kaa.go.ke/airports/jkia/ (site error). | 11 Nov 2026: nothing new. Web reading was blocked: WebFetch permission for https://www.kaa.go.ke/airports-our-airports-jomo-kenyatta-international/ was not answered, and the network proxy refused www.kaa.go.ke and eaip.kcaa.or.ke (HTTP 403 on CONNECT); web search returned no official KAA or KCAA page with runway, hours or customs facts. AD 2 HKJK still needs buying from KCAA (https://eaip.kcaa.or.ke/Home/index.html). | 14 Nov 2026: search again found only the paid KCAA eAIP portal (https://eaip.kcaa.or.ke/Home/index.html). Still needs buying AD 2 HKJK. | 3 Dec 2026: searches found no Kenya Airports Authority or KCAA page with JKIA runway, hours or customs facts (only Wikipedia copies and trip-support sites, not used). Still unavailable. | 8 Dec 2026: runway, 24-hour operation and IATA NBO added from the JKIA & Wilson Airport Integrated Master Plans Final Report (Feb 2026, prepared for the Kenya Airports Authority, published on the Kenya government transport website at https://www.transport.go.ke/sites/default/files/2026-03/Final%20Master%20Plan%20Report_0.pdf; first 100,000 of 500,151 characters read). It is a planning report, not the AIP, so confirm against AD 2 HKJK. It also says JKIA has a GA/long-stay apron with 10 stands; no customs hours or night rules in the part read. Not opened: https://eaip.kcaa.or.ke/Home/index.html (paid; proxy refused) and https://www.kaa.go.ke/ (proxy refused, HTTP 403)."
 }

@@ -7,7 +7,7 @@
  "tz": "Europe/Zagreb",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-26",
+ "checked": "2026-12-08",
  "rules": {
   "runway": {
    "v": "one runway, 05/23, 2,550 m x 45 m",
@@ -62,5 +62,5 @@
   "permits",
   "catering"
  ],
- "notes": "Source is the Croatian eAIP AD 2 LDSP HTML from the AIRAC 4 Sep 2025 package, the latest public edition found; newer AIRAC pages (2026) were not reachable (Croatia Control's AIM Portal needs registration), so every rule here must be checked against the current AIP before use. The page shows no AIRAC date itself (taken from the URL). Reading the bracketed times as summer (UTC) is the Croatian AIP convention and matches Dubrovnik's operator figures; local conversion: CET UTC+1, CEST UTC+2. Taxiway limits: TWY B only for aircraft with outer main gear span under 9 m (and DH8C/DH8D); TWY B and TL1 not for code E. Flights with schedules approved in the EU 95/93 coordination process need no operator approval. Split operator website not found by search."
+ "notes": "Source is the Croatian eAIP AD 2 LDSP HTML from the AIRAC 4 Sep 2025 package, the latest public edition found; newer AIRAC pages (2026) were not reachable (Croatia Control's AIM Portal needs registration), so every rule here must be checked against the current AIP before use. The page shows no AIRAC date itself (taken from the URL). Reading the bracketed times as summer (UTC) is the Croatian AIP convention and matches Dubrovnik's operator figures; local conversion: CET UTC+1, CEST UTC+2. Taxiway limits: TWY B only for aircraft with outer main gear span under 9 m (and DH8C/DH8D); TWY B and TL1 not for code E. Flights with schedules approved in the EU 95/93 coordination process need no operator approval. Split operator website not found by search. | 8 Dec 2026: nothing new. Search found no Split operator page and no newer public eAIP than AIRAC 4 Sep 2025; Croatia Control's AIM page (https://www.crocontrol.hr/usluge/upravljanje-zrakoplovnim-informacijama/) not opened (permission not answered). Rules unchanged."
 }
