@@ -15,8 +15,10 @@ ok("three quotes offered, one of each kind", q3.length === 3 && JSON.stringify(q
 const used = new Set(QUOTES.filter(q => q.kind === "sales").map(q => q.id));
 ok("a quote used in a sent issue is never offered again; a missing kind is filled from the others", (x => x.length === 3 && !x.some(q => used.has(q.id)))(B.pickQuotes(QUOTES, used)));
 const feed = [{ date: "2026-11-28", text: "Old item" }, { date: "2026-12-03", text: "Week item" }, { date: "2026-12-07", text: "Today item" }];
-const d1 = B.draftFor({ feed, bank: QUOTES, sent: [], today: "2026-12-07", number: 1 });
-ok("the first draft takes the last 7 days of the change log", JSON.stringify(d1.items.map(i => i.text)) === JSON.stringify(["Week item", "Today item"]) && d1.status === "draft" && d1.title === "Archē Briefing No. 1" && !d1.quote);
+const d0 = B.draftFor({ feed, bank: QUOTES, sent: [], today: "2026-12-07", number: 1 });
+ok("issue No. 1 starts with the words and news agreed for it", d0.title === "Archē Briefing No. 1" && d0.items.length === B.FIRST.items.length && d0.items.every(i => i.h && i.on) && d0.hello === B.FIRST.hello);
+const d1 = B.draftFor({ feed, bank: QUOTES, sent: [], today: "2026-12-07", number: 2 });
+ok("a draft with no issue before takes the last 7 days of the change log", JSON.stringify(d1.items.map(i => i.text)) === JSON.stringify(["Week item", "Today item"]) && d1.status === "draft" && d1.title === "Archē Briefing No. 2" && !d1.quote);
 const d2 = B.draftFor({ feed, bank: QUOTES, sent: [{ data: { sentAt: "2026-12-05T10:00:00Z", quote: { id: q3[0].id } } }], today: "2026-12-07", number: 2 });
 const d3 = B.draftFor({ feed, bank: QUOTES, sent: [{ data: { sentAt: "2026-12-07T10:00:00Z", items: [{ text: "Today item", on: true }] } }], today: "2026-12-14", number: 2 });
 ok("a line already in a sent issue never comes back, even one dated on the day it was sent", !d3.items.some(i => i.text === "Today item"));

@@ -33,6 +33,16 @@ export const FIRST = {
   habits: "Paid before we fly. Every service is paid before it is provided, by bank transfer through a payment request from our banking partner. Costs expected during the trip go into the balance as the operator's written estimate and are settled afterwards.\n\nSearch Avinode wide. Leave its insurance and safety filters off (they only count what operators typed in), and note on the trip which operators you asked.\n\nPromise what we deliver. Phone in office hours, written replies within the hour. Please don't promise 24/7 phone cover.\n\n\"Cost ÷ 0.91\" is there on purpose. It shows clients exactly how every extra is charged, so there is nothing to argue about later. If asked, it is our Archē fee, the same as on the charter price.",
   soon: "Three checked options for every client to compare: best fit, best value, and an empty leg when one fits. We will tell you when it starts; until then, carry on as you do.",
   signoff: "Have a great week, and happy selling. Morten, Director",
+  // the first issue's news, in the friendly words agreed for it (the change log lines of the same days, said shorter)
+  items: [
+    { date: "2026-12-07", h: "We are live.", text: "archeaviation.com is open, scores top marks in Google's own page check and is ready for search engines. If a request ever fails to send, the visitor is asked to email us, so no client gets lost.", on: true },
+    { date: "2026-12-07", h: "Our own Singapore number.", text: "+65 6817 7923 for calls and WhatsApp, answered Monday to Friday, 09:00 to 18:00 Singapore time.", on: true },
+    { date: "2026-12-07", h: "The portal fits your phone.", text: "No more zooming in: Menu opens every section on one screen, and forms show one field per row.", on: true },
+    { date: "2026-12-07", h: "New enquiry in three easy screens:", text: "Client, Trip and Intake checklist. Next and Back keep everything you typed, on phone, tablet and computer alike.", on: true },
+    { date: "2026-12-07", h: "A client deck to be proud of.", text: "For your meetings: the market, our published standard, and how we compare with 20 international brokers. Just add your name and the date.", on: true },
+    { date: "2026-12-07", h: "Partners bring us clients.", text: "Travel agents, concierges, family offices and hotels can now sign our Partner Agreement and introduce their clients. Each introduction has its own ID, such as PTR-0007-0012: when a client gives you one, enter it on the Client screen of New enquiry. Your commission is always worked out on the full 9% Archē fee.", on: true },
+    { date: "2026-12-07", h: "Empty-leg alerts, request first.", text: "People who ask on our website for empty-leg alerts now show as requests under Empty-leg alerts, with the routes they fly. Take one, search Avinode for it every day (empty legs change daily), and when a leg fits, the portal writes the email for you, with your name and an unsubscribe link. You never handle their email address.", on: true },
+    { date: "2026-12-07", h: "This briefing lives in the portal.", text: "Every week you get a short email with a link; the briefing opens in the portal under Briefing, and \"I have read this\" at the end ticks it off.", on: true }],
 };
 // a new draft: the change log lines since the last issue sent (or the last 7 days for the first issue)
 export function draftFor({ feed, bank, sent, today, number }) {
@@ -41,7 +51,7 @@ export function draftFor({ feed, bank, sent, today, number }) {
   const from = last ? last.slice(0, 10) : new Date(Date.parse(today + "T00:00:00Z") - 7 * 864e5).toISOString().slice(0, 10);
   // a line already offered in a sent issue never comes back (lines dated on the day of the last issue may be new or not)
   const seen = new Set(sent.flatMap(i => ((i.data || {}).items || []).map(t => t.text)));
-  const items = feed.filter(f => f.date >= from && f.date <= today && !seen.has(f.text)).map(f => ({ date: f.date, text: f.text, on: true }));
+  const items = number === 1 ? FIRST.items.map(i => ({ ...i })) : feed.filter(f => f.date >= from && f.date <= today && !seen.has(f.text)).map(f => ({ date: f.date, text: f.text, on: true }));
   const quotes = pickQuotes(bank, used);
   return {
     status: "draft", number, week: isoWeek(today), title: `Archē Briefing No. ${number}`,
@@ -112,5 +122,5 @@ export function mailOf(x, { name, link }) {
 // the issue as a reader sees it: only what was ticked
 export function readerView(i) {
   const x = i.data || {};
-  return { id: i.id, title: x.title, number: x.number, sentAt: x.sentAt, quote: x.quote, hello: x.hello, items: (x.items || []).filter(t => t.on).map(t => ({ date: t.date, text: t.text })), habits: x.habits, soon: x.soon, signoff: x.signoff };
+  return { id: i.id, title: x.title, number: x.number, sentAt: x.sentAt, quote: x.quote, hello: x.hello, items: (x.items || []).filter(t => t.on).map(t => ({ date: t.date, h: t.h || "", text: t.text })), habits: x.habits, soon: x.soon, signoff: x.signoff };
 }

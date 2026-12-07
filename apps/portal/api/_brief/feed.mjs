@@ -129,7 +129,7 @@ export const QUOTES = [
 "kind": "inspirational",
 "text": "You can have everything in life you want if you will just help enough other people get what they want.",
 "who": "Zig Ziglar",
-"source": "his best-known line, the premise of See You at the Top (1975), in his own words in a SUCCESS interview"
+"source": "his best-known line, the premise of See You at the Top (1975)"
 },
 {
 "id": "aurelius-10-16",

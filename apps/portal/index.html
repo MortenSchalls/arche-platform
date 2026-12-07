@@ -11129,13 +11129,15 @@ function edStepsInit(t){
   // the issue as everyone reads it: the quote first, then the news (the layout of the briefing: charcoal and silver)
   function issueHtml(x){
     const q = x.quote;
-    return `<article class="brf" style="max-width:640px;margin:0 auto;border:1px solid var(--line,#d9dce1);background:var(--card,#fff)">
-      <div style="background:#2a2d33;color:#f3f5f8;padding:22px 28px"><div style="letter-spacing:.24em;font-size:12px;color:#c6cbd2">ARCHĒ EXECUTIVE · BRIEFING</div><h2 style="margin:6px 0 0;font-family:Prata,Georgia,serif;font-weight:400;color:#fff">${esc(x.title || "")}</h2></div>
-      ${q ? `<div style="background:#34373d;color:#fff;padding:24px 28px"><p style="margin:0 0 12px;font-family:Prata,Georgia,serif;font-size:21px;line-height:1.45;color:#fff">${esc(q.text)}</p><p style="margin:0;font-size:14px;color:#d5d9de">${esc(q.who)}, ${esc(q.source)}</p></div>` : ""}
+    const day = x.sentAt ? new Date(x.sentAt).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Singapore"}).toUpperCase() : "DRAFT";
+    // the agreed layout (docs/drafts/newsletter-2026-12-07.html): the Archē logo on white, then the quote in charcoal, then the news
+    return `<article class="brf" style="max-width:640px;margin:0 auto;border:1px solid #d9dce1;background:#fff;color:#3b4047;font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif">
+      <div style="text-align:center;padding:26px 28px 16px;border-bottom:3px solid #2b2e33"><img src="img/arche-email-logo.png" width="150" alt="Archē Executive" style="display:inline-block;width:150px;height:auto"><p style="margin:12px 0 0;font-size:12px;letter-spacing:.22em;color:#5d636b">BROKER BRIEFING · No. ${esc(String(x.number || ""))} · ${esc(day)}</p></div>
+      ${q ? `<div style="background:#2b2e33;color:#fff;padding:30px 34px 26px"><p style="margin:0;font-family:Prata,Georgia,serif;font-size:40px;line-height:.6;color:#c6cbd2" aria-hidden="true">“</p><p style="margin:6px 0 14px;font-family:Prata,Georgia,serif;font-size:22px;line-height:1.45;color:#fff">${esc(q.text)}</p><p style="margin:0;font-size:14px;color:#d5d9de">${esc(q.who)}, ${esc(q.source)}</p></div>` : ""}
       <div style="padding:24px 28px">${paras(x.hello)}
-        ${(x.items || []).length ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px">Good news this week</h3><ul style="margin:0 0 12px;padding-left:20px">${x.items.map(i => `<li style="margin:0 0 8px">${esc(i.text)}</li>`).join("")}</ul>` : ""}
-        ${x.habits ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px">Small habits, big difference</h3>${paras(x.habits)}` : ""}
-        ${x.soon ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px">Coming soon</h3>${paras(x.soon)}` : ""}
+        ${(x.items || []).length ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Good news this week</h3><ul style="margin:0 0 12px;padding-left:20px">${x.items.map(i => `<li style="margin:0 0 8px">${i.h ? `<b style="color:#1d2024">${esc(i.h)}</b> ` : ""}${esc(i.text)}</li>`).join("")}</ul>` : ""}
+        ${x.habits ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Small habits, big difference</h3>${paras(x.habits)}` : ""}
+        ${x.soon ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Coming soon</h3>${paras(x.soon)}` : ""}
         <p style="margin:18px 0 0">${esc(x.signoff || "")}</p></div></article>`;
   }
   window.briefingIssueHtml = issueHtml;
@@ -11175,7 +11177,7 @@ function edStepsInit(t){
         <h3 style="margin:8px 0 4px">2. The words</h3>
         <div class="fgrid"><label class="f" for="br_title">Title<input id="br_title" value="${esc(x.title)}"></label><label class="f" for="br_sign">Signed<input id="br_sign" value="${esc(x.signoff)}"></label></div>
         <label class="f" for="br_hello">Opening<textarea id="br_hello" rows="4">${esc(x.hello)}</textarea></label>
-        <fieldset style="border:0;padding:0;margin:0"><legend class="small"><b>Good news this week</b> (from the change log, broker items only)</legend>${(x.items || []).map((it, n) => `<label class="check" style="align-items:flex-start"><input type="checkbox" data-bri="${n}" ${it.on ? "checked" : ""}><span class="small">${esc(fmtD(it.date))}: ${esc(it.text)}</span></label>`).join("") || `<p class="small muted">No new broker items in the change log since the last issue.</p>`}</fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="small"><b>Good news this week</b> (from the change log, broker items only)</legend>${(x.items || []).map((it, n) => `<label class="check" style="align-items:flex-start"><input type="checkbox" data-bri="${n}" ${it.on ? "checked" : ""}><span class="small">${esc(fmtD(it.date))}: ${it.h ? "<b>" + esc(it.h) + "</b> " : ""}${esc(it.text)}</span></label>`).join("") || `<p class="small muted">No new broker items in the change log since the last issue.</p>`}</fieldset>
         <label class="f" for="br_habits">Small habits, big difference<textarea id="br_habits" rows="3">${esc(x.habits || "")}</textarea></label>
         <label class="f" for="br_soon">Coming soon<textarea id="br_soon" rows="3">${esc(x.soon || "")}</textarea></label>
         <div class="row"><button class="btn" type="button" data-brf="save|${esc(wk.id)}">Save the draft</button><button class="btn" type="button" data-brf="prev|${esc(wk.id)}">${U.prev ? "Hide the preview" : "Preview"}</button><button class="btn quiet" type="button" data-brf="del|${esc(wk.id)}">Delete the draft</button></div>
