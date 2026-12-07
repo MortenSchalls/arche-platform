@@ -137,6 +137,35 @@ export default async function handler(req, res) {
       await audit(me.id, "Briefing sent", `${id} · ${result.filter(r => r.sent === "sent").length} of ${to.length + extra.length} emails sent`);
       return res.status(200).json({ ok: true, result });
     }
+    // a sent issue passed on to more people afterwards (Morten, 7 Dec 2026: he sent No. 1 before this option existed):
+    // more portal logins (a short email with the link, and the read log) and copies of the whole issue by email
+    if (act === "dir.copy") {
+      if ((cur.data || {}).status !== "sent") return res.status(409).json({ error: "Send the issue first." });
+      const profiles = await rows("/rest/v1/profiles?select=id,role,active,contract_name"), users = await allUsers();
+      const pu = await rows("/rest/v1/partner_users?select=user_id").catch(() => []);
+      const people = B.recipients({ profiles, joiners: await joiners(profiles), users, director: me.id, partnerIds: pu.map(x => x.user_id) });
+      const had = new Set(cur.data.to || []), want = new Set((Array.isArray(b.to) ? b.to : []).filter(isUuid)), to = people.filter(p => want.has(p.id) && !had.has(p.id));
+      const EM = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i, extra = [...new Set((Array.isArray(b.extra) ? b.extra : []).map(e => String(e || "").trim().toLowerCase()).filter(e => EM.test(e)))].filter(e => !to.some(p => p.email === e));
+      if (!to.length && !extra.length) return res.status(400).json({ error: "Tick someone new, or add an email address." });
+      if (extra.length > 10) return res.status(400).json({ error: "At most 10 extra email addresses." });
+      const data = { ...cur.data, to: [...(cur.data.to || []), ...to.map(p => p.id)], copies: [...new Set([...(cur.data.copies || []), ...extra])] }, result = [];
+      await sb(`/rest/v1/briefings?id=eq.${enc(id)}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data, updated_at: now }) });
+      const cm = extra.length ? B.copyMailOf(B.readerView({ id, data })) : null;
+      for (const p of to) {
+        if (!process.env.RESEND_API_KEY) { result.push({ id: p.id, sent: "not sent: RESEND_API_KEY missing in Vercel" }); continue; }
+        const m = B.mailOf(data, { name: p.name, link: `${PORTAL}/#/briefing/${id}` });
+        const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" }, body: JSON.stringify({ from: FROM, to: [p.email], reply_to: "contact@archeaviation.com", subject: m.subject, text: m.text, html: m.html }) });
+        result.push({ id: p.id, sent: r.ok ? "sent" : `not sent (${r.status})` });
+      }
+      for (const e of extra) {
+        if (!process.env.RESEND_API_KEY) { result.push({ email: e, sent: "not sent: RESEND_API_KEY missing in Vercel" }); continue; }
+        const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" }, body: JSON.stringify({ from: FROM, to: [e], reply_to: "contact@archeaviation.com", subject: cm.subject, text: cm.text, html: cm.html }) });
+        result.push({ email: e, sent: r.ok ? "sent" : `not sent (${r.status})` });
+      }
+      await sb(`/rest/v1/briefings?id=eq.${enc(id)}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data: { ...data, mail: [...(cur.data.mail || []), ...result] }, updated_at: now }) });
+      await audit(me.id, "Briefing passed on", `${id} · ${result.filter(r => r.sent === "sent").length} of ${to.length + extra.length}`);
+      return res.status(200).json({ ok: true, result });
+    }
     return res.status(400).json({ error: "Unknown request." });
   } catch (e) { return res.status(400).json({ error: String(e.message || e).slice(0, 200) }); }
 }

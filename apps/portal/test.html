@@ -11464,7 +11464,11 @@ function edStepsInit(t){
       ${draft}
       <div class="panel"><h2>Sent</h2>${sent.length ? `<div class="tbl"><table class="small"><thead><tr><th scope=col>Issue</th><th scope=col>Sent</th><th scope=col>Read</th><th scope=col>Not read yet</th></tr></thead><tbody>${sent.map(i => { const x = i.data || {}, rd = readsOf(i.id), who = new Set(rd.map(r => r.user_id)), not = (x.to || []).filter(id => !who.has(id));
         return `<tr><td><a href="#" data-brf="view|${esc(i.id)}">${esc(x.title)}</a></td><td>${esc(fmtD(x.sentAt))}</td><td>${rd.length} of ${(x.to || []).length}${(x.copies || []).length ? ` <span class="muted">(+ ${(x.copies || []).length} by email)</span>` : ""}${rd.length ? `<br><span class="muted">${rd.map(r => esc(nm(r.user_id)) + " " + esc(fmtD(r.at))).join(", ")}</span>` : ""}</td><td>${not.map(id => esc(nm(id))).join(", ") || "—"}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="muted">Nothing sent yet.</p>`}
-      ${U.view ? (() => { const i = sent.find(s => s.id === U.view); return i ? issueHtml(i.data || {}) : ""; })() : ""}</div>`;
+      ${U.view ? (() => { const i = sent.find(s => s.id === U.view); if (!i) return ""; const had = new Set((i.data || {}).to || []), more = D.people.filter(p => !had.has(p.id));
+        return `<div class="panel stack" style="margin-top:12px"><h3 style="margin:0">Pass ${esc((i.data || {}).title || "")} on to more people</h3>
+          ${more.length ? `<details><summary class="small"><b>People with a portal login who did not get it (${more.length})</b></summary>${more.map(p => `<label class="check"><input type="checkbox" data-brc="${esc(p.id)}"><span>${esc(p.name)} <span class="small muted">· ${p.kind === "member" ? "broker" : p.kind === "joining" ? "joining" : "portal login"}</span></span></label>`).join("")}</details>` : ""}
+          <label class="f" for="br_cextra">Send a copy by email to (addresses separated by commas)<input id="br_cextra" placeholder="name@example.com"></label>
+          <div class="row"><button class="btn primary" type="button" data-brf="copy|${esc(i.id)}">Send</button></div></div>` + issueHtml(i.data || {}); })() : ""}</div>`;
   }
   function vBriefing(){
     if (local()) return `<div class="panel"><h1>Briefing</h1><p class="muted">The briefing works in the live portal only: the test version has no issues.</p></div>`;
@@ -11509,6 +11513,15 @@ function edStepsInit(t){
       if (a === "pick") { const j = await bapi({act: "dir.save", id: U.dir.issues.find(i => (i.data || {}).status === "draft").id, patch: {...patch(), pick: x}}); Object.assign(U.dir.issues.find(i => (i.data || {}).status === "draft"), {data: j.data}); render(); return; }
       if (a === "own") { const j = await bapi({act: "dir.save", id: x, patch: {...patch(), pick: {text: v("br_qt"), who: v("br_qw"), source: v("br_qs")}}}); Object.assign(U.dir.issues.find(i => i.id === x), {data: j.data}); toast("Your quote opens the issue."); render(); return; }
       if (a === "save") { const j = await bapi({act: "dir.save", id: x, patch: patch()}); Object.assign(U.dir.issues.find(i => i.id === x), {data: j.data}); toast("Draft saved."); render(); return; }
+      if (a === "copy") {
+        const to = [...document.querySelectorAll("[data-brc]")].filter(c => c.checked).map(c => c.dataset.brc);
+        const extra = (v("br_cextra") || "").split(/[,;\s]+/).map(e => e.trim()).filter(Boolean);
+        if (extra.some(e => !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e))) { toast("Check the email addresses: one of them is not an email address."); return; }
+        if (!to.length && !extra.length) { toast("Tick someone, or add an email address."); return; }
+        if (!confirm(`Pass this issue on now? ${to.length ? `${to.length} with a portal login get the short email with the link` : ""}${to.length && extra.length ? ", and " : ""}${extra.length ? `${extra.length} get a copy of the whole issue by email` : ""}.`)) return;
+        const j = await bapi({act: "dir.copy", id: x, to, extra}); const ok = j.result.filter(r => r.sent === "sent").length;
+        toast(`Sent to ${ok} of ${j.result.length}.`); U.dir = undefined; render(); return;
+      }
       if (a === "del") { if (!confirm("Delete this draft? You can start a new one.")) return; await bapi({act: "dir.delete", id: x}); U.dir = undefined; render(); return; }
       if (a === "send") {
         await bapi({act: "dir.save", id: x, patch: patch()});
