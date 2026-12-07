@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 7 Dec: If you open the partner page while signed in to the portal, it now says so and takes you back to the portal with one button (it used to say "no partner page" and offer Sign out). The Director also gets a link to see the partner page with example data.
 - 7 Dec (internal): Weekly broker briefing: each week's draft offers the Director three verified quotes (sales, inspirational, aviation or service) to pick from before Send.
 - 7 Dec (internal): Partners in Reports (Partner fees report, KPI, monthly chart; Trips report shows the Archē fee after partner shares); a partner's 20% is always of the 9% fee, also when the Director sets another fee; opt-outs and 12 months without a booking remove a partner client's details by themselves.
 - 7 Dec: Partners. Businesses whose clients fly (travel agents, concierges, family offices, hotels) can sign our Partner Agreement and introduce clients. Each introduction has its own Introduction ID (for example PTR-0007-0012). When a client comes to you with an ID, or an enquiry arrives on Today as a partner introduction, enter the ID on the Client screen of New enquiry: it links that one trip to the partner. Look after the client as any other, never book the trip outside the introduction, and never ask the client to drop the ID. Your commission never changes: the partner's 20% comes out of Archē's own share (manual 12.6).

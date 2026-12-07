@@ -215,6 +215,8 @@ export default async function handler(req, res) {
     }
 
     // ---------------- a partner user: own introductions only ----------------
+    // a broker or the Director who opens the partner page (same sign-in as the portal): send them back, never sign them out
+    if (prof && act === "me") return res.status(403).json({ error: "You are signed in with your broker portal login. Partners have their own logins.", member: true, director });
     const [pu] = await rows(`/rest/v1/partner_users?select=partner_id,data&user_id=eq.${me.id}`);
     if (!pu || (pu.data || {}).active === false) return res.status(403).json({ error: "This sign-in has no partner page. Ask Archē Executive." });
     const [p] = await rows(`/rest/v1/partners?select=id,data&id=eq.${enc(pu.partner_id)}`);

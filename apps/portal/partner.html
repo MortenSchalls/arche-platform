@@ -59,7 +59,7 @@ label.f textarea{min-height:84px;resize:vertical}
 .choice label{border:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;cursor:pointer;align-items:flex-start}
 .choice label:has(input:checked){border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
 .choice b{display:block;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;font-size:15px;cursor:pointer;border-radius:2px}
+.btn{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;font-size:15px;cursor:pointer;border-radius:2px}
 .btn.quiet{background:transparent;color:var(--ink)}
 .btn.small{min-height:36px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -106,7 +106,7 @@ async function api(body){
   if (DEMO) { if (body.act === "register") return {ok: true, id: "PTR-0007-0004"}; if (body.act === "me") return JSON.parse(JSON.stringify(EX)); return {ok: true}; }
   const s = (await sb.auth.getSession()).data.session;
   const r = await fetch("/api/partner", {method: "POST", headers: {"content-type": "application/json", authorization: "Bearer " + ((s || {}).access_token || "")}, body: JSON.stringify(body)});
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Could not reach Archē. Try again."); return j;
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || "Could not reach Archē. Try again."), {member: !!j.member, director: !!j.director}); return j;
 }
 
 /* ---------- sign in (its own page, never the broker portal) ---------- */
@@ -211,7 +211,10 @@ async function start(){
   const meta = (s.user || {}).user_metadata || {};
   if (/type=recovery/.test(location.hash)) return setPassword(true);
   if (!meta.pw_set && ((s.user || {}).app_metadata || {}).provider !== "azure") return setPassword(false);
-  try { await load(); } catch(err){ $("#app").innerHTML = `<div class="signin" role="main"><h1>Partner page</h1><p>${esc(err.message)}</p><p class="small">Brokers use the broker portal.</p><button class="btn quiet" type="button" id="so">Sign out</button></div>`; $("#so").onclick = async () => { await sb.auth.signOut(); signin(""); }; }
+  try { await load(); } catch(err){
+    // a portal member (same sign-in as the broker portal): a way back, and for the Director the example page; no Sign out, as it would also sign them out of the portal
+    if (err.member) { $("#app").innerHTML = `<div class="signin" role="main"><h1>Partner page</h1><p>${esc(err.message)}</p><a class="btn" href="/">Open the broker portal</a>${err.director ? `<p class="small" style="margin-top:14px"><a href="?demo=1">See what a partner sees</a> (example data, nothing is saved)</p>` : ""}</div>`; return; }
+    $("#app").innerHTML = `<div class="signin" role="main"><h1>Partner page</h1><p>${esc(err.message)}</p><p class="small">Brokers use the broker portal.</p><button class="btn quiet" type="button" id="so">Sign out</button></div>`; $("#so").onclick = async () => { await sb.auth.signOut(); signin(""); }; }
 }
 start();
 </script>

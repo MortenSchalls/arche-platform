@@ -70,6 +70,10 @@ const call = async (who, body) => { let out; const res = { setHeader() {}, statu
 
 let r = await call("stranger", { act: "me" });
 ok("a sign-in that is no partner gets nothing", r.c === 403);
+r = await call("dir", { act: "me" });
+ok("the Director on the partner page is sent back to the portal, with the example page offered", r.c === 403 && r.j.member === true && r.j.director === true);
+r = await call("brk", { act: "me" });
+ok("a broker on the partner page is sent back to the portal, without the Director's example link", r.c === 403 && r.j.member === true && r.j.director === false);
 r = await call("pa", { act: "register", intro: good });
 ok("a partner registers an introduction and gets its ID", r.c === 200 && r.j.id === "PTR-0001-0001");
 ok("the brokers get the enquiry with the Introduction ID", DB.website_enquiries.some(e => e.data.type === "partner" && e.data.introId === "PTR-0001-0001"));
