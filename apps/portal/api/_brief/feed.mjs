@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-07",
+"text": "The website quote form now asks for both email and phone. Website enquiries show both, and anyone who ticks \"alerts and news\" on a quote request is added to Empty-leg alerts with their trip as the route (marked \"Ticked alerts on a quote request\")."
+},
+{
+"date": "2026-12-07",
 "text": "The weekly briefing now lives in the portal under Briefing. Each week you get one short email with a link; the briefing opens with a quote, then what is new. Read it and press \"I have read this\" at the end. People close to finishing joining get it too, at the top of their joining steps."
 },
 {

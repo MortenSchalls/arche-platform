@@ -96,11 +96,15 @@ export async function sweep(db, log = () => {}, now = Date.now()) {
   // business contacts; an unsubscribe deletes them at once (the alert email's link), and an opt-out made anywhere else
   // after the sign-up deletes them here
   const optAt = new Map((await db.all("optouts")).map(o => [o.id, (o.data || {}).at || o.created_at || ""]));
-  for (const e of (await db.all("website_enquiries").catch(() => [])).filter(e => (e.data || {}).type === "alert")) {
+  // the quote form's tick for alerts and news counts the same way: after 12 months, or an opt-out, the alerts stop (the
+  // trip request itself stays, as a request)
+  for (const e of (await db.all("website_enquiries").catch(() => [])).filter(e => (e.data || {}).type === "alert" || ((e.data || {}).type === "quote" && (e.data || {}).news === true))) {
     const t = Date.parse(e.at || (e.data || {}).at || ""), h = (e.data || {}).email ? sha("e:" + String(e.data.email).toLowerCase().trim()) : "";
     const out = h && optAt.has(h) && (!optAt.get(h) || !t || optAt.get(h) > new Date(t).toISOString());
     if (!out && (!t || now - t < RETENTION_DAYS * 864e5)) continue;
-    ck(await db.sb.from("website_enquiries").delete().eq("id", e.id)); removed++;
+    if (e.data.type === "quote") ck(await db.sb.from("website_enquiries").upsert({ id: e.id, data: { ...e.data, news: false, newsOff: new Date(now).toISOString() } }, { onConflict: "id" }));
+    else ck(await db.sb.from("website_enquiries").delete().eq("id", e.id));
+    removed++;
   }
   return { removed, merged };
 }

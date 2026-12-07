@@ -61,14 +61,15 @@ const DB = {
     { id: E.a1, at: "2026-12-01T00:00:00Z", consent: true, data: { type: "alert", email: "one@example.com", route: "Singapore - Bangkok" } },
     { id: E.a2, at: "2026-12-02T00:00:00Z", consent: true, data: { type: "alert", email: "two@example.com", route: "Hong Kong" } },
     { id: E.a3, at: "2026-12-03T00:00:00Z", consent: true, data: { type: "alert", email: "opted@example.com", route: "Singapore - Bangkok" } },
-    { id: E.a4, at: "2026-12-04T00:00:00Z", consent: true, data: { type: "quote", name: "Not an alert" } }],
+    { id: E.a4, at: "2026-12-04T00:00:00Z", consent: true, data: { type: "quote", name: "Not an alert" } },
+    { id: "10000000-0000-0000-0000-000000000005", at: "2026-12-04T00:00:00Z", consent: true, data: { type: "quote", name: "Example Client", email: "trip@example.com", phone: "+65 6000 0000", news: true, legs: [{ from: "Singapore", to: "Tokyo" }] } }],
 };
 import { createHash } from "crypto";
 DB.optouts.push({ id: createHash("sha256").update("e:opted@example.com").digest("hex"), data: { at: "2026-12-05T00:00:00Z" } });
 const SENT = [];
 const parse = url => { const u = new URL(url); const table = u.pathname.split("/").pop(); const f = []; for (const [k, v] of u.searchParams) { if (["select", "order", "limit", "on_conflict", "page", "per_page"].includes(k)) continue; f.push([k, v]); } return { table, f }; };
 const pick = (row, k) => k.split(/->>?/).reduce((o, x) => (o == null ? o : o[x]), row);
-const match = (row, f) => f.every(([k, v]) => { const val = String(pick(row, k) ?? ""); if (v.startsWith("eq.")) return val === decodeURIComponent(v.slice(3)); return true; });
+const match = (row, f) => f.every(([k, v]) => { const val = String(pick(row, k) ?? ""); if (v.startsWith("eq.")) return val === decodeURIComponent(v.slice(3)); if (v.startsWith("in.(")) return v.slice(4, -1).split(",").includes(val); return true; });
 global.fetch = async (url, opt = {}) => {
   const res = (status, body) => ({ ok: status < 300, status, json: async () => body });
   if (url === "https://api.resend.com/emails") { SENT.push(JSON.parse(opt.body)); return res(200, { id: "m" }); }
@@ -130,7 +131,11 @@ SENT.length = 0;
 r = await call(legs.default, "partner", { act: "list" });
 ok("empty legs: portal members only", r.c === 403);
 r = await call(legs.default, "brk", { act: "list" });
-ok("brokers see the requests (routes and dates), never an email address; opted-out and non-alert rows are left out", r.c === 200 && r.j.signups.length === 2 && !JSON.stringify(r.j).includes("@"));
+ok("brokers see the requests (routes and dates), never an email address; opted-out rows and quotes without the alert tick are left out", r.c === 200 && r.j.signups.length === 3 && !JSON.stringify(r.j).includes("@"));
+ok("a quote request with the alerts tick is on the list, its trip as the route", r.j.signups.some(x => x.route === "Singapore - Tokyo" && x.from === "quote form"));
+{ const q = "10000000-0000-0000-0000-000000000005", c = L.unsubCode(q, "k");
+  const u = await call(legs.unsubscribe, "", {}, { id: q, c }, "POST"), row = DB.website_enquiries.find(e => e.id === q);
+  ok("unsubscribing from a quote request's alerts keeps the trip request and stops the alerts", u.c === 200 && !!row && row.data.news === false && row.data.email === "trip@example.com"); }
 r = await call(legs.default, "brk", { act: "take", id: E.a1 });
 ok("a broker takes a request", r.c === 200 && DB.website_enquiries.find(e => e.id === E.a1).data.alertBy === U.brk);
 r = await call(legs.default, "brk2", { act: "take", id: E.a1 });

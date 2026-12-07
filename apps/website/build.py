@@ -111,6 +111,21 @@ def build():
         assert s.count(a) == 1, a
         s = s.replace(a, b)
 
+    # 2c. the quote form asks for both an email and a phone number (Morten, 7 Dec 2026: "they need to fill both phone and
+    # email and both are used in the portal"): two fields instead of "Phone or email"; both are checked before sending
+    lab = 'Phone or email</span><input value="{{ reach }}" onChange="{{ onReach }}" style="border:0;background:none;font-size:15px;font-weight:300;outline:none;padding:0;color:#f3f5f8"></label>'
+    assert s.count(lab) == 1, "quote form contact field"
+    span = '<label style="padding:12px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid rgba(243,245,248,0.12)"><span style="font-size:9px;letter-spacing:0.16em;color:#a9bdd4;text-transform:uppercase">'
+    inp = 'style="border:0;background:none;font-size:15px;font-weight:300;outline:none;padding:0;color:#f3f5f8"'
+    s = s.replace(lab, f'Email</span><input type="email" autocomplete="email" value="{{{{ qEmail }}}}" onChange="{{{{ onQEmail }}}}" {inp}></label>{span}Phone</span><input type="tel" autocomplete="tel" value="{{{{ qPhone }}}}" onChange="{{{{ onQPhone }}}}" {inp}></label>')
+    for a, b in (("reach: s.reach, onReach: e => this.setState({ reach: e.target.value }),",
+                  "reach: s.reach, onReach: e => this.setState({ reach: e.target.value }), qEmail: s.qEmail || '', onQEmail: e => this.setState({ qEmail: e.target.value }), qPhone: s.qPhone || '', onQPhone: e => this.setState({ qPhone: e.target.value }),"),
+                 ("const ok = s.name.trim() && s.reach.trim(); if (ok",
+                  "const ok = s.name.trim() && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$/.test((s.qEmail || '').trim()) && (s.qPhone || '').replace(/[^0-9]/g, '').length >= 6; if (ok"),
+                 ("Add your name and a phone number or email.", "Add your name, your email and your phone number.")):
+        assert s.count(a) == 1, a
+        s = s.replace(a, b)
+
     # 2b. the quote form opens with the journey filled in when the journey map on Destinations sends it (?from=&to=;
     # place names only, plain text, capped; Morten 13 Nov 2026)
     a = "    legs: [{ from: '', to: '', date: '', time: '' }],\n"
@@ -121,7 +136,7 @@ def build():
     old_submit = "this.setState(ok ? { step: 'done', detailsError: false } : { detailsError: true });"
     assert s.count(old_submit) == 1
     # the thank-you shows only once the server has the enquiry; otherwise the page says how to reach us (6 Dec 2026)
-    s = s.replace(old_submit, "if (ok) { window.archeSend({ type: 'quote', trip: s.trip, legs: s.legs, returnDate: s.returnDate, pax: s.pax, name: s.name, reach: s.reach, reply: s.reply, lang: s.lang, consent: !!s.consentQ }).then(sent => { if (sent) this.setState({ step: 'done', detailsError: false }); }); return; }\n        " + old_submit)
+    s = s.replace(old_submit, "if (ok) { window.archeSend({ type: 'quote', trip: s.trip, legs: s.legs, returnDate: s.returnDate, pax: s.pax, name: s.name, email: (s.qEmail || '').trim(), phone: (s.qPhone || '').trim(), reach: (s.qPhone || '').trim() + ' · ' + (s.qEmail || '').trim(), reply: s.reply, lang: s.lang, consent: !!s.consentQ }).then(sent => { if (sent) this.setState({ step: 'done', detailsError: false }); }); return; }\n        " + old_submit)
     old_cb = "cbSubmit: () => s.cbPhone.trim() && this.setState({ cbDone: true }),"
     assert s.count(old_cb) == 1
     s = s.replace(old_cb, "cbSubmit: () => { if (!s.cbPhone.trim()) return; if (!s.cbConsent) { this.setState({ cbConsentErr: true }); return; } window.archeSend({ type: 'callback', phone: s.cbPhone, lang: s.lang, consent: !!s.cbConsent }).then(sent => { if (sent) this.setState({ cbDone: true }); }); },")

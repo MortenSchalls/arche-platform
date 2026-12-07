@@ -4305,7 +4305,7 @@ document.addEventListener("change", async e => {
     if (e.type === "callback") return `<b>Call back</b> ${esc(e.phone || "")}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
     if (e.type === "alert") return `<b>Empty-leg alerts</b> ${S.isOwner && acting() === "owner" ? esc(e.email || "") : "(email shown to the Director only)"}${e.route ? " · " + esc(e.route) : ""}. On the alert list by itself: brokers send legs that fit from Empty-leg alerts, each email with an unsubscribe link. If the person asks by email to stop, press Delete.`;
     const legs = (e.legs || []).map(l => `${esc(l.from)} → ${esc(l.to)}${l.date ? " " + esc(fmtD(l.date)) : ""}`).join(" · ");
-    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b>" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
+    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b> (on the Empty-leg alerts list by itself)" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
   }
   function panel(){
     watch(); const open = (S.enq || []).filter(e => !e.handled);
@@ -11301,7 +11301,7 @@ function edStepsInit(t){
     const mine = L.filter(r => r.by === me), open = L.filter(r => !r.by), others = L.filter(r => r.by && r.by !== me);
     const card = r => `<div class="flag"><span class="sev ${r.by === me && due(r) ? "med" : "low"}" aria-hidden="true"></span><div style="flex:1;min-width:0">
       <p><b>Wants:</b> ${esc(r.route || "(no route given: any leg may suit)")}</p>
-      <p class="small muted">Signed up ${esc(fmtD(r.at))}${r.by ? ` · ${r.by === me ? "yours" : "with " + esc(r.byName || "another broker")}` : " · nobody has it yet"}${r.searchedAt ? " · last searched " + esc(fmtD(r.searchedAt)) : ""}${r.lastSent ? " · last alert " + esc(fmtD(r.lastSent)) : ""}${r.by === me && due(r) ? " · <b>search today</b>" : ""}</p>
+      <p class="small muted">${r.from === "quote form" ? "Ticked alerts on a quote request · " : ""}Signed up ${esc(fmtD(r.at))}${r.by ? ` · ${r.by === me ? "yours" : "with " + esc(r.byName || "another broker")}` : " · nobody has it yet"}${r.searchedAt ? " · last searched " + esc(fmtD(r.searchedAt)) : ""}${r.lastSent ? " · last alert " + esc(fmtD(r.lastSent)) : ""}${r.by === me && due(r) ? " · <b>search today</b>" : ""}</p>
       <div class="row" style="margin-top:6px">${!r.by ? `<button class="btn small primary" type="button" data-lg="take|${esc(r.id)}">Take this request</button>` : ""}
         ${r.by === me ? `<button class="btn small" type="button" data-lg="found|${esc(r.id)}">Found a leg</button><button class="btn small" type="button" data-lg="none|${esc(r.id)}">Searched, nothing yet</button><button class="btn small quiet" type="button" data-lg="release|${esc(r.id)}">Give it back</button>` : ""}
         ${r.by && r.by !== me && S.isOwner && acting() === "owner" ? `<button class="btn small quiet" type="button" data-lg="release|${esc(r.id)}">Take it off ${esc(r.byName || "the broker")}</button>` : ""}</div>

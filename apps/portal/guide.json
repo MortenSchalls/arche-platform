@@ -1494,7 +1494,7 @@
    "id": "legs",
    "title": "Empty-leg alerts",
    "who": "Brokers and the Director",
-   "purpose": "People who asked on our website for empty-leg alerts, with the routes they fly. Each sign-up is a request: a broker takes it, searches Avinode for it every day and sends the legs that fit (manual 9.5). Brokers never see the email address; the portal sends from Archē with the broker's name and an unsubscribe link.",
+   "purpose": "People who asked on our website for empty-leg alerts, with the routes they fly, and people who ticked alerts and news on the quote form, with their trip as the route. Each sign-up is a request: a broker takes it, searches Avinode for it every day and sends the legs that fit (manual 9.5). Brokers never see the email address; the portal sends from Archē with the broker's name and an unsubscribe link.",
    "steps": [
     "Open Empty-leg alerts. Your requests come first, then those waiting for a broker; those with other brokers are folded away at the bottom.",
     "Take this request: it is yours, and no other broker can take it. The menu shows how many of your requests still need today's search.",

@@ -23,12 +23,17 @@ async function sb(path, opt = {}) {
 }
 const rows = async path => { const r = await sb(path); if (!r.ok) throw new Error("read " + r.status); return r.body || []; };
 const audit = (by, action, detail) => sb("/rest/v1/audit_log", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ by, action, detail: String(detail || "").slice(0, 300) }) });
+// who asked for alerts: the alert sign-up on the website, and the quote form's own tick for alerts and news (Morten,
+// 7 Dec 2026: the quote form asks for both email and phone, so everyone who ticks it can get alerts; their route is the trip)
+const ALERTS = "data->>type=in.(alert,quote)";
+const wants = r => { const d = r.data || {}; return d.type === "alert" || (d.type === "quote" && d.news === true); };
+const routeOf = d => d.type === "quote" ? (d.legs || []).map(l => `${l.from} - ${l.to}`).join(", ") : String(d.route || "");
 // the sign-ups that may receive alerts: consent given, not opted out after signing up
 async function signups() {
-  const all = await rows("/rest/v1/website_enquiries?select=id,at,data,consent&data->>type=eq.alert");
+  const all = (await rows(`/rest/v1/website_enquiries?select=id,at,data,consent&${ALERTS}`)).filter(wants);
   const opt = new Map((await rows("/rest/v1/optouts?select=id,data,created_at")).map(o => [o.id, (o.data || {}).at || o.created_at || ""]));
   return all.filter(r => r.consent && (r.data || {}).email).filter(r => { const o = opt.get(optHash(r.data.email)); return o === undefined || (!!o && String(r.at || "") > o); })   // signed up again after opting out: a new consent
-    .map(r => { const d = r.data || {}; return { id: r.id, at: r.at, route: String(d.route || ""), email: String(d.email), lastSent: d.lastSent || null, by: d.alertBy || null, byName: d.alertByName || "", searchedAt: d.searchedAt || null }; });
+    .map(r => { const d = r.data || {}; return { id: r.id, at: r.at, route: routeOf(d), from: d.type === "quote" ? "quote form" : "alert sign-up", email: String(d.email), lastSent: d.lastSent || null, by: d.alertBy || null, byName: d.alertByName || "", searchedAt: d.searchedAt || null }; });
 }
 const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head>
 <body style="margin:0;background:#f3f4f6;font:16px/1.6 Helvetica,Arial,sans-serif;color:#24262a"><div style="background:#2a2d33;color:#f3f5f8;padding:18px 24px;letter-spacing:.2em;font-size:13px">ARCHĒ EXECUTIVE</div>
@@ -46,11 +51,15 @@ export async function unsubscribe(req, res) {
     const at = new Date().toISOString(), email = String((r.data || {}).email || "").toLowerCase().trim();
     if (email) await sb("/rest/v1/optouts?on_conflict=id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: optHash(email), data: { at, from: "empty-leg alerts" }, updated_at: at }) });
     // every alert sign-up with the same address goes, not only the one in the link
-    const same = email ? (await rows("/rest/v1/website_enquiries?select=id,data&data->>type=eq.alert")).filter(e => String((e.data || {}).email || "").toLowerCase().trim() === email).map(e => e.id) : [];
-    for (const x of new Set([id, ...same])) await sb(`/rest/v1/website_enquiries?id=eq.${x}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
+    const same = email ? (await rows(`/rest/v1/website_enquiries?select=id,data&${ALERTS}`)).filter(e => wants(e) && String((e.data || {}).email || "").toLowerCase().trim() === email) : [];
+    if (!same.some(e => e.id === id)) same.push(r);
+    for (const e of same) {
+      if ((e.data || {}).type === "quote") await sb(`/rest/v1/website_enquiries?id=eq.${e.id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data: { ...e.data, news: false, newsOff: at } }) });   // a trip request stays, only the alerts stop
+      else await sb(`/rest/v1/website_enquiries?id=eq.${e.id}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
+    }
     await audit(null, "Empty-leg alerts: unsubscribed (sign-up deleted)", id);
   }
-  return res.status(200).send(page("You will get no more alerts", `<p>Your email address and the routes you gave us are deleted. We keep only a one-way code so we never add you again by mistake.</p><p>If you want alerts again later, sign up on <a href="https://archeaviation.com">archeaviation.com</a>.</p>`));
+  return res.status(200).send(page("You will get no more alerts", `<p>Your email address and the routes you gave us for alerts are deleted (a trip request you sent stays with your advisor, without alerts). We keep only a one-way code so we never add you again by mistake.</p><p>If you want alerts again later, sign up on <a href="https://archeaviation.com">archeaviation.com</a>.</p>`));
 }
 
 export default async function handler(req, res) {
@@ -73,8 +82,8 @@ export default async function handler(req, res) {
     // specific"): a broker takes a sign-up, searches for legs on that route, and records each search with nothing found
     if (act === "take" || act === "release" || act === "searched") {
       const id = String(b.id || ""); if (!isUuid(id)) return res.status(400).json({ error: "Which request?" });
-      const [row] = await rows(`/rest/v1/website_enquiries?select=data&id=eq.${id}&data->>type=eq.alert`);
-      if (!row) return res.status(404).json({ error: "This sign-up is no longer on the list." });
+      const [row] = await rows(`/rest/v1/website_enquiries?select=data&id=eq.${id}&${ALERTS}`);
+      if (!row || !wants(row)) return res.status(404).json({ error: "This sign-up is no longer on the list." });
       const d = { ...row.data }, mine = d.alertBy === me.id, at = new Date().toISOString();
       if (act === "take") { if (d.alertBy && !mine && prof.role !== "owner") return res.status(409).json({ error: `${d.alertByName || "Another broker"} has this request.` }); d.alertBy = me.id; d.alertByName = ((prof.data || {}).self || {}).preferredName || prof.contract_name || ""; d.takenAt = at; }
       if (act === "release") { if (!mine && prof.role !== "owner") return res.status(403).json({ error: "Only the broker who took it, or the Director." }); delete d.alertBy; delete d.alertByName; delete d.takenAt; }

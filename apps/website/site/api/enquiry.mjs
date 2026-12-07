@@ -14,9 +14,12 @@ export default async function handler(req, res) {
   let data;
   if (b.type === "quote") {
     const legs = (Array.isArray(b.legs) ? b.legs : []).slice(0, 8).map(l => ({ from: clean(l.from, 80), to: clean(l.to, 80), date: clean(l.date, 10), time: clean(l.time, 5) }));
-    if (!legs.length || !legs.every(l => l.from && l.to) || !clean(b.name) || !clean(b.reach)) return res.status(400).json({ error: "Missing details" });
+    // both an email and a phone number (Morten, 7 Dec 2026: "they need to fill both phone and email and both are used in the portal")
+    const email = clean(b.email, 160).toLowerCase(), phone = clean(b.phone, 40);
+    if (!legs.length || !legs.every(l => l.from && l.to) || !clean(b.name)) return res.status(400).json({ error: "Missing details" });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) || phone.replace(/[^0-9]/g, "").length < 6) return res.status(400).json({ error: "Email and phone needed" });
     data = { type: "quote", trip: clean(b.trip, 10), legs, returnDate: clean(b.returnDate, 10), pax: Math.max(1, Math.min(19, parseInt(b.pax) || 1)),
-             name: clean(b.name, 120), reach: clean(b.reach, 160), reply: clean(b.reply, 20), lang: clean(b.lang, 5), page: clean(b.page, 80),
+             name: clean(b.name, 120), email, phone, reach: `${phone} · ${email}`, reply: clean(b.reply, 20), lang: clean(b.lang, 5), page: clean(b.page, 80),
              flown: ["yes", "no"].includes(b.flown) ? b.flown : "", news: b.news === true };   // news: separate, unticked opt-in (27 Oct 2026)
   } else if (b.type === "callback") {
     if (!clean(b.phone)) return res.status(400).json({ error: "Missing phone" });
