@@ -34,9 +34,9 @@
     // never on costs added during or after the trip (noDisc), which stay with Archē and its brokers
     const pd = !noDisc && typeof partnerDiscOf === "function" ? partnerDiscOf(t, base, cost) : null;
     return pd ? base - pd.amount : base; };
-  // a new fee keeps a partner discount already checked at Save or Issue (st.introDisc) in step: 20% of the new fee comes off
+  // a new fee keeps a partner discount already checked at Save or Issue (st.introDisc): it stays 20% of the fee at 9%
   const feePatch = (t, stx, st) => { const cost = num(st.opPrice) + num(st.direct), base = tripPrice({d: t.d, st: stx}, st.opPrice, st.direct, true);
-    if (!(num(st.introDisc) > 0)) return {price: base}; const disc = Math.max(0, Math.floor((base - cost) * 0.2)); return {price: base - disc, introDisc: disc}; };
+    if (!(num(st.introDisc) > 0)) return {price: base}; const disc = Math.max(0, Math.floor((priceOf(cost, 0) - cost) * 0.2)); return {price: base - disc, introDisc: disc}; };   // 20% of the fee at 9%, whatever fee the Director sets
   const figs = t => { const st = t.st || {}, q = t.d.quote || {}; const O = num(st.opPrice ?? q.opPrice), D = num(st.direct ?? q.direct);
     const xs = st.extraCosts || [], X = xs.reduce((a, x) => a + num(x.cost), 0), XC = xs.reduce((a, x) => a + num(x.client), 0);
     return {O, D, P: num(st.price) || tripPrice(t, O, D), F: typeof xsFixed === "function" ? xsFixed(t.d) : 0, E: typeof xsEst === "function" ? xsEst(t.d) : 0, X, XC}; };

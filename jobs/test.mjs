@@ -230,6 +230,19 @@ pass("sanctions lists parsed; names compared after removing company suffixes; on
   assert.deepStrictEqual(p2.contacts.map(c => c.name).sort(), ["Broker Found", "Fresh Person"]); assert(r.removed >= 2 && r.merged === 1);
   assert(!T.leads.find(l => l.id === "p002").data.contacts.some(c => c.name === "Opted")); }
 pass("contacts older than 12 months without contact and opted-out contacts removed everywhere; broker's contact copied to the prospect");
+// partner introductions: opt-out and 12 months without a booking remove the client's details, here and in the enquiry copy
+{ const old = new Date(Date.now() - 400 * 864e5).toISOString(), fresh = new Date().toISOString();
+  T.partner_intros = [{ id: "PTR-0001-0001", partner_id: "PTR-0001", data: { at: fresh, client: { name: "Opted", email: "gone@good-yachts.example" } } },
+    { id: "PTR-0001-0002", partner_id: "PTR-0001", data: { at: old, client: { name: "Old Client", email: "old@example.com" } } },
+    { id: "PTR-0001-0003", partner_id: "PTR-0001", data: { at: old, client: { name: "Booked Client", email: "b@example.com" }, trip: { bid: BRK, did: "t1" } } },
+    { id: "PTR-0001-0004", partner_id: "PTR-0001", data: { at: fresh, client: { name: "New Client", email: "n@example.com" } } }];
+  T.website_enquiries = [{ id: "e1", data: { type: "partner", introId: "PTR-0001-0002", name: "Old Client", email: "old@example.com", partner: "Example Partner" } }];
+  await sweep(db, quiet);
+  const I = id => T.partner_intros.find(x => x.id === id).data;
+  assert(I("PTR-0001-0001").client.email === "" && I("PTR-0001-0001").closed.reason === "Client opted out");
+  assert(I("PTR-0001-0002").client.email === "" && I("PTR-0001-0002").closed.reason === "No booking" && !T.website_enquiries[0].data.email);
+  assert(I("PTR-0001-0003").client.email === "b@example.com" && I("PTR-0001-0004").client.email === "n@example.com"); }
+pass("partner introductions: opt-outs and 12 months without a booking remove the client's details (also the enquiry copy); booked and recent ones stay");
 
 // backup
 const bk = await backup.run(db, "/tmp/backup-test.json", quiet, "/tmp/backup-test-files"), counts = bk.counts;

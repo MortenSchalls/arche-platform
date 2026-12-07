@@ -11,7 +11,8 @@
   const local = () => !window.__sb || !!window.__TEST_AS;
   window.partnerDiscOf = function(t, base, cost){
     const i = ((t && t.d) || {}).intro; if (!i || !i.disc || !RX.test(i.id || "")) return null;
-    const amount = Math.max(0, Math.floor((num(base) - num(cost)) * 0.2)); return amount > 0 ? {id: i.id, amount} : null;
+    // always 20% of the fee at 9%, whatever fee the Director set on the booking (Morten, 7 Dec 2026: "Of course of the 9%")
+    const c = num(cost), amount = Math.max(0, Math.floor((priceOf(c, 0) - c) * 0.2)); void base; return amount > 0 ? {id: i.id, amount} : null;
   };
   async function papi(body){
     const sess = (await window.__sb.auth.getSession()).data.session;
@@ -27,7 +28,7 @@
     let disc = !!i.disc;
     if (!local()) { try { const j = await papi({act: "check", id: i.id, did: t.did, bid: t.bid}); disc = !!j.disc && !!j.mine; if (!j.mine) toast("The Introduction ID on this trip is not linked to it on the partner records: no partner discount applied. Check it with the Director."); }
       catch(err){ disc = false; toast("Could not check the partner introduction (" + err.message + "): no partner discount applied."); } }
-    const amount = disc ? Math.max(0, Math.floor((base - cost) * 0.2)) : 0;
+    const amount = disc ? Math.max(0, Math.floor((priceOf(cost, 0) - cost) * 0.2)) : 0;   // 20% of the fee at 9%, always
     return {price: base - amount, introId: i.id, introDisc: amount};
   };
   if (typeof FIELD_HELP === "object") Object.assign(FIELD_HELP, {

@@ -75,5 +75,23 @@ export async function sweep(db, log = () => {}, now = Date.now()) {
       await db.set("owner/" + r.id, { ...d, contacts: t.kept, ...(nir ? { ir: nir } : {}) }); removed += t.removed;
     }
   }
+  // partner introductions (Morten, 7 Dec 2026; Partner Agreement 8.3): an opt-out removes the client's details at once; an
+  // introduction that never became a booking is closed after 12 months and its client details removed. The enquiry copy
+  // the brokers received goes the same way. A booked introduction keeps only what the trip itself holds.
+  try {
+    const enq = await db.all("website_enquiries").catch(() => []);
+    for (const r of await db.all("partner_intros")) {
+      const d = r.data || {}, c = d.client || {}; if (!c.name && !c.email) continue;
+      const out = optedOut(c, c.company || "", opt), stale = !d.trip && !d.payable && now - (Date.parse(d.at || r.created_at || 0) || now) >= RETENTION_DAYS * 864e5;
+      if (!out && !stale) continue;
+      const at = new Date(now).toISOString(), nd = { ...d, client: { name: "", company: "", role: "", email: "", phone: "", removed: at, why: out ? "opt-out" : "12 months without a booking" }, need: "" };
+      if (!d.trip && !d.closed) nd.closed = { reason: out ? "Client opted out" : "No booking", at, by: "clean-up" };
+      ck(await db.sb.from("partner_intros").upsert({ id: r.id, partner_id: r.partner_id, data: nd, updated_at: at }, { onConflict: "id" }));
+      for (const e of enq.filter(e => (e.data || {}).type === "partner" && (e.data || {}).introId === r.id && ((e.data || {}).email || (e.data || {}).name)))
+        ck(await db.sb.from("website_enquiries").upsert({ id: e.id, data: { type: "partner", introId: r.id, partner: (e.data || {}).partner || "", handled: true, removed: at, at: (e.data || {}).at || at } }, { onConflict: "id" }));
+      removed++;
+    }
+  } catch (e) { if (!/does not exist|schema cache|PGRST205|Could not find the table/i.test(e.message || "")) throw e; }   // before SQL 0030
   return { removed, merged };
 }
+const ck = r => { if (r && r.error) throw new Error(r.error.message); return r; };

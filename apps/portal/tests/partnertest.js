@@ -22,7 +22,9 @@ const ok=(k,v,x)=>{console.log((v?'PASS ':'FAIL ')+k+(v||x===undefined?'':' '+JS
      nav:navItems().some(x=>x[0]==='partners'),comm:commissionFor('00000000-0000-0000-0000-00000000000b'),
      conf:(()=>{const d=confData(t1,{},null);return {price:d.price,disc:d.introDisc};})(),
      confNew:(()=>{const d=confData(fresh,{},null);return {price:d.price,disc:d.introDisc};})(),
-     block:introBlock(t1),block2:introBlock(t2)};});
+     block:introBlock(t1),block2:introBlock(t2),
+     dirFee:tripPrice({...fresh,st:{marginEx:{pct:0.06}}},40000,950)};});
+ ok('a fee set by the Director keeps the discount at 20% of the fee at 9% (43,564 at 6% less 810)',r.dirFee===43564-810,r.dirFee);
  ok('with the discount the price is 45,000 at 9% less 20% of the 4,050 fee: 44,190',r.disc===44190,r.disc);
  ok('without the discount the price is the normal 45,000',r.plain===45000,r.plain);
  ok('a cost added after the trip is never discounted (cost ÷ 0.91)',r.extra===1099,r.extra);
@@ -32,6 +34,11 @@ const ok=(k,v,x)=>{console.log((v?'PASS ':'FAIL ')+k+(v||x===undefined?'':' '+JS
  ok('before issue the confirmation works the discount out itself',r.confNew.price==='44190'&&r.confNew.disc&&r.confNew.disc.amount===810,r.confNew);
  ok('the trip page shows the introduction and the rule',/Partner introduction PTR-0007-0012/.test(r.block)&&/full 9% fee/.test(r.block)&&/Never book this trip outside/.test(r.block)&&/normal price/.test(r.block2));
  ok('Partners is in the Director\'s menu',r.nav);
+ const rp=await p.evaluate(()=>({tbl:reportTable('partners'),trips:reportTable('trips'),html:(S.view='reports',vReports())}));
+ const hd=rp.tbl[0],row=rp.tbl.find(x=>x[1]==='PTR-0007-0012')||[];
+ ok('the Partner fees report lists the introductions with the discount to the client',rp.tbl.length===3&&row[hd.indexOf('Partner discount to client USD')]===810&&row[hd.indexOf('Choice')]==='Discount to client'&&row[hd.indexOf('Partner status')]==='Discount given',rp.tbl);
+ ok('the Trips report shows the partner columns',rp.trips[0].includes('Partner share USD')&&rp.trips[0].includes('Archē fee after partner USD'));
+ ok('Reports show the Partner fees KPI and chart',/Partner fees this year/.test(rp.html)&&/Partner fees by month/.test(rp.html));
  // the confirmation itself shows the line
  const html=await p.evaluate(()=>{const t=allTrips().find(x=>x.did==='t1');const d=confData(t,confDraftFrom(t),null);const ev=CONF.evaluate(d);return {err:ev.ch.err,doc:CONF.html(d,true)};});
  ok('no "fee below 9%" error for a discounted price',!(html.err||[]).some(e=>/Archē fee is/.test(e)),html.err);

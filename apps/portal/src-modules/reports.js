@@ -14,6 +14,10 @@
   const firstLeg = t => (((t.d.trip || {}).legs || []).map(l => l.date).filter(Boolean).sort()[0]) || "";
   const valOf = t => (t.st && num(t.st.price)) || (typeof priceOf === "function" ? priceOf(t.d.quote && t.d.quote.opPrice, t.d.quote && t.d.quote.direct) : 0);
   const BOOKED = ["issued", "clientPaid", "flown"];
+  // partners (Morten, 7 Dec 2026): the share or the discount is always 20% of the fee at 9% in the charter price, whatever
+  // fee the Director set; costs added during or after the trip are never shared. The partner page holds what was paid.
+  const fee9 = st => { const c = num(st.opPrice) + num(st.direct); return c > 0 ? Math.ceil(c / 0.91) - c : 0; };
+  const doneTrip = st => !!(st && st.state === "flown" && st.clientPaid && st.operatorPaid && st.flownDate);
   const mkey = r => r.first || r.flown || r.issued || r.created || "";   // the month a booking counts in: its first flight
   const client = t => (t.d.client || {}).company || (t.d.client || {}).name || "";
   const months = n => { const out = [], d = new Date(); d.setUTCDate(1); for (let i = n - 1; i >= 0; i--) { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1)); out.push(x.toISOString().slice(0, 7)); } return out; };
@@ -31,7 +35,12 @@
         clientPaid: st.clientPaid ? (st.clientPaidDate || "yes") : "", operatorPaid: st.operatorPaid ? (st.operatorPaidDate || "yes") : "", flown: st.flownDate || "", issued: String(st.issuedAt || "").slice(0, 10),
         kyc: st.kyc ? "done" : "", screened: scr.at ? String(scr.at).slice(0, 10) : "", screenResult: !scr.at ? "not screened" : (scr.results || []).some(r => r.result === "possible match") ? "possible match" : (scr.results || []).some(r => r.result === "alert") ? "alert list" : "clear",
         lists: (scr.lists || []).map(x => String(x).replace(/ \(\d+\)$/, "")).join("; "), red: b.red.length, amber: b.amberOpen.length,
-        insVerified: ((t.d.opTerms || {}).ins || {}).verifiedAt || "", audit: (t.d.safety || {}).audit || "", created: String(t.d.created || "").slice(0, 10)}; });
+        insVerified: ((t.d.opTerms || {}).ins || {}).verifiedAt || "", audit: (t.d.safety || {}).audit || "", created: String(t.d.created || "").slice(0, 10),
+        ...(() => { const intro = t.d.intro || {}, id = st.introId || intro.id || "", disc = num(st.introDisc), toClient = disc > 0 || (!!intro.disc && !st.price);
+          const booked = BOOKED.includes(t.stage) && !!st.price, share = id && !toClient && booked ? Math.round(fee9(st) * 20) / 100 : 0;
+          return {introId: id, partner: intro.partner || "", introChoice: !id ? "" : toClient ? "Discount to client" : "Share to partner", partnerShare: share, partnerDisc: disc,
+            partnerState: !id ? "" : t.stage === "cancelled" ? "Cancelled: nothing due" : doneTrip(st) ? (toClient ? "Discount given" : "Payable (see Partners for paid)") : booked ? "Confirmed" : "Not booked yet",
+            gpNet: st.price ? gp(st) - share : 0}; })()}; });
     return {trips, rows};
   }
 
@@ -103,13 +112,16 @@
     const health = [{label: "Red: stopped", v: open.filter(r => r.red).length, color: "var(--bad)"}, {label: "Amber to confirm", v: open.filter(r => !r.red && r.amber).length, color: "var(--warn)"}, {label: "Clear", v: open.filter(r => !r.red && !r.amber).length, color: "var(--ok)"}];
     const year = new Date().toISOString().slice(0, 4), ytd = booked.filter(r => mkey(r).startsWith(year));
     const byBroker = Object.values(ytd.reduce((a, r) => { const x = a[r.broker] || (a[r.broker] = {label: r.broker, v: 0, n: 0}); x.v += r.gp; x.n++; return a; }, {})).sort((a, b) => b.v - a.v).slice(0, 10).map(x => ({...x, note: `${x.n} booking${x.n === 1 ? "" : "s"}`}));
+    const ytdP = ytd.filter(r => r.introId), shareY = ytdP.reduce((a, r) => a + r.partnerShare, 0), discY = ytdP.reduce((a, r) => a + r.partnerDisc, 0);
+    const partMonth = ms.map(m => { const rs = booked.filter(r => r.introId && mkey(r).slice(0, 7) === m); return {label: mLabel(m), v: rs.reduce((a, r) => a + r.partnerShare + r.partnerDisc, 0), note: `${rs.length} partner booking${rs.length === 1 ? "" : "s"} · to partners ${usd(rs.reduce((a, r) => a + r.partnerShare, 0))} · discounts to clients ${usd(rs.reduce((a, r) => a + r.partnerDisc, 0))}`}; });
     const unpaidOp = rows.filter(r => r.clientPaid && !r.operatorPaid).length, scrGap = open.filter(r => r.screenResult === "not screened").length;
     const kpi = (l, v, s) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="small muted">${s}</div>` : ""}</div>`;
     return `<div class="head"><div><h1>Reports</h1><p class="muted small">Charts for a quick overview; hover a bar for the details. Download any report below as CSV, as one Excel file, or print it to PDF.</p></div></div>
-      <div class="kpis">${kpi("Booked this year", usd(ytd.reduce((a, r) => a + r.price, 0)), `${ytd.length} bookings`)}${kpi("Archē fee this year", usd(ytd.reduce((a, r) => a + r.gp, 0)), "")}${kpi("Won of closed", winPct === null ? "–" : winPct + "%", `${won.length} of ${closed.length}`)}${kpi("Open pipeline", usd(open.reduce((a, r) => a + r.price, 0)), `${open.length} trips`)}</div>
+      <div class="kpis">${kpi("Booked this year", usd(ytd.reduce((a, r) => a + r.price, 0)), `${ytd.length} bookings`)}${kpi("Archē fee this year", usd(ytd.reduce((a, r) => a + r.gp, 0)), shareY ? `${usd(ytd.reduce((a, r) => a + r.gpNet, 0))} after partner shares` : "")}${kpi("Partner fees this year", usd(shareY + discY), `${ytdP.length} partner booking${ytdP.length === 1 ? "" : "s"} · to partners ${usd(shareY)} · discounts to clients ${usd(discY)}`)}${kpi("Won of closed", winPct === null ? "–" : winPct + "%", `${won.length} of ${closed.length}`)}${kpi("Open pipeline", usd(open.reduce((a, r) => a + r.price, 0)), `${open.length} trips`)}</div>
       <div class="grid2">
         <div class="panel"><h2>Booked value by month</h2><p class="small muted">Confirmed, paid and flown trips, by first flight date. Last 12 months.</p>${vbars(byMonth, v => "USD " + k(v))}</div>
         <div class="panel"><h2>Archē fee by month</h2><p class="small muted">Price less operator price and direct costs (9% of the price unless the Director set another fee).</p>${vbars(gpMonth, v => "USD " + k(v))}</div>
+        <div class="panel"><h2>Partner fees by month</h2><p class="small muted">Booked trips from partner introductions: 20% of the Archē fee at 9%, as a share to the partner or a discount to the client. Last 12 months.</p>${vbars(partMonth, v => "USD " + k(v))}</div>
         <div class="panel"><h2>Trips by stage</h2>${hbars(pipe, v => String(v))}</div>
         <div class="panel"><h2>Open trips: trip checks</h2>${stack(health)}
           <p class="small" style="margin-top:10px">${scrGap ? `${scrGap} open trip${scrGap === 1 ? "" : "s"} not screened yet. ` : ""}${unpaidOp ? `${unpaidOp} paid by the client, operator not paid yet.` : ""}</p>
@@ -128,7 +140,9 @@
   const C = (h, f) => [h, f];
   const REPORTS = [
     {id: "trips", title: "Trips", about: "Every trip with stage, route, operator, price and Archē fee.", rows: rs => rs,
-      cols: [C("Reference", r => r.ref), C("Trip id", r => r.id), C("Stage", r => r.stage), C("Broker", r => r.broker), C("Client", r => r.client), C("First flight", r => r.first), C("Route", r => r.route), C("Operator", r => r.operator), C("Aircraft", r => r.aircraft), C("Registration", r => r.tail), C("Client price USD", r => r.price), C("Operator price USD", r => r.opPrice), C("Direct costs USD", r => r.direct), C("Archē fee USD", r => r.gp), C("Created", r => r.created)]},
+      cols: [C("Reference", r => r.ref), C("Trip id", r => r.id), C("Stage", r => r.stage), C("Broker", r => r.broker), C("Client", r => r.client), C("First flight", r => r.first), C("Route", r => r.route), C("Operator", r => r.operator), C("Aircraft", r => r.aircraft), C("Registration", r => r.tail), C("Client price USD", r => r.price), C("Operator price USD", r => r.opPrice), C("Direct costs USD", r => r.direct), C("Archē fee USD", r => r.gp), C("Partner introduction", r => r.introId), C("Partner share USD", r => r.partnerShare), C("Partner discount to client USD", r => r.partnerDisc), C("Archē fee after partner USD", r => r.gpNet), C("Created", r => r.created)]},
+    {id: "partners", title: "Partner fees", about: "Trips from partner introductions: the 20% of the Archē fee at 9%, as a share to the partner or a discount to the client.", rows: rs => rs.filter(r => r.introId),
+      cols: [C("Reference", r => r.ref), C("Introduction ID", r => r.introId), C("Partner", r => r.partner), C("Choice", r => r.introChoice), C("Stage", r => r.stage), C("First flight", r => r.first), C("Client price USD", r => r.price), C("Archē fee USD", r => r.gp), C("Partner share USD", r => r.partnerShare), C("Partner discount to client USD", r => r.partnerDisc), C("Archē fee after partner USD", r => r.gpNet), C("Partner status", r => r.partnerState)]},
     {id: "payments", title: "Payments", about: "Booked trips: client paid, operator paid, flown.", rows: rs => rs.filter(r => BOOKED.includes(r.stageKey)),
       cols: [C("Reference", r => r.ref), C("Client", r => r.client), C("First flight", r => r.first), C("Client price USD", r => r.price), C("Client paid", r => r.clientPaid), C("Operator price USD", r => r.opPrice), C("Operator paid", r => r.operatorPaid), C("Flown", r => r.flown), C("Archē fee USD", r => r.gp)]},
     {id: "commission", title: "Commission", about: "Per broker and month flown: standard bookings, Archē fee and commission.", rows: () => commRows(),

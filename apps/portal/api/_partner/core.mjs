@@ -42,10 +42,13 @@ export function introRefusal(i) {
 // Only the charter price counts: fixed-price requests, costs expected during the trip and costs added during or after it
 // are never shared (Morten, 7 Dec 2026: "Extras added after is only Arché and brokers"). A refund beyond the estimate for
 // costs during the trip is a refunded part of the price: its share of the fee comes off.
+// The fee is always the fee at 9% of the charter price, whatever fee the Director set on the booking (Morten, 7 Dec 2026:
+// "Of course of the 9%").
+export const FEE_RATE = 0.09;
 export function feeOf(st) {
   st = st || {};
   const price9 = num(st.price) + num(st.introDisc); if (!num(st.price)) return 0;
-  const fee = price9 - num(st.opPrice) - num(st.direct);
+  const cost = num(st.opPrice) + num(st.direct), fee = cost > 0 ? Math.ceil(cost / (1 - FEE_RATE)) - cost : 0;
   const refunded = (st.refunds || []).reduce((a, x) => a + Math.max(0, num(x.amount)), 0) - num((st.estSettled || {}).refundDue);
   return r2(Math.max(0, refunded > 0.5 ? fee * (1 - Math.min(1, refunded / price9)) : fee));
 }

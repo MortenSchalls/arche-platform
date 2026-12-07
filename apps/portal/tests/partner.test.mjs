@@ -19,6 +19,7 @@ ok("fee = the fee in the confirmation price (4,050); extras after the trip are n
 ok("fixed-price requests and the estimate for costs during the trip are not shared", P.feeOf({ ...st, xsClient: 1099, xsCost: 1000 }) === 4050);
 ok("a refund of part of the price takes its part of the fee off (no share on a refunded part)", P.feeOf({ ...st, refunds: [{ amount: 4500 }] }) === 3645 && P.feeOf({ ...st, refunds: [{ amount: 800 }], estSettled: { refundDue: 800 } }) === 4050);
 ok("with a discount the price recorded is lower, the fee is still worked out at 9%", P.feeOf({ ...st, price: 44190, introDisc: 810 }) === 4050);
+ok("when the Director sets another fee on the booking, the partner's 20% is still of the fee at 9%", P.feeOf({ ...st, price: 43564 }) === 4050 && P.feeOf({ ...st, price: 48000 }) === 4050);
 ok("the discount is 20% of the fee at 9%, whole dollars down", P.discountOf(45000, 40950) === 810 && P.discountOf(45001, 40950) === 810);
 const I = (data) => ({ id: "PTR-0007-0012", data: { client: good, ...data } });
 ok("status: Registered without a trip", P.statusOf(I({}), null, null).status === "Registered");
