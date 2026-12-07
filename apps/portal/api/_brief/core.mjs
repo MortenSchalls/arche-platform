@@ -95,7 +95,7 @@ export function sendRefusal(x, to) {
 
 // who it can go to: active brokers and members (not the Director), and people joining who are close to finishing
 // (academy at least half passed, or completed, or an agreement in progress) are ticked; others joining are listed to tick
-export function recipients({ profiles, joiners, users, director }) {
+export function recipients({ profiles, joiners, users, director, partnerIds = [] }) {
   const email = id => ((users.find(u => u.id === id) || {}).email || "").toLowerCase();
   const nameOf = id => { const u = users.find(u => u.id === id) || {}; return ((u.user_metadata || {}).name || (u.user_metadata || {}).full_name || "").trim(); };
   const out = [];
@@ -108,7 +108,36 @@ export function recipients({ profiles, joiners, users, director }) {
     const half = j.of ? j.passed / j.of >= 0.5 : false;
     out.push({ id: j.id, name: j.name || nameOf(j.id) || email(j.id), email: email(j.id), kind: "joining", progress: j.of ? `${j.passed} of ${j.of} academy steps` : "academy not started", on: !!(half || j.completed || j.agreement) });
   }
+  // anyone else with a portal login the Director may want to add (Morten, 7 Dec 2026: "i want to be able to select more
+  // people to send to, ie. my wife and Sunisa"): the other owner and other logins, listed but not ticked; never a partner
+  const partner = new Set(partnerIds), hasProfile = new Set(profiles.map(p => p.id));
+  for (const p of profiles) {
+    if (p.id === director || p.active === false || out.some(o => o.id === p.id)) continue;
+    out.push({ id: p.id, name: p.contract_name || nameOf(p.id) || email(p.id), email: email(p.id), kind: "other", on: false });
+  }
+  for (const u of users) {
+    if (u.id === director || partner.has(u.id) || hasProfile.has(u.id) || out.some(o => o.id === u.id) || (u.user_metadata || {}).partner) continue;
+    out.push({ id: u.id, name: nameOf(u.id) || email(u.id), email: email(u.id), kind: "other", on: false });
+  }
   return out.filter(r => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r.email));
+}
+
+// a copy by email for someone without a portal login: the whole issue in the email (no read log for them)
+export function copyMailOf(v) {
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const paras = t => String(t || "").split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => `<p style="margin:0 0 12px">${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+  const h3 = t => `<h3 style="font-family:Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">${esc(t)}</h3>`;
+  const q = v.quote;
+  const html = `<div style="max-width:600px;margin:0 auto;font:15px/1.6 Helvetica,Arial,sans-serif;color:#3b4047;background:#fff;border:1px solid #d9dce1">
+<div style="text-align:center;padding:24px 24px 14px;border-bottom:3px solid #2b2e33"><img src="https://portal.archeaviation.com/img/arche-email-logo.png" width="150" alt="Archē Executive" style="width:150px;height:auto"><p style="margin:12px 0 0;font-size:12px;letter-spacing:.22em;color:#5d636b">BROKER BRIEFING · No. ${esc(v.number)}</p></div>
+${q ? `<div style="background:#2b2e33;color:#fff;padding:26px 30px"><p style="margin:0 0 12px;font-family:Georgia,serif;font-size:20px;line-height:1.45;color:#fff">“${esc(q.text)}”</p><p style="margin:0;font-size:14px;color:#d5d9de">${esc(q.who)}, ${esc(q.source)}</p></div>` : ""}
+<div style="padding:22px 28px">${paras(v.hello)}
+${(v.items || []).length ? h3("Good news this week") + `<ul style="padding-left:20px">${v.items.map(i => `<li style="margin:0 0 8px">${i.h ? `<b>${esc(i.h)}</b> ` : ""}${esc(i.text)}</li>`).join("")}</ul>` : ""}
+${v.spot && v.spot.text ? `<div style="margin:18px 0;padding:14px 16px;background:#f4f5f7;border-left:3px solid #2b2e33">${h3(v.spot.h || "")}${paras(v.spot.text)}</div>` : ""}
+${v.habits ? h3("Small habits, big difference") + paras(v.habits) : ""}${v.soon ? h3("Coming soon") + paras(v.soon) : ""}
+<p style="margin:18px 0 0">${esc(v.signoff || "")}</p><p style="margin:18px 0 0;font-size:12px;color:#5d636b">A copy for you from Archē Executive. Internal: please do not forward.</p></div></div>`;
+  const text = [v.title, "", q ? `"${q.text}" ${q.who}, ${q.source}` : "", "", v.hello, "", ...(v.items || []).map(i => `- ${i.h ? i.h + " " : ""}${i.text}`), "", v.spot && v.spot.text ? `${v.spot.h}\n\n${v.spot.text}` : "", v.habits ? "Small habits, big difference\n\n" + v.habits : "", v.soon ? "Coming soon\n\n" + v.soon : "", "", v.signoff].filter(x => x !== undefined).join("\n");
+  return { subject: `${v.title}: your week at Archē`, html, text };
 }
 
 // the email: one short line and a link; the issue itself is read in the portal (read log)

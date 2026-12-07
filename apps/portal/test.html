@@ -11383,6 +11383,7 @@ function edStepsInit(t){
     br_hello: "The opening lines, in a friendly and positive tone.",
     br_habits: "Optional: one or two small habits or tips that make a difference this week.",
     br_soon: "Optional: what is coming next, in a line or two.",
+    br_extra: "Email addresses of people without a portal login who should get a copy of the whole issue, separated by commas. There is no read log for them.",
     br_spot_h: "Optional: the heading of one topic told in full this week.", br_spot: "The topic in a few short paragraphs: what it is, what brokers do with it.",
     br_sign: "How the issue is signed.",
     br_qt: "Your own quote: the words exactly as published, never reworded.", br_qw: "The person who said or wrote it.", br_qs: "Where it was published (book and year, letter, speech), so anyone can check it.",
@@ -11449,7 +11450,11 @@ function edStepsInit(t){
         ${U.prev ? issueHtml(x) : ""}
         <h3 style="margin:8px 0 4px">3. Who gets it</h3>
         <p class="small muted">Brokers, and people close to finishing joining (half the academy or more, or an agreement in progress). Untick anyone who should not get this issue.</p>
-        ${D.people.length ? D.people.map(p => `<label class="check"><input type="checkbox" data-brt="${esc(p.id)}" ${U.to[p.id] ? "checked" : ""}><span>${esc(p.name)} <span class="small muted">· ${p.kind === "member" ? "broker" : "joining" + (p.progress ? ", " + esc(p.progress) : "")}</span></span></label>`).join("") : `<p class="small">Nobody to send to yet.</p>`}
+        ${(() => { const box = p => `<label class="check"><input type="checkbox" data-brt="${esc(p.id)}" ${U.to[p.id] ? "checked" : ""}><span>${esc(p.name)} <span class="small muted">· ${p.kind === "member" ? "broker" : p.kind === "joining" ? "joining" + (p.progress ? ", " + esc(p.progress) : "") : "portal login"}</span></span></label>`;
+          const main = D.people.filter(p => p.kind !== "other"), other = D.people.filter(p => p.kind === "other");
+          return (main.length ? main.map(box).join("") : `<p class="small">No brokers or joiners yet.</p>`)
+            + (other.length ? `<details ${other.some(p => U.to[p.id]) ? "open" : ""}><summary class="small"><b>Add others with a portal login (${other.length})</b>, for example the other owner</summary>${other.map(box).join("")}</details>` : ""); })()}
+        <label class="f" for="br_extra">Also send a copy by email to (people without a portal login; addresses separated by commas; they get the whole issue in the email, without the read log)<input id="br_extra" value="${esc(U.extra || "")}" placeholder="name@example.com"></label>
         <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-brf="send|${esc(wk.id)}">Send to ${Object.values(U.to || {}).filter(Boolean).length} people</button></div></div>`;
     }
     const readsOf = id => D.reads.filter(r => r.briefing_id === id);
@@ -11458,7 +11463,7 @@ function edStepsInit(t){
       <p class="small muted">One issue a week for brokers and people close to finishing joining: a checked quote first, then the week's changes from the change log. Each person gets one short email with a link and reads it here; you see who has read it.</p>
       ${draft}
       <div class="panel"><h2>Sent</h2>${sent.length ? `<div class="tbl"><table class="small"><thead><tr><th scope=col>Issue</th><th scope=col>Sent</th><th scope=col>Read</th><th scope=col>Not read yet</th></tr></thead><tbody>${sent.map(i => { const x = i.data || {}, rd = readsOf(i.id), who = new Set(rd.map(r => r.user_id)), not = (x.to || []).filter(id => !who.has(id));
-        return `<tr><td><a href="#" data-brf="view|${esc(i.id)}">${esc(x.title)}</a></td><td>${esc(fmtD(x.sentAt))}</td><td>${rd.length} of ${(x.to || []).length}${rd.length ? `<br><span class="muted">${rd.map(r => esc(nm(r.user_id)) + " " + esc(fmtD(r.at))).join(", ")}</span>` : ""}</td><td>${not.map(id => esc(nm(id))).join(", ") || "—"}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="muted">Nothing sent yet.</p>`}
+        return `<tr><td><a href="#" data-brf="view|${esc(i.id)}">${esc(x.title)}</a></td><td>${esc(fmtD(x.sentAt))}</td><td>${rd.length} of ${(x.to || []).length}${(x.copies || []).length ? ` <span class="muted">(+ ${(x.copies || []).length} by email)</span>` : ""}${rd.length ? `<br><span class="muted">${rd.map(r => esc(nm(r.user_id)) + " " + esc(fmtD(r.at))).join(", ")}</span>` : ""}</td><td>${not.map(id => esc(nm(id))).join(", ") || "—"}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="muted">Nothing sent yet.</p>`}
       ${U.view ? (() => { const i = sent.find(s => s.id === U.view); return i ? issueHtml(i.data || {}) : ""; })() : ""}</div>`;
   }
   function vBriefing(){
@@ -11508,9 +11513,12 @@ function edStepsInit(t){
       if (a === "send") {
         await bapi({act: "dir.save", id: x, patch: patch()});
         const to = Object.entries(U.to || {}).filter(([, on]) => on).map(([id]) => id);
-        if (!confirm(`Send this issue now? ${to.length} ${to.length === 1 ? "person gets" : "people get"} one short email with a link to read it here. It cannot be unsent.`)) return;
-        const j = await bapi({act: "dir.send", id: x, to}); const ok = j.result.filter(r => r.sent === "sent").length;
-        audit("Briefing sent", `${x} · ${ok} of ${to.length}`); toast(ok === to.length ? `Sent to ${ok}.` : `${ok} of ${to.length} emails went out; the issue is in the portal for everyone ticked.`); U.dir = undefined; render(); return;
+        const extra = (v("br_extra") || "").split(/[,;\s]+/).map(e => e.trim()).filter(Boolean); U.extra = v("br_extra") || "";
+        if (extra.some(e => !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e))) { toast("Check the extra email addresses: one of them is not an email address."); return; }
+        const n = to.length + extra.length;
+        if (!confirm(`Send this issue now? ${to.length} ${to.length === 1 ? "person gets" : "people get"} one short email with a link to read it in the portal${extra.length ? `, and ${extra.length} ${extra.length === 1 ? "address gets" : "addresses get"} a copy of the whole issue by email` : ""}. It cannot be unsent.`)) return;
+        const j = await bapi({act: "dir.send", id: x, to, extra}); const ok = j.result.filter(r => r.sent === "sent").length;
+        audit("Briefing sent", `${x} · ${ok} of ${n}`); toast(ok === n ? `Sent to ${ok}.` : `${ok} of ${n} emails went out; the issue is in the portal for everyone ticked.`); U.dir = undefined; U.extra = ""; render(); return;
       }
     } catch(err){ toast(err.message); }
   });

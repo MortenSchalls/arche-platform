@@ -34,6 +34,11 @@ const people = B.recipients({ director: "d", users: [{ id: "b1", email: "b1@exam
 ok("recipients: active brokers and people joining, never the Director or a leaver", JSON.stringify(people.map(p => p.id)) === JSON.stringify(["b1", "j1", "j2"]));
 ok("people close to finishing are ticked; early joiners are listed but not ticked", people.find(p => p.id === "j1").on && !people.find(p => p.id === "j2").on && people.find(p => p.id === "b1").on);
 const m1 = B.mailOf({ ...d1, quote: q3[0] }, { name: "Example Broker", link: "https://portal.example/#/briefing/BR-2026-W50" });
+const people2 = B.recipients({ director: "d", partnerIds: ["pp"], users: [{ id: "d", email: "d@example.com" }, { id: "o2", email: "wife@example.com" }, { id: "s1", email: "s@example.com" }, { id: "pp", email: "p@example.com" }, { id: "x", email: "x@example.com" }],
+  profiles: [{ id: "d", role: "owner" }, { id: "o2", role: "owner", contract_name: "Second Owner" }, { id: "x", role: "broker", active: false }], joiners: [] });
+ok("others with a portal login can be added (the other owner, any login), never ticked by themselves, never a partner, a leaver or the Director", JSON.stringify(people2.map(p => p.id + ":" + p.kind + ":" + p.on)) === JSON.stringify(["o2:other:false", "s1:other:false"]));
+const cm = B.copyMailOf({ title: "Archē Briefing No. 1", number: 1, quote: q3[0], hello: "Hello", items: [{ h: "Lead", text: "Item <b>" }], spot: { h: "Focus", text: "Text" }, signoff: "Morten" });
+ok("a copy by email holds the whole issue, escaped", /Lead/.test(cm.html) && /Focus/.test(cm.html) && cm.html.includes(q3[0].text) && !cm.html.includes("<b>Item") && cm.html.includes("&lt;b&gt;"));
 ok("the email is one short line and the link; the issue is read in the portal", m1.text.includes("https://portal.example/#/briefing/BR-2026-W50") && m1.text.length < 600 && !m1.text.includes("Week item"));
 
 // ---------- empty-leg rules ----------
@@ -110,10 +115,11 @@ ok("not sent before a quote is picked", r.c === 409 && /quote/.test(r.j.error) &
 await call(brief, "dir", { act: "dir.save", id, patch: { pick: DB.briefings[0].data.quotes[1].id, habits: "Reply within the hour." } });
 r = await call(brief, "brk", { act: "mine" });
 ok("a draft is never seen by brokers", r.c === 200 && r.j.issues.length === 0);
-r = await call(brief, "dir", { act: "dir.send", id, to: [U.brk, U.join, U.partner, U.dir] });
-ok("sent: one email each, only to people on the list (never a partner or the Director)", r.c === 200 && SENT.length === 2 && SENT.every(m => m.text.includes("#/briefing/" + id)) && !SENT.some(m => m.to[0].startsWith("partner") || m.to[0].startsWith("dir")));
+r = await call(brief, "dir", { act: "dir.send", id, to: [U.brk, U.join, U.partner, U.dir], extra: ["copy@example.com", "not-an-email"] });
+ok("sent: one email each, only to people on the list (never a partner or the Director)", r.c === 200 && SENT.length === 3 && SENT.slice(0, 2).every(m => m.text.includes("#/briefing/" + id)) && !SENT.some(m => m.to[0].startsWith("partner") || m.to[0].startsWith("dir")));
+ok("a copy by email goes to an extra address with the whole issue; a bad address is left out", SENT[2].to[0] === "copy@example.com" && /Good news this week|In focus|BROKER BRIEFING/.test(SENT[2].html) && DB.briefings[0].data.copies.length === 1);
 r = await call(brief, "dir", { act: "dir.send", id, to: [U.brk] });
-ok("an issue is sent once only", r.c === 409 && SENT.length === 2);
+ok("an issue is sent once only", r.c === 409 && SENT.length === 3);
 r = await call(brief, "dir", { act: "dir.save", id, patch: { hello: "changed" } });
 ok("a sent issue cannot be changed", r.c === 409);
 r = await call(brief, "brk2", { act: "mine" });

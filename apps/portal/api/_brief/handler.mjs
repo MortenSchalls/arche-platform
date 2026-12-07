@@ -77,7 +77,8 @@ export default async function handler(req, res) {
       const reads = await rows("/rest/v1/briefing_reads?select=briefing_id,user_id,at");
       const profiles = await rows("/rest/v1/profiles?select=id,role,active,contract_name");
       const users = await allUsers();
-      const people = B.recipients({ profiles, joiners: await joiners(profiles), users, director: me.id });
+      const pu = await rows("/rest/v1/partner_users?select=user_id").catch(() => []);
+      const people = B.recipients({ profiles, joiners: await joiners(profiles), users, director: me.id, partnerIds: pu.map(x => x.user_id) });
       return res.status(200).json({ issues: all.slice(0, 52), reads, people: people.map(({ email, ...p }) => p) });
     }
     if (act === "dir.draft") {
@@ -106,11 +107,15 @@ export default async function handler(req, res) {
     }
     if (act === "dir.send") {
       const profiles = await rows("/rest/v1/profiles?select=id,role,active,contract_name"), users = await allUsers();
-      const people = B.recipients({ profiles, joiners: await joiners(profiles), users, director: me.id });
+      const pu = await rows("/rest/v1/partner_users?select=user_id").catch(() => []);
+      const people = B.recipients({ profiles, joiners: await joiners(profiles), users, director: me.id, partnerIds: pu.map(x => x.user_id) });
       const want = new Set((Array.isArray(b.to) ? b.to : []).filter(isUuid)), to = people.filter(p => want.has(p.id));
-      const why = B.sendRefusal(cur.data || {}, to); if (why) return res.status(409).json({ error: why });
+      // a copy by email for people without a portal login (at most 10 addresses; no read log for them)
+      const EM = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i, extra = [...new Set((Array.isArray(b.extra) ? b.extra : []).map(e => String(e || "").trim().toLowerCase()).filter(e => EM.test(e)))].filter(e => !to.some(p => p.email === e));
+      if (extra.length > 10) return res.status(400).json({ error: "At most 10 extra email addresses." });
+      const why = B.sendRefusal(cur.data || {}, to.length ? to : extra); if (why) return res.status(409).json({ error: why });
       // mark it sent first, so a second press can never send it twice
-      const data = { ...cur.data, status: "sent", sentAt: now, sentBy: me.id, to: to.map(p => p.id) };
+      const data = { ...cur.data, status: "sent", sentAt: now, sentBy: me.id, to: to.map(p => p.id), copies: extra };
       const lock = await sb(`/rest/v1/briefings?id=eq.${enc(id)}&data->>status=eq.draft`, { method: "PATCH", headers: { prefer: "return=representation" }, body: JSON.stringify({ data, updated_at: now }) });
       if (!lock.ok || !(lock.body || []).length) return res.status(409).json({ error: "This issue has been sent already." });
       const result = [];
@@ -121,8 +126,15 @@ export default async function handler(req, res) {
           body: JSON.stringify({ from: FROM, to: [p.email], reply_to: "contact@archeaviation.com", subject: m.subject, text: m.text, html: m.html }) });
         result.push({ id: p.id, sent: r.ok ? "sent" : `not sent (${r.status})` });
       }
+      if (extra.length) { const cm = B.copyMailOf(B.readerView({ id, data }));
+        for (const e of extra) {
+          if (!process.env.RESEND_API_KEY) { result.push({ email: e, sent: "not sent: RESEND_API_KEY missing in Vercel" }); continue; }
+          const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" },
+            body: JSON.stringify({ from: FROM, to: [e], reply_to: "contact@archeaviation.com", subject: cm.subject, text: cm.text, html: cm.html }) });
+          result.push({ email: e, sent: r.ok ? "sent" : `not sent (${r.status})` });
+        } }
       await sb(`/rest/v1/briefings?id=eq.${enc(id)}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data: { ...data, mail: result }, updated_at: now }) });
-      await audit(me.id, "Briefing sent", `${id} · ${result.filter(r => r.sent === "sent").length} of ${to.length} emails sent`);
+      await audit(me.id, "Briefing sent", `${id} · ${result.filter(r => r.sent === "sent").length} of ${to.length + extra.length} emails sent`);
       return res.status(200).json({ ok: true, result });
     }
     return res.status(400).json({ error: "Unknown request." });
