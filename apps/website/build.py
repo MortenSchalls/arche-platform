@@ -274,6 +274,7 @@ window.archeSend = function (data) {
     import office_hours; office_hours.run()   # phone and WhatsApp in office hours until the desk is 24/7 (6 Dec 2026)
     import seo_titles; seo_titles.run()   # titles that fit in search results (6 Dec 2026)
     import not_found; not_found.run()   # a page for unknown addresses (6 Dec 2026)
+    import social_links; social_links.run()   # Archē's Facebook and Instagram in every footer (7 Dec 2026)
     import portal_preview; portal_preview.run()   # private copy of the site for the owner inside the portal (30 Oct 2026)
 
 

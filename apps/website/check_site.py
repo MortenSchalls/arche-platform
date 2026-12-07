@@ -92,6 +92,8 @@ import english_only
 problems += english_only.problems()
 import readability
 problems += readability.problems()
+import social_links
+problems += social_links.problems()
 # nothing on a page may stop the finger from scrolling it (19 Nov 2026: iPhones froze on the service photos, whose
 # picture layer had touch-action:none); only the design tool's reframe layer (.spill, never shown on the site) keeps it
 for _root, _dirs, _files in os.walk(HERE):

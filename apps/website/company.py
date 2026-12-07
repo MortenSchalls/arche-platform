@@ -6,6 +6,8 @@ NAME = "Arche Aviation Pte. Ltd."
 ADDRESS = "20 Collyer Quay, #09-01, Singapore 049319"
 UEN = "202652508N"   # ACRA registration, incorporated 16 Nov 2026 (statutory registers from the corporate secretary)
 EMAIL = "contact@archeaviation.com"   # public enquiry address (Morten, 26 Oct 2026; was charter@archeexecutive.com)
+INSTAGRAM = "https://www.instagram.com/archeexecutive/"   # Archē's own profiles, linked in every footer (Morten, 7 Dec 2026: "Ad fb and insta to the footer")
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597481843249"
 PRIVACY = "privacy@archeaviation.com"   # data protection requests (alias on contact@, 26 Oct 2026)
 PHONE = "+65 6817 7923"       # Singapore business number, e.g. "+65 6123 4567"; also used for WhatsApp. Until set, the preview shows no phone or WhatsApp (email only) and launch blocker 2 stays open; check_site.py checks the format
 DESK_24_7 = False     # Morten, 6 Dec 2026: "lets start with normal office hours, soften the wording now and keep item open"; True only once SipTel forwarding and outgoing calls work and someone answers at any hour (office_hours.py)
