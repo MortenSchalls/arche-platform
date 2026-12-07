@@ -1524,6 +1524,29 @@
     "Never send the same leg twice to the same person; the list shows when each last had an alert."
    ],
    "n": "H.46"
+  },
+  {
+   "id": "myclients",
+   "title": "My clients",
+   "who": "Brokers (the clients of their own trips); the Director sees all",
+   "purpose": "Clients who agreed to be offered future trips by email, phone or WhatsApp: the unticked box on the website's quote form, or their written consent recorded on the trip (manual 12.4). Only these clients may get offers from us. Clients never go into Prospects.",
+   "steps": [
+    "When a website quote request carries the tick, Website enquiries says so, and the consent goes with the enquiry to the trip you open from it.",
+    "If a client agrees in writing (an email is enough), tick \"The client agreed in writing to be offered future trips\" on the Client screen of the trip.",
+    "Open My clients: each client with their email and phone, the date they agreed and how, and the last contact.",
+    "If a client asks to stop, press Opted out: the consent comes off every trip of that client at once, and we keep only a one-way code so they are not added again by mistake.",
+    "A client drops off by themselves 12 months after the last contact."
+   ],
+   "trouble": [
+    [
+     "A client is not in My clients",
+     "Only clients who agreed are listed, and only for 12 months after the last contact. Check the tick on the trip."
+    ]
+   ],
+   "tips": [
+    "Phone and WhatsApp offers go only to clients who agreed: their consent with its date is the record the law asks for."
+   ],
+   "n": "H.47"
   }
  ],
  "faqIntro": "The first 15 questions below were written before launch. From then on the FAQ grows from real questions: everyone can ask in the portal under Help, the AI answers at once, and questions asked often are added to the FAQ without names or client details. The Director reviews every entry. The live FAQ in the portal is always the current one.",

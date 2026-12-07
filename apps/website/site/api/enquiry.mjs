@@ -20,7 +20,9 @@ export default async function handler(req, res) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) || phone.replace(/[^0-9]/g, "").length < 6) return res.status(400).json({ error: "Email and phone needed" });
     data = { type: "quote", trip: clean(b.trip, 10), legs, returnDate: clean(b.returnDate, 10), pax: Math.max(1, Math.min(19, parseInt(b.pax) || 1)),
              name: clean(b.name, 120), email, phone, reach: `${phone} · ${email}`, reply: clean(b.reply, 20), lang: clean(b.lang, 5), page: clean(b.page, 80),
-             flown: ["yes", "no"].includes(b.flown) ? b.flown : "", news: b.news === true };   // news: separate, unticked opt-in (27 Oct 2026)
+             flown: ["yes", "no"].includes(b.flown) ? b.flown : "", news: b.news === true,
+             // a separate, unticked consent to keep the details for future trip offers (Morten, 7 Dec 2026); the date is the evidence
+             ...(b.keep === true ? { keep: { at: new Date().toISOString(), how: "website quote form", text: "Keep my details so Archē can offer me future trips by email, phone or WhatsApp. I can opt out at any time." } } : {}) };   // news: separate, unticked opt-in (27 Oct 2026)
   } else if (b.type === "callback") {
     if (!clean(b.phone)) return res.status(400).json({ error: "Missing phone" });
     data = { type: "callback", phone: clean(b.phone, 40), lang: clean(b.lang, 5), page: clean(b.page, 80) };

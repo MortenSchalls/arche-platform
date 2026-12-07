@@ -253,6 +253,15 @@ pass("partner introductions: opt-outs and 12 months without a booking remove the
   assert.deepStrictEqual(T.website_enquiries.map(e => e.id).sort(), ["a2", "a3", "q1", "q2", "q3"]);
   assert(T.website_enquiries.find(e => e.id === "q2").data.news === false && T.website_enquiries.find(e => e.id === "q3").data.news === true); }
 pass("empty-leg alert sign-ups are deleted 12 months after sign-up, or once the address opted out; the quote form's alert tick stops after 12 months, the request stays");
+// clients kept for future offers (Morten, 7 Dec 2026): the consent ends 12 months after the last contact or on an opt-out
+{ const old = new Date(Date.now() - 400 * 864e5).toISOString(), fresh = new Date(Date.now() - 30 * 864e5).toISOString();
+  T.trips = [{ owner_id: BRK, id: "k1", data: { updated: old, client: { name: "Old Client", email: "old@example.com", keep: { at: old } } } },
+    { owner_id: BRK, id: "k2", data: { updated: fresh, client: { name: "Fresh Client", email: "fresh@example.com", keep: { at: fresh } } } },
+    { owner_id: BRK, id: "k3", data: { updated: fresh, client: { name: "Opted", email: "gone@good-yachts.example", keep: { at: "2026-09-01T00:00:00Z" } } } }];
+  await sweep(db, quiet);
+  const K = id => T.trips.find(x => x.id === id).data.client;
+  assert(!K("k1").keep && K("k1").keepOff && K("k2").keep && !K("k3").keep && K("k3").keepOff.why === "opted out" && K("k1").email === "old@example.com"); }
+pass("clients kept for future offers: consent ends 12 months after the last contact or on an opt-out; the trip and its client stay");
 
 // backup
 const bk = await backup.run(db, "/tmp/backup-test.json", quiet, "/tmp/backup-test-files"), counts = bk.counts;

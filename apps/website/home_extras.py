@@ -5,7 +5,8 @@ these blocks reuse its styles.
   2. "Our standard": the operator safety standard (manual Module 8), linking to the full guide
   3. "Destinations": regions and cities, linking to the content pages (approved pages only once the site is launched)
   4. "Dates ahead": the next three officially dated events (content/events.json), past ones drop at every build
-  5. quote form step 2: "Flown privately before?" and a separate, unticked opt-in for empty-leg alerts and news
+  5. quote form step 2: "Flown privately before?" and two separate, unticked opt-ins: empty-leg alerts and news, and
+     keeping the details for future trip offers by email, phone or WhatsApp (Morten, 7 Dec 2026: "ok to your suggestion")
   6. empty-leg alerts: a sign-up in the contact section (no list of legs, no prices)
 Run by build.py after the content pages are built. Idempotent: every block is replaced on each build."""
 import os, re, json, html, datetime
@@ -132,21 +133,23 @@ BROKER = '<!--ae:home--><p data-ae="home" style="margin:10px 0 0;font-size:13px;
 
 # quote form, step 2 (template source only): "flown before" chips and a separate opt-in
 STATE_OLD = "reply: 'WhatsApp', detailsError: false,"
-STATE_NEW = "reply: 'WhatsApp', flown: '', news: false, detailsError: false,"
+STATE_NEW = "reply: 'WhatsApp', flown: '', news: false, keep: false, detailsError: false,"
 OPTS_OLD = "      replyVia: s.reply,"
 OPTS_NEW = """      flownOpts: [['yes', 'Yes'], ['no', 'No, first time']].map(([v, l]) => ({
         label: l, bg: s.flown === v ? '#f3f5f8' : 'transparent', fg: s.flown === v ? '#2c2f34' : '#f3f5f8',
         line: s.flown === v ? '#f3f5f8' : 'rgba(243,245,248,0.3)', onClick: () => this.setState({ flown: s.flown === v ? '' : v }),
       })),
       newsOn: s.news, newsTick: s.news ? '✓' : '', newsBox: s.news ? '#f3f5f8' : 'transparent', toggleNews: () => this.setState({ news: !s.news }),
+      keepTick: s.keep ? '✓' : '', keepBox: s.keep ? '#f3f5f8' : 'transparent', toggleKeep: () => this.setState({ keep: !s.keep }),
       replyVia: s.reply,"""
-SEND_OLD = "reply: s.reply, lang: s.lang, consent: !!s.consentQ });"
-SEND_NEW = "reply: s.reply, flown: s.flown, news: s.news, lang: s.lang, consent: !!s.consentQ });"
+SEND_OLD = "reply: s.reply, lang: s.lang, consent: !!s.consentQ })"   # the send now continues with .then() (6 Dec 2026): match without the semicolon, or the two ticks never reach the server
+SEND_NEW = "reply: s.reply, flown: s.flown, news: s.news, keep: s.keep, lang: s.lang, consent: !!s.consentQ })"
 UI_ANCHOR = '<button onClick="{{ submit }}"'
 UI_NEW = '''<!--ae:home--><div data-ae="home" style="grid-column:1/-1;display:flex;gap:14px 32px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-top:1px solid rgba(243,245,248,0.12)">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:11px;letter-spacing:0.16em;color:#a9bdd4;text-transform:uppercase">Flown privately before?</span>
             <sc-for list="{{ flownOpts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" style="padding:4px 10px;border:1px solid {{ o.line }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;cursor:pointer">{{ o.label }}</button></sc-for></div>
           <button onClick="{{ toggleNews }}" style="display:flex;gap:10px;align-items:center;border:0;background:none;color:#c6cbd2;font-size:13px;cursor:pointer;padding:6px 0;text-align:left"><span style="width:18px;height:18px;flex:none;border:1px solid rgba(243,245,248,0.5);background:{{ newsBox }};color:#2c2f34;font-size:13px;line-height:18px;text-align:center">{{ newsTick }}</span>Also send me empty-leg alerts and occasional news (optional)</button>
+          <button onClick="{{ toggleKeep }}" style="display:flex;gap:10px;align-items:center;border:0;background:none;color:#c6cbd2;font-size:13px;cursor:pointer;padding:6px 0;text-align:left"><span style="width:18px;height:18px;flex:none;border:1px solid rgba(243,245,248,0.5);background:{{ keepBox }};color:#2c2f34;font-size:13px;line-height:18px;text-align:center">{{ keepTick }}</span>Keep my details so Archē can offer me future trips by email, phone or WhatsApp. I can opt out at any time (optional)</button>
         </div><!--/ae:home-->
           '''
 

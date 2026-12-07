@@ -106,6 +106,16 @@ export async function sweep(db, log = () => {}, now = Date.now()) {
     else ck(await db.sb.from("website_enquiries").delete().eq("id", e.id));
     removed++;
   }
+  // clients who agreed to be kept for future trip offers (Morten, 7 Dec 2026): the consent ends 12 months after the last
+  // contact on the trip, or at once when their address or name has opted out after they agreed; the trip itself stays
+  for (const r of await db.all("trips").catch(() => [])) {
+    const d = r.data || {}, c = d.client || {}, k = c.keep; if (!k) continue;
+    const last = [d.updated, d.contactedAt, k.at].filter(Boolean).sort().pop() || "", t = Date.parse(last);
+    const hs = hashes({ email: c.email, name: c.name }, c.company || ""), out = hs.some(h => optAt.has(h) && (!optAt.get(h) || String(optAt.get(h)) > String(k.at)));
+    if (!out && t && now - t < RETENTION_DAYS * 864e5) continue;
+    const nd = { ...d, client: { ...c, keepOff: { at: new Date(now).toISOString(), by: "clean-up", why: out ? "opted out" : "12 months after the last contact" } } }; delete nd.client.keep;
+    ck(await db.sb.from("trips").upsert({ owner_id: r.owner_id, id: r.id, data: nd, updated_at: new Date(now).toISOString() }, { onConflict: "owner_id,id" })); removed++;
+  }
   return { removed, merged };
 }
 const ck = r => { if (r && r.error) throw new Error(r.error.message); return r; };

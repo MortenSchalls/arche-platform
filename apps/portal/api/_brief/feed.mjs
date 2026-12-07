@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-07",
+"text": "My clients (under Clients and prospects): clients who agreed to be offered future trips, from the new unticked box on the website quote form or their written consent that you tick on the trip's Client screen. Offer future trips only to these clients. If one asks to stop, press Opted out. Each drops off 12 months after the last contact."
+},
+{
+"date": "2026-12-07",
 "text": "The website quote form now asks for both email and phone. Website enquiries show both, and anyone who ticks \"alerts and news\" on a quote request is added to Empty-leg alerts with their trip as the route (marked \"Ticked alerts on a quote request\")."
 },
 {

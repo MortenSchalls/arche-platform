@@ -4,8 +4,8 @@
    list on click, hover or keyboard focus. On a phone (Menu) every item shows under its group heading. Brokers keep their
    short menu as it is. Every item keeps its own button, so links, badges and keyboard use work as before. */
 (function(){
-  const NG = [["trips", "Trips", ["pool", "trips", "queue", "quotes", "supervise"]], ["clients", "Clients and prospects", ["prospects", "website"]],
-    ["team", "Team", ["team", "onboarding", "training"]], ["money", "Money", ["commission", "reports", "books", "control"]]];
+  const NG = [["trips", "Trips", ["pool", "trips", "queue", "quotes", "supervise"]], ["clients", "Clients and prospects", ["prospects", "myclients", "legs", "website"]],
+    ["team", "Team", ["team", "onboarding", "training", "briefing"]], ["money", "Money", ["commission", "reports", "books", "control"]]];
   const _shell = renderShell;
   renderShell = function(items){
     _shell(items);

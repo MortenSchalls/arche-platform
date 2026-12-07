@@ -92,7 +92,7 @@ document.addEventListener("click", async ev => {
       toast("Recorded. Open the trip to keep it with the booking."); render(); return; }
     if (a === "trip") { const e = (S.pool || {})[key], c = (S.poolC || {})[key] || {}; if (!e) return;
       S.fromPool = {id: key, at: e.receivedAt, taken: e.claimedAt || null, contactedAt: S.poolContacted && S.poolContacted[key] || null};
-      openEditor({bid: S.uid, did: "", d: {client: {name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || ""}, trip: {legs: (e.legs || []).map(l => ({from: (l.from || "").toUpperCase(), to: (l.to || "").toUpperCase(), date: l.date || "", pax: e.pax || ""})), notes: [e.note, c.message].filter(Boolean).join("\n")}}}); return; }
+      openEditor({bid: S.uid, did: "", d: {client: {name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || "", ...(c.keep ? {keep: c.keep} : {})}, trip: {legs: (e.legs || []).map(l => ({from: (l.from || "").toUpperCase(), to: (l.to || "").toUpperCase(), date: l.date || "", pax: e.pax || ""})), notes: [e.note, c.message].filter(Boolean).join("\n")}}}); return; }
     if (!S.isOwner) return;
     const sel = $("pa_" + key), who = sel ? sel.value : "";
     if (a === "assign" && !who) { toast("Choose who gets it."); return; }
@@ -100,7 +100,7 @@ document.addEventListener("click", async ev => {
       const w = (S.enq || []).find(x => x.id === key.slice(2)); if (!w) return;
       if (a === "decline") { await S.db.doc("enquiries/" + w.id).set({...w, handled: true}); audit("Website enquiry declined", w.id); toast("Declined."); return; }
       const e = {source: "website", legs: (w.legs || []).map(l => ({from: l.from, to: l.to, date: l.date})), pax: w.pax || "", receivedAt: w.at, note: ""};
-      const c = {name: w.name || "", email: /@/.test(w.reach || "") ? w.reach : "", phone: /@/.test(w.reach || "") ? (w.phone || "") : (w.reach || w.phone || ""), reach: w.reply ? "prefers " + w.reply : "", message: w.message || ""};
+      const c = {name: w.name || "", email: w.email || (/@/.test(w.reach || "") ? w.reach : ""), phone: w.phone || (/@/.test(w.reach || "") ? "" : (w.reach || "")), reach: w.reply ? "prefers " + w.reply : "", message: w.message || "", ...(w.keep ? {keep: w.keep} : {})};   // both email and phone since 7 Dec 2026; the quote form's keep consent travels with it
       const id = await poolCreate(e, c, a === "release" ? "released" : "claimed", who);
       await S.db.doc("enquiries/" + w.id).set({...w, handled: true});
       audit(a === "release" ? "Enquiry released to all brokers" : "Enquiry assigned", a === "release" ? id : `${id} · ${nm(who)}`);

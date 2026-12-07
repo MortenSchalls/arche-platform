@@ -8,7 +8,7 @@
     if (e.type === "callback") return `<b>Call back</b> ${esc(e.phone || "")}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
     if (e.type === "alert") return `<b>Empty-leg alerts</b> ${S.isOwner && acting() === "owner" ? esc(e.email || "") : "(email shown to the Director only)"}${e.route ? " · " + esc(e.route) : ""}. On the alert list by itself: brokers send legs that fit from Empty-leg alerts, each email with an unsubscribe link. If the person asks by email to stop, press Delete.`;
     const legs = (e.legs || []).map(l => `${esc(l.from)} → ${esc(l.to)}${l.date ? " " + esc(fmtD(l.date)) : ""}`).join(" · ");
-    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b> (on the Empty-leg alerts list by itself)" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
+    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b> (on the Empty-leg alerts list by itself)" : ""}${e.keep ? " · <b>agreed to be kept for future trip offers</b> (My clients, once the trip is opened)" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
   }
   function panel(){
     watch(); const open = (S.enq || []).filter(e => !e.handled);

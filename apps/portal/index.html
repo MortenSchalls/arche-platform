@@ -843,6 +843,7 @@ function renderNow(){
   else if (v === "books") html = typeof vBooks === "function" ? vBooks() : "";
   else if (v === "briefing") html = typeof vBriefing === "function" ? vBriefing() : "";   // weekly broker briefing (7 Dec 2026)
   else if (v === "legs") html = typeof vLegs === "function" ? vLegs() : "";               // empty-leg alerts (7 Dec 2026)
+  else if (v === "myclients") html = typeof vClients === "function" ? vClients() : "";      // clients who asked us to keep their details (7 Dec 2026)
   else if (v === "security") html = vSecurity();
   else if (v === "conf") html = vConf();
   const keep = {}, foc = document.activeElement && document.activeElement.id;
@@ -4305,7 +4306,7 @@ document.addEventListener("change", async e => {
     if (e.type === "callback") return `<b>Call back</b> ${esc(e.phone || "")}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
     if (e.type === "alert") return `<b>Empty-leg alerts</b> ${S.isOwner && acting() === "owner" ? esc(e.email || "") : "(email shown to the Director only)"}${e.route ? " · " + esc(e.route) : ""}. On the alert list by itself: brokers send legs that fit from Empty-leg alerts, each email with an unsubscribe link. If the person asks by email to stop, press Delete.`;
     const legs = (e.legs || []).map(l => `${esc(l.from)} → ${esc(l.to)}${l.date ? " " + esc(fmtD(l.date)) : ""}`).join(" · ");
-    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b> (on the Empty-leg alerts list by itself)" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
+    return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b> (on the Empty-leg alerts list by itself)" : ""}${e.keep ? " · <b>agreed to be kept for future trip offers</b> (My clients, once the trip is opened)" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
   }
   function panel(){
     watch(); const open = (S.enq || []).filter(e => !e.handled);
@@ -5482,8 +5483,8 @@ const OB_ACAD = {
   steps: {m0: ["Module 0 · Aviation for brokers", 21], m1: ["Module 1 · Archē Executive and the broker's role", 12], m2: ["Module 2 · Where we may and may not sell", 23],
     lab: ["Lab: the trip risk screen", 0], m3: ["Module 3 · Compliance: KYC, sanctions, fraud", 13], m4: ["Module 4 · Our clients", 5], m5: ["Module 5 · Enquiry intake and qualification", 8],
     m6: ["Module 6 · Flight feasibility and trip planning", 16], m7: ["Module 7 · Aircraft knowledge: long-range jets", 5], m8: ["Module 8 · Sourcing on Avinode and operator vetting", 13],
-    m9: ["Module 9 · Pricing and quoting", 18], m10: ["Module 10 · Contract, payment and settlement", 16], book: ["Practical: the booking form", 0],
-    m11: ["Module 11 · Trip operations and disruption", 12], m12: ["Module 12 · Selling and account management", 11], m13: ["Module 13 · Case studies", 9],
+    m9: ["Module 9 · Pricing and quoting", 19], m10: ["Module 10 · Contract, payment and settlement", 16], book: ["Practical: the booking form", 0],
+    m11: ["Module 11 · Trip operations and disruption", 12], m12: ["Module 12 · Selling and account management", 12], m13: ["Module 13 · Case studies", 9],
     m14: ["Module 14 · Assessment and certification", 17], exam: ["Written exam", 0], sys: ["Systems training: the Archē portal", 70]}
 };
 function obNext(p){
@@ -5745,7 +5746,7 @@ document.addEventListener("click", async ev => {
       toast("Recorded. Open the trip to keep it with the booking."); render(); return; }
     if (a === "trip") { const e = (S.pool || {})[key], c = (S.poolC || {})[key] || {}; if (!e) return;
       S.fromPool = {id: key, at: e.receivedAt, taken: e.claimedAt || null, contactedAt: S.poolContacted && S.poolContacted[key] || null};
-      openEditor({bid: S.uid, did: "", d: {client: {name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || ""}, trip: {legs: (e.legs || []).map(l => ({from: (l.from || "").toUpperCase(), to: (l.to || "").toUpperCase(), date: l.date || "", pax: e.pax || ""})), notes: [e.note, c.message].filter(Boolean).join("\n")}}}); return; }
+      openEditor({bid: S.uid, did: "", d: {client: {name: c.name || "", company: c.company || "", email: c.email || "", phone: c.phone || "", ...(c.keep ? {keep: c.keep} : {})}, trip: {legs: (e.legs || []).map(l => ({from: (l.from || "").toUpperCase(), to: (l.to || "").toUpperCase(), date: l.date || "", pax: e.pax || ""})), notes: [e.note, c.message].filter(Boolean).join("\n")}}}); return; }
     if (!S.isOwner) return;
     const sel = $("pa_" + key), who = sel ? sel.value : "";
     if (a === "assign" && !who) { toast("Choose who gets it."); return; }
@@ -5753,7 +5754,7 @@ document.addEventListener("click", async ev => {
       const w = (S.enq || []).find(x => x.id === key.slice(2)); if (!w) return;
       if (a === "decline") { await S.db.doc("enquiries/" + w.id).set({...w, handled: true}); audit("Website enquiry declined", w.id); toast("Declined."); return; }
       const e = {source: "website", legs: (w.legs || []).map(l => ({from: l.from, to: l.to, date: l.date})), pax: w.pax || "", receivedAt: w.at, note: ""};
-      const c = {name: w.name || "", email: /@/.test(w.reach || "") ? w.reach : "", phone: /@/.test(w.reach || "") ? (w.phone || "") : (w.reach || w.phone || ""), reach: w.reply ? "prefers " + w.reply : "", message: w.message || ""};
+      const c = {name: w.name || "", email: w.email || (/@/.test(w.reach || "") ? w.reach : ""), phone: w.phone || (/@/.test(w.reach || "") ? "" : (w.reach || "")), reach: w.reply ? "prefers " + w.reply : "", message: w.message || "", ...(w.keep ? {keep: w.keep} : {})};   // both email and phone since 7 Dec 2026; the quote form's keep consent travels with it
       const id = await poolCreate(e, c, a === "release" ? "released" : "claimed", who);
       await S.db.doc("enquiries/" + w.id).set({...w, handled: true});
       audit(a === "release" ? "Enquiry released to all brokers" : "Enquiry assigned", a === "release" ? id : `${id} · ${nm(who)}`);
@@ -10831,8 +10832,8 @@ function tripStepOf(el){
    list on click, hover or keyboard focus. On a phone (Menu) every item shows under its group heading. Brokers keep their
    short menu as it is. Every item keeps its own button, so links, badges and keyboard use work as before. */
 (function(){
-  const NG = [["trips", "Trips", ["pool", "trips", "queue", "quotes", "supervise"]], ["clients", "Clients and prospects", ["prospects", "website"]],
-    ["team", "Team", ["team", "onboarding", "training"]], ["money", "Money", ["commission", "reports", "books", "control"]]];
+  const NG = [["trips", "Trips", ["pool", "trips", "queue", "quotes", "supervise"]], ["clients", "Clients and prospects", ["prospects", "myclients", "legs", "website"]],
+    ["team", "Team", ["team", "onboarding", "training", "briefing"]], ["money", "Money", ["commission", "reports", "books", "control"]]];
   const _shell = renderShell;
   renderShell = function(items){
     _shell(items);
@@ -11354,6 +11355,87 @@ function edStepsInit(t){
         toast(ok === ids.length ? `Sent to ${ok}.` : `${ok} of ${ids.length} sent.`); U.for = null; U.matches = null; U.preview = null; U.tick = {}; ["lg_from", "lg_to", "lg_date", "lg_flex", "lg_ac", "lg_seats", "lg_note"].forEach(id => S.dirty.delete && S.dirty.delete(id)); await load(); render(); return;
       }
     } catch(err){ toast(err.message); }
+  });
+})();
+/* ---------- My clients: clients who asked us to keep their details (Morten, 7 Dec 2026: "ok to your suggestion"; manual 12.5, Appendix H) ----------
+   A client may tick, on the website's quote form, "Keep my details so Archē can offer me future trips by email, phone or
+   WhatsApp. I can opt out at any time." (never ticked for them), or give the same consent to the broker in writing. The
+   consent and its date travel with the enquiry to the trip (client.keep). My clients lists the clients of the broker's own
+   trips who gave it (the Director sees all), with the date as the evidence. Opted out removes it at once from every trip of
+   that client and keeps only a one-way code; the contacts sweep removes it 12 months after the last contact. Never in
+   Prospects (organisations and business contacts only). */
+(function(){
+  const KEEP_TEXT = "Keep my details so Archē can offer me future trips by email, phone or WhatsApp. I can opt out at any time.";
+  window.KEEP_TEXT = KEEP_TEXT;
+  const DAY = 864e5, YEAR = 365 * DAY;
+  if (typeof FIELD_HELP === "object") Object.assign(FIELD_HELP, {
+    e_keep: "Tick only if the client agreed, in writing, to be offered future trips by email, phone or WhatsApp (the website's quote form tick counts). Untick if they opt out.",
+  });
+  const lastContact = t => [t.d.updated, t.d.contactedAt, (t.st || {}).flownDate, ((t.d.client || {}).keep || {}).at].filter(Boolean).sort().pop() || "";
+  /* the trip editor: the consent on the Client screen */
+  const _open = openEditor;
+  openEditor = function(t){
+    const r = _open.apply(this, arguments);
+    try {
+      const grid = document.querySelector("#edForm .fgrid"); if (grid && !$("e_keep")) {
+        const k = (((t && t.d) || {}).client || {}).keep || null;
+        const lab = document.createElement("label"); lab.className = "check"; lab.htmlFor = "e_keep"; lab.style.gridColumn = "1 / -1";
+        lab.innerHTML = `<input type="checkbox" id="e_keep" data-keep='${esc(JSON.stringify(k || null))}' ${k ? "checked" : ""}><span>The client agreed in writing to be offered future trips (My clients)${k ? ` <span class="small muted">· since ${esc(fmtD(k.at))}, ${esc(k.how || "")}</span>` : ""}</span>`;
+        grid.appendChild(lab);
+      }
+    } catch(e){}
+    return r;
+  };
+  const _tc = window.tcBeforeSave;
+  window.tcBeforeSave = async function(body, ids){
+    if (typeof _tc === "function") await _tc(body, ids);
+    const el = $("e_keep"); if (!el || !body.client) return;
+    let prev = null; try { prev = JSON.parse(el.dataset.keep || "null"); } catch(e){}
+    if (el.checked) body.client.keep = prev || {at: now(), how: "written consent recorded by the broker", by: S.uid, text: KEEP_TEXT};
+    else if (prev) { delete body.client.keep; body.client.keepOff = {at: now(), by: S.uid}; }
+  };
+
+  /* My clients */
+  const isDir = () => !!S.isOwner && acting() === "owner" && !S.preview;
+  const member = () => ["owner", "ops", "broker"].includes(acting()) && !S.preview;
+  function clientRows(){
+    const by = {};
+    for (const t of allTrips()) {
+      if (!isDir() && t.bid !== S.uid) continue;
+      const c = t.d.client || {}; if (!c.keep) continue;
+      const lc = lastContact(t); if (lc && Date.now() - Date.parse(lc) >= YEAR) continue;   // 12 months after the last contact: the sweep removes it
+      const key = (c.email || c.phone || c.name || "").toLowerCase().trim(); if (!key) continue;
+      const cur = by[key] || (by[key] = {key, name: c.name, company: c.company, email: c.email, phone: c.phone, since: c.keep.at, how: c.keep.how, last: "", trips: [], brokers: new Set()});
+      cur.trips.push(t); cur.brokers.add(t.bid); if (lc > cur.last) cur.last = lc; if (c.keep.at < cur.since) cur.since = c.keep.at;
+    }
+    return Object.values(by).sort((a, b) => b.last.localeCompare(a.last));
+  }
+  window.myClients = clientRows;
+  function vClients(){
+    if (!member()) return "";
+    const R = clientRows();
+    return `<div class="head"><h1>${isDir() ? "Clients" : "My clients"}</h1></div>
+      <p class="small muted">Clients of ${isDir() ? "all trips" : "your own trips"} who agreed to be offered future trips by email, phone or WhatsApp, with the date they agreed (the website's quote form tick, or their written consent you recorded on the trip). Only these may get offers from us. If one asks to stop, press Opted out: it is removed at once. Each drops off 12 months after the last contact.</p>
+      <div class="panel">${R.length ? `<div class="tbl"><table class="small"><thead><tr><th scope=col>Client</th><th scope=col>Email and phone</th><th scope=col>Agreed</th><th scope=col>Last contact</th>${isDir() ? "<th scope=col>Broker</th>" : ""}<th scope=col></th></tr></thead><tbody>${R.map(c => `<tr><td>${esc(c.name || "")}${c.company ? `<br><span class="muted">${esc(c.company)}</span>` : ""}</td><td>${esc(c.email || "")}${c.phone ? `<br>${esc(c.phone)}` : ""}</td><td>${esc(fmtD(c.since))}<br><span class="muted">${esc(c.how || "")}</span></td><td>${esc(fmtD(c.last))}<br><span class="muted">${c.trips.length} trip${c.trips.length === 1 ? "" : "s"}</span></td>${isDir() ? `<td>${[...c.brokers].map(b => esc(nm(b))).join(", ")}</td>` : ""}<td><button class="btn small" type="button" data-cl="out|${esc(c.key)}">Opted out</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">None yet. When a client ticks "Keep my details" on the quote form, or agrees in writing and you tick it on the trip, they appear here.</p>`}</div>`;
+  }
+  window.vClients = vClients;
+  const _nav = navItems;
+  navItems = function(){
+    const items = _nav(); if (!items.length || items.some(x => x[0] === "myclients") || !member()) return items;
+    const i = items.findIndex(x => x[0] === "leads" || x[0] === "prospects");
+    items.splice(i < 0 ? items.length : i + 1, 0, ["myclients", isDir() ? "Clients" : "My clients"]); return items;
+  };
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest("[data-cl]"); if (!b || !member()) return;
+    const [a, key] = b.dataset.cl.split("|");
+    if (a !== "out") return;
+    const c = clientRows().find(x => x.key === key); if (!c) return;
+    if (!confirm(`${c.name || "This client"} opted out: remove the consent from ${c.trips.length === 1 ? "their trip" : "all " + c.trips.length + " trips"} now? They get no more offers.`)) return;
+    try {
+      for (const t of c.trips) { const d = JSON.parse(JSON.stringify(t.d)); delete d.client.keep; d.client.keepOff = {at: now(), by: S.uid, why: "opted out"}; await S.db.collection(`desk/${t.bid}/deals`).doc(t.did).set(d); }
+      if (typeof ctHashes === "function") for (const h of await ctHashes({email: c.email, name: c.name}, c.company || "")) await S.db.doc("optouts/" + h).set({at: now(), from: "client offers"});
+      audit("Client opted out of offers", c.trips.map(t => t.did).join(", ")); toast("Removed. They get no more offers."); render();
+    } catch(err){ toast("Could not save. Try again."); }
   });
 })();
 </script>

@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const OWN='00000000-0000-0000-0000-00000000000a', BRK='00000000-0000-0000-0000-00000000000b';
 const T={profiles:[{id:OWN,role:'owner',active:true,contract_name:'Owner',data:{}},{id:BRK,role:'broker',active:true,contract_name:'Example Broker',data:{roster:'true',role:'broker',active:true}}],
- config:[{key:'terms',value:{margin:0.09,unit:45000,threshold:8,rate1:0.27,rate2:0.35}}],intel:[],trips:[],trip_status:[],
+ config:[{key:'terms',value:{margin:0.09,unit:45000,threshold:8,rate1:0.27,rate2:0.35}}],intel:[],trips:[{owner_id:BRK,id:'k1',data:{stage:'enquiry',updated:new Date().toISOString(),client:{name:'Example Kept',email:'kept@example.com',phone:'+65 6000 0001',keep:{at:'2026-12-07T08:00:00Z',how:'website quote form'}},trip:{legs:[{from:'WSSL',to:'VTBS',date:'2027-01-10'}]}}},{owner_id:BRK,id:'k2',data:{stage:'enquiry',updated:new Date().toISOString(),client:{name:'Example Not Kept',email:'no@example.com'},trip:{legs:[{from:'WSSL',to:'VTBS',date:'2027-01-11'}]}}}],trip_status:[],
  step_requests:[],leads:[],prospects:[],optouts:[],join_requests:[],agreements:[],training_runs:[]};
 const page=(uid,T)=>'<!doctype html><html><head><meta charset=utf8></head><body>'+fs.readFileSync('index.html','utf8').replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>',`<script>window.__UID="${uid}";window.__T=${JSON.stringify(T)};</script><script src="tests/fake-supabase.js"></script>`).replace('https://cdn.jsdelivr.net/npm/pdfmake@0.2.12/build/pdfmake.min.js','lib/node_modules/pdfmake/build/pdfmake.min.js')+'</body></html>';
 const ok=(k,v,x)=>{console.log((v?'PASS ':'FAIL ')+k+(v||x===undefined?'':' '+JSON.stringify(x)));if(!v)process.exitCode=1;};
@@ -68,6 +68,15 @@ const SIGN=[{id:'s1',route:'Singapore - Bangkok',at:'2026-12-01T00:00:00Z'},{id:
  ok('Find who fits ticks the request and keeps what was typed',fx.req&&fx.from==='Singapore'&&fx.tick,fx);
  p.once('dialog',d=>d.dismiss());await p.click('[data-lg^="send|"]');await p.waitForTimeout(400);
  ok('Send asks first; no email goes out when the broker says no',!calls.some(c=>c.act==='send'));
+ // My clients: only clients who agreed, with the date; Opted out asks first
+ await p.evaluate(()=>{S.view='myclients';render();});await p.waitForTimeout(600);
+ h=await p.$eval('#main',e=>e.innerText);
+ ok('My clients lists only clients who agreed, with the date and how',/Example Kept/.test(h)&&/website quote form/.test(h)&&!/Example Not Kept/.test(h)&&(await p.evaluate(()=>navItems().some(x=>x[0]==='myclients'))));
+ p.once('dialog',d=>d.dismiss());await p.click('[data-cl^="out|"]');await p.waitForTimeout(400);
+ ok('Opted out asks first; nothing changes when the broker says no',await p.evaluate(()=>!!allTrips().find(t=>t.did==='k1').d.client.keep));
+ await p.evaluate(()=>{openEditor(allTrips().find(t=>t.did==='k1'));});await p.waitForTimeout(400);
+ ok('the trip editor shows the consent tick with its date',await p.evaluate(()=>!!document.getElementById('e_keep')&&document.getElementById('e_keep').checked));
+ await p.evaluate(()=>{S.editing=false;S.view='legs';render();});await p.waitForTimeout(300);
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(300);
  ok('the alert list fits a phone (no sideways scroll)',await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
  await b.close();
