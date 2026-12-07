@@ -1,6 +1,6 @@
 {
  "_why": "Copy of the checked place facts for the other public website (Morten, 9 Nov 2026: research once, used by both; \"important is that we have the option to sever the ties between each if needed ie. sale, exit or closing the business without harming any data or flow\"). Writes docs/SHARED-FACTS.json: the facts, airport rules and official sources behind every place in docs/PLACES.json. It is a copy, never a link: the other website keeps its own copy and builds from it alone, so stopping this export changes nothing there (docs/SEVERANCE.md). Only public, official-source facts go in: no client, broker, operator, supplier or investor data. Run: python3 scripts/export_shared_facts.py",
- "exported": "2026-12-06",
+ "exported": "2026-12-08",
  "places": [
   {
    "place": "Auckland",
@@ -516,6 +516,69 @@
     }
    },
    "airports": {
+    "VTBS": {
+     "icao": "VTBS",
+     "iata": "BKK",
+     "name": "Bangkok/ Suvarnabhumi International Airport",
+     "city": "Bangkok",
+     "country": "TH",
+     "status": "verified",
+     "checked": "2026-11-13",
+     "rules": {
+      "runway": {
+       "v": "three runways; the two longest, 01/19 and 02L/20R, are each 4,000 m long and 60 m wide",
+       "longest_m": 4000,
+       "src": "th-aip-vtbs",
+       "quote": "01 | 014.42° | 4000 x 60 ... 02L | 014.00° | 4000 x 60"
+      },
+      "customs": {
+       "v": "customs and immigration open 24 hours",
+       "h24": true,
+       "src": "th-aip-vtbs",
+       "quote": "Customs and immigration: H24"
+      },
+      "hours": {
+       "v": "open 24 hours",
+       "src": "th-aip-vtbs",
+       "quote": "Aerodrome operator: H24"
+      },
+      "handling": {
+       "v": "ground handling by WFS Bangkok Air Ground Handling (BFS Ground) and Thai Airways International; no business aviation terminal is named in the AIP",
+       "src": "th-aip-vtbs",
+       "quote": "Worldwide Flight Services Bangkok Air Ground Handling Co., Ltd. (BFS Ground); Thai Airways International Public Co.Ltd. (TG)"
+      },
+      "slots": {
+       "v": "Level 3 (coordinated) airport: slots are coordinated by CAAT and non-scheduled flights must obtain a slot (business aviation applies with a General Aviation Clearance Request, GCR); for Winter 2026/27 CAAT's capacity notice says private operations will not be accommodated at BKK (use DMK)",
+       "src": "th-aip-gen12",
+       "quote": "L3 | BKK/VTBS | Coordination | CAAT; Applicants requesting approval for non-scheduled flight permission must obtain slots for Level 2 and Level 3 Airport.",
+       "season_w26": {
+        "v": "Winter 2026/27 (25 Oct 2026 - 27 Mar 2027): CAAT capacity notice says private operations cannot be accommodated at BKK; aircraft ground time must not exceed 12 hours for scheduled and non-scheduled carriers",
+        "src": "caat-nac-bkk-w26",
+        "quote": "2) PRIVATE OPERATIONS WILL NOT BE ABLE TO BE ACCOMMODATED. ... AIRCRAFT GROUND TIME MUST NOT EXCEED 12 HOURS FOR BOTH SCHEDULED AND NON-SCHEDULED CARRIERS OPERATING AT BKK.",
+        "valid": [
+         "2026-10-25",
+         "2027-03-27"
+        ]
+       }
+      },
+      "permits": {
+       "v": "non-scheduled flights (including private flights) need a flight permit from CAAT's Flight Permit Division, applied for at least 3 business days ahead through the online system (FPOS)",
+       "src": "th-aip-gen12",
+       "quote": "The application must be submitted to the Flight Permit Division at least three (3) business days in advance"
+      },
+      "noise": {
+       "v": "reverse thrust limited to idle 19:00-23:00 UTC (02:00-06:00 local) on landing, unless safety requires more; noise abatement take-off with thrust reduction at 1,500 ft and acceleration at 3,000 ft",
+       "src": "th-aip-vtbs",
+       "quote": "limit the use of reverse thrust to idle between 1900 to 2300 UTC."
+      }
+     },
+     "missing": [
+      "curfew (AD 2.20-2.23 of the 14 May 2026 edition state no night restriction and do not say there is none)",
+      "ppr (AD 2.20 has no PPR for general aviation)",
+      "max_aircraft (only taxilane limits, e.g. T8-T12 up to code E)",
+      "notable"
+     ]
+    },
     "VTBD": {
      "icao": "VTBD",
      "iata": "DMK",
@@ -636,69 +699,6 @@
       "max_aircraft",
       "notable"
      ]
-    },
-    "VTBS": {
-     "icao": "VTBS",
-     "iata": "BKK",
-     "name": "Bangkok/ Suvarnabhumi International Airport",
-     "city": "Bangkok",
-     "country": "TH",
-     "status": "verified",
-     "checked": "2026-11-13",
-     "rules": {
-      "runway": {
-       "v": "three runways; the two longest, 01/19 and 02L/20R, are each 4,000 m long and 60 m wide",
-       "longest_m": 4000,
-       "src": "th-aip-vtbs",
-       "quote": "01 | 014.42° | 4000 x 60 ... 02L | 014.00° | 4000 x 60"
-      },
-      "customs": {
-       "v": "customs and immigration open 24 hours",
-       "h24": true,
-       "src": "th-aip-vtbs",
-       "quote": "Customs and immigration: H24"
-      },
-      "hours": {
-       "v": "open 24 hours",
-       "src": "th-aip-vtbs",
-       "quote": "Aerodrome operator: H24"
-      },
-      "handling": {
-       "v": "ground handling by WFS Bangkok Air Ground Handling (BFS Ground) and Thai Airways International; no business aviation terminal is named in the AIP",
-       "src": "th-aip-vtbs",
-       "quote": "Worldwide Flight Services Bangkok Air Ground Handling Co., Ltd. (BFS Ground); Thai Airways International Public Co.Ltd. (TG)"
-      },
-      "slots": {
-       "v": "Level 3 (coordinated) airport: slots are coordinated by CAAT and non-scheduled flights must obtain a slot (business aviation applies with a General Aviation Clearance Request, GCR); for Winter 2026/27 CAAT's capacity notice says private operations will not be accommodated at BKK (use DMK)",
-       "src": "th-aip-gen12",
-       "quote": "L3 | BKK/VTBS | Coordination | CAAT; Applicants requesting approval for non-scheduled flight permission must obtain slots for Level 2 and Level 3 Airport.",
-       "season_w26": {
-        "v": "Winter 2026/27 (25 Oct 2026 - 27 Mar 2027): CAAT capacity notice says private operations cannot be accommodated at BKK; aircraft ground time must not exceed 12 hours for scheduled and non-scheduled carriers",
-        "src": "caat-nac-bkk-w26",
-        "quote": "2) PRIVATE OPERATIONS WILL NOT BE ABLE TO BE ACCOMMODATED. ... AIRCRAFT GROUND TIME MUST NOT EXCEED 12 HOURS FOR BOTH SCHEDULED AND NON-SCHEDULED CARRIERS OPERATING AT BKK.",
-        "valid": [
-         "2026-10-25",
-         "2027-03-27"
-        ]
-       }
-      },
-      "permits": {
-       "v": "non-scheduled flights (including private flights) need a flight permit from CAAT's Flight Permit Division, applied for at least 3 business days ahead through the online system (FPOS)",
-       "src": "th-aip-gen12",
-       "quote": "The application must be submitted to the Flight Permit Division at least three (3) business days in advance"
-      },
-      "noise": {
-       "v": "reverse thrust limited to idle 19:00-23:00 UTC (02:00-06:00 local) on landing, unless safety requires more; noise abatement take-off with thrust reduction at 1,500 ft and acceleration at 3,000 ft",
-       "src": "th-aip-vtbs",
-       "quote": "limit the use of reverse thrust to idle between 1900 to 2300 UTC."
-      }
-     },
-     "missing": [
-      "curfew (AD 2.20-2.23 of the 14 May 2026 edition state no night restriction and do not say there is none)",
-      "ppr (AD 2.20 has no PPR for general aviation)",
-      "max_aircraft (only taxilane limits, e.g. T8-T12 up to code E)",
-      "notable"
-     ]
     }
    }
   },
@@ -777,7 +777,7 @@
      "city": "Cape Town",
      "country": "ZA",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "slots": {
        "v": "Coordinated airport by government designation. ATNS coordinates on weekdays, 08:00 to 16:00 local. The page does not say whether charter or private flights need slots.",
@@ -1103,7 +1103,7 @@
      "city": "Doha",
      "country": "QA",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "two parallel runways; the longer, 16L/34R, is 4,850 m long and 60 m wide (16R/34L is 4,250 m x 60 m); the eastern runway is currently open at reduced length during remediation works",
@@ -1956,7 +1956,7 @@
      "city": "Honolulu",
      "country": "US",
      "status": "partial",
-     "checked": "2026-12-01",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "six runways in the FAA AIP table; longest 08L/26R, 12,360 ft x 200 ft (about 3,767 m); 08R/26L (the Reef Runway) 12,000 x 200 ft; 04R/22L 9,002 x 150 ft; 04L/22R 6,955 x 150 ft; plus water runways 04W/22W and 08W/26W",
@@ -2042,7 +2042,7 @@
      "city": "Johannesburg",
      "country": "ZA",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "customs": {
        "v": "customs and immigration 24 hours",
@@ -2093,7 +2093,7 @@
      "city": "Johannesburg",
      "country": "ZA",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "Runway 07/25, 2996 m x 45 m, asphalt. (SACAA chart effective 20 Jun 2019; check against the current AIP).",
@@ -2277,57 +2277,6 @@
     }
    },
    "airports": {
-    "WMKK": {
-     "icao": "WMKK",
-     "iata": null,
-     "name": "Kuala Lumpur International Airport (KL International / Sepang)",
-     "city": "Kuala Lumpur",
-     "country": "MY",
-     "status": "verified",
-     "checked": "2026-11-10",
-     "rules": {
-      "customs": {
-       "v": "customs and immigration open 24 hours",
-       "src": "my-aip-wmkk",
-       "h24": true,
-       "quote": "Customs and immigration: H24"
-      },
-      "hours": {
-       "v": "open 24 hours",
-       "src": "my-aip-wmkk",
-       "quote": "AD Operator: H24 ... ATS: H24"
-      },
-      "handling": {
-       "v": "handling services 24 hours, by prior arrangement with the aerodrome administration (no agents named)",
-       "src": "my-aip-wmkk-2026-10",
-       "quote": "Handling services available H 24 & by prior arrangement with the aerodrome administration."
-      },
-      "slots": {
-       "v": "under civil non-scheduled flights, the AIP says airlines must get slot time confirmation from National Slot Coordination Malaysia (NSCM) before applying to CAAM; it says 'airlines' and does not mention private aircraft separately",
-       "src": "my-aip-gen12",
-       "quote": "All airlines operating to all airports in Malaysia must contact National Slot Coordination Malaysia (NSCM) for slot time confirmation in IATA SCR format before submitting to CAAM"
-      },
-      "permits": {
-       "v": "non-scheduled flights need prior permission through NOSAS or AEROFILE; apply at least 3 working days ahead or approval may not be processed in time",
-       "src": "my-aip-gen12",
-       "quote": "Prior permission must be sought and obtained either by NOSAS or AEROFILE system.; Flight approval might not be processed in time if the application is less than three (3) working days."
-      },
-      "runway": {
-       "v": "three runways: 14L/32R 4,019 m x 60 m, 14R/32L 4,000 m x 60 m and 15/33 3,960 m x 60 m (AIP SUP 17/26, effective 19 Mar 2026)",
-       "longest_m": 4019,
-       "src": "wmkk-caam-esup-26-17",
-       "quote": "14L ... 4019 x 60 ... 14R ... 4000 x 60 ... 15 ... 3960 x 60 (AD 2.12 table cells)"
-      }
-     },
-     "missing": [
-      "iata (not stated in the AIP)",
-      "curfew",
-      "ppr",
-      "max_aircraft",
-      "noise",
-      "handling agent names"
-     ]
-    },
     "WMSA": {
      "icao": "WMSA",
      "iata": null,
@@ -2390,6 +2339,57 @@
       "iata (not stated in the AIP)",
       "curfew (no night restriction for business aviation stated)",
       "ppr (aircraft)",
+      "handling agent names"
+     ]
+    },
+    "WMKK": {
+     "icao": "WMKK",
+     "iata": null,
+     "name": "Kuala Lumpur International Airport (KL International / Sepang)",
+     "city": "Kuala Lumpur",
+     "country": "MY",
+     "status": "verified",
+     "checked": "2026-11-10",
+     "rules": {
+      "customs": {
+       "v": "customs and immigration open 24 hours",
+       "src": "my-aip-wmkk",
+       "h24": true,
+       "quote": "Customs and immigration: H24"
+      },
+      "hours": {
+       "v": "open 24 hours",
+       "src": "my-aip-wmkk",
+       "quote": "AD Operator: H24 ... ATS: H24"
+      },
+      "handling": {
+       "v": "handling services 24 hours, by prior arrangement with the aerodrome administration (no agents named)",
+       "src": "my-aip-wmkk-2026-10",
+       "quote": "Handling services available H 24 & by prior arrangement with the aerodrome administration."
+      },
+      "slots": {
+       "v": "under civil non-scheduled flights, the AIP says airlines must get slot time confirmation from National Slot Coordination Malaysia (NSCM) before applying to CAAM; it says 'airlines' and does not mention private aircraft separately",
+       "src": "my-aip-gen12",
+       "quote": "All airlines operating to all airports in Malaysia must contact National Slot Coordination Malaysia (NSCM) for slot time confirmation in IATA SCR format before submitting to CAAM"
+      },
+      "permits": {
+       "v": "non-scheduled flights need prior permission through NOSAS or AEROFILE; apply at least 3 working days ahead or approval may not be processed in time",
+       "src": "my-aip-gen12",
+       "quote": "Prior permission must be sought and obtained either by NOSAS or AEROFILE system.; Flight approval might not be processed in time if the application is less than three (3) working days."
+      },
+      "runway": {
+       "v": "three runways: 14L/32R 4,019 m x 60 m, 14R/32L 4,000 m x 60 m and 15/33 3,960 m x 60 m (AIP SUP 17/26, effective 19 Mar 2026)",
+       "longest_m": 4019,
+       "src": "wmkk-caam-esup-26-17",
+       "quote": "14L ... 4019 x 60 ... 14R ... 4000 x 60 ... 15 ... 3960 x 60 (AD 2.12 table cells)"
+      }
+     },
+     "missing": [
+      "iata (not stated in the AIP)",
+      "curfew",
+      "ppr",
+      "max_aircraft",
+      "noise",
       "handling agent names"
      ]
     }
@@ -2625,92 +2625,6 @@
     }
    },
    "airports": {
-    "EGKB": {
-     "icao": "EGKB",
-     "iata": "BQH",
-     "name": "London Biggin Hill Airport",
-     "city": "London",
-     "country": "GB",
-     "status": "partial",
-     "checked": "2026-12-02",
-     "rules": {
-      "runway": {
-       "v": "runway 03/21, 1,806 m long and 45 m wide",
-       "src": "bqh-specs",
-       "longest_m": 1806,
-       "quote": "21/03 ... 1,806m x 45m"
-      },
-      "hours": {
-       "v": "open 06:30 to 23:00 on weekdays and 08:00 to 22:00 at weekends and on public holidays",
-       "src": "bqh-specs",
-       "hours_local": {
-        "weekday": [
-         [
-          "06:30",
-          "23:00"
-         ]
-        ],
-        "weekend_public_holiday": [
-         [
-          "08:00",
-          "22:00"
-         ]
-        ]
-       },
-       "quote": "0630 – 2300hrs (local time) ... 0800 – 2200hrs (local time)"
-      },
-      "curfew": {
-       "v": "closed outside 06:30-23:00 on weekdays and 08:00-22:00 at weekends and on public holidays",
-       "src": "bromley-bqh",
-       "windows_local": [
-        [
-         "23:00",
-         "06:30"
-        ]
-       ],
-       "windows_local_weekend": [
-        [
-         "22:00",
-         "08:00"
-        ]
-       ],
-       "quote": "Monday - Friday 06:30 - 23:00 ... Saturday, Sunday and public holidays 08:00 - 22:00"
-      },
-      "slots": {
-       "v": "no runway slots required",
-       "src": "bqh-ops",
-       "quote": "no runway slots required"
-      },
-      "ppr": {
-       "v": "all movements without a flight plan must be pre-notified to air traffic control",
-       "src": "bqh-ga",
-       "quote": "introducing a requirement for all non-flight planned aircraft movements to be pre-notified to Air Traffic Control"
-      },
-      "handling": {
-       "v": "two full-service FBOs: Biggin Hill Executive Handling (co-located with UK Border Force) and JETEX London",
-       "src": "egkb-op-fbo-2026",
-       "names": [
-        "Biggin Hill Executive Handling",
-        "JETEX London"
-       ],
-       "quote": "Biggin Hill Executive Handling is co-located with UK Border Force, allowing for the smoothest and swiftest border clearance"
-      },
-      "max_aircraft": {
-       "v": "pavement strength PCN 45/F/C/X/U; fire cover category 6 (no weight limit stated)",
-       "src": "bqh-specs",
-       "quote": "PCN 45/F/C/X/U"
-      },
-      "noise": {
-       "v": "jets must be ICAO Chapter 3 or better; only Chapter 4 aircraft 06:30-07:00; IFR jet departures follow the noise preferential route at no more than 185 knots",
-       "src": "bqh-noise",
-       "quote": "We restrict the period between 06:30 and 07:00 hours to Chapter 4 certified aircraft"
-      }
-     },
-     "missing": [
-      "customs hours",
-      "ppr lead time"
-     ]
-    },
     "EGGW": {
      "icao": "EGGW",
      "iata": "LTN",
@@ -2862,6 +2776,92 @@
       "slots",
       "ppr lead time",
       "customs hours"
+     ]
+    },
+    "EGKB": {
+     "icao": "EGKB",
+     "iata": "BQH",
+     "name": "London Biggin Hill Airport",
+     "city": "London",
+     "country": "GB",
+     "status": "partial",
+     "checked": "2026-12-02",
+     "rules": {
+      "runway": {
+       "v": "runway 03/21, 1,806 m long and 45 m wide",
+       "src": "bqh-specs",
+       "longest_m": 1806,
+       "quote": "21/03 ... 1,806m x 45m"
+      },
+      "hours": {
+       "v": "open 06:30 to 23:00 on weekdays and 08:00 to 22:00 at weekends and on public holidays",
+       "src": "bqh-specs",
+       "hours_local": {
+        "weekday": [
+         [
+          "06:30",
+          "23:00"
+         ]
+        ],
+        "weekend_public_holiday": [
+         [
+          "08:00",
+          "22:00"
+         ]
+        ]
+       },
+       "quote": "0630 – 2300hrs (local time) ... 0800 – 2200hrs (local time)"
+      },
+      "curfew": {
+       "v": "closed outside 06:30-23:00 on weekdays and 08:00-22:00 at weekends and on public holidays",
+       "src": "bromley-bqh",
+       "windows_local": [
+        [
+         "23:00",
+         "06:30"
+        ]
+       ],
+       "windows_local_weekend": [
+        [
+         "22:00",
+         "08:00"
+        ]
+       ],
+       "quote": "Monday - Friday 06:30 - 23:00 ... Saturday, Sunday and public holidays 08:00 - 22:00"
+      },
+      "slots": {
+       "v": "no runway slots required",
+       "src": "bqh-ops",
+       "quote": "no runway slots required"
+      },
+      "ppr": {
+       "v": "all movements without a flight plan must be pre-notified to air traffic control",
+       "src": "bqh-ga",
+       "quote": "introducing a requirement for all non-flight planned aircraft movements to be pre-notified to Air Traffic Control"
+      },
+      "handling": {
+       "v": "two full-service FBOs: Biggin Hill Executive Handling (co-located with UK Border Force) and JETEX London",
+       "src": "egkb-op-fbo-2026",
+       "names": [
+        "Biggin Hill Executive Handling",
+        "JETEX London"
+       ],
+       "quote": "Biggin Hill Executive Handling is co-located with UK Border Force, allowing for the smoothest and swiftest border clearance"
+      },
+      "max_aircraft": {
+       "v": "pavement strength PCN 45/F/C/X/U; fire cover category 6 (no weight limit stated)",
+       "src": "bqh-specs",
+       "quote": "PCN 45/F/C/X/U"
+      },
+      "noise": {
+       "v": "jets must be ICAO Chapter 3 or better; only Chapter 4 aircraft 06:30-07:00; IFR jet departures follow the noise preferential route at no more than 185 knots",
+       "src": "bqh-noise",
+       "quote": "We restrict the period between 06:30 and 07:00 hours to Chapter 4 certified aircraft"
+      }
+     },
+     "missing": [
+      "customs hours",
+      "ppr lead time"
      ]
     }
    }
@@ -3375,64 +3375,6 @@
     }
    },
    "airports": {
-    "KMIA": {
-     "icao": "KMIA",
-     "iata": "MIA",
-     "name": "Miami International",
-     "city": "Miami",
-     "country": "US",
-     "status": "partial",
-     "checked": "2026-12-01",
-     "rules": {
-      "runway": {
-       "v": "four runways; the longest, 9/27, is 13,016 ft × 150 ft (about 3,967 m × 46 m); 8R/26L 10,506 × 200 ft, 12/30 9,360 × 150 ft, 8L/26R 8,600 × 150 ft",
-       "longest_m": 3967,
-       "src": "kfll-faa-aip-fl",
-       "quote": "13016 ft x 150 ft"
-      },
-      "hours": {
-       "v": "airport attended at all hours",
-       "src": "kfll-faa-aip-fl",
-       "quote": "All Months, All Days, All Hours"
-      },
-      "ppr": {
-       "v": "PPR 3 hours before every arrival on the General Aviation Center (GAC) ramp (305-876-7550); aircraft with wingspan over 78 ft may not enter the GAC ramp",
-       "src": "kfll-faa-aip-fl",
-       "quote": "PPR 3 HRS PRIOR TO ALL ARRIVALS ON THE GENERAL AVIATION CENTER (GAC) RAMP 305-876-7550"
-      },
-      "max_aircraft": {
-       "v": "GAC ramp: wingspan up to 78 ft only; wingspans over 171 ft may not taxi on taxiway P east of U",
-       "src": "kfll-faa-aip-fl",
-       "quote": "ACFT WITH WINGSPAN GREATER THAN 78 FT ARE PROHIBITED FROM ENTERING THE GAC RAMP."
-      },
-      "noise": {
-       "v": "all turbojets must fly the NADP-2 noise abatement departure profile from all runways; runways 8L/26R and 12/30 closed 03:00–12:00 UTC (23:00–08:00 local in summer, EDT UTC-4; 22:00–07:00 in winter, EST UTC-5) when 8R/26L and 9/27 are in use",
-       "src": "kfll-faa-aip-fl",
-       "quote": "ALL TBJT ACFT ARE REQD TO USE DSNT NOISE ABATEMENT DEP PROFILE (NADP-2) FROM ALL RWYS."
-      },
-      "customs": {
-       "v": "CBP at the General Aviation Center (GAC), 3550 NW 57th Avenue, open 7 days a week, 24 hours (Eastern Time); contact CBP at least 2 hours before leaving the foreign airport; all aircraft must block at the CBP ramp unless the tower authorises otherwise; the inspection facility is not at an FBO or the main terminal",
-       "h24": true,
-       "src": "kmia-cbp-ga",
-       "quote": "Regular Office Hours 7 days per week, 24 hours per day Eastern Time (ET)"
-      },
-      "handling": {
-       "v": "the General Aviation Center (GAC) is run by the Miami-Dade Aviation Department and serves private flights every day, 24/7 (phones, restrooms, information and a lounge only); CBP is in the GAC",
-       "src": "kmia-mdad-gac",
-       "quote": "The General Aviation Center (GAC), which is operated by the Miami-Dade Aviation Department"
-      },
-      "fuel": {
-       "v": "Jet A and 100-octane avgas available; oxygen also listed (service class S4)",
-       "src": "kmia-faa-cs-2026-09",
-       "quote": "S4 FUEL 100, JET A OX 1, 2, 3, 4"
-      }
-     },
-     "missing": [
-      "curfew (no statement either way)",
-      "handling (FBO name: one airport page says Signature Flight Support operates the GAC, the other says the Aviation Department; confirm)",
-      "slots"
-     ]
-    },
     "KOPF": {
      "icao": "KOPF",
      "iata": null,
@@ -3484,6 +3426,64 @@
       "max_aircraft",
       "fuel",
       "Chart Supplement entry"
+     ]
+    },
+    "KMIA": {
+     "icao": "KMIA",
+     "iata": "MIA",
+     "name": "Miami International",
+     "city": "Miami",
+     "country": "US",
+     "status": "partial",
+     "checked": "2026-12-07",
+     "rules": {
+      "runway": {
+       "v": "four runways; the longest, 9/27, is 13,016 ft × 150 ft (about 3,967 m × 46 m); 8R/26L 10,506 × 200 ft, 12/30 9,360 × 150 ft, 8L/26R 8,600 × 150 ft",
+       "longest_m": 3967,
+       "src": "kfll-faa-aip-fl",
+       "quote": "13016 ft x 150 ft"
+      },
+      "hours": {
+       "v": "airport attended at all hours",
+       "src": "kfll-faa-aip-fl",
+       "quote": "All Months, All Days, All Hours"
+      },
+      "ppr": {
+       "v": "PPR 3 hours before every arrival on the General Aviation Center (GAC) ramp (305-876-7550); aircraft with wingspan over 78 ft may not enter the GAC ramp",
+       "src": "kfll-faa-aip-fl",
+       "quote": "PPR 3 HRS PRIOR TO ALL ARRIVALS ON THE GENERAL AVIATION CENTER (GAC) RAMP 305-876-7550"
+      },
+      "max_aircraft": {
+       "v": "GAC ramp: wingspan up to 78 ft only; wingspans over 171 ft may not taxi on taxiway P east of U",
+       "src": "kfll-faa-aip-fl",
+       "quote": "ACFT WITH WINGSPAN GREATER THAN 78 FT ARE PROHIBITED FROM ENTERING THE GAC RAMP."
+      },
+      "noise": {
+       "v": "all turbojets must fly the NADP-2 noise abatement departure profile from all runways; runways 8L/26R and 12/30 closed 03:00–12:00 UTC (23:00–08:00 local in summer, EDT UTC-4; 22:00–07:00 in winter, EST UTC-5) when 8R/26L and 9/27 are in use",
+       "src": "kfll-faa-aip-fl",
+       "quote": "ALL TBJT ACFT ARE REQD TO USE DSNT NOISE ABATEMENT DEP PROFILE (NADP-2) FROM ALL RWYS."
+      },
+      "customs": {
+       "v": "CBP at the General Aviation Center (GAC), 3550 NW 57th Avenue, open 7 days a week, 24 hours (Eastern Time); contact CBP at least 2 hours before leaving the foreign airport; all aircraft must block at the CBP ramp unless the tower authorises otherwise; the inspection facility is not at an FBO or the main terminal",
+       "h24": true,
+       "src": "kmia-cbp-ga",
+       "quote": "Regular Office Hours 7 days per week, 24 hours per day Eastern Time (ET)"
+      },
+      "handling": {
+       "v": "the General Aviation Center (GAC) is run by the Miami-Dade Aviation Department and serves private flights every day, 24/7 (phones, restrooms, information and a lounge only); CBP is in the GAC",
+       "src": "kmia-mdad-gac",
+       "quote": "The General Aviation Center (GAC), which is operated by the Miami-Dade Aviation Department"
+      },
+      "fuel": {
+       "v": "Jet A and 100-octane avgas available; oxygen also listed (service class S4)",
+       "src": "kmia-faa-cs-2026-09",
+       "quote": "S4 FUEL 100, JET A OX 1, 2, 3, 4"
+      }
+     },
+     "missing": [
+      "curfew (no statement either way)",
+      "handling (FBO name: one airport page says Signature Flight Support operates the GAC, the other says the Aviation Department; confirm)",
+      "slots"
      ]
     }
    }
@@ -3763,7 +3763,7 @@
      "city": "Delhi",
      "country": "IN",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "customs": {
        "v": "customs and immigration 24 hours",
@@ -3781,13 +3781,17 @@
        "longest_m": 4430,
        "src": "vidp-dial-factsheet",
        "quote": "11L-29R (4400m / 45 Meter Width) 11R-29L (4430m / 60 Meter Width) 10-28 (3813 m / 45 m) 09-27 (2816 m / 45 m)"
+      },
+      "handling": {
+       "v": "General Aviation Terminal for private jets beside the general aviation parking apron, with its own customs and immigration processing area and 24x7 concierge service (opened 2020; the 24x7 wording refers to the concierge service, not to customs hours)",
+       "src": "vidp-gmr-ga-terminal-2020-10-09",
+       "quote": "24x7 personal concierge services common processing area with Customs and Immigration"
       }
      },
      "missing": [
       "curfew",
       "slots",
       "max_aircraft",
-      "handling",
       "hours (only aerodrome office hours stated)",
       "noise"
      ]
@@ -3867,7 +3871,7 @@
      "city": "Nassau",
      "country": "BS",
      "status": "partial",
-     "checked": "2026-12-02",
+     "checked": "2026-12-07",
      "rules": {
       "hours": {
        "v": "the airport operates 24/7; individual services and counters have their own hours",
@@ -4222,7 +4226,7 @@
      "city": "West Palm Beach",
      "country": "US",
      "status": "partial",
-     "checked": "2026-12-01",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "three runways in the FAA AIP: 10L/28R 10,001 ft x 150 ft (about 3,048 m x 46 m), 14/32 6,931 x 150 ft, 10R/28L 3,214 x 75 ft; runway 10R/28L is not available for scheduled air carriers with more than 9 seats or unscheduled ones with 31 seats or more",
@@ -4719,6 +4723,67 @@
       "how far ahead slots must be requested"
      ]
     },
+    "VTSP": {
+     "icao": "VTSP",
+     "iata": "HKT",
+     "name": "Phuket/ Phuket International Airport",
+     "city": "Phuket",
+     "country": "TH",
+     "status": "verified",
+     "checked": "2026-11-13",
+     "rules": {
+      "runway": {
+       "v": "one runway, 09/27, 45 m wide; 3,000 m long from runway 09 and 3,100 m from runway 27",
+       "longest_m": 3100,
+       "src": "th-aip-vtsp",
+       "quote": "RWY 09: length 3000, width 45; RWY 27: length 3100, width 45"
+      },
+      "customs": {
+       "v": "customs and immigration open 24 hours",
+       "h24": true,
+       "src": "th-aip-vtsp",
+       "quote": "Customs and immigration: H24"
+      },
+      "hours": {
+       "v": "open 24 hours",
+       "src": "th-aip-vtsp",
+       "quote": "Aerodrome Operator: H24"
+      },
+      "handling": {
+       "v": "Siam Land Private Jet Terminal (private aircraft only); Siam Land Flying is listed as handling agent for private aircraft",
+       "src": "th-aip-vtsp",
+       "quote": "Siam Land Private Jet Terminal (Private Aircraft only)"
+      },
+      "slots": {
+       "v": "private jets must fly to the time slot approved by the Slot Coordination Committee, within 2 hours early or late",
+       "src": "th-aip-vtsp",
+       "quote": "shall commence the flight in accordance with the approved time slot by the Slot Coordination Committee. If the flight is delay or arrive early, it should not more than 2 hours."
+      },
+      "ppr": {
+       "v": "private jets need permission from the Civil Aviation Authority of Thailand and a ground handling agent, and the airport must be told at least 3 workdays before arrival",
+       "src": "th-aip-vtsp",
+       "quote": "Aircraft owner/operator or PIC shall inform The Airports of Thailand Public Company Limited at least three (3) workdays before the arrival aircraft"
+      },
+      "max_aircraft": {
+       "v": "stands 51 to 54 and Apron E (remote, overnight parking) are for private aircraft only",
+       "src": "th-aip-vtsp",
+       "quote": "Remote parking (for private aircraft only)"
+      },
+      "noise": {
+       "v": "no noise abatement procedures listed",
+       "src": "th-aip-vtsp",
+       "quote": "NIL"
+      },
+      "permits": {
+       "v": "non-scheduled flights (including private flights) need a flight permit from CAAT's Flight Permit Division, applied for at least 3 business days ahead through the online system (FPOS)",
+       "src": "th-aip-gen12",
+       "quote": "The application must be submitted to the Flight Permit Division at least three (3) business days in advance"
+      }
+     },
+     "missing": [
+      "curfew (AD 2.20-2.23 of the 14 May 2026 edition state no night restriction and do not say there is none)"
+     ]
+    },
     "VTSG": {
      "icao": "VTSG",
      "iata": "KBV",
@@ -4787,67 +4852,6 @@
       "max_aircraft",
       "handling agent names",
       "business-aviation terminal"
-     ]
-    },
-    "VTSP": {
-     "icao": "VTSP",
-     "iata": "HKT",
-     "name": "Phuket/ Phuket International Airport",
-     "city": "Phuket",
-     "country": "TH",
-     "status": "verified",
-     "checked": "2026-11-13",
-     "rules": {
-      "runway": {
-       "v": "one runway, 09/27, 45 m wide; 3,000 m long from runway 09 and 3,100 m from runway 27",
-       "longest_m": 3100,
-       "src": "th-aip-vtsp",
-       "quote": "RWY 09: length 3000, width 45; RWY 27: length 3100, width 45"
-      },
-      "customs": {
-       "v": "customs and immigration open 24 hours",
-       "h24": true,
-       "src": "th-aip-vtsp",
-       "quote": "Customs and immigration: H24"
-      },
-      "hours": {
-       "v": "open 24 hours",
-       "src": "th-aip-vtsp",
-       "quote": "Aerodrome Operator: H24"
-      },
-      "handling": {
-       "v": "Siam Land Private Jet Terminal (private aircraft only); Siam Land Flying is listed as handling agent for private aircraft",
-       "src": "th-aip-vtsp",
-       "quote": "Siam Land Private Jet Terminal (Private Aircraft only)"
-      },
-      "slots": {
-       "v": "private jets must fly to the time slot approved by the Slot Coordination Committee, within 2 hours early or late",
-       "src": "th-aip-vtsp",
-       "quote": "shall commence the flight in accordance with the approved time slot by the Slot Coordination Committee. If the flight is delay or arrive early, it should not more than 2 hours."
-      },
-      "ppr": {
-       "v": "private jets need permission from the Civil Aviation Authority of Thailand and a ground handling agent, and the airport must be told at least 3 workdays before arrival",
-       "src": "th-aip-vtsp",
-       "quote": "Aircraft owner/operator or PIC shall inform The Airports of Thailand Public Company Limited at least three (3) workdays before the arrival aircraft"
-      },
-      "max_aircraft": {
-       "v": "stands 51 to 54 and Apron E (remote, overnight parking) are for private aircraft only",
-       "src": "th-aip-vtsp",
-       "quote": "Remote parking (for private aircraft only)"
-      },
-      "noise": {
-       "v": "no noise abatement procedures listed",
-       "src": "th-aip-vtsp",
-       "quote": "NIL"
-      },
-      "permits": {
-       "v": "non-scheduled flights (including private flights) need a flight permit from CAAT's Flight Permit Division, applied for at least 3 business days ahead through the online system (FPOS)",
-       "src": "th-aip-gen12",
-       "quote": "The application must be submitted to the Flight Permit Division at least three (3) business days in advance"
-      }
-     },
-     "missing": [
-      "curfew (AD 2.20-2.23 of the 14 May 2026 edition state no night restriction and do not say there is none)"
      ]
     }
    }
@@ -4999,7 +5003,7 @@
      "city": "San José",
      "country": "US",
      "status": "partial",
-     "checked": "2026-12-01",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "two parallel runways in the FAA AIP, 12L/30R and 12R/30L, each 11,000 ft x 150 ft (about 3,353 m x 46 m)",
@@ -5064,69 +5068,6 @@
      "missing": [
       "customs (newer CBP fact sheet of 9 Feb 2026 not opened)",
       "slots"
-     ]
-    },
-    "KSFO": {
-     "icao": "KSFO",
-     "iata": "SFO",
-     "name": "San Francisco International Airport",
-     "city": "San Francisco",
-     "country": "US",
-     "status": "partial",
-     "checked": "2026-12-01",
-     "rules": {
-      "customs": {
-       "v": "CBP clears general aviation arrivals generally 08:00-22:00 (wheels down), 7 days a week, planeside at the Signature FBO; request at least one calendar day before arrival; landing permission valid +/-30 minutes",
-       "h24": false,
-       "hours_local": [
-        [
-         "08:00",
-         "22:00"
-        ]
-       ],
-       "src": "ksfo-cbp-ga",
-       "quote": "generally available 7 days per week, 0800-2200 (wheels down)"
-      },
-      "handling": {
-       "v": "general aviation aircraft clear customs at the Signature FBO; there is no CBP office at the FBO",
-       "src": "ksfo-cbp-ga",
-       "quote": "Signature FBO"
-      },
-      "runway": {
-       "v": "four runways in the FAA AIP: 10L/28R 11,870 ft x 200 ft (about 3,618 m), 10R/28L 11,381 x 200 ft, 01R/19L 8,650 x 200 ft, 01L/19R 7,650 x 200 ft",
-       "longest_m": 3618,
-       "src": "koak-faa-aip-ca",
-       "quote": "True Dimensions: 11870 ft x 200 ft"
-      },
-      "slots": {
-       "v": "FAA IATA Level 2 (schedule facilitated) airport; designated hours 06:00-23:00 Pacific (13:00-06:00 UTC). FAA says it is primarily concerned with scheduled and other regularly conducted commercial flights; the notice does not mention general aviation or charters",
-       "src": "faa-slots-fr-2026-10",
-       "quote": "For LAX and SFO, from 0600 to 2300 Pacific Time (1300 to 0600 UTC)"
-      },
-      "fuel": {
-       "v": "fuel types 100LL (avgas), A and A++ (jet fuel)",
-       "src": "koak-faa-aip-ca",
-       "quote": "Fuel Types: 100LL A A++"
-      },
-      "hours": {
-       "v": "airport attended all months, all days, all hours; control tower 24 hours (FAA AIP)",
-       "src": "koak-faa-aip-ca",
-       "quote": "All Months, All Days, All Hours"
-      },
-      "noise": {
-       "v": "noise-sensitive airport: for noise abatement procedures contact the airport noise office (Mon-Fri 08:00-17:00, 650-821-5100); runway 10 is the preferred runway 01:00-06:00 local, weather and flight conditions permitting; this is a runway preference, not a ban",
-       "src": "koak-faa-aip-ca",
-       "quote": "RY 10 PREFERRED RY BTWN 0100-0600 WEATHER AND FLIGHT CONDITIONS PERMITTING."
-      },
-      "max_aircraft": {
-       "v": "the FAA AIP gives taxiway and runway limits only for very large aircraft: taxiway S between Z and S2 closed to wingspans over 215 ft; runway 1L closed to departing trijets with wingspans over 155 ft; no limit stated that affects business jets",
-       "src": "koak-faa-aip-ca",
-       "quote": "TWY S BTN TWY Z AND TWY S2 CLSD TO ACFT WITH WINGSPAN OVER 215 FT."
-      }
-     },
-     "missing": [
-      "curfew",
-      "ppr"
      ]
     },
     "KOAK": {
@@ -5197,6 +5138,69 @@
      "missing": [
       "slots",
       "max_aircraft"
+     ]
+    },
+    "KSFO": {
+     "icao": "KSFO",
+     "iata": "SFO",
+     "name": "San Francisco International Airport",
+     "city": "San Francisco",
+     "country": "US",
+     "status": "partial",
+     "checked": "2026-12-01",
+     "rules": {
+      "customs": {
+       "v": "CBP clears general aviation arrivals generally 08:00-22:00 (wheels down), 7 days a week, planeside at the Signature FBO; request at least one calendar day before arrival; landing permission valid +/-30 minutes",
+       "h24": false,
+       "hours_local": [
+        [
+         "08:00",
+         "22:00"
+        ]
+       ],
+       "src": "ksfo-cbp-ga",
+       "quote": "generally available 7 days per week, 0800-2200 (wheels down)"
+      },
+      "handling": {
+       "v": "general aviation aircraft clear customs at the Signature FBO; there is no CBP office at the FBO",
+       "src": "ksfo-cbp-ga",
+       "quote": "Signature FBO"
+      },
+      "runway": {
+       "v": "four runways in the FAA AIP: 10L/28R 11,870 ft x 200 ft (about 3,618 m), 10R/28L 11,381 x 200 ft, 01R/19L 8,650 x 200 ft, 01L/19R 7,650 x 200 ft",
+       "longest_m": 3618,
+       "src": "koak-faa-aip-ca",
+       "quote": "True Dimensions: 11870 ft x 200 ft"
+      },
+      "slots": {
+       "v": "FAA IATA Level 2 (schedule facilitated) airport; designated hours 06:00-23:00 Pacific (13:00-06:00 UTC). FAA says it is primarily concerned with scheduled and other regularly conducted commercial flights; the notice does not mention general aviation or charters",
+       "src": "faa-slots-fr-2026-10",
+       "quote": "For LAX and SFO, from 0600 to 2300 Pacific Time (1300 to 0600 UTC)"
+      },
+      "fuel": {
+       "v": "fuel types 100LL (avgas), A and A++ (jet fuel)",
+       "src": "koak-faa-aip-ca",
+       "quote": "Fuel Types: 100LL A A++"
+      },
+      "hours": {
+       "v": "airport attended all months, all days, all hours; control tower 24 hours (FAA AIP)",
+       "src": "koak-faa-aip-ca",
+       "quote": "All Months, All Days, All Hours"
+      },
+      "noise": {
+       "v": "noise-sensitive airport: for noise abatement procedures contact the airport noise office (Mon-Fri 08:00-17:00, 650-821-5100); runway 10 is the preferred runway 01:00-06:00 local, weather and flight conditions permitting; this is a runway preference, not a ban",
+       "src": "koak-faa-aip-ca",
+       "quote": "RY 10 PREFERRED RY BTWN 0100-0600 WEATHER AND FLIGHT CONDITIONS PERMITTING."
+      },
+      "max_aircraft": {
+       "v": "the FAA AIP gives taxiway and runway limits only for very large aircraft: taxiway S between Z and S2 closed to wingspans over 215 ft; runway 1L closed to departing trijets with wingspans over 155 ft; no limit stated that affects business jets",
+       "src": "koak-faa-aip-ca",
+       "quote": "TWY S BTN TWY Z AND TWY S2 CLSD TO ACFT WITH WINGSPAN OVER 215 FT."
+      }
+     },
+     "missing": [
+      "curfew",
+      "ppr"
      ]
     }
    }
@@ -5548,60 +5552,6 @@
     }
    },
    "airports": {
-    "RKSI": {
-     "icao": "RKSI",
-     "iata": null,
-     "name": "Incheon International Airport",
-     "city": "Seoul",
-     "country": "KR",
-     "status": "partial",
-     "checked": "2026-12-02",
-     "rules": {
-      "runway": {
-       "v": "four runways; the longest, 16L/34R, is 4,000 m long and 60 m wide",
-       "src": "kr-aip-rksi",
-       "longest_m": 4000,
-       "quote": "4000 × 60"
-      },
-      "customs": {
-       "v": "customs and immigration 24 hours",
-       "src": "kr-aip-rksi",
-       "h24": true,
-       "quote": "H24"
-      },
-      "hours": {
-       "v": "open 24 hours",
-       "src": "kr-aip-rksi",
-       "quote": "H24"
-      },
-      "slots": {
-       "v": "slots must be obtained before operating (Level 3 airport)",
-       "src": "kr-aip-rksi",
-       "quote": "Slots must be obtained prior to commencing operations at RKSI (Level-3 airport)."
-      },
-      "handling": {
-       "v": "no hangar space for visiting aircraft; no handling agents named",
-       "src": "kr-aip-rksi",
-       "quote": "Not available"
-      },
-      "noise": {
-       "v": "noise abatement take-off procedures by altitude (thrust reduction at 1,500 ft and acceleration at 1,000 ft above the aerodrome recommended, by procedure); no night hours given",
-       "src": "kr-aip-rksi",
-       "quote": "Thrust reduction at 1 500 ft above aerodrome elevation recommended."
-      },
-      "max_aircraft": {
-       "v": "ICAO code F aircraft (Airbus A380 size) operate, with taxi speed limits on taxiways A, B, M and N; some stands are limited to code D",
-       "src": "kr-aip-rksi",
-       "quote": "ICAO Code F aircraft should taxi at speed of less than 30 kt on TWY A, B, M and N"
-      }
-     },
-     "missing": [
-      "iata (AIP page does not state it)",
-      "curfew (AD 2.20-2.21 of the 8 Jan 2026 package state no night restriction and do not say there is none)",
-      "ppr",
-      "handling agent / business aviation terminal names"
-     ]
-    },
     "RKSS": {
      "icao": "RKSS",
      "iata": null,
@@ -5665,6 +5615,60 @@
       "slots",
       "handling agent / business aviation terminal names",
       "customs hours as clock times (AIP says HO)"
+     ]
+    },
+    "RKSI": {
+     "icao": "RKSI",
+     "iata": null,
+     "name": "Incheon International Airport",
+     "city": "Seoul",
+     "country": "KR",
+     "status": "partial",
+     "checked": "2026-12-02",
+     "rules": {
+      "runway": {
+       "v": "four runways; the longest, 16L/34R, is 4,000 m long and 60 m wide",
+       "src": "kr-aip-rksi",
+       "longest_m": 4000,
+       "quote": "4000 × 60"
+      },
+      "customs": {
+       "v": "customs and immigration 24 hours",
+       "src": "kr-aip-rksi",
+       "h24": true,
+       "quote": "H24"
+      },
+      "hours": {
+       "v": "open 24 hours",
+       "src": "kr-aip-rksi",
+       "quote": "H24"
+      },
+      "slots": {
+       "v": "slots must be obtained before operating (Level 3 airport)",
+       "src": "kr-aip-rksi",
+       "quote": "Slots must be obtained prior to commencing operations at RKSI (Level-3 airport)."
+      },
+      "handling": {
+       "v": "no hangar space for visiting aircraft; no handling agents named",
+       "src": "kr-aip-rksi",
+       "quote": "Not available"
+      },
+      "noise": {
+       "v": "noise abatement take-off procedures by altitude (thrust reduction at 1,500 ft and acceleration at 1,000 ft above the aerodrome recommended, by procedure); no night hours given",
+       "src": "kr-aip-rksi",
+       "quote": "Thrust reduction at 1 500 ft above aerodrome elevation recommended."
+      },
+      "max_aircraft": {
+       "v": "ICAO code F aircraft (Airbus A380 size) operate, with taxi speed limits on taxiways A, B, M and N; some stands are limited to code D",
+       "src": "kr-aip-rksi",
+       "quote": "ICAO Code F aircraft should taxi at speed of less than 30 kt on TWY A, B, M and N"
+      }
+     },
+     "missing": [
+      "iata (AIP page does not state it)",
+      "curfew (AD 2.20-2.21 of the 8 Jan 2026 package state no night restriction and do not say there is none)",
+      "ppr",
+      "handling agent / business aviation terminal names"
      ]
     }
    }
@@ -5979,7 +5983,7 @@
      "city": "Sydney",
      "country": "AU",
      "status": "partial",
-     "checked": "2026-11-30",
+     "checked": "2026-12-07",
      "rules": {
       "runway": {
        "v": "three runways: 16R/34L, the main one, 3,962 m; 07/25, 2,530 m; 16L/34R, 2,438 m (lengths agree with the AIP chart of 3 Sep 2026, which shows each 45 m wide)",
@@ -6194,6 +6198,57 @@
     }
    },
    "airports": {
+    "RCTP": {
+     "icao": "RCTP",
+     "iata": null,
+     "name": "Taiwan Taoyuan International Airport",
+     "city": "Taipei",
+     "country": "TW",
+     "status": "partial",
+     "checked": "2026-12-02",
+     "rules": {
+      "runway": {
+       "v": "two runways; the longest, 05R/23L, is 3,800 m long and 60 m wide",
+       "src": "tw-aip-rctp-2026-08",
+       "longest_m": 3800,
+       "quote": "3800 x 60"
+      },
+      "customs": {
+       "v": "customs and immigration 24 hours",
+       "src": "tw-aip-rctp-2026-08",
+       "h24": true,
+       "quote": "H24"
+      },
+      "hours": {
+       "v": "open 24 hours",
+       "src": "tw-aip-rctp-2026-08",
+       "quote": "H24"
+      },
+      "handling": {
+       "v": "hangar space for visiting aircraft by arrangement with operating airlines; no handling agents named",
+       "src": "tw-aip-rctp-2026-08",
+       "quote": "By arrangement with operating airlines."
+      },
+      "noise": {
+       "v": "no engine tests from 00:00 to 06:00 local time (1600-2200 UTC) unless authorised",
+       "src": "tw-aip-rctp",
+       "quote": "from 1600 to 2200 UTC"
+      },
+      "permits": {
+       "v": "private flights need a permit from the CAA, applied for like non-scheduled flights: file with the CAA 2 working days before entry or exit; foreign passenger or cargo charters file at least 10 working days before departure and may not fly before CAA approval; ETA/EOBT notice 48 hours ahead for customs, immigration and health (AIP GEN 1.2, 2023 edition, newest found)",
+       "src": "tw-aip-gen12",
+       "quote": "must obtain a permit from the CAA"
+      }
+     },
+     "missing": [
+      "iata (AIP page does not state it)",
+      "curfew (none stated; AIP does not say there is none)",
+      "slots",
+      "ppr",
+      "max_aircraft (only stand/taxiway wingspan limits stated)",
+      "handling agent / business aviation terminal names"
+     ]
+    },
     "RCSS": {
      "icao": "RCSS",
      "iata": null,
@@ -6254,57 +6309,6 @@
       "ppr",
       "max_aircraft",
       "handling agent names"
-     ]
-    },
-    "RCTP": {
-     "icao": "RCTP",
-     "iata": null,
-     "name": "Taiwan Taoyuan International Airport",
-     "city": "Taipei",
-     "country": "TW",
-     "status": "partial",
-     "checked": "2026-12-02",
-     "rules": {
-      "runway": {
-       "v": "two runways; the longest, 05R/23L, is 3,800 m long and 60 m wide",
-       "src": "tw-aip-rctp-2026-08",
-       "longest_m": 3800,
-       "quote": "3800 x 60"
-      },
-      "customs": {
-       "v": "customs and immigration 24 hours",
-       "src": "tw-aip-rctp-2026-08",
-       "h24": true,
-       "quote": "H24"
-      },
-      "hours": {
-       "v": "open 24 hours",
-       "src": "tw-aip-rctp-2026-08",
-       "quote": "H24"
-      },
-      "handling": {
-       "v": "hangar space for visiting aircraft by arrangement with operating airlines; no handling agents named",
-       "src": "tw-aip-rctp-2026-08",
-       "quote": "By arrangement with operating airlines."
-      },
-      "noise": {
-       "v": "no engine tests from 00:00 to 06:00 local time (1600-2200 UTC) unless authorised",
-       "src": "tw-aip-rctp",
-       "quote": "from 1600 to 2200 UTC"
-      },
-      "permits": {
-       "v": "private flights need a permit from the CAA, applied for like non-scheduled flights: file with the CAA 2 working days before entry or exit; foreign passenger or cargo charters file at least 10 working days before departure and may not fly before CAA approval; ETA/EOBT notice 48 hours ahead for customs, immigration and health (AIP GEN 1.2, 2023 edition, newest found)",
-       "src": "tw-aip-gen12",
-       "quote": "must obtain a permit from the CAA"
-      }
-     },
-     "missing": [
-      "iata (AIP page does not state it)",
-      "curfew (none stated; AIP does not say there is none)",
-      "slots",
-      "ppr",
-      "max_aircraft (only stand/taxiway wingspan limits stated)",
-      "handling agent / business aviation terminal names"
      ]
     }
    }
@@ -6552,6 +6556,82 @@
     }
    },
    "airports": {
+    "LFMN": {
+     "icao": "LFMN",
+     "iata": "NCE",
+     "name": "Nice Côte d'Azur Airport",
+     "city": "Nice",
+     "country": "FR",
+     "status": "partial",
+     "checked": "2026-12-07",
+     "rules": {
+      "hours": {
+       "v": "open 24 hours",
+       "src": "cohor-nce",
+       "quote": "Opening Times : 24/24H"
+      },
+      "slots": {
+       "v": "fully coordinated (Level 3): all operations need a slot; business and general aviation slots are requested by the handling agent from the French slot coordinator (COHOR)",
+       "src": "cohor-nce",
+       "quote": "Aircraft operators contact their handling agent who is in charge to request airport slots to COHOR."
+      },
+      "handling": {
+       "v": "business aviation handling limited to three providers: AviaVIP, Signature Aviation and DC Aviation G-OPS",
+       "src": "aca-bizav",
+       "names": [
+        "AviaVIP",
+        "Signature Aviation",
+        "DC Aviation G-OPS"
+       ],
+       "quote": "The number of groundhandlers (FBO) is limited to three service providers."
+      },
+      "noise": {
+       "v": "APU use limited to 30 minutes. In the KILO parking area, business aircraft shut engines down fully on arrival and are towed to the stand; use of the installed fixed power and air-conditioning units is mandatory there",
+       "src": "aca-bizav",
+       "quote": "limits the use of APUs (30 mins)"
+      },
+      "runway": {
+       "v": "two parallel runways: 04R/22L, 2,963 m by 45 m (the longest), and 04L/22R, 2,628 m by 45 m",
+       "longest_m": 2963,
+       "src": "fr-aip-lfmn-2025",
+       "quote": "2963 x 45"
+      },
+      "customs": {
+       "v": "customs and police open 24 hours",
+       "h24": true,
+       "src": "fr-vac-lfmn",
+       "quote": "9 - Douanes, Police / Customs, Police : H 24."
+      },
+      "ppr": {
+       "v": "minimum handling is compulsory and must be arranged (PPR) before leaving the departure airport (VFR chart text)",
+       "src": "fr-vac-lfmn",
+       "quote": "Minimum handling compulsory PPR before departure from origin AD."
+      },
+      "curfew": {
+       "v": "night restriction for noisier jets only, not a full closure: jets not certified to ICAO Annex 16 Chapter 3 or 4, or Chapter 3 jets with a cumulative margin below 13 EPNdB, may not land 23:30-06:15 or take off 23:15-06:00 local (on-block/off-block times); exceptions for medical, humanitarian, safety, state and government flights; no engine tests 21:00-06:00",
+       "windows_local": [
+        [
+         "23:15",
+         "06:15"
+        ]
+       ],
+       "landing_ban_local": [
+        "23:30",
+        "06:15"
+       ],
+       "takeoff_ban_local": [
+        "23:15",
+        "06:00"
+       ],
+       "applies_to": "jet aircraft not Chapter 3/4 certified, or Chapter 3 with cumulative margin below 13 EPNdB",
+       "src": "fr-arrete-nce-2010",
+       "quote": "– atterrir entre 23 h 30 et 6 h 15, heures locales d’arrivée sur l’aire de stationnement ; – décoller entre 23 h 15 et 6 heures, heures locales de départ de l’aire de stationnement."
+      }
+     },
+     "missing": [
+      "max_aircraft"
+     ]
+    },
     "LFMD": {
      "icao": "LFMD",
      "iata": "CEQ",
@@ -6619,82 +6699,6 @@
       "ppr (the current AIP pages state no PPR; the only prior request is for compulsory handling)",
       "customs (current AIP gives only a customs phone number, no hours)",
       "slots (only in a superseded AIP edition; current edition not read)"
-     ]
-    },
-    "LFMN": {
-     "icao": "LFMN",
-     "iata": "NCE",
-     "name": "Nice Côte d'Azur Airport",
-     "city": "Nice",
-     "country": "FR",
-     "status": "partial",
-     "checked": "2026-11-19",
-     "rules": {
-      "hours": {
-       "v": "open 24 hours",
-       "src": "cohor-nce",
-       "quote": "Opening Times : 24/24H"
-      },
-      "slots": {
-       "v": "fully coordinated (Level 3): all operations need a slot; business and general aviation slots are requested by the handling agent from the French slot coordinator (COHOR)",
-       "src": "cohor-nce",
-       "quote": "Aircraft operators contact their handling agent who is in charge to request airport slots to COHOR."
-      },
-      "handling": {
-       "v": "business aviation handling limited to three providers: AviaVIP, Signature Aviation and DC Aviation G-OPS",
-       "src": "aca-bizav",
-       "names": [
-        "AviaVIP",
-        "Signature Aviation",
-        "DC Aviation G-OPS"
-       ],
-       "quote": "The number of groundhandlers (FBO) is limited to three service providers."
-      },
-      "noise": {
-       "v": "APU use limited to 30 minutes. In the KILO parking area, business aircraft shut engines down fully on arrival and are towed to the stand; use of the installed fixed power and air-conditioning units is mandatory there",
-       "src": "aca-bizav",
-       "quote": "limits the use of APUs (30 mins)"
-      },
-      "runway": {
-       "v": "two parallel runways: 04R/22L, 2,963 m by 45 m (the longest), and 04L/22R, 2,628 m by 45 m",
-       "longest_m": 2963,
-       "src": "fr-aip-lfmn-2025",
-       "quote": "2963 x 45"
-      },
-      "customs": {
-       "v": "customs and police open 24 hours",
-       "h24": true,
-       "src": "fr-vac-lfmn",
-       "quote": "9 - Douanes, Police / Customs, Police : H 24."
-      },
-      "ppr": {
-       "v": "minimum handling is compulsory and must be arranged (PPR) before leaving the departure airport (VFR chart text)",
-       "src": "fr-vac-lfmn",
-       "quote": "Minimum handling compulsory PPR before departure from origin AD."
-      },
-      "curfew": {
-       "v": "night restriction for noisier jets only, not a full closure: jets not certified to ICAO Annex 16 Chapter 3 or 4, or Chapter 3 jets with a cumulative margin below 13 EPNdB, may not land 23:30-06:15 or take off 23:15-06:00 local (on-block/off-block times); exceptions for medical, humanitarian, safety, state and government flights; no engine tests 21:00-06:00",
-       "windows_local": [
-        [
-         "23:15",
-         "06:15"
-        ]
-       ],
-       "landing_ban_local": [
-        "23:30",
-        "06:15"
-       ],
-       "takeoff_ban_local": [
-        "23:15",
-        "06:00"
-       ],
-       "applies_to": "jet aircraft not Chapter 3/4 certified, or Chapter 3 with cumulative margin below 13 EPNdB",
-       "src": "fr-arrete-nce-2010",
-       "quote": "– atterrir entre 23 h 30 et 6 h 15, heures locales d’arrivée sur l’aire de stationnement ; – décoller entre 23 h 15 et 6 heures, heures locales de départ de l’aire de stationnement."
-      }
-     },
-     "missing": [
-      "max_aircraft"
      ]
     }
    }
@@ -7930,7 +7934,7 @@
    "title": "San José Mineta International Airport, Curfew Information page (no date shown; programme revised Oct 2003; Schedule of Authorized Aircraft rev. Nov 2022) (checked 7 Nov 2026)",
    "url": "https://www.flysanjose.com/noise/curfew",
    "publisher": "City of San José, Airport Department",
-   "checked": "2026-11-07"
+   "checked": "2026-12-07"
   },
   "ksjc-fbo": {
    "title": "San José Mineta International Airport, Fixed Base Operators page (no date shown) (checked 1 Nov 2026)",
@@ -8272,7 +8276,7 @@
    "title": "Hawaii DOT Airports, Issuance of a Revocable Permit for Paved, Improved Land to Construct and Operate a Temporary Fixed-Based Operations Facility, Signature Flight Support LLC, Daniel K. Inouye International Airport (board item, 27 Mar 2026)",
    "url": "https://hidot.hawaii.gov/administration/files/2026/03/03-27-26-MTG-C-6-HNL-Signature-Flight-Support-LLC-RP-for-Paved-Imprvd-Land-for-FBO-Facility-009-107D_a_final.pdf",
    "publisher": "State of Hawaii Department of Transportation, Airports Division",
-   "checked": "2026-11-10"
+   "checked": "2026-12-07"
   },
   "pl-aip-epwa": {
    "title": "AIP Poland (eAIP IFR), AD 2 EPWA Warszawa/Chopina, page 1 (AIRAC AMDT 10-26, effective 1 Oct 2026)",
@@ -8537,6 +8541,12 @@
    "url": "https://site.newdelhiairport.in/medias/factsheet/",
    "publisher": "Delhi International Airport Ltd (GMR, airport operator)",
    "checked": "2026-11-07"
+  },
+  "vidp-gmr-ga-terminal-2020-10-09": {
+   "title": "Delhi Airport now houses India's first General Aviation terminal facility for Private Jets (9 Oct 2020)",
+   "url": "https://www.gmrgroup.in/blog/Indias-first-General-Aviation-terminal-facility-for-Private-Jets-launched-at-Delhi-Airport.aspx",
+   "publisher": "GMR Group (parent of the airport operator Delhi International Airport Ltd)",
+   "checked": "2026-12-07"
   },
   "vn-aip-gen12": {
    "title": "Viet Nam eAIP, GEN 1.2 Entry, transit and departure of aircraft (AMDT 01/2023 set; page effective 30 Mar 2022)",

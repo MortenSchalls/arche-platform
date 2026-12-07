@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec: Website "Dates ahead" (on staging until the next release): Doha now lists Art Basel Qatar (28–30 Jan 2027) and the Qatar Grand Prix (3–5 Dec 2027), Los Angeles the Academy Awards (14 Mar 2027), Washington the National Cherry Blossom Festival (20 Mar – 11 Apr 2027). Big events fill airports and parking early: ask clients going to one to book early.
 - 7 Dec (internal): Website: Archē's Facebook and Instagram links in the bottom line of every footer (social_links.py, checked by check_site.py); CLAUDE.md website rule now allows naming our own profiles.
 - 7 Dec: Archē is now on Facebook and Instagram (@archeexecutive). The email signature in your onboarding package now ends with Instagram and Facebook links under the website; copy it again from Welcome (step 2) and replace your signature. Never post for Archē from a personal profile.
 - 7 Dec (internal): Briefing: the Director can add anyone else with a portal login (for example the other owner) and send a copy of the whole issue by email to people without a login (no read log for them).

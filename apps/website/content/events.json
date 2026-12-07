@@ -304,6 +304,38 @@
    "venue": "",
    "start": "2027-11-05",
    "end": "2027-11-07"
+  },
+  {
+   "key": "ev.doh_artbasel_2027",
+   "city": "doha",
+   "name": "Art Basel Qatar",
+   "venue": "in Msheireb Downtown Doha",
+   "start": "2027-01-28",
+   "end": "2027-01-30"
+  },
+  {
+   "key": "ev.doh_gp_2027",
+   "city": "doha",
+   "name": "Qatar Grand Prix",
+   "venue": "at Lusail International Circuit",
+   "start": "2027-12-03",
+   "end": "2027-12-05"
+  },
+  {
+   "key": "ev.lax_oscars_2027",
+   "city": "los-angeles",
+   "name": "Academy Awards (the Oscars)",
+   "venue": "in Hollywood",
+   "start": "2027-03-14",
+   "end": "2027-03-14"
+  },
+  {
+   "key": "ev.was_cherry_2027",
+   "city": "washington",
+   "name": "National Cherry Blossom Festival",
+   "venue": "across Washington, DC",
+   "start": "2027-03-20",
+   "end": "2027-04-11"
   }
  ]
 }

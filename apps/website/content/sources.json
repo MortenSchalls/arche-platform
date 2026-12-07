@@ -5694,10 +5694,10 @@
   "checked": "2026-12-01"
  },
  "f1-2027-schedule": {
-  "title": "Formula 1, official 2027 race calendar (calendar published 16 Sep 2026; checked 1 Dec 2026)",
+  "title": "Formula 1, official 2027 race calendar (calendar published 16 Sep 2026; checked 8 Dec 2026)",
   "url": "https://www.formula1.com/en/racing/2027",
   "publisher": "Formula One Group",
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
  "kdal-faa-apd-2612": {
   "title": "FAA d-TPP airport diagram, Dallas Love Fld (DAL), AL-106, SC-2, 26 Nov 2026 to 24 Dec 2026",
@@ -6010,5 +6010,23 @@
   "url": "https://www.gmrgroup.in/blog/Indias-first-General-Aviation-terminal-facility-for-Private-Jets-launched-at-Delhi-Airport.aspx",
   "publisher": "GMR Group (parent of the airport operator Delhi International Airport Ltd)",
   "checked": "2026-12-07"
+ },
+ "artbasel-qatar-2027": {
+  "title": "Art Basel, Art Basel unveils exhibitors for its 2027 Qatar edition (no page date shown; checked 8 Dec 2026)",
+  "url": "https://www.artbasel.com/stories/art-basel-unveils-exhibitors-for-its-2027-qatar-edition?lang=en",
+  "publisher": "Art Basel",
+  "checked": "2026-12-08"
+ },
+ "oscars-99-dates": {
+  "title": "Academy of Motion Picture Arts and Sciences, show dates for the 99th and 100th Oscars (press release, 7 Apr 2026; checked 8 Dec 2026)",
+  "url": "https://press.oscars.org/news/academy-and-abc-announce-show-dates-99th-and-100th-oscarsr",
+  "publisher": "Academy of Motion Picture Arts and Sciences",
+  "checked": "2026-12-08"
+ },
+ "ncbf-2027": {
+  "title": "National Cherry Blossom Festival, FAQs (no page date shown; checked 8 Dec 2026)",
+  "url": "https://nationalcherryblossomfestival.org/faqs/",
+  "publisher": "National Cherry Blossom Festival, Inc.",
+  "checked": "2026-12-08"
  }
 }

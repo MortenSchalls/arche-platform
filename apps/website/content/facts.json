@@ -5068,5 +5068,25 @@
   "v": "5–7 November 2027",
   "src": "f1-2027-schedule",
   "quote": "05 - 07 Nov"
+ },
+ "ev.doh_gp_2027": {
+  "v": "3–5 December 2027",
+  "src": "f1-2027-schedule",
+  "quote": "03 - 05 Dec"
+ },
+ "ev.doh_artbasel_2027": {
+  "v": "28–30 January 2027",
+  "src": "artbasel-qatar-2027",
+  "quote": "Art Basel Qatar runs from January 28–30, 2027"
+ },
+ "ev.lax_oscars_2027": {
+  "v": "14 March 2027",
+  "src": "oscars-99-dates",
+  "quote": "on Sunday, March 14, 2027"
+ },
+ "ev.was_cherry_2027": {
+  "v": "20 March – 11 April 2027",
+  "src": "ncbf-2027",
+  "quote": "March 20 - April 11, 2027 | Washington, DC"
  }
 }
