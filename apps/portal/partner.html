@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b2e33">
+<title>Partner page · Archē Executive</title>
+<link rel="icon" href="img/arche-icon-192.png">
+<link rel="apple-touch-icon" href="img/arche-icon-180.png">
+<!-- Archē partner page (Morten, 7 Dec 2026: "a partner login from the website as we have for the brokers, this to completely
+     ringfence the portal"). Partners sign in here, never to the broker portal: they register the clients they introduce, follow
+     each introduction by its Introduction ID, choose for each one to receive the 20% or give it to the client as a discount
+     (until the first quote), and see what they can invoice. Every read and write goes through /api/partner, which shows a
+     partner only its own introductions; partners have no portal profile, so the database gives them nothing else.
+     ?demo=1 shows example data only (design review and tests); nothing is sent or saved. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<style>
+@font-face{font-family:Prata;src:url(fonts/prata-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--night:#2b2e33;--silver:#c6cbd2;--mist:#9aa1aa;--porcelain:#f4f5f7;--paper:#fff;--ink:#1d2024;--text:#3b4047;--muted:#5d636b;--line:#dfe2e7;--route-ink:#0f7a45;--steel:#3f6f9e;--bad:#9b2c2c;
+  --display:Prata,Georgia,serif;--body:"Hanken Grotesk",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--porcelain);color:var(--text);font:400 16px/1.6 var(--body)}
+a{color:var(--steel)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.top{background:var(--night);color:var(--porcelain)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.top img{height:34px;width:auto}
+.top .who{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--silver)}
+.top button{background:none;border:1px solid #5a6068;color:var(--porcelain);padding:6px 12px;border-radius:2px;cursor:pointer;font-size:13px}
+.hero{background:var(--night);color:var(--porcelain);padding:22px 0 30px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-160px;top:-200px;background:url(img/compass-rose.svg) center/contain no-repeat;opacity:.07}
+.hero .wrap{position:relative}
+.hero h1{font:400 clamp(30px,4.4vw,48px)/1.1 var(--display);color:#fff;margin:0 0 8px}
+.hero p{margin:0;color:var(--silver);max-width:64ch}
+.sum{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px;padding-top:16px;border-top:1px solid #454a51}
+.sum dt{font-size:13px;color:var(--mist)}
+.sum dd{margin:2px 0 0;font-size:22px;color:#fff;font-family:var(--display)}
+main{padding:32px 0 80px}
+section{background:var(--paper);border:1px solid var(--line);padding:24px 26px;margin-bottom:28px}
+h2{font:400 24px/1.25 var(--display);color:var(--ink);margin:0 0 6px}
+.lead{margin:0 0 16px;color:var(--muted);max-width:66ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid .wide{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink)}
+label.f input,label.f textarea,label.f select{border:1px solid #b9bec6;background:#fff;color:var(--ink);padding:10px 12px;border-radius:2px;width:100%}
+label.f textarea{min-height:84px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);line-height:1.5}
+.check input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--ink)}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice label{border:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.choice label:has(input:checked){border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.choice b{display:block;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;font-size:15px;cursor:pointer;border-radius:2px}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.small{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px}.muted{color:var(--muted)}.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.msg{min-height:22px;font-size:14px;color:var(--steel)}.msg.bad{color:var(--bad)}
+.done{border-left:3px solid var(--route-ink);background:#f1f7f3;padding:14px 16px;margin-top:14px}
+.done .id{font:400 26px var(--display);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);padding:8px 8px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 8px 10px 0;vertical-align:top}
+td.num,th.num{text-align:right}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;background:#eceef1;color:var(--ink);white-space:nowrap}
+.chip.Payable{background:#fff4d6}.chip.Paid,.chip.Discount{background:#e3f2e8;color:#0d5c35}.chip.Closed{background:#f2e6e6;color:#7a2020}.chip.Confirmed{background:#e3ecf6;color:#22466b}
+.signin{max-width:420px;margin:48px auto;background:var(--paper);border:1px solid var(--line);padding:28px}
+.signin h1{font:400 30px var(--display);color:var(--ink);margin:0 0 6px}
+.signin input{width:100%;margin-top:10px;border:1px solid #b9bec6;padding:10px 12px;border-radius:2px}
+.signin .btn{width:100%;margin-top:12px}
+.link{background:none;border:0;color:var(--steel);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
+@media (max-width:760px){.grid,.choice{grid-template-columns:1fr}section{padding:20px 18px}
+  table.cards thead{display:none}table.cards tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}table.cards td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+  table.cards td::before{content:attr(data-l);color:var(--muted)}table.cards td.num{text-align:right}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="img/arche-executive-logo.png" alt="Archē Executive"><span class="small" style="letter-spacing:.2em;color:var(--silver)">PARTNER PAGE</span><div class="who" id="who"></div></div></header>
+<div id="app"></div>
+<script>
+const CFG = window.ARCHE_CONFIG || {}, DEMO = new URLSearchParams(location.search).get("demo") === "1";
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const usd = n => "USD " + Number(n || 0).toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: 2});
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], month = m => m ? MON[+m.slice(5, 7) - 1] + " " + m.slice(0, 4) : "–", day = s => s ? new Date(s).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "";
+const sb = !DEMO && window.supabase ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {auth: {persistSession: true, detectSessionInUrl: true}}) : null;
+let D = null, done = null;
+
+/* example data for design review and tests only: never real client data */
+const EX = {partner: {id: "PTR-0007", company: "Example Travel Pte. Ltd.", status: "active", active: true}, you: {name: "Example Partner", admin: true}, min: 500,
+  intros: [{id: "PTR-0007-0003", at: "2026-12-05T08:00:00Z", client: "Example Client C", status: "Registered", month: "", fee: 0, share: 0, toClient: 0, disc: false, canChoose: true},
+           {id: "PTR-0007-0002", at: "2026-11-28T08:00:00Z", client: "Example Client B (Example Co)", status: "Confirmed", month: "2027-01", fee: 4050, share: 810, toClient: 0, disc: false, canChoose: false},
+           {id: "PTR-0007-0001", at: "2026-11-20T08:00:00Z", client: "Example Client A", status: "Discount given", month: "2026-12", fee: 2700, share: 0, toClient: 540, disc: true, canChoose: false}],
+  invoice: {ids: [], total: 0, canInvoice: false}, payments: [], users: [{user_id: "u1", name: "Example Partner", email: "partner@example.com", admin: true, active: true, you: true}]};
+
+async function api(body){
+  if (DEMO) { if (body.act === "register") return {ok: true, id: "PTR-0007-0004"}; if (body.act === "me") return JSON.parse(JSON.stringify(EX)); return {ok: true}; }
+  const s = (await sb.auth.getSession()).data.session;
+  const r = await fetch("/api/partner", {method: "POST", headers: {"content-type": "application/json", authorization: "Bearer " + ((s || {}).access_token || "")}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Could not reach Archē. Try again."); return j;
+}
+
+/* ---------- sign in (its own page, never the broker portal) ---------- */
+function signin(note){
+  $("#who").innerHTML = "";
+  $("#app").innerHTML = `<div class="signin" role="main"><h1>Partner sign-in</h1><p class="small muted">For companies with an Archē Executive Partner Agreement. Brokers sign in to the broker portal.</p>
+    <label class="f" for="em">Work email<input id="em" type="email" autocomplete="email"></label>
+    <label class="f" for="pw" style="margin-top:6px">Password<input id="pw" type="password" autocomplete="current-password"></label>
+    <button class="btn" type="button" id="go">Sign in</button>
+    <p class="row small" style="justify-content:space-between;margin:12px 0 0"><button class="link" type="button" id="lnk">Email me a sign-in link</button><button class="link" type="button" id="fg">Forgot password</button></p>
+    <p class="msg" id="m" role="status">${esc(note || "")}</p></div>`;
+  const m = t => { $("#m").textContent = t; };
+  $("#go").onclick = async () => { const em = $("#em").value.trim(), pw = $("#pw").value; if (!em || !pw) return m("Enter your work email and password.");
+    const {error} = await sb.auth.signInWithPassword({email: em, password: pw}); if (error) return m(/invalid/i.test(error.message) ? "Email or password not recognised." : error.message); start(); };
+  $("#lnk").onclick = async () => { const em = $("#em").value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return m("Type your work email above first.");
+    const {error} = await sb.auth.signInWithOtp({email: em, options: {shouldCreateUser: false, emailRedirectTo: location.origin + "/partner.html"}}); m(error ? "If this email has a partner login, a link is on its way. Check spam too." : "If this email has a partner login, a link is on its way. Check spam too."); };
+  $("#fg").onclick = async () => { const em = $("#em").value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return m("Type your work email above, then press Forgot password.");
+    try { const r = await fetch("/api/reset", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({email: em})}); const j = await r.json().catch(() => ({})); m(j.error || "If this email has a login, a link to choose a new password is on its way. Check spam too."); } catch(e){ m("Could not send just now. Try again in a minute."); } };
+}
+function setPassword(reset){
+  $("#app").innerHTML = `<div class="signin" role="main"><h1>${reset ? "Choose a new password" : "Choose your password"}</h1><p class="small muted">At least 10 characters, only for this page.</p>
+    <label class="f" for="pa">New password<input id="pa" type="password" autocomplete="new-password"></label><label class="f" for="pb" style="margin-top:6px">New password again<input id="pb" type="password" autocomplete="new-password"></label>
+    <button class="btn" type="button" id="sv">Save the password</button><p class="msg" id="m" role="status"></p></div>`;
+  $("#sv").onclick = async () => { const a = $("#pa").value, b = $("#pb").value; if (a.length < 10) return ($("#m").textContent = "At least 10 characters."); if (a !== b) return ($("#m").textContent = "The two passwords are different.");
+    const {error} = await sb.auth.updateUser({password: a, data: {pw_set: true}}); if (error) return ($("#m").textContent = error.message); history.replaceState(null, "", "partner.html"); start(); };
+}
+
+/* ---------- the page ---------- */
+const STATUS_TXT = {Registered: "We have the introduction.", Quoted: "The client has a quote.", Confirmed: "The client has booked.", Payable: "Completed: invoice when your total reaches the minimum.", Paid: "Paid to your company.", "Discount given": "Completed: the 20% went to your client.", Closed: ""};
+function render(){
+  const p = D.partner, I = D.intros, inv = D.invoice;
+  $("#who").innerHTML = `<span>${esc(D.you.name)}</span><button type="button" id="out">Sign out</button>`;
+  $("#out").onclick = async () => { if (sb) await sb.auth.signOut(); signin("Signed out."); };
+  const earned = I.filter(i => i.status === "Paid").reduce((a, i) => a + i.share, 0), toClients = I.filter(i => i.status === "Discount given").reduce((a, i) => a + i.toClient, 0);
+  $("#app").innerHTML = `<div class="hero"><div class="wrap"><h1>${esc(p.company)}</h1><p>Introduce a client, follow each introduction by its ID, and earn 20% of Archē’s fee on the booking, or give it to your client as a discount.</p>
+      <dl class="sum"><div><dt>Introductions</dt><dd>${I.length}</dd></div><div><dt>To invoice now</dt><dd>${usd(inv.total)}</dd></div><div><dt>Paid to you</dt><dd>${usd(earned)}</dd></div><div><dt>Passed to your clients</dt><dd>${usd(toClients)}</dd></div></dl></div></div>
+    <main class="wrap">
+    ${p.active ? `<section aria-labelledby="h1"><h2 id="h1">Introduce a client</h2><p class="lead">With the client’s consent, tell us who they are and what they need. You get an Introduction ID at once: give it to your client, so their request reaches us with your ID. Only that booking counts.</p>
+      <form id="reg" novalidate><div class="grid">
+        <label class="f" for="c_nm">Client’s name<input id="c_nm" required autocomplete="off"></label>
+        <label class="f" for="c_co">Company or family office (if any)<input id="c_co" autocomplete="off"></label>
+        <label class="f" for="c_ro">Their role (if a company)<input id="c_ro" autocomplete="off"></label>
+        <label class="f" for="c_em">Work email<input id="c_em" type="email" required autocomplete="off"></label>
+        <label class="f" for="c_ph">Telephone, with country code<input id="c_ph" inputmode="tel" autocomplete="off"></label>
+        <label class="f wide" for="c_nd">What they need, if known (route, dates, passengers)<textarea id="c_nd" maxlength="600"></textarea></label>
+        <div class="wide"><p class="small" style="margin:0 0 8px;color:var(--ink)">The 20% of Archē’s fee on this booking:</p><div class="choice" role="radiogroup">
+          <label for="ch_s"><input type="radio" name="ch" id="ch_s" value="share" checked><span><b>Pay it to my company</b><span class="small muted">You invoice it once the booking is completed.</span></span></label>
+          <label for="ch_d"><input type="radio" name="ch" id="ch_d" value="disc"><span><b>Give it to my client as a discount</b><span class="small muted">The confirmation shows “Partner ID: your ID discount”. Nothing is paid to you.</span></span></label></div>
+          <p class="small muted" style="margin:6px 0 0">You can change this until we send the first quote.</p></div>
+        <label class="check wide" for="c_af"><input type="checkbox" id="c_af"><span>We act for this client in arranging their travel (for example as their travel manager, concierge or family office).</span></label>
+        <label class="check wide" for="c_ds" id="dsl" hidden><input type="checkbox" id="c_ds"><span>We have told the client in writing that we receive a share of Archē’s fee (clause 6.3).</span></label>
+        <label class="check wide" for="c_ok"><input type="checkbox" id="c_ok"><span>The client agreed to be contacted by Archē, and that Archē may tell us whether they book, the status and month of departure, and the Archē fee.</span></label>
+      </div><p class="small muted">Never send passport copies, card or account numbers. We ask the client directly for what we need.</p>
+      <div class="row"><button class="btn" type="submit" id="send">Register the introduction</button><span class="msg" id="rm" role="status"></span></div></form>
+      ${done ? `<div class="done" id="done"><span class="small muted">Introduction ID</span><div class="id mono">${esc(done)}</div><p class="small" style="margin:4px 0 0">Give this ID to your client. When they write to us, they quote it.</p></div>` : ""}</section>`
+    : `<section><h2>Your page is read only</h2><p class="lead">New introductions open once your agreement and Archē’s yearly company check are up to date. Write to <a href="mailto:contact@archeaviation.com">contact@archeaviation.com</a>.</p></section>`}
+    <section aria-labelledby="h2"><h2 id="h2">Your introductions</h2><p class="lead">The amounts here are the source of truth for your invoices. You see the status, the month of departure and the fee; never routes, passengers or documents.</p>
+      ${I.length ? `<table class="cards"><thead><tr><th scope=col>Introduction ID</th><th scope=col>Client</th><th scope=col>Registered</th><th scope=col>Status</th><th scope=col>Departure</th><th scope=col class="num">Archē fee</th><th scope=col class="num">20%</th></tr></thead><tbody>${I.map(i => `<tr>
+        <td data-l="ID" class="mono"><b>${esc(i.id)}</b></td><td data-l="Client">${esc(i.client || "(details removed)")}</td><td data-l="Registered">${esc(day(i.at))}</td>
+        <td data-l="Status"><span class="chip ${esc(i.status.split(" ")[0])}">${esc(i.status)}</span><br><span class="small muted">${esc(i.why || STATUS_TXT[i.status] || "")}</span></td>
+        <td data-l="Departure">${esc(month(i.month))}</td><td data-l="Archē fee" class="num">${i.fee ? usd(i.fee) : "–"}</td>
+        <td data-l="20%" class="num">${i.disc ? (i.toClient ? usd(i.toClient) + "<br><span class='small muted'>to your client</span>" : "<span class='small'>Discount to client</span>") : (i.share ? usd(i.share) : "–")}
+          ${i.canChoose ? `<br><button class="link" type="button" data-ch="${esc(i.id)}|${i.disc ? "share" : "disc"}">${i.disc ? "Pay it to us instead" : "Give it to the client instead"}</button>` : ""}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">No introductions yet.</p>`}
+    </section>
+    <section aria-labelledby="h3"><h2 id="h3">To invoice</h2>
+      ${inv.total > 0 ? `<p class="lead">${inv.canInvoice ? `Send your company’s invoice for <b>${usd(inv.total)}</b> to <a href="mailto:finance@archeaviation.com">finance@archeaviation.com</a>, naming these Introduction IDs: <span class="mono">${inv.ids.map(esc).join(", ")}</span>. We pay within 30 days, to the account your company registered with our banking partner. Never put bank details on the invoice.` : `You have <b>${usd(inv.total)}</b> payable. An invoice is for at least ${usd(D.min)}; smaller amounts carry forward until they reach it.`}</p>` : `<p class="lead">Nothing to invoice yet. A share becomes payable once the booking is completed: flown, paid by the client, and the operator paid.</p>`}
+      ${D.payments.length ? `<table class="cards"><thead><tr><th scope=col>Paid on</th><th scope=col>Your invoice</th><th scope=col>Introductions</th><th scope=col class="num">Amount</th></tr></thead><tbody>${D.payments.map(x => `<tr><td data-l="Paid on">${esc(x.date)}</td><td data-l="Invoice">${esc(x.invoice)}</td><td data-l="Introductions" class="mono">${esc((x.intros || []).join(", "))}</td><td data-l="Amount" class="num">${usd(x.amount)}</td></tr>`).join("")}</tbody></table>` : ""}
+    </section>
+    ${D.users ? `<section aria-labelledby="h4"><h2 id="h4">Your users</h2><p class="lead">Each person has their own sign-in. Remove anyone who leaves at once.</p>
+      <table class="cards"><tbody>${D.users.map(u => `<tr><td data-l="Name">${esc(u.name)}${u.you ? " (you)" : ""}</td><td data-l="Email">${esc(u.email)}</td><td data-l="Role">${u.active ? (u.admin ? "Administrator" : "User") : "Removed"}</td><td>${u.active && !u.you ? `<button class="btn small quiet" type="button" data-rm="${esc(u.user_id)}">Remove</button>` : ""}</td></tr>`).join("")}</tbody></table>
+      ${p.active ? `<div class="grid" style="margin-top:14px"><label class="f" for="u_nm">Name<input id="u_nm" autocomplete="off"></label><label class="f" for="u_em">Work email<input id="u_em" type="email" autocomplete="off"></label></div>
+      <div class="row" style="margin-top:12px"><button class="btn quiet" type="button" id="uadd">Send an invitation</button><span class="msg" id="um" role="status"></span></div>` : ""}</section>` : ""}
+    <p class="small muted">Questions: <a href="mailto:contact@archeaviation.com">contact@archeaviation.com</a>. Archē Executive is the trading name of Arche Aviation Pte. Ltd., Singapore.</p>
+    </main>`;
+  wire();
+}
+function wire(){
+  const af = $("#c_af"); if (af) af.onchange = () => { $("#dsl").hidden = !af.checked; };
+  const f = $("#reg");
+  if (f) f.onsubmit = async e => { e.preventDefault(); const rm = $("#rm"); rm.className = "msg"; rm.textContent = "";
+    const intro = {name: $("#c_nm").value, company: $("#c_co").value, role: $("#c_ro").value, email: $("#c_em").value, phone: $("#c_ph").value, need: $("#c_nd").value,
+      disc: $("#ch_d").checked, actsFor: $("#c_af").checked, disclosed: $("#c_ds").checked, consent: $("#c_ok").checked};
+    $("#send").disabled = true;
+    try { const j = await api({act: "register", intro}); done = j.id; await load(); setTimeout(() => { const d = $("#done"); if (d) d.scrollIntoView({block: "center"}); }, 50); }
+    catch(err){ rm.className = "msg bad"; rm.textContent = err.message; $("#send").disabled = false; } };
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = async () => { const [id, to] = b.dataset.ch.split("|");
+    try { await api({act: "choose", id, disc: to === "disc"}); await load(); }
+    catch(err){
+      // a partner acting for its client confirms the written disclosure first (clause 6.3)
+      if (/clause 6\.3/.test(err.message) && confirm("You act for this client: confirm that you have told them in writing that you receive a share of Archē’s fee (clause 6.3).")) {
+        try { await api({act: "choose", id, disc: false, disclosed: true}); await load(); } catch(e2){ alert(e2.message); } }
+      else alert(err.message); } });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => { try { await api({act: "user.remove", user_id: b.dataset.rm}); await load(); } catch(err){ alert(err.message); } });
+  const ua = $("#uadd"); if (ua) ua.onclick = async () => { const um = $("#um"); try { const j = await api({act: "user.add", name: $("#u_nm").value, email: $("#u_em").value}); um.textContent = j.sent === "sent" ? "Invitation sent." : "Login made; the email was " + j.sent + "."; await load(); } catch(err){ um.className = "msg bad"; um.textContent = err.message; } };
+}
+async function load(){ D = await api({act: "me"}); render(); }
+async function start(){
+  if (DEMO) { await load(); return; }
+  if (!sb) { $("#app").innerHTML = `<p class="wrap">This page needs a connection. Try again.</p>`; return; }
+  const {data} = await sb.auth.getSession(); const s = data.session;
+  if (!s) return signin("");
+  const meta = (s.user || {}).user_metadata || {};
+  if (/type=recovery/.test(location.hash)) return setPassword(true);
+  if (!meta.pw_set && ((s.user || {}).app_metadata || {}).provider !== "azure") return setPassword(false);
+  try { await load(); } catch(err){ $("#app").innerHTML = `<div class="signin" role="main"><h1>Partner page</h1><p>${esc(err.message)}</p><p class="small">Brokers use the broker portal.</p><button class="btn quiet" type="button" id="so">Sign out</button></div>`; $("#so").onclick = async () => { await sb.auth.signOut(); signin(""); }; }
+}
+start();
+</script>
+</body>
+</html>

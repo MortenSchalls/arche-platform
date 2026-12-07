@@ -8,7 +8,7 @@ This script copies it and adds what a live site needs:
   - React served from our own site (no dependency on unpkg.com at run time)
   - phone layout fixes (no sideways scrolling at 390 px)
   - the quote and call-back forms send to /api/enquiry, which stores them for the portal
-  - a privacy line under each form and a discreet "Broker login" link in the footer
+  - a privacy line under each form and discreet "Broker login" and "Partner login" links in the footer (partners have their own page, Morten 7 Dec 2026)
   - images read from image-slots.state.json (a normal file name, which every host serves)
 """
 import os, shutil, re, json, subprocess, sys
@@ -140,7 +140,7 @@ def build():
     s = s.replace('<a href="#top">Privacy</a>', '<a href="/careers.html">Careers</a><a href="/privacy.html">Privacy</a><a href="/website-terms.html">Website terms</a>')   # website terms of use, 9 Nov 2026; careers, 26 Nov 2026
     assert s.count('<a href="#top">Terms of business</a>') == 1
     s = s.replace('<a href="#top">Terms of business</a>', '<a href="/terms.html">Terms of business</a>')
-    login = f'<div style="max-width:1440px;margin:0 auto;padding:0 40px 28px;text-align:right"><a href="{PORTAL}" rel="nofollow" style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#a3a9b1">Broker login</a></div>'
+    login = f'<div style="max-width:1440px;margin:0 auto;padding:0 40px 28px;text-align:right"><a href="{PORTAL}" rel="nofollow" style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#a3a9b1">Broker login</a><a href="{PORTAL}/partner.html" rel="nofollow" style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#a3a9b1;margin-left:28px">Partner login</a></div>'
     assert s.count("</footer>") == 1
     s = s.replace("</footer>", login + "</footer>")
 

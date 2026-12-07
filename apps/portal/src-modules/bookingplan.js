@@ -28,8 +28,15 @@
   const sum = xs => (xs || []).reduce((a, x) => a + num(x.amount), 0);
 
   // ---------- margin: 9% unless the Director decides otherwise on this trip ----------
-  window.tripPrice = function(t, op, dc){ const ex = ((t && t.st) || {}).marginEx; const cost = num(op) + num(dc);
-    return ex && num(ex.pct) > 0 && num(ex.pct) < 0.5 ? (cost > 0 ? Math.ceil(cost / (1 - num(ex.pct))) : 0) : priceOf(op, dc); };
+  window.tripPrice = function(t, op, dc, noDisc){ const ex = ((t && t.st) || {}).marginEx; const cost = num(op) + num(dc);
+    const base = ex && num(ex.pct) > 0 && num(ex.pct) < 0.5 ? (cost > 0 ? Math.ceil(cost / (1 - num(ex.pct))) : 0) : priceOf(op, dc);
+    // a partner's discount (Morten, 7 Dec 2026: "from the 9% the 20% is deducted"): 20% of the fee comes off the price;
+    // never on costs added during or after the trip (noDisc), which stay with Archē and its brokers
+    const pd = !noDisc && typeof partnerDiscOf === "function" ? partnerDiscOf(t, base, cost) : null;
+    return pd ? base - pd.amount : base; };
+  // a new fee keeps a partner discount already checked at Save or Issue (st.introDisc) in step: 20% of the new fee comes off
+  const feePatch = (t, stx, st) => { const cost = num(st.opPrice) + num(st.direct), base = tripPrice({d: t.d, st: stx}, st.opPrice, st.direct, true);
+    if (!(num(st.introDisc) > 0)) return {price: base}; const disc = Math.max(0, Math.floor((base - cost) * 0.2)); return {price: base - disc, introDisc: disc}; };
   const figs = t => { const st = t.st || {}, q = t.d.quote || {}; const O = num(st.opPrice ?? q.opPrice), D = num(st.direct ?? q.direct);
     const xs = st.extraCosts || [], X = xs.reduce((a, x) => a + num(x.cost), 0), XC = xs.reduce((a, x) => a + num(x.client), 0);
     return {O, D, P: num(st.price) || tripPrice(t, O, D), F: typeof xsFixed === "function" ? xsFixed(t.d) : 0, E: typeof xsEst === "function" ? xsEst(t.d) : 0, X, XC}; };
@@ -404,11 +411,11 @@
     const b = e.target.closest && e.target.closest("#secBook [data-bka]"); if (!b) return;
     const t = tripById(S.sel); if (!t) return; const a = b.dataset.bka, st = t.st || {};
     if (a.startsWith("margin")) { if (!(S.isOwner && acting() === "owner")) return;
-      try { if (a === "marginOff") { await stWrite(t, {marginEx: null, price: priceOf(st.opPrice, st.direct)}, "Fee back to the rule (9%)"); audit("Trip fee back to the rule", st.ref || t.did); toast("Back to the rule."); return; }
+      try { if (a === "marginOff") { await stWrite(t, {marginEx: null, ...feePatch(t, {}, st)}, "Fee back to the rule (9%)"); audit("Trip fee back to the rule", st.ref || t.did); toast("Back to the rule."); return; }
         const pct = num(($("bk_mp") || {}).value) / 100, why = (($("bk_mr") || {}).value || "").trim();
         if (!(pct > 0 && pct < 0.5)) { toast("Enter the fee in percent, e.g. 8 or 12."); return; } if (why.length < 10) { toast("Write the reason (at least 10 characters)."); return; }
-        const ex = {pct, reason: why, by: S.uid, at: now()}, price = tripPrice({st: {marginEx: ex}}, st.opPrice, st.direct);
-        await stWrite(t, {marginEx: ex, price}, `Archē fee for this trip set by the Director: ${(pct * 100).toFixed(1)}% (${why})`); audit("Trip fee set by the Director", `${st.ref || t.did} · ${(pct * 100).toFixed(1)}% · ${why.slice(0, 80)}`); toast(`Archē fee ${(pct * 100).toFixed(1)}%: price ${usd(price)}.`); } catch(err){ toast("Could not save."); }
+        const ex = {pct, reason: why, by: S.uid, at: now()}, price = feePatch(t, {marginEx: ex}, st).price;
+        await stWrite(t, {marginEx: ex, ...feePatch(t, {marginEx: ex}, st)}, `Archē fee for this trip set by the Director: ${(pct * 100).toFixed(1)}% (${why})`); audit("Trip fee set by the Director", `${st.ref || t.did} · ${(pct * 100).toFixed(1)}% · ${why.slice(0, 80)}`); toast(`Archē fee ${(pct * 100).toFixed(1)}%: price ${usd(price)}.`); } catch(err){ toast("Could not save."); }
       return; }
     if (!staffOn(t)) { toast("Another person the Director has mandated, or the other owner, must do this on your own trip."); return; }
     try {
@@ -424,7 +431,7 @@
         await stWrite(t, patch, `Client money cleared: ${usd(amt)}${ref ? " (request " + ref + ")" : ""} (${usd(got)} of ${usd(owed(f, st))})`); audit("Client money recorded", `${st.ref || t.did} · ${usd(amt)} · ${d}`); toast(full ? "Paid in full." : "Recorded."); return; }
       if (a === "xcost") { const text = (($("bk_xt") || {}).value || "").trim(), cost = num(($("bk_xa") || {}).value), fm = !!(($("bk_xf") || {}).checked);
         if (!text || !(cost > 0)) { toast("Enter what the cost is and its amount."); return; }
-        const client = fm ? Math.ceil(cost) : tripPrice(t, cost, 0);   // the same margin as this trip's price
+        const client = fm ? Math.ceil(cost) : tripPrice(t, cost, 0, true);   // the same fee as this trip's price, never a partner discount
         if (await gateHold("pay", t.did + "-xcost-" + (st.extraCosts || []).length, "xcost|" + text + "|" + cost + "|" + fm, `Cost beyond the price: ${st.ref || t.did}, ${text}, ${usd(cost)} charged ${usd(client)}${fm ? " (B13, at cost)" : ""}`, "", {tripBid: t.bid, tripDid: t.did})) return;
         await stWrite(t, {extraCosts: [...(st.extraCosts || []), {text: text.slice(0, 120), cost, client, fm, at: now(), by: S.uid}]}, `Cost beyond the price: ${text} ${usd(cost)}, charged ${usd(client)}${fm ? " at cost (B13)" : ""}`);
         audit("Cost beyond the price recorded", `${st.ref || t.did} · ${usd(cost)} → ${usd(client)}`);

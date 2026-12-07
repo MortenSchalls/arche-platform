@@ -360,6 +360,7 @@ const ROWS = [
 ["One team that knows your preferences, your people and your schedule. Call us in office hours, or write at any time: we reply within the hour.","ทีมเดียวที่รู้จักความชอบ ผู้ร่วมเดินทาง และตารางเวลาของท่าน โทรหรือส่งข้อความได้ทุกเวลา","由同一支团队了解您的偏好、随行人员和日程安排。任何时候都可致电或发消息。","お客様のご希望、ご同行の方々、ご予定を把握した一つのチームが対応します。いつでもお電話・メッセージでどうぞ。"],
 ["Message on WhatsApp","ส่งข้อความทาง WhatsApp","通过 WhatsApp 发消息","WhatsApp でメッセージ"],
 ["Broker login","เข้าสู่ระบบสำหรับโบรกเกอร์","经纪人登录","ブローカー・ログイン"],
+["Partner login","เข้าสู่ระบบสำหรับพาร์ทเนอร์","合作伙伴登录","パートナー・ログイン"],
 ["Privacy notice","ประกาศความเป็นส่วนตัว","隐私声明","プライバシー通知"],
 ["Website terms","ข้อกำหนดการใช้เว็บไซต์","网站使用条款","ウェブサイト利用規約"],
 ["I agree that my details are used to answer this request.","ข้าพเจ้ายินยอมให้ใช้ข้อมูลของข้าพเจ้าเพื่อตอบคำขอนี้","我同意将我的信息用于回复此请求。","このご依頼への回答のために私の情報が使用されることに同意します。"],

@@ -27,8 +27,10 @@
   }
   function optionsText(t){
     const d = t.d, q = d.quote || {}, legs = ((d.trip || {}).legs || []).map(l => `${l.from} to ${l.to}, ${fmtD(l.date)}`).join("; ");
-    const all = [{...q, price: priceOf(q.opPrice, q.direct)}, ...(d.alts || []).map(a => ({...a, price: altPrice(a, q)}))];
-    return [`Your options for ${legs}:`, ...all.map((o, i) => `${i + 1}. ${o.aircraft}, operated by ${o.operator}${o.audit ? " (" + o.audit + ")" : ""}: USD ${o.price.toLocaleString("en-US")}, all included as listed in the confirmation.`),
+    const all = [{...q, price: priceOf(q.opPrice, q.direct), cost: num(q.opPrice) + num(q.direct)}, ...(d.alts || []).map(a => ({...a, price: altPrice(a, q), cost: num(a.opPrice) + num(a.direct) + payCostOf(a.opPrice, num(a.direct), a.cur || "USD", !!q.card).total}))];
+    // a partner who gave its 20% to the client (Morten, 7 Dec 2026): each option shows the price after the discount
+    const pdOf = o => { const pd = typeof partnerDiscOf === "function" ? partnerDiscOf(t, o.price, o.cost) : null; return pd ? pd.amount : 0; }, pid = ((d.intro || {}).id) || "";
+    return [`Your options for ${legs}:`, ...all.map((o, i) => { const pd = pdOf(o); return `${i + 1}. ${o.aircraft}, operated by ${o.operator}${o.audit ? " (" + o.audit + ")" : ""}: USD ${(o.price - pd).toLocaleString("en-US")}${pd ? ` after your Partner ID: ${pid} discount of USD ${pd.toLocaleString("en-US")}` : ""}, all included as listed in the confirmation.`; }),
       "Each option is held subject to availability. Tell me which you prefer and I will confirm it with the operator."].join("\n");
   }
   const _tf = tripFile;

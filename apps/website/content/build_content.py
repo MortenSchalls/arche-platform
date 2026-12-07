@@ -262,7 +262,7 @@ def page_html(p, F, S, P):
 <div class="g"><div><span class="k">Broker disclosure</span><p>Archē Executive acts solely as agent for its clients and does not own or operate any aircraft. All flights are operated by third-party air operators holding the appropriate Air Operator Certificate, who retain full operational control of each flight. The operator for your flight is named in your quotation and charter agreement before you confirm.</p></div>
 <div><span class="k">This page</span><p>Facts checked on {datetime.date.fromisoformat(checked).strftime('%-d %B %Y')} against the sources listed. Rules change; the operator confirms the current rules for your flight.</p><p>{html.escape(company.NAME)}{(' · UEN ' + html.escape(company.UEN)) if company.UEN else ''} · {html.escape(company.ADDRESS)}</p></div></div>
 <div class="b"><span>© {datetime.date.today().year} Archē Executive</span><span>Singapore · Worldwide</span></div>
-</div><div class="bl"><a href="https://portal.archeaviation.com" rel="nofollow">Broker login</a></div></div></footer>
+</div><div class="bl"><a href="https://portal.archeaviation.com" rel="nofollow">Broker login</a><a href="https://portal.archeaviation.com/partner.html" rel="nofollow" style="margin-left:28px">Partner login</a></div></div></footer>
 {'' if company.PUBLIC or not p.get('draft') else '<style>body{padding-bottom:34px}</style><div class="testbar">Draft · waiting for approval</div>'}
 <script src="/track.js" defer></script>
 </body>

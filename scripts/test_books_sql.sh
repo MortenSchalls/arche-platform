@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs supabase/migrations/0023_books.sql, 0024_books_auto.sql, 0025_books_fee.sql, 0026_books_accounts.sql, 0029_books_refunds.sql and supabase/tests/books.sql on a throwaway local Postgres (example data only).
+# Runs supabase/migrations/0023_books.sql, 0024_books_auto.sql, 0025_books_fee.sql, 0026_books_accounts.sql, 0029_books_refunds.sql and supabase/tests/books.sql, then 0030_partners.sql and supabase/tests/partners.sql on a throwaway local Postgres (example data only).
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd); BIN=${PGBIN:-/usr/lib/postgresql/16/bin}; D=$(mktemp -d); PORT=${PGPORT_TEST:-55432}
 chmod 777 "$D"; RUN() { if [ "$(id -u)" = 0 ]; then su postgres -c "$*"; else sh -c "$*"; fi; }
@@ -23,3 +23,8 @@ RUN "$P -f $ROOT/supabase/migrations/0026_books_accounts.sql" >/dev/null   # saf
 RUN "$P -f $ROOT/supabase/migrations/0029_books_refunds.sql" >/dev/null
 RUN "$P -f $ROOT/supabase/migrations/0029_books_refunds.sql" >/dev/null   # safe to run twice
 RUN "$P -f $ROOT/supabase/tests/books.sql"
+# partners (SQL 0030, Morten 7 Dec 2026): needs the portal's my_role(); a stand-in here
+RUN "$P -c \"create table if not exists public.profiles (id uuid primary key, role text); create or replace function public.my_role() returns text language sql stable as 'select role from public.profiles where id = auth.uid()'; \"" 2>/dev/null || RUN "$P -c \"create or replace function auth.uid() returns uuid language sql stable as 'select null::uuid'; create table if not exists public.profiles (id uuid primary key, role text); create or replace function public.my_role() returns text language sql stable as 'select role from public.profiles where id = auth.uid()';\""
+RUN "$P -f $ROOT/supabase/migrations/0030_partners.sql" >/dev/null
+RUN "$P -f $ROOT/supabase/migrations/0030_partners.sql" >/dev/null   # safe to run twice
+RUN "$P -f $ROOT/supabase/tests/partners.sql"

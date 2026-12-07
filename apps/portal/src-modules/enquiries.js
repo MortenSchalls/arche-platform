@@ -4,6 +4,7 @@
   let started = false;
   function watch(){ if (started || !isStaff()) return; started = true; watchCol("enquiries", snap => { S.enq = snap.docs.map(d => ({id: d.id, ...d.data()})); render(); }); }
   function line(e){
+    if (e.type === "partner") return `<b>Partner introduction ${esc(e.introId || "")}</b> from ${esc(e.partner || "")} · ${esc(e.name || "")}${e.company ? " (" + esc(e.company) + ")" : ""}${e.need ? " · " + esc(e.need) : ""}${e.disc ? " · <b>the partner gives its 20% to the client as a discount</b>" : ""}. Enter the Introduction ID on the trip.`;
     if (e.type === "callback") return `<b>Call back</b> ${esc(e.phone || "")}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
     if (e.type === "alert") return `<b>Empty-leg alerts</b> ${esc(e.email || "")}${e.route ? " · " + esc(e.route) : ""}. Email only legs that fit, each with an unsubscribe line; on unsubscribe press Delete.`;
     const legs = (e.legs || []).map(l => `${esc(l.from)} → ${esc(l.to)}${l.date ? " " + esc(fmtD(l.date)) : ""}`).join(" · ");

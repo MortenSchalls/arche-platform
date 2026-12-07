@@ -1420,6 +1420,41 @@
     "Your accountant confirms every tax figure before anything is filed with IRAS or ACRA."
    ],
    "n": "H.43"
+  },
+  {
+   "id": "partners",
+   "title": "Partners and Introduction IDs",
+   "who": "The Director (Partners); brokers (the Introduction ID on a trip); partner companies use their own partner page",
+   "purpose": "Businesses that introduce clients under the Partner Agreement (manual 12.6). Each introduction has its own Introduction ID; only the booking from it counts. The partner earns 20% of the Archē fee in the confirmed price once the booking is completed, or gives all of it to the client as a discount. Partners sign in on their own partner page (Partner login on the website) and never see the portal.",
+   "steps": [
+    "Partners (Director only): Add a partner with its company details, the date the Partner Agreement was signed and the date of our company check (KYB). It becomes Active only with both; the check is renewed every 12 months (the table shows the date to renew by). Never bank details: the partner registers its account directly with the banking partner.",
+    "Open a partner to invite its users (name and work email; one may be the administrator, who can add and remove the partner's own users). Each gets a link to choose a password and signs in on the partner page.",
+    "The partner registers each introduction on its page with the client's consent: name, company, role, work email, phone and what they need. It gets the Introduction ID at once (for example PTR-0007-0012), and the enquiry appears for us on Today with the ID.",
+    "On the trip, the broker enters the Introduction ID on the Client screen of New enquiry, while the trip is an enquiry or a quote. The portal links it to this one trip; the same ID cannot go on a second trip, a trip carries one partner only, and a trip opened before the introduction was registered keeps the earlier enquiry. The trip page then shows the introduction.",
+    "If the partner gave its 20% to the client, the price is worked out at 9% as always and the discount comes off: the confirmation shows \"Partner ID: PTR-0007-0012 discount\". The discount is checked with the partner records at Save at authorisation and at Issue, so it applies only when the introduction is linked to this trip. The partner can change its choice until the trip has its first quote. Costs added during or after the trip are never discounted or shared. Commission is worked out on the full 9% fee.",
+    "The partner sees for each introduction only the client's name, the status (Registered, Quoted, Confirmed, Payable, Paid, Discount given or Closed), the month of first departure, the Archē fee and its 20%.",
+    "Introductions: close one that will not book (No booking, Client declined, Introduced first by another partner, Not accepted); the client's contact details are then removed. Take off the trip one linked by mistake, with the reason, while the trip is not yet confirmed. A possible double (the same client email with another introduction) is flagged: the first registration counts.",
+    "To pay: once a booking is completed the share is Payable and Books posts it by itself (Introducer and partner fees). When the partner's Payable total is at least USD 500 (smaller amounts carry forward; any amount once the agreement has ended), pay its invoice through the banking partner, then Record the payment with the invoice number and date. Books posts the payment by itself."
+   ],
+   "trouble": [
+    [
+     "The broker sees \"already on another trip\"",
+     "Only that one booking counts. Check with the Director which trip the introduction belongs to."
+    ],
+    [
+     "Send the invitation is greyed out",
+     "The partner is not Active yet: fill in the agreement date and the company check date, and set Active."
+    ],
+    [
+     "A partner's total is under USD 500",
+     "It carries forward until it reaches USD 500, or is paid when the agreement ends."
+    ]
+   ],
+   "tips": [
+    "Partners never get a portal login: the database gives them nothing of the portal; every partner read and write goes through the partner server.",
+    "Never book an introduced trip outside the introduction, and never ask the client to drop the ID."
+   ],
+   "n": "H.44"
   }
  ],
  "faq": [

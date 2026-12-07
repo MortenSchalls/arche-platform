@@ -78,6 +78,10 @@
   {
    "source": "/api/books",
    "destination": "/api/me?x=books"
+  },
+  {
+   "source": "/api/partner",
+   "destination": "/api/me?x=partner"
   }
  ],
  "redirects": [

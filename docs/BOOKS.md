@@ -28,7 +28,9 @@ for an hour. Every unlock, entry, export and change goes to the Books log.
 - The money steps post by themselves, in the database, the moment they are recorded: client payment received
   (Dr client payment account / Cr client money held), operator paid (Dr client money / Cr client payment account),
   trip flown (what is left of the client money becomes the Archē fee, account 4000, trued up if a later payment arrives), broker commission
-  paid (Dr commission / Cr bank). A posting that fails is listed under Advice and never holds up the portal.
+  paid (Dr commission / Cr bank). A partner's share that becomes payable on a completed booking (Dr 5010 Introducer and partner fees / Cr 2210
+  Introducer fees payable; nothing when the partner gave its 20% to the client as a discount), and the partner's invoice paid
+  (Dr 2210 / Cr bank) (SQL 0030, Morten 7 Dec 2026). A posting that fails is listed under Advice and never holds up the portal.
 - Posted entries can never be changed or deleted (database triggers); a mistake is corrected by a reversal.
 - Every entry carries a fingerprint (SHA-256) of itself and the entry before; Settings, Check the ledger proves
   nothing was changed outside the portal.

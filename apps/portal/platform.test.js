@@ -33,6 +33,8 @@
       // sign-in by email link, leads straight to choosing one; Microsoft sign-in does not need it
       const u = data.session.user || {}, viaMs = ((u.app_metadata || {}).provider || "") === "azure";
       let pw = false; try { pw = localStorage.getItem("arche.pwlogin") === "1"; } catch (e) {}
+      // partners have their own page and never use the broker portal (Morten, 7 Dec 2026: "completely ringfence the portal")
+      if ((u.user_metadata || {}).partner) { location.replace("partner.html" + location.hash); return; }
       if (RECOVERY) { showSetPassword(data.session, false, true); return; }
       if (!viaMs && !(u.user_metadata || {}).pw_set) { showSetPassword(data.session, pw); return; }
       resolveReady(data.session); return;
