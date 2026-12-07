@@ -2,7 +2,7 @@
    Request first (Morten, 7 Dec 2026: "a reversed task, so we see the request and the broker search for the specific"):
    every sign-up from the website is a request on this list, with the routes the person flies. A broker takes a request,
    searches Avinode for empty legs on that route, and either records "Searched, nothing yet" (it comes up again the next day: empty legs change daily)
-   or types in the leg found: the portal writes the email with a one-click unsubscribe, shows anyone else whose routes fit
+   or types in the leg found: the portal writes the email with an unsubscribe link, shows anyone else whose routes fit
    the same leg, and the broker checks it and presses Send. Brokers never see email addresses. Sign-ups are deleted 12
    months after sign-up, or at once on unsubscribe. Everything goes through /api/legs. */
 (function(){
@@ -14,7 +14,8 @@
   }
   const A = () => S.legs || (S.legs = {});
   const member = () => ["owner", "ops", "broker"].includes(acting()) && !S.preview;
-  const due = r => !r.searchedAt || String(r.searchedAt).slice(0, 10) < new Date().toISOString().slice(0, 10);   // daily: empty legs change every day (Morten, 7 Dec 2026)
+  const sgDay = t => new Date(t).toLocaleDateString("en-CA", {timeZone: "Asia/Singapore"});   // the day in Singapore, where Archē works
+  const due = r => !r.searchedAt || sgDay(r.searchedAt) < sgDay(Date.now());   // daily: empty legs change every day (Morten, 7 Dec 2026)
   if (typeof FIELD_HELP === "object") Object.assign(FIELD_HELP, {
     lg_from: "Where the empty leg departs: a city or airport code. Several names may be given with / (Singapore / WSSL).",
     lg_to: "Where it arrives: a city or airport code, as above.",
@@ -55,7 +56,7 @@
       ${U.for === r.id ? legForm(r.id) : ""}</div></div>`;
     return `<div class="head"><h1>Empty-leg alerts</h1><button class="btn" type="button" data-lg="reload">Refresh</button></div>
       ${U.err ? `<div class="note bad">${esc(U.err)}</div>` : ""}
-      <p class="small muted">People who asked on our website for empty-leg alerts, with the routes they fly. Take a request, search Avinode for empty legs on that route, and send the ones that fit. You never see their email address: the portal sends the email from Archē, replies come to you, and every email has a one-click unsubscribe. Sign-ups are deleted 12 months after sign-up.</p>
+      <p class="small muted">People who asked on our website for empty-leg alerts, with the routes they fly. Take a request, search Avinode for empty legs on that route, and send the ones that fit. You never see their email address: the portal sends the email from Archē, replies come to you, and every email has an unsubscribe link. Sign-ups are deleted 12 months after sign-up.</p>
       <div class="panel"><h2>Your requests (${mine.length})</h2>${mine.length ? mine.sort((a, b) => (due(b) - due(a)) || String(a.searchedAt || "").localeCompare(String(b.searchedAt || ""))).map(card).join("") : `<p class="muted">None. Take one below.</p>`}</div>
       <div class="panel"><h2>Waiting for a broker (${open.length})</h2>${open.length ? open.map(card).join("") : `<p class="muted">Every request has a broker.</p>`}</div>
       ${others.length ? `<details class="panel"><summary><b>With other brokers (${others.length})</b></summary>${others.map(card).join("")}</details>` : ""}
@@ -95,7 +96,9 @@
         const ids = Object.entries(U.tick || {}).filter(([, on]) => on).map(([id]) => id);
         if (!ids.length) { toast("Tick at least one person."); return; }
         if (!confirm(`Send this empty leg to ${ids.length} ${ids.length === 1 ? "person" : "people"}? Each gets the email from Archē with your name; replies come to you.`)) return;
-        const j = await lapi({act: "send", leg: leg(), ids, for: x || ""}); const ok = j.result.filter(r => r.sent === "sent").length;
+        if (U.sending) return; U.sending = true; b.disabled = true;
+        let j; try { j = await lapi({act: "send", leg: leg(), ids, for: x || ""}); } finally { U.sending = false; }
+        const ok = j.result.filter(r => r.sent === "sent").length;
         toast(ok === ids.length ? `Sent to ${ok}.` : `${ok} of ${ids.length} sent.`); U.for = null; U.matches = null; U.preview = null; U.tick = {}; ["lg_from", "lg_to", "lg_date", "lg_flex", "lg_ac", "lg_seats", "lg_note"].forEach(id => S.dirty.delete && S.dirty.delete(id)); await load(); render(); return;
       }
     } catch(err){ toast(err.message); }

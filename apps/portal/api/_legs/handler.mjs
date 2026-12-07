@@ -1,8 +1,9 @@
 // Empty-leg alerts' server (Morten, 7 Dec 2026; sign-ups from the website since 27 Oct 2026, SQL 0019). POST /api/legs is
-// rewritten to /api/me?x=legs, GET /api/unsubscribe to /api/me?x=unsub (vercel.json; the plan's function limit).
+// rewritten to /api/me?x=legs, /api/unsubscribe to /api/me?x=unsub (vercel.json; the plan's function limit).
 //  - a portal member: "list" (the sign-ups: routes and dates, never email addresses), "match" (who fits a leg),
 //    "send" (the broker checks the email and presses Send: one email per person, from Archē, replies to the broker);
-//  - anyone with the link in an alert email: GET unsubscribe deletes that sign-up at once and keeps only a one-way code.
+//  - anyone with the link in an alert email: GET shows one button, its POST (or the mail program's one-click) deletes the
+//    sign-up and any other with the same address at once, keeping only a one-way code.
 // Each send is logged in leg_alerts (SQL 0031) with the leg and the sign-up ids, never addresses. Environment: SUPABASE_URL,
 // SUPABASE_SECRET_KEY, SUPABASE_PUBLISHABLE_KEY, RESEND_API_KEY, optional PORTAL_URL, LEGS_FROM.
 import { createHash } from "crypto";
@@ -33,15 +34,20 @@ const page = (title, body) => `<!doctype html><html lang="en"><head><meta charse
 <body style="margin:0;background:#f3f4f6;font:16px/1.6 Helvetica,Arial,sans-serif;color:#24262a"><div style="background:#2a2d33;color:#f3f5f8;padding:18px 24px;letter-spacing:.2em;font-size:13px">ARCHĒ EXECUTIVE</div>
 <div style="max-width:520px;margin:48px auto;padding:32px;background:#fff;border:1px solid #d9dce1"><h1 style="font:400 26px Georgia,serif;margin:0 0 12px">${title}</h1>${body}</div></body></html>`;
 
+// GET shows a page with one button; only the POST (that button, or a mail program's one-click unsubscribe, RFC 8058)
+// deletes, so a mail scanner that opens links never unsubscribes anyone by itself
 export async function unsubscribe(req, res) {
   res.setHeader("Cache-Control", "no-store"); res.setHeader("content-type", "text/html; charset=utf-8");
   const q = req.query || {}, id = String(q.id || ""), code = String(q.c || "");
   if (!isUuid(id) || !L.unsubOk(id, code, process.env.SUPABASE_SECRET_KEY || "")) return res.status(400).send(page("Link not recognised", `<p>This link is not complete. Write to <a href="mailto:privacy@archeaviation.com">privacy@archeaviation.com</a> and we stop the alerts by hand.</p>`));
+  if (req.method !== "POST") return res.status(200).send(page("Stop empty-leg alerts?", `<p>Press the button and we delete your email address and the routes you gave us at once.</p><form method="post" action="/api/unsubscribe?id=${id}&amp;c=${code}"><button type="submit" style="font:15px Helvetica,Arial,sans-serif;padding:12px 22px;background:#34373d;color:#f3f5f8;border:0;cursor:pointer">Stop the alerts</button></form>`));
   const [r] = await rows(`/rest/v1/website_enquiries?select=id,data&id=eq.${id}`);
   if (r) {
-    const at = new Date().toISOString();
-    if ((r.data || {}).email) await sb("/rest/v1/optouts?on_conflict=id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: optHash(r.data.email), data: { at, from: "empty-leg alerts" }, updated_at: at }) });
-    await sb(`/rest/v1/website_enquiries?id=eq.${id}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
+    const at = new Date().toISOString(), email = String((r.data || {}).email || "").toLowerCase().trim();
+    if (email) await sb("/rest/v1/optouts?on_conflict=id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: optHash(email), data: { at, from: "empty-leg alerts" }, updated_at: at }) });
+    // every alert sign-up with the same address goes, not only the one in the link
+    const same = email ? (await rows("/rest/v1/website_enquiries?select=id,data&data->>type=eq.alert")).filter(e => String((e.data || {}).email || "").toLowerCase().trim() === email).map(e => e.id) : [];
+    for (const x of new Set([id, ...same])) await sb(`/rest/v1/website_enquiries?id=eq.${x}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
     await audit(null, "Empty-leg alerts: unsubscribed (sign-up deleted)", id);
   }
   return res.status(200).send(page("You will get no more alerts", `<p>Your email address and the routes you gave us are deleted. We keep only a one-way code so we never add you again by mistake.</p><p>If you want alerts again later, sign up on <a href="https://archeaviation.com">archeaviation.com</a>.</p>`));
@@ -92,6 +98,10 @@ export default async function handler(req, res) {
       const own = String(b.for || ""), ownOk = !!S.find(x => x.id === own && x.by === me.id);
       if (ids.some(id => !fit.has(id) && !(ownOk && id === own))) return res.status(409).json({ error: "Only people whose routes fit this leg can be sent it." });
       if (ids.length > 200) return res.status(400).json({ error: "At most 200 at a time." });
+      // never the same leg twice to the same person
+      const before = new Set((await rows("/rest/v1/leg_alerts?select=data")).filter(a => { const l = (a.data || {}).leg || {}; return L.norm(l.from) === L.norm(leg.from) && L.norm(l.to) === L.norm(leg.to) && l.date === leg.date; })
+        .flatMap(a => ((a.data || {}).to || []).filter(t => t.sent === "sent").map(t => t.id)));
+      if (ids.some(id => before.has(id))) return res.status(409).json({ error: "This leg has already been sent to someone ticked. Untick them and send again." });
       const [cfg] = await rows("/rest/v1/config?select=value&key=eq.company");
       const c = (cfg || {}).value || {}, company = [c.name, c.reg ? "UEN " + c.reg : "", c.address].filter(Boolean).join(" · ");
       const self = ((prof.data || {}).self || {}), broker = self.preferredName ? `${self.preferredName}` : (prof.contract_name || "");
@@ -103,9 +113,9 @@ export default async function handler(req, res) {
         const m = L.mailOf(leg, { route: s.route, unsub: `${PORTAL}/api/unsubscribe?id=${id}&c=${L.unsubCode(id, process.env.SUPABASE_SECRET_KEY)}`, broker, replyTo, company });
         const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" },
           body: JSON.stringify({ from: FROM, to: [s.email], reply_to: replyTo, subject: m.subject, text: m.text, html: m.html,
-            headers: { "List-Unsubscribe": `<${PORTAL}/api/unsubscribe?id=${id}&c=${L.unsubCode(id, process.env.SUPABASE_SECRET_KEY)}>` } }) });
+            headers: { "List-Unsubscribe": `<${PORTAL}/api/unsubscribe?id=${id}&c=${L.unsubCode(id, process.env.SUPABASE_SECRET_KEY)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }) });
         out.push({ id, sent: r.ok ? "sent" : `not sent (${r.status})` });
-        if (r.ok) { const [row] = await rows(`/rest/v1/website_enquiries?select=data&id=eq.${id}`); if (row) await sb(`/rest/v1/website_enquiries?id=eq.${id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data: { ...row.data, lastSent: at } }) }); }
+        if (r.ok) { const [row] = await rows(`/rest/v1/website_enquiries?select=data&id=eq.${id}`); if (row) await sb(`/rest/v1/website_enquiries?id=eq.${id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data: { ...row.data, lastSent: at, ...(ownOk && id === own ? { searchedAt: at } : {}) } }) }); }   // sending the leg for your own request is today's search
       }
       await sb("/rest/v1/leg_alerts", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ id: logId, by: me.id, at, data: { leg, to: out } }) });
       await audit(me.id, "Empty-leg alert sent", `${leg.from} to ${leg.to} ${leg.date} · ${out.filter(o => o.sent === "sent").length} of ${ids.length}`);

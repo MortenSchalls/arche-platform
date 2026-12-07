@@ -7,7 +7,7 @@ export const FEED = [
 },
 {
 "date": "2026-12-07",
-"text": "Empty-leg alerts, request first: everyone who asks on our website for empty-leg alerts is now a request under Empty-leg alerts, with the routes they fly (never their email address). Take a request, search Avinode for it every day (empty legs change daily) and press \"Searched, nothing yet\" or \"Found a leg\". The portal writes the email with your name and a one-click unsubscribe, shows anyone else the leg fits, and sends it when you press Send. The menu shows how many of your requests still need today's search."
+"text": "Empty-leg alerts, request first: everyone who asks on our website for empty-leg alerts is now a request under Empty-leg alerts, with the routes they fly (never their email address). Take a request, search Avinode for it every day (empty legs change daily) and press \"Searched, nothing yet\" or \"Found a leg\". The portal writes the email with your name and an unsubscribe link, shows anyone else the leg fits, and sends it when you press Send. The menu shows how many of your requests still need today's search."
 },
 {
 "date": "2026-12-07",
@@ -129,7 +129,7 @@ export const QUOTES = [
 "kind": "inspirational",
 "text": "You can have everything in life you want if you will just help enough other people get what they want.",
 "who": "Zig Ziglar",
-"source": "the essence of his teachings, as his publisher puts it for his memoir Ziglar on Ziglar; the idea behind See You at the Top"
+"source": "his best-known line, the premise of See You at the Top (1975), in his own words in a SUCCESS interview"
 },
 {
 "id": "aurelius-10-16",

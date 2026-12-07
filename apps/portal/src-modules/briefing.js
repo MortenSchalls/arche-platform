@@ -78,7 +78,7 @@
         <div class="row"><button class="btn" type="button" data-brf="save|${esc(wk.id)}">Save the draft</button><button class="btn" type="button" data-brf="prev|${esc(wk.id)}">${U.prev ? "Hide the preview" : "Preview"}</button><button class="btn quiet" type="button" data-brf="del|${esc(wk.id)}">Delete the draft</button></div>
         ${U.prev ? issueHtml(x) : ""}
         <h3 style="margin:8px 0 4px">3. Who gets it</h3>
-        <p class="small muted">Brokers, and people close to finishing joining (half the academy or more, or a join request or agreement in progress). Untick anyone who should not get this issue.</p>
+        <p class="small muted">Brokers, and people close to finishing joining (half the academy or more, or an agreement in progress). Untick anyone who should not get this issue.</p>
         ${D.people.length ? D.people.map(p => `<label class="check"><input type="checkbox" data-brt="${esc(p.id)}" ${U.to[p.id] ? "checked" : ""}><span>${esc(p.name)} <span class="small muted">· ${p.kind === "member" ? "broker" : "joining" + (p.progress ? ", " + esc(p.progress) : "")}</span></span></label>`).join("") : `<p class="small">Nobody to send to yet.</p>`}
         <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-brf="send|${esc(wk.id)}">Send to ${Object.values(U.to || {}).filter(Boolean).length} people</button></div></div>`;
     }

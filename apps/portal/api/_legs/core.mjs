@@ -1,6 +1,6 @@
 // Empty-leg alerts: rules (Morten, 7 Dec 2026: "YES to all"; website sign-up of 27 Oct 2026, SQL 0019). A visitor leaves
 // a work or private email and the routes they fly, with their consent; Archē emails them only legs that fit, each email
-// with a one-click unsubscribe. The broker who finds a leg types where it flies from and to; the portal shows who fits
+// with an unsubscribe link. The broker who finds a leg types where it flies from and to; the portal shows who fits
 // (never their email addresses), the broker checks the email and presses Send. Sign-ups are deleted 12 months after
 // sign-up (the contacts sweep) or at once on unsubscribe. Pure functions, used by the server and the tests.
 import { createHmac, timingSafeEqual } from "crypto";
@@ -30,10 +30,12 @@ export function cleanLeg(x) {
   if (!l.from || !l.to) throw new Error("Where the leg flies from and to.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(l.date)) throw new Error("The date of the leg.");
   if (/\b\d{8,}\b/.test(l.note)) throw new Error("No long numbers in the note.");
+  // price on request: never a price in the alert (no currency signs or codes)
+  if (/[$€£¥฿]|\b(USD|SGD|EUR|GBP|THB|HKD|AUD|CHF|JPY|AED)\b|\bprice[sd]?\s*[:=]?\s*\d/i.test([l.note, l.flex, l.aircraft].join(" "))) throw new Error("No price in an alert: the client asks for it by replying.");
   return l;
 }
 
-// the one-click unsubscribe link: a code only the server can make, tied to that one sign-up
+// the unsubscribe link: a code only the server can make, tied to that one sign-up
 export const unsubCode = (id, key) => createHmac("sha256", "unsub:" + key).update(String(id)).digest("hex").slice(0, 32);
 export function unsubOk(id, code, key) {
   const want = Buffer.from(unsubCode(id, key)), got = Buffer.from(String(code || ""));
@@ -47,12 +49,12 @@ export function mailOf(l, { route, unsub, broker, replyTo, company }) {
   const cond = "An empty leg is an aircraft flying anyway, without passengers. The operator can change the time or cancel the flight if its main trip changes; we confirm every condition in writing before you book. The price is on request.";
   const why = `You asked us for empty-leg alerts on archeaviation.com for: ${route}.`;
   const text = ["Hello,", "", "An empty leg that may fit your travel:", "", ...facts.map(f => "  " + f), "", cond, "", `Reply to this email and ${broker || "your Archē advisor"} will come back to you within the hour.`, "", why,
-    `Stop these alerts with one click: ${unsub}`, "", "Kind regards,", broker || "", "Archē Executive", company || ""].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+    `Stop these alerts: ${unsub}`, "", "Kind regards,", broker || "", "Archē Executive", company || ""].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const html = `<div style="font:15px/1.6 Helvetica,Arial,sans-serif;color:#24262a;max-width:560px"><p>Hello,</p><p>An empty leg that may fit your travel:</p>
 <table role="presentation" style="border-collapse:collapse;margin:8px 0 16px">${facts.map((f, i) => `<tr><td style="padding:4px 0;${i === 0 ? "font-size:18px;font-weight:600" : ""}">${esc(f)}</td></tr>`).join("")}</table>
 <p style="font-size:14px;color:#3b3f45">${esc(cond)}</p><p>Reply to this email and ${esc(broker || "your Archē advisor")} will come back to you within the hour.</p>
-<p style="font-size:13px;color:#5b6067;margin-top:24px">${esc(why)} <a href="${esc(unsub)}" style="color:#5b6067">Stop these alerts</a> with one click.</p>
+<p style="font-size:13px;color:#5b6067;margin-top:24px">${esc(why)} <a href="${esc(unsub)}" style="color:#5b6067">Stop these alerts</a>: one press and you are off the list.</p>
 <p>Kind regards,<br>${broker ? esc(broker) + "<br>" : ""}Archē Executive${company ? "<br><span style=\"font-size:12px;color:#5b6067\">" + esc(company) + "</span>" : ""}</p></div>`;
   return { subject: `Empty leg: ${l.from} to ${l.to}, ${day}`, text, html, replyTo };
 }

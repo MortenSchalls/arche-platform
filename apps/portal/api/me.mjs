@@ -23,7 +23,7 @@ export default async function handler(req, res) {
   if ((req.query || {}).x === "partner") return partner(req, res);   // partners (Morten, 7 Dec 2026): /api/partner
   if ((req.query || {}).x === "briefing") return briefing(req, res);   // weekly broker briefing (Morten, 7 Dec 2026): /api/briefing
   if ((req.query || {}).x === "legs") return legs(req, res);           // empty-leg alerts (Morten, 7 Dec 2026): /api/legs
-  if ((req.query || {}).x === "unsub" && req.method === "GET") return unsubscribe(req, res);   // the one-click link in an alert email
+  if ((req.query || {}).x === "unsub") return unsubscribe(req, res);   // the unsubscribe link in an alert email (GET shows a button, POST deletes)
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return res.status(503).json({ error: "not set up" });

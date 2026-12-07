@@ -39,7 +39,9 @@ export function draftFor({ feed, bank, sent, today, number }) {
   const used = new Set(sent.flatMap(i => [(i.data || {}).quote && (i.data || {}).quote.id].filter(Boolean)));
   const last = sent.map(i => (i.data || {}).sentAt || "").sort().pop();
   const from = last ? last.slice(0, 10) : new Date(Date.parse(today + "T00:00:00Z") - 7 * 864e5).toISOString().slice(0, 10);
-  const items = feed.filter(f => f.date >= from && f.date <= today).map(f => ({ date: f.date, text: f.text, on: true }));
+  // a line already offered in a sent issue never comes back (lines dated on the day of the last issue may be new or not)
+  const seen = new Set(sent.flatMap(i => ((i.data || {}).items || []).map(t => t.text)));
+  const items = feed.filter(f => f.date >= from && f.date <= today && !seen.has(f.text)).map(f => ({ date: f.date, text: f.text, on: true }));
   const quotes = pickQuotes(bank, used);
   return {
     status: "draft", number, week: isoWeek(today), title: `Archē Briefing No. ${number}`,
@@ -78,7 +80,7 @@ export function sendRefusal(x, to) {
 }
 
 // who it can go to: active brokers and members (not the Director), and people joining who are close to finishing
-// (academy at least half passed, or completed, or a join request or an agreement in progress); the Director unticks anyone
+// (academy at least half passed, or completed, or an agreement in progress) are ticked; others joining are listed to tick
 export function recipients({ profiles, joiners, users, director }) {
   const email = id => ((users.find(u => u.id === id) || {}).email || "").toLowerCase();
   const nameOf = id => { const u = users.find(u => u.id === id) || {}; return ((u.user_metadata || {}).name || (u.user_metadata || {}).full_name || "").trim(); };
@@ -90,7 +92,7 @@ export function recipients({ profiles, joiners, users, director }) {
   for (const j of joiners) {
     if (out.some(o => o.id === j.id)) continue;
     const half = j.of ? j.passed / j.of >= 0.5 : false;
-    out.push({ id: j.id, name: j.name || nameOf(j.id) || email(j.id), email: email(j.id), kind: "joining", progress: j.of ? `${j.passed} of ${j.of} academy steps` : "academy not started", on: !!(half || j.completed || j.joinRequest || j.agreement) });
+    out.push({ id: j.id, name: j.name || nameOf(j.id) || email(j.id), email: email(j.id), kind: "joining", progress: j.of ? `${j.passed} of ${j.of} academy steps` : "academy not started", on: !!(half || j.completed || j.agreement) });
   }
   return out.filter(r => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r.email));
 }

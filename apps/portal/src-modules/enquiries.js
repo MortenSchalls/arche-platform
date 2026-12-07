@@ -6,7 +6,7 @@
   function line(e){
     if (e.type === "partner") return `<b>Partner introduction ${esc(e.introId || "")}</b> from ${esc(e.partner || "")} · ${esc(e.name || "")}${e.company ? " (" + esc(e.company) + ")" : ""}${e.need ? " · " + esc(e.need) : ""}${e.disc ? " · <b>the partner gives its 20% to the client as a discount</b>" : ""}. Enter the Introduction ID on the trip.`;
     if (e.type === "callback") return `<b>Call back</b> ${esc(e.phone || "")}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
-    if (e.type === "alert") return `<b>Empty-leg alerts</b> ${esc(e.email || "")}${e.route ? " · " + esc(e.route) : ""}. On the alert list by itself: brokers send legs that fit from Empty-leg alerts, each email with a one-click unsubscribe. If the person asks by email to stop, press Delete.`;
+    if (e.type === "alert") return `<b>Empty-leg alerts</b> ${S.isOwner && acting() === "owner" ? esc(e.email || "") : "(email shown to the Director only)"}${e.route ? " · " + esc(e.route) : ""}. On the alert list by itself: brokers send legs that fit from Empty-leg alerts, each email with an unsubscribe link. If the person asks by email to stop, press Delete.`;
     const legs = (e.legs || []).map(l => `${esc(l.from)} → ${esc(l.to)}${l.date ? " " + esc(fmtD(l.date)) : ""}`).join(" · ");
     return `<b>Quote</b> ${legs} · ${esc(e.pax || "?")} pax · ${esc(e.name || "")} · ${esc(e.reach || "")} (${esc(e.reply || "")})${e.flown ? " · flown privately before: " + esc(e.flown) : ""}${e.news ? " · <b>wants empty-leg alerts and news</b>" : ""}${typeof enqSourceTag === "function" ? enqSourceTag(e) : ""}`;
   }

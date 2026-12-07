@@ -246,10 +246,11 @@ pass("partner introductions: opt-outs and 12 months without a booking remove the
 // empty-leg alert sign-ups (Morten, 7 Dec 2026): deleted 12 months after sign-up; younger ones and other enquiries stay
 { const old = new Date(Date.now() - 370 * 864e5).toISOString(), fresh = new Date(Date.now() - 300 * 864e5).toISOString();
   T.website_enquiries = [{ id: "a1", at: old, data: { type: "alert", email: "old@example.com", route: "Singapore - Bangkok" } }, { id: "a2", at: fresh, data: { type: "alert", email: "new@example.com", route: "Hong Kong" } },
-    { id: "q1", at: old, data: { type: "quote", name: "Example" } }, { id: "a3", data: { type: "alert", email: "nodate@example.com" } }];
+    { id: "q1", at: old, data: { type: "quote", name: "Example" } }, { id: "a3", data: { type: "alert", email: "nodate@example.com" } },
+    { id: "a4", at: fresh, data: { type: "alert", email: "gone@good-yachts.example" } }];
   await sweep(db, quiet);
   assert.deepStrictEqual(T.website_enquiries.map(e => e.id).sort(), ["a2", "a3", "q1"]); }
-pass("empty-leg alert sign-ups are deleted 12 months after sign-up; younger sign-ups and other enquiries stay");
+pass("empty-leg alert sign-ups are deleted 12 months after sign-up, or once the address opted out; younger sign-ups and other enquiries stay");
 
 // backup
 const bk = await backup.run(db, "/tmp/backup-test.json", quiet, "/tmp/backup-test-files"), counts = bk.counts;

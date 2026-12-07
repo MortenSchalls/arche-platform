@@ -18,6 +18,8 @@ const feed = [{ date: "2026-11-28", text: "Old item" }, { date: "2026-12-03", te
 const d1 = B.draftFor({ feed, bank: QUOTES, sent: [], today: "2026-12-07", number: 1 });
 ok("the first draft takes the last 7 days of the change log", JSON.stringify(d1.items.map(i => i.text)) === JSON.stringify(["Week item", "Today item"]) && d1.status === "draft" && d1.title === "Archē Briefing No. 1" && !d1.quote);
 const d2 = B.draftFor({ feed, bank: QUOTES, sent: [{ data: { sentAt: "2026-12-05T10:00:00Z", quote: { id: q3[0].id } } }], today: "2026-12-07", number: 2 });
+const d3 = B.draftFor({ feed, bank: QUOTES, sent: [{ data: { sentAt: "2026-12-07T10:00:00Z", items: [{ text: "Today item", on: true }] } }], today: "2026-12-14", number: 2 });
+ok("a line already in a sent issue never comes back, even one dated on the day it was sent", !d3.items.some(i => i.text === "Today item"));
 ok("a later draft takes what came after the last issue, and not its quote", JSON.stringify(d2.items.map(i => i.text)) === JSON.stringify(["Today item"]) && !d2.quotes.some(q => q.id === q3[0].id));
 ok("the Director picks one of the three offered, nothing else", B.cleanEdit(d1, { pick: q3[1].id }).quote.id === q3[1].id && throws(() => B.cleanEdit(d1, { pick: "made-up" })));
 ok("the Director's own quote needs the words, the person and where it was published", throws(() => B.cleanEdit(d1, { pick: { text: "Some words here", who: "Someone" } })) && B.cleanEdit(d1, { pick: { text: "Some words here", who: "Someone", source: "A book (1999)" } }).quote.own);
@@ -41,6 +43,7 @@ ok("a leg needs from, to and date; no long numbers in the note", throws(() => L.
 ok("the unsubscribe code belongs to one sign-up and the server key", L.unsubOk("s1", L.unsubCode("s1", "k"), "k") && !L.unsubOk("s2", L.unsubCode("s1", "k"), "k") && !L.unsubOk("s1", L.unsubCode("s1", "k"), "other") && !L.unsubOk("s1", "x", "k"));
 const lm = L.mailOf(L.cleanLeg({ from: "Singapore", to: "Bangkok", date: "2026-12-20", aircraft: "Example Jet" }), { route: "Singapore - Bangkok", unsub: "https://u.example/x", broker: "Example Broker", company: "Example Co" });
 ok("the email: the leg, the conditions in writing, why they get it, the one-click unsubscribe, no price", /Singapore to Bangkok/.test(lm.text) && /cancel/.test(lm.text) && /in writing/.test(lm.text) && /You asked us/.test(lm.text) && lm.text.includes("https://u.example/x") && /price is on request/.test(lm.text) && !/USD|\$/.test(lm.text));
+ok("no price in an alert: currency signs and codes are refused", throws(() => L.cleanLeg({ from: "Singapore", to: "Bangkok", date: "2026-12-20", note: "USD 18,500" })) && throws(() => L.cleanLeg({ from: "Singapore", to: "Bangkok", date: "2026-12-20", note: "$18k" })) && !!L.cleanLeg({ from: "Singapore", to: "Bangkok", date: "2026-12-20", aircraft: "Global 7500" }));
 ok("sign-ups are stale after 12 months", L.stale(new Date(Date.now() - 366 * 864e5).toISOString()) && !L.stale(new Date(Date.now() - 300 * 864e5).toISOString()));
 
 // ---------- the servers, against an in-memory database ----------
@@ -85,8 +88,8 @@ global.fetch = async (url, opt = {}) => {
 };
 const brief = (await import("../api/_brief/handler.mjs")).default;
 const legs = await import("../api/_legs/handler.mjs");
-const call = async (h, who, body, query) => { let out; const res = { setHeader() {}, send(x) { out = { c: 200, html: x }; return res; }, status(c) { return { json: j => (out = { c, j }), send: x => (out = { c, html: x }) }; } };
-  await h({ method: query ? "GET" : "POST", query: query || {}, headers: { authorization: "Bearer " + who }, body }, res); return out; };
+const call = async (h, who, body, query, method) => { let out; const res = { setHeader() {}, send(x) { out = { c: 200, html: x }; return res; }, status(c) { return { json: j => (out = { c, j }), send: x => (out = { c, html: x }) }; } };
+  await h({ method: method || (query ? "GET" : "POST"), query: query || {}, headers: { authorization: "Bearer " + who }, body }, res); return out; };
 
 let r = await call(brief, "brk", { act: "dir.list" });
 ok("briefing: only the Director manages issues", r.c === 403);
@@ -144,8 +147,15 @@ ok("a leg whose date has passed is not sent", r.c === 400 && !SENT.length);
 r = await call(legs.default, "brk", { act: "send", leg, ids: [E.a1], for: E.a1 });
 const mail = SENT[0] || {};
 ok("sent from Archē, replies to the broker, with the one-click unsubscribe; logged without the address", r.c === 200 && SENT.length === 1 && mail.to[0] === "one@example.com" && mail.reply_to === "broker@example.com" && /api\/unsubscribe\?id=/.test(mail.text) && !!mail.headers["List-Unsubscribe"] && DB.leg_alerts.length === 1 && !JSON.stringify(DB.leg_alerts).includes("@"));
+ok("mail programs get the one-click unsubscribe header (RFC 8058)", mail.headers["List-Unsubscribe-Post"] === "List-Unsubscribe=One-Click");
+ok("sending the leg for your own request counts as today's search", !!DB.website_enquiries.find(e => e.id === E.a1).data.searchedAt);
+r = await call(legs.default, "brk", { act: "send", leg, ids: [E.a1], for: E.a1 });
+ok("the same leg is never sent twice to the same person", r.c === 409 && SENT.length === 1);
 const link = new URL(mail.text.match(/https:\/\/\S+\/api\/unsubscribe\?\S+/)[0]);
+r = await call(legs.unsubscribe, "", null, { id: link.searchParams.get("id"), c: link.searchParams.get("c") });
+ok("opening the link only shows a button: a mail scanner never unsubscribes anyone", r.c === 200 && /Stop the alerts/.test(r.html) && DB.website_enquiries.some(e => e.id === E.a1));
+DB.website_enquiries.push({ id: "10000000-0000-0000-0000-000000000009", at: "2026-12-06T00:00:00Z", consent: true, data: { type: "alert", email: "ONE@example.com", route: "Bali" } });
 r = await call(legs.unsubscribe, "", null, { id: link.searchParams.get("id"), c: "wrong" });
 ok("a wrong unsubscribe code changes nothing", r.c === 400 && DB.website_enquiries.some(e => e.id === E.a1));
-r = await call(legs.unsubscribe, "", null, { id: link.searchParams.get("id"), c: link.searchParams.get("c") });
-ok("one click unsubscribes: the sign-up is deleted at once, only a one-way code is kept", r.c === 200 && !DB.website_enquiries.some(e => e.id === E.a1) && DB.optouts.some(o => o.id === createHash("sha256").update("e:one@example.com").digest("hex")) && /no more alerts/.test(r.html));
+r = await call(legs.unsubscribe, "", {}, { id: link.searchParams.get("id"), c: link.searchParams.get("c") }, "POST");
+ok("one click unsubscribes: the sign-up and any other with the same address are deleted at once, only a one-way code is kept", r.c === 200 && !DB.website_enquiries.some(e => e.id === E.a1 || String(e.data.email || "").toLowerCase() === "one@example.com") && DB.optouts.some(o => o.id === createHash("sha256").update("e:one@example.com").digest("hex")) && /no more alerts/.test(r.html));

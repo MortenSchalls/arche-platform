@@ -93,9 +93,13 @@ export async function sweep(db, log = () => {}, now = Date.now()) {
     }
   } catch (e) { if (!/does not exist|schema cache|PGRST205|Could not find the table/i.test(e.message || "")) throw e; }   // before SQL 0030
   // empty-leg alert sign-ups from the website (Morten, 7 Dec 2026): deleted 12 months after sign-up, the same limit as
-  // business contacts; an unsubscribe deletes them at once (the alert email's link)
+  // business contacts; an unsubscribe deletes them at once (the alert email's link), and an opt-out made anywhere else
+  // after the sign-up deletes them here
+  const optAt = new Map((await db.all("optouts")).map(o => [o.id, (o.data || {}).at || o.created_at || ""]));
   for (const e of (await db.all("website_enquiries").catch(() => [])).filter(e => (e.data || {}).type === "alert")) {
-    const t = Date.parse(e.at || (e.data || {}).at || ""); if (!t || now - t < RETENTION_DAYS * 864e5) continue;
+    const t = Date.parse(e.at || (e.data || {}).at || ""), h = (e.data || {}).email ? sha("e:" + String(e.data.email).toLowerCase().trim()) : "";
+    const out = h && optAt.has(h) && (!optAt.get(h) || !t || optAt.get(h) > new Date(t).toISOString());
+    if (!out && (!t || now - t < RETENTION_DAYS * 864e5)) continue;
     ck(await db.sb.from("website_enquiries").delete().eq("id", e.id)); removed++;
   }
   return { removed, merged };
