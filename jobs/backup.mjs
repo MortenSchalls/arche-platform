@@ -10,7 +10,8 @@ export const TABLES = ["acct_accounts", "acct_journal", "acct_lines", "acct_draf
   "profiles", "config", "intel", "region_cards", "join_requests", "prospects", "owner_prospects", "optouts", "audit_log", "faq", "trips", "trip_status",
   "payouts", "leads", "access_log", "questions", "training_runs", "roleplay_runs", "website_enquiries",
   "enquiry_pool", "enquiry_contacts", "agreements", "member_scores", "step_requests", "alert_settings",
-  "academy_progress", "academy_records", "assessments", "certificates", "push_subs", "rfqs", "screen_log", "site_events", "site_links"];
+  "academy_progress", "academy_records", "assessments", "certificates", "push_subs", "rfqs", "screen_log", "site_events", "site_links",
+  "partners", "partner_users", "partner_intros", "partner_payments"];   // partners (SQL 0030, 7 Dec 2026)
 // not backed up: locks (a few minutes' run lock, nothing to restore)
 export const SKIP_TABLES = ["locks", "acct_challenges", "acct_sessions"];   // minutes-long run locks, sign-in challenges and open books sessions: nothing to restore
 // stored files: uploaded documents, the operator registries, the research agent's key, the sanctions index
@@ -35,7 +36,7 @@ export async function run(db = connect(), out = "backup.json", log = console.log
   const dump = { exportedAt: new Date().toISOString(), source: "supabase", tables: {}, files: {} };
   // the Books tables exist only once SQL 0023 and 0024 have been run: until then the backup notes them and goes on
   for (const t of TABLES) { try { dump.tables[t] = await db.all(t); }
-    catch (e) { if (t.startsWith("acct_") && /does not exist|schema cache|PGRST205|Could not find the table/i.test(e.message || "")) { (dump.missing || (dump.missing = [])).push(t); log(`${t}: not set up yet (run SQL 0023/0024), skipped`); } else throw e; } }
+    catch (e) { if ((t.startsWith("acct_") || t.startsWith("partner")) && /does not exist|schema cache|PGRST205|Could not find the table/i.test(e.message || "")) { (dump.missing || (dump.missing = [])).push(t); log(`${t}: not set up yet (run its SQL: 0023/0024 for Books, 0030 for partners), skipped`); } else throw e; } }
   let nFiles = 0, bytes = 0;
   for (const b of BUCKETS) {
     const paths = await listAll(db.sb.storage, b); dump.files[b] = [];
