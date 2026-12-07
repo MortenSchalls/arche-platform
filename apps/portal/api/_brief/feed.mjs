@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-07",
+"text": "Archē is now on Facebook and Instagram (@archeexecutive). The email signature in your onboarding package now ends with Instagram and Facebook links under the website; copy it again from Welcome (step 2) and replace your signature. Never post for Archē from a personal profile."
+},
+{
+"date": "2026-12-07",
 "text": "You can offer our partnership to prospects who fit: travel agents, concierges, family offices and hotels whose clients fly. They introduce clients and earn 20% of the Archē fee on each completed booking (from Archē's share, never your commission), or give it to their client as a discount. Tell the Director which business is interested; the Director checks the company and signs them (manual 12.6)."
 },
 {

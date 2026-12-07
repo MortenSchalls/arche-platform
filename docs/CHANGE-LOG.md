@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 7 Dec: Archē is now on Facebook and Instagram (@archeexecutive). The email signature in your onboarding package now ends with Instagram and Facebook links under the website; copy it again from Welcome (step 2) and replace your signature. Never post for Archē from a personal profile.
 - 7 Dec (internal): Briefing: the Director can add anyone else with a portal login (for example the other owner) and send a copy of the whole issue by email to people without a login (no read log for them).
 - 7 Dec: You can offer our partnership to prospects who fit: travel agents, concierges, family offices and hotels whose clients fly. They introduce clients and earn 20% of the Archē fee on each completed booking (from Archē's share, never your commission), or give it to their client as a discount. Tell the Director which business is interested; the Director checks the company and signs them (manual 12.6).
 - 7 Dec (internal): fixed: the home page quote form's "alerts and news" tick never reached the portal since the 6 Dec form change (the send line no longer matched); it now sends, together with the new "keep my details" tick.

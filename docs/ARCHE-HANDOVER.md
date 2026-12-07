@@ -12,6 +12,7 @@ repository.
 
 ## 1. What Archē is
 
+- 7 Dec 2026 (staging, Morten said "release"): **Social media live, signature links.** Facebook Page Archē Executive (profile.php?id=61597481843249) and Instagram @archeexecutive (business account, Aviation industry, contact@, connected to the Page in the Archē business portfolio). Launch campaign 9–31 Dec (Final versions/Social media/Launch December 2026: films 4x5/9x16 with Meta Sound Collection track "Steps Into The Dawn" from 0:05, 16x9 silent for web; photo posts 02,03,05,06,07; schedule docx). Post 1 scheduled in Business Suite for 9 Dec 14:00 CET (FB + IG reels). Rule from Morten: social media runs only from the company profiles, never personal profiles. Broker email signature (obSigHtml) now carries Instagram and Facebook links (S.company.instagram / .facebook override). Website footer links NOT added: CLAUDE.md says the website names no companies other than authorities, airport operators, cited sources and aircraft makers; asked Morten.
 - **Archē Executive** (legal name Arche Aviation Pte. Ltd., Singapore, UEN 202652508N, incorporated 16 Nov 2026; Morten the only shareholder) is a private jet charter brokerage.
   It acts as the **client's agent** and never sells flights in its own name.
 - It is **standalone**, not part of the Navoryx / Novaryx group. The founder stays **anonymous** on the website and in
