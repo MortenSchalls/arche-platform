@@ -7,7 +7,7 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthT
 
 const INK = "24262A", MUTED = "5B6067", ACCENT = "9A3412";
 const HEAD = "Cinzel", BODY = "Hanken Grotesk";
-const VERSION = "DRAFT 0.2 · 7 December 2026 · for legal review · not for signature";
+const VERSION = "DRAFT 0.3 · 7 December 2026 · for legal review · not for signature";
 
 const P = (text, o = {}) => new Paragraph({ spacing: { after: 120, line: 288 }, ...o,
   children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -38,18 +38,17 @@ const body = [
   P("This agreement is between:"),
   C("(1)", B("Arche Aviation Pte. Ltd."), ", a company incorporated in Singapore (UEN 202652508N), whose registered office is at 20 Collyer Quay, #09-01, Singapore 049319, trading as “Archē Executive” (“Archē”); and"),
   C("(2)", "the company named in Schedule 1 (the “Partner”)."),
-  P("Archē is a private jet charter broker. The Partner is a business whose clients sometimes need private flights. The Partner introduces those clients to Archē, Archē arranges and looks after their flights, and Archē pays the Partner a share of its fee on every completed booking, on the terms below."),
+  P("Archē is a private jet charter broker. The Partner is a business whose clients sometimes need private flights. The Partner introduces those clients to Archē, Archē arranges and looks after their flights, and Archē pays the Partner a share of its fee on each completed booking that comes from one of the Partner’s introductions, on the terms below."),
 
   H("1. Definitions"),
   C("1.1", B("Booking"), ": a charter flight, or a set of flights on one charter confirmation, for which Archē has issued a charter confirmation to a Client."),
-  C("1.2", B("Client"), ": a person or company the Partner registers under clause 3, and any company that books or pays for that person’s Booking."),
-  C("1.3", B("Partner Client"), ": a Client during its Protection Period."),
-  C("1.4", B("Archē fee"), ": the fee Archē charges the Client on a Booking: a fixed 9% of the price the Client pays, or another fee Archē sets for that Booking, including the fee on costs added to the Booking during or after the trip, as recorded in the Partner Portal. Costs Archē charges at cost under clause B13 of its charter confirmation carry no Archē fee. Archē sets its fee alone; a change to it needs no consent from the Partner."),
-  C("1.5", B("Completed Booking"), ": a Booking in which every flight has been operated and landed, the Client has paid in full and the payment has cleared in Archē’s account, all costs beyond the price have been charged and settled, and the operator and suppliers have been paid."),
-  C("1.6", B("Partner Portal"), ": the Partner’s page in Archē’s online portal, where the Partner registers Clients and sees what clause 5.3 describes."),
-  C("1.7", B("Protection Period"), ": for each Client, 12 months from the time the Partner registers the Client, extended to 12 months after each Booking of that Client becomes a Completed Booking, if that is later. A Booking confirmed within the Protection Period extends it even if it becomes a Completed Booking after the period would otherwise have ended."),
+  C("1.2", B("Client"), ": a person or company the Partner introduces under clause 3, and any company that books or pays for that person’s Booking."),
+  C("1.3", B("Introduction"), ": one enquiry from a Client that the Partner registers under clause 3. Each Introduction has its own Introduction ID."),
+  C("1.4", B("Introduced Booking"), ": the Booking or Bookings Archē confirms for an Introduction, which may include several flights."),
+  C("1.5", B("Archē fee"), ": the fee Archē charges the Client on a Booking: a fixed 9% of the price the Client pays, or another fee Archē sets for that Booking, including the fee on costs added to the Booking during or after the trip, as recorded in the Partner Portal. Costs Archē charges at cost under clause B13 of its charter confirmation carry no Archē fee. Archē sets its fee alone; a change to it needs no consent from the Partner."),
+  C("1.6", B("Completed Booking"), ": a Booking in which every flight has been operated and landed, the Client has paid in full and the payment has cleared in Archē’s account, all costs beyond the price have been charged and settled, and the operator and suppliers have been paid."),
+  C("1.7", B("Partner Portal"), ": the Partner’s page in Archē’s online portal, where the Partner registers Introductions and sees what clause 5.3 describes."),
   C("1.8", B("Partner Share"), ": the amount payable to the Partner under clause 5."),
-  C("1.9", B("Other partners"), ": other businesses that introduce clients to Archē under agreements like this one."),
 
   H("2. The relationship"),
   C("2.1", "Archē appoints the Partner as a non-exclusive partner for introductions. Archē may work with other partners, and the Partner may introduce clients to others."),
@@ -59,11 +58,12 @@ const body = [
   C("2.5", "The Partner is not, and is not owned or controlled by, a broker, employee or director of Archē, unless Archē agrees in writing."),
 
   H("3. Introducing a Client"),
-  C("3.1", "The Partner introduces a Client by registering the details in Schedule 3 in the Partner Portal, and only with the Client’s consent set out there. If the Partner Portal cannot be reached, the Partner emails the details to the Archē contact in Schedule 1, and Archē records them in the Partner Portal with the time of the email."),
-  C("3.2", "Every Client the Partner registers counts, whether or not the Client has been in contact with Archē before. The Partner Portal shows the time of registration and the end of the Protection Period for each Client."),
-  C("3.3", "If two partners register the same Client, the earliest registration time shown in the Partner Portal counts (for a registration sent by email, the time of the email), for as long as its Protection Period runs."),
-  C("3.4", "When a Protection Period ends, the Partner may register the Client again, and a new Protection Period then starts, unless another partner has registered the Client since and its Protection Period is running."),
-  C("3.5", "Archē may remove a registration if the Client tells Archē that it did not agree to be introduced by the Partner."),
+  C("3.1", "The Partner registers an Introduction by entering the enquiry and the details in Schedule 3 in the Partner Portal, and only with the Client’s consent set out there. If the Partner Portal cannot be reached, the Partner emails the details to the Archē contact in Schedule 1, and Archē records them in the Partner Portal with the time of the email."),
+  C("3.2", "The Partner Portal gives each Introduction its own Introduction ID and shows its status (clause 5.3) from registration until it is Paid or Closed, so the Partner can see whether the Client booked and whether its Partner Share is payable. The Partner may give the Introduction ID to the Client to quote to Archē."),
+  C("3.3", "An Introduction counts whether or not the Client has been in contact with Archē before. If two partners register the same enquiry, the one registered first in the Partner Portal counts (for a registration sent by email under clause 3.1, the time of the email)."),
+  C("3.4", "Only the Introduced Booking counts. Another Booking by the same Client counts only if the Partner registers it as a new Introduction under clause 3.1."),
+  C("3.5", "If the Client does not book, Archē closes the Introduction in the Partner Portal with a short status (for example, no booking or client declined), without giving reasons (clause 7.1)."),
+  C("3.6", "Archē may remove an Introduction if the Client tells Archē that it did not agree to be introduced by the Partner."),
 
   H("4. What each party does"),
   C("4.1", "Archē handles everything with the Client: quotes, the charter confirmation, client checks (including identity, ownership and sanctions checks), the choice of operator and aircraft, payment requests, the flights and the follow-up after the flights."),
@@ -75,10 +75,10 @@ const body = [
   C("4.3", "Each party complies with the laws that apply to its business, including on sanctions, anti-money-laundering, anti-bribery and data protection."),
 
   H("5. The Partner Share"),
-  C("5.1", "Archē pays the Partner 20% of the Archē fee on every Completed Booking of a Partner Client for which Archē issued the charter confirmation during the Protection Period, including repeat Bookings. The rate is the same for every Booking and does not change with volume."),
-  C("5.2", "The Partner Share comes out of Archē’s own fee. It is never added to the Client’s price: a Partner Client pays the same price as any other client."),
-  C("5.3", B("The Partner Portal is the source of truth."), " For each enquiry and Booking of a Partner Client, the Partner Portal shows the reference, the month of the first departure, the status (Quoted, Confirmed, Payable, Paid), the Archē fee and the Partner Share. The amount shown as Payable is the amount the Partner invoices. If the Partner believes an amount is wrong or missing, it tells Archē in writing within 30 days of the amount first appearing in the Partner Portal, or of when the Partner could reasonably have known; Archē checks it and corrects the Partner Portal if it is wrong. The amount as checked is final, except for an obvious error and subject to clause 12.8."),
-  C("5.4", "The Partner Share on a Booking becomes Payable when the Booking is a Completed Booking. The Partner then sends Archē an invoice in USD for the Payable amounts shown in the Partner Portal, and Archē pays it within 30 days of receiving a correct invoice. An invoice is for at least USD 500; smaller amounts carry forward to the next invoice. Any amount below USD 500 when this agreement ends is paid against the Partner’s invoice after the end, subject to clauses 6.4 and 10.4."),
+  C("5.1", "Archē pays the Partner 20% of the Archē fee on each Introduced Booking that becomes a Completed Booking. The rate is the same for every Introduced Booking and does not change with volume."),
+  C("5.2", "The Partner Share comes out of Archē’s own fee. It is never added to the Client’s price: a Client introduced by the Partner pays the same price as any other client."),
+  C("5.3", B("The Partner Portal is the source of truth."), " For each Introduction, the Partner Portal shows the Introduction ID, the status (Registered, Quoted, Confirmed, Payable, Paid or Closed), the month of the first departure, the Archē fee and the Partner Share. The amount shown as Payable is the amount the Partner invoices. If the Partner believes an amount is wrong or missing, it tells Archē in writing within 30 days of the amount first appearing in the Partner Portal, or of when the Partner could reasonably have known; Archē checks it and corrects the Partner Portal if it is wrong. The amount as checked is final, except for an obvious error and subject to clause 12.8."),
+  C("5.4", "The Partner Share on an Introduced Booking becomes Payable when it is a Completed Booking. The Partner then sends Archē an invoice in USD for the Payable amounts shown in the Partner Portal, and Archē pays it within 30 days of receiving a correct invoice. An invoice is for at least USD 500; smaller amounts carry forward to the next invoice. Any amount below USD 500 when this agreement ends is paid against the Partner’s invoice after the end, subject to clauses 6.4 and 10.4."),
   C("5.5", "There is no escrow and no advance. Archē holds no money for the Partner, pays no Partner Share before a Booking is a Completed Booking, and the Partner never receives or holds Client money."),
   C("5.6", "Archē pays the Partner Share only to the Partner company named in Schedule 1, by transfer through Archē’s banking partner to an account in the Partner company’s own name that the Partner registers directly with Archē’s banking partner. The Partner does not put bank details on its invoice or send them to Archē. Archē never pays an individual, a third party or in cash. A person at Archē releases each payment; nothing is paid automatically. Each party bears its own bank’s charges."),
   C("5.7", "No Partner Share is payable on a cancelled Booking or a cancelled flight (including the Archē fee on cancellation charges), on any part of a price that Archē refunds, or on costs Archē charges at cost under clause B13 of its charter confirmation. If, within 180 days after the last flight of a Booking on which a Partner Share was paid, a payment is reversed or reclaimed by a bank or an authority, or Archē refunds part of the price, Archē deducts 20% of the Archē fee contained in the amount lost from the Partner’s next payments. If no payment falls due within 6 months of the loss, the Partner repays that amount within 30 days of Archē’s request. No deduction is made where the loss was caused by Archē or the operator."),
@@ -89,19 +89,19 @@ const body = [
   H("6. Anti-bribery and fair dealing"),
   C("6.1", "Neither party offers, gives, asks for or accepts any bribe, kickback or improper payment or benefit in connection with this agreement. Both parties comply with Singapore’s Prevention of Corruption Act 1960 and the anti-bribery laws of the countries where they work."),
   C("6.2", "The Partner confirms that no part of the Partner Share is passed to anyone who works for a Client, or who acts for a Client in choosing a supplier."),
-  C("6.3", "Where the Partner acts for the Client in arranging travel or choosing suppliers (for example as its travel manager, concierge or family office), the Partner tells the Client in writing, before the Booking, that it receives a share of Archē’s fee, and confirms this in the Partner Portal when it registers the Client."),
+  C("6.3", "Where the Partner acts for the Client in arranging travel or choosing suppliers (for example as its travel manager, concierge or family office), the Partner tells the Client in writing, before the Booking, that it receives a share of Archē’s fee, and confirms this in the Partner Portal when it registers the Introduction."),
   C("6.4", "Archē may stop paying Partner Shares, and may end this agreement at once, if it reasonably believes the Partner has broken this clause 6."),
 
   H("7. Checks and sanctions"),
   C("7.1", "Archē checks every Client before a Booking, including who owns or controls a company Client, and checks the payer and the travellers on every Booking, against the sanctions lists of the United Nations, Singapore, the United States, the European Union and the United Kingdom. Archē does not accept Clients who fail these checks, and no Partner Share is payable for them. Archē need not give the Partner reasons for declining a Client."),
   C("7.2", "The Partner does not introduce anyone it knows or suspects to be subject to sanctions, or to be acting for someone who is."),
-  C("7.3", "Before this agreement starts, and every 12 months after, Archē checks the Partner, its owners of 25% or more, its controllers and its signatory against the same lists. The Partner tells Archē at once of any change in its ownership, control or signatory."),
+  C("7.3", "Before this agreement starts, and every 12 months after, Archē carries out a business check on the Partner: its registration, its owners of 25% or more, its controllers and its signatory, including checks against the same lists. The Partner gives Archē what it reasonably needs for this and tells Archē at once of any change in its ownership, control or signatory."),
 
   H("8. Personal data and Partner users"),
   C("8.1", "Each party handles personal data in line with Singapore’s Personal Data Protection Act 2012 and the data protection law that applies to it."),
   C("8.2", "The Partner shares a Client’s details with Archē only with the Client’s consent in Schedule 3, and only the details listed there. Once Archē receives them, Archē is responsible for them under its privacy notice."),
-  C("8.3", "Archē’s first message to a Client names the Partner as the source of the Client’s details and offers an opt-out. If the Client opts out, Archē deletes the Client’s details at once. Archē deletes the details of a registered Client who has not booked when the Protection Period ends."),
-  C("8.4", "For its own Partner Clients, the Partner Portal shows the Partner only the Client’s name, the Protection Period and the details in clause 5.3. Archē does not share routes, passenger names, travel documents or the Client’s payment details with the Partner."),
+  C("8.3", "Archē’s first message to a Client names the Partner as the source of the Client’s details and offers an opt-out. If the Client opts out, Archē deletes the Client’s details at once. When an Introduction is closed without a Booking, Archē deletes the Client’s contact details from it and keeps only the Introduction ID and status."),
+  C("8.4", "For its own Introductions, the Partner Portal shows the Partner only the Client’s name and the details in clause 5.3. Archē does not share routes, passenger names, travel documents or the Client’s payment details with the Partner."),
   C("8.5", "Each person who uses the Partner Portal for the Partner has their own sign-in. The Partner keeps its list of users up to date, removes anyone who leaves at once, and is responsible for what its users do in the Partner Portal."),
 
   H("9. Confidentiality"),
@@ -111,8 +111,8 @@ const body = [
   C("10.1", "This agreement starts on the date of the last signature and continues until either party ends it under this clause 10."),
   C("10.2", "Either party may end this agreement at any time with 30 days’ written notice, by email."),
   C("10.3", "Either party may end it at once if the other party seriously breaks it, including clauses 4.2, 6, 7 or 8, or becomes insolvent."),
-  C("10.4", "When the agreement ends, all Protection Periods end with it. The Partner Share remains payable on Bookings confirmed before the end date that become Completed Bookings within 6 months after it, unless Archē ended the agreement under clause 6.4 or 10.3. No Partner Share is payable on any other Booking."),
-  C("10.5", "Clauses 5.7, 5.8, 6, 8, 9, 11 and 12 continue after this agreement ends."),
+  C("10.4", "When the agreement ends, Introductions without a confirmed Booking close. The Partner Share remains payable on Introduced Bookings confirmed before the end date that become Completed Bookings within 6 months after it, unless Archē ended the agreement under clause 6.4 or 10.3. No Partner Share is payable on any other Booking."),
+  C("10.5", "Clauses 5.3 to 5.8, 6, 8, 9, 10.4, 11 and 12 continue after this agreement ends."),
 
   H("11. Liability"),
   C("11.1", "Archē is responsible to the Client for its own services under its own terms with the Client. The Partner is not responsible for the flights, and Archē is not responsible for the Partner’s own services to its clients."),
@@ -121,7 +121,7 @@ const body = [
   C("11.4", "Clause 11.2 does not limit Partner Shares due, clause 11.3, liability for fraud, or anything the law does not allow to be limited."),
 
   H("12. General"),
-  C("12.1", "This agreement is the whole agreement between the parties on its subject. Changes are valid only in writing signed by both parties, except a change to the Archē fee under clause 1.4."),
+  C("12.1", "This agreement is the whole agreement between the parties on its subject. Changes are valid only in writing signed by both parties, except a change to the Archē fee under clause 1.5."),
   C("12.2", "The Partner may not transfer this agreement. Archē may transfer it to a company in its group or to a buyer of its business, on notice."),
   C("12.3", "Notices are given by email to the addresses in Schedule 1 and take effect on the next business day in Singapore."),
   C("12.4", "No person other than the parties has any right under the Contracts (Rights of Third Parties) Act 2001 to enforce any term of this agreement."),
@@ -142,16 +142,16 @@ const body = [
   table([["Detail", "Archē"], ["Contact for introductions", "contact@archeaviation.com"], ["Email for notices and invoices", "finance@archeaviation.com"]], [3600, 5426], { head: true }),
 
   H("Schedule 2: Example of the Partner Share"),
-  P("A Partner Client books a return flight. The price the Client pays is USD 45,000, the same price as for any other client."),
+  P("A Client the Partner introduced books a return flight (the Introduced Booking). The price the Client pays is USD 45,000, the same price as for any other client."),
   table([["", "USD"], ["Price the Client pays", "45,000"], ["Archē fee (9% of the price)", "4,050"], ["Partner Share: 20% of the Archē fee", "810"]], [6426, 2600], { head: true, boldLast: true, rightCols: [1] }),
   P("The Partner Share becomes Payable once the Booking is a Completed Booking, and the Partner Portal then shows USD 810 as Payable. The figures are an example only; the Partner Share on each Booking is worked out from that Booking’s actual Archē fee, as shown in the Partner Portal.", { spacing: { before: 160, after: 120, line: 288 } }),
 
-  H("Schedule 3: Registering a Client"),
+  H("Schedule 3: Registering an Introduction"),
   P("The Partner registers these details in the Partner Portal:"),
   L("the Client’s name, or the company’s name and the contact person’s name and role;"),
   L("the Client’s work email address and telephone number;"),
   L("in a few words, what the Client is looking for (for example, the route, the dates and the number of passengers), if known;"),
-  L("confirmation that the Client agreed to be contacted by Archē, and that Archē may tell the Partner whether the Client books, the status and month of first departure of each Booking, and the Archē fee;"),
+  L("confirmation that the Client agreed to be contacted by Archē, and that Archē may tell the Partner whether the Client books, the status and month of first departure of the Booking, and the Archē fee;"),
   L("where clause 6.3 applies, confirmation that the Partner has told the Client in writing that it receives a share of Archē’s fee."),
   P("The Partner does not send passport copies, payment details or other documents. Archē asks the Client directly for what it needs."),
 
@@ -159,7 +159,8 @@ const body = [
   new Paragraph({ heading: "Heading1", children: [new TextRun({ text: "Notes for review (remove before sending)", color: ACCENT })] }),
   P("Decided by Morten on 7 December 2026: introductions only (no resale or white label); a flat 20% of the Archē fee, no tiers; for every client a partner introduces, with no check against clients Archē already knew; no escrow; payment against the partner company’s invoice, with the portal amount as the source of truth. The Partner Share comes out of Archē’s own share; the client price and the broker’s commission do not change."),
   P("To confirm before use:"),
-  L("Protection Period of 12 months, extended by each Completed Booking (clause 1.7), and the USD 500 minimum invoice (clause 5.4): proposed by Claude on 7 December 2026, waiting for Morten’s confirmation."),
+  L("Confirmed by Morten on 7 December 2026 (10:15 Bangkok): only the Introduced Booking counts, with no protection period for later bookings (clause 3.4); each Introduction has its own ID so the Partner can see whether the Client booked (clause 3.2); the USD 500 minimum, smaller amounts carried forward (clause 5.4)."),
+  L("Open question for Morten: if the Client sent Archē the same enquiry directly before the Partner registered it, does the Partner still earn its share? Clause 3.3 now covers only two partners registering the same enquiry."),
   L("Payment within 30 days of a correct invoice (clause 5.4), as in draft 0.1; Partner Share on Bookings completing up to 6 months after the end (clause 10.4), as for brokers."),
   L("Partners outside Singapore (for example Thailand, Japan or Hong Kong): any local tax, withholding or registration rules (clause 5.8)."),
   L("Clauses 6.2 and 6.3 with the lawyer for partners who act for their clients (concierges, travel managers, family offices): written disclosure before the Booking is required to avoid a secret commission under the Prevention of Corruption Act 1960."),
@@ -168,7 +169,7 @@ const body = [
 ];
 
 const doc = new Document({
-  creator: "Arche Aviation Pte. Ltd.", title: "Archē Executive Partner Agreement (draft 0.2)",
+  creator: "Arche Aviation Pte. Ltd.", title: "Archē Executive Partner Agreement (draft 0.3)",
   styles: {
     default: { document: { run: { font: BODY, size: 21, color: INK } } },
     paragraphStyles: [
@@ -185,4 +186,4 @@ const doc = new Document({
     children: body,
   }],
 });
-Packer.toBuffer(doc).then(b => fs.writeFileSync(process.argv[2] || "Arche-Partner-Agreement-DRAFT-0.2.docx", b));
+Packer.toBuffer(doc).then(b => fs.writeFileSync(process.argv[2] || "Arche-Partner-Agreement-DRAFT-0.3.docx", b));
