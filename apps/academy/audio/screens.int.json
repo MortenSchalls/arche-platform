@@ -1750,13 +1750,13 @@
   ]
  },
  {
-  "key": "6340e7e5",
+  "key": "8a389838",
   "kind": "lesson",
   "where": "m1 screen 8",
   "text": [
    "Archē Executive and the broker's role",
    "1.7 The Archē portal: one place for everything",
-   "Every enquiry, quote, document, booking, payment record and commission for Archē lives in the Archē broker portal. Nothing is quoted, sold or paid outside it, and work done outside it earns no commission. The portal opens on Today: your progress this month, your place in the team and every outstanding task, most urgent first.",
+   "Every enquiry, quote, document, booking, payment record and commission for Archē lives in the Archē broker portal. Nothing is quoted, sold or paid outside it, and work done outside it earns no commission. The portal opens on Today: your progress this month, your points and every outstanding task, most urgent first.",
    "Leads and prospects",
    "The portal assigns organisations to brokers automatically and fairly: by country and region fit, follow-up record, conversions and fair share. Every active broker receives new leads every week.",
    "These leads are prospects from research, not clients who have asked for a trip. Make first contact with every new prospect lead within 48 hours and follow up at least every 14 days. Log every contact in the portal. A lead with no contact in time moves to the next broker with its full history. After three brokers it goes to the Director.",
@@ -1773,7 +1773,7 @@
   "say": [
    "ar Kay Executive and the broker's role.",
    "The ar Kay portal, one place for everything.",
-   "Every enquiry, quote, document, booking, payment record and commission for ar Kay lives in the ar Kay broker portal. Nothing is quoted, sold or paid outside it, and work done outside it earns no commission. The portal opens on Today, your progress this month, your place in the team and every outstanding task, most urgent first.",
+   "Every enquiry, quote, document, booking, payment record and commission for ar Kay lives in the ar Kay broker portal. Nothing is quoted, sold or paid outside it, and work done outside it earns no commission. The portal opens on Today, your progress this month, your points and every outstanding task, most urgent first.",
    "Leads and prospects.",
    "The portal assigns organisations to brokers automatically and fairly, by country and region fit, follow-up record, conversions and fair share. Every active broker receives new leads every week. These leads are prospects from research, not clients who have asked for a trip. Make first contact with every new prospect lead within 48 hours and follow up at least every 14 days. Log every contact in the portal. A lead with no contact in time moves to the next broker with its full history. After three brokers it goes to the Director. A client who asks directly, website, phone, email or messaging, is an enquiry, not a lead, pick it up at once and contact the client within 15 minutes, Module 12, section 1. Not now leads are offered again after 90 days, to a different broker with a fresh approach. Add the organisations you find, each with the public source where you found it. This is a scoring measure, not a target, brokers who add ten or more a month score higher and get new leads a little sooner, nothing else depends on it. The first broker to add an organisation works it first. Duplicates are caught automatically. Adding and updating prospects earns points and a bigger share of new leads, ranks and the leaderboard are for the Director only. No separate fee is paid, commission rewards the booking. Prospects are organisations and their business contacts only, no private individuals, no bought lists, no scraping, and an opt-out in every message. Anyone who opts out is Do not contact for everyone, for good.",
    "These are the current settings. The Director can change them in the portal, its Portal rules page always shows the ones in force.",
@@ -4010,7 +4010,7 @@
   ]
  },
  {
-  "key": "5b6d0df7",
+  "key": "7f529f1d",
   "kind": "lesson",
   "where": "m9 screen 4",
   "text": [
@@ -4019,7 +4019,7 @@
    "Archē charges a fixed fee of 9% of the total booking value, the price the client pays. Because the fee is a share of the selling price, divide the cost by 0.91; do not add 9% to the cost.",
    "Right: divide by 0.91Archē cost 100,000 = 91%9%Client price 109,891 · Archē fee 9,891 = 9.0% Wrong: add 9%Archē cost 100,000Client price 109,000 · fee 9,000 = only 8.26%The Archē fee is 9% of the client price, so divide the cost by 0.91 and round up.",
    "Price formulaArchē cost = operator all-in price (including positioning legs) + supplier items Archē buys for the client, confirmed in writing + payment and conversion costs (below)Client price = Archē cost ÷ 0.91 Archē fee = client price − Archē cost = 9% of the client priceNot included: costs charged after the flight (9.2), also cost ÷ 0.91",
-   "Payment and conversion costs (Morten, 17 November 2026) are direct trip costs, inside the price like every other cost. When the operator quotes in another currency than USD, converting the client's money into that currency costs about 0.4% of the operator price. When the client pays by card, the card fee is about 3.6% of the client price. The portal adds both to the direct trip costs, so the client sees one price and the Archē fee stays 9% of it; the confirmation adds nothing for the card on top. The rates are the portal's until the banking partner's rates are agreed."
+   "Payment and conversion costs are direct trip costs, inside the price like every other cost. When the operator quotes in another currency than USD, converting the client's money into that currency costs about 0.4% of the operator price. When the client pays by card, the card fee is about 3.6% of the client price. The portal adds both to the direct trip costs, so the client sees one price and the Archē fee stays 9% of it; the confirmation adds nothing for the card on top. The rates are the portal's until the banking partner's rates are agreed."
   ],
   "say": [
    "Pricing and quoting.",
@@ -4027,7 +4027,7 @@
    "ar Kay charges a fixed fee of 9 percent of the total booking value, the price the client pays. Because the fee is a share of the selling price, divide the cost by 0.91, do not add 9 percent to the cost.",
    "Two bars. Right, an ar Kay cost of 100,000 divided by 0.91 gives a client price of 109,891, and the ar Kay fee of 9,891 is 9 percent of the price. Wrong, adding 9 percent gives 109,000, and the fee of 9,000 is only 8.26 percent of the price.",
    "Price formula. ar Kay cost = operator all-in price, including positioning legs, plus supplier items ar Kay buys for the client, confirmed in writing plus payment and conversion costs, below. Client price = ar Kay cost divided by 0.91 ar Kay fee = client price − ar Kay cost = 9 percent of the client price. Not included, costs charged after the flight, 9, section 2, also cost divided by 0.91.",
-   "Payment and conversion costs, Morten, 17 November 2026, are direct trip costs, inside the price like every other cost. When the operator quotes in another currency than, U S dollars converting the client's money into that currency costs about 0.4 percent of the operator price. When the client pays by card, the card fee is about 3.6 percent of the client price. The portal adds both to the direct trip costs, so the client sees one price and the ar Kay fee stays 9 percent of it, the confirmation adds nothing for the card on top. The rates are the portal's until the banking partner's rates are agreed."
+   "Payment and conversion costs are direct trip costs, inside the price like every other cost. When the operator quotes in another currency than, U S dollars converting the client's money into that currency costs about 0.4 percent of the operator price. When the client pays by card, the card fee is about 3.6 percent of the client price. The portal adds both to the direct trip costs, so the client sees one price and the ar Kay fee stays 9 percent of it, the confirmation adds nothing for the card on top. The rates are the portal's until the banking partner's rates are agreed."
   ]
  },
  {
@@ -5748,7 +5748,7 @@
   ]
  },
  {
-  "key": "41508e11",
+  "key": "6e50f2bf",
   "kind": "lesson",
   "where": "m14 screen 3",
   "text": [
@@ -5768,7 +5768,7 @@
    "Watch Avinode's starter broker videos in the Onboarding section of the Help Center (Appendix D.1).",
    "Step 3: Quoting and booking",
    "Step 4: Taking and making payments",
-   "Clients pay through a payment request from our banking partner (Morten, 1 December 2026): the client pays by bank transfer on the banking partner's own secure page, which shows the account to pay; our documents, emails and the portal carry none. We say banking partner, never the bank's name, as Archē may use more than one. Put the trip reference and the invoice number in the request so the payment matches the trip and the books. Create one request for each payment on the schedule and for each extra cost, and record each request's reference with that payment on the trip; the money counts only once it has cleared. Card payments, and the card held for costs during the trip, start when a banking partner accepts cards; until then costs expected during the trip are added to the balance as a written estimate and the difference is refunded or charged after the trip. The rules in Module 10 apply: we never send or accept bank details by email or chat.",
+   "Clients pay through a payment request from our banking partner: the client pays by bank transfer on the banking partner's own secure page, which shows the account to pay; our documents, emails and the portal carry none. We say banking partner, never the bank's name, as Archē may use more than one. Put the trip reference and the invoice number in the request so the payment matches the trip and the books. Create one request for each payment on the schedule and for each extra cost, and record each request's reference with that payment on the trip; the money counts only once it has cleared. Card payments, and the card held for costs during the trip, start when a banking partner accepts cards; until then costs expected during the trip are added to the balance as a written estimate and the difference is refunded or charged after the trip. The rules in Module 10 apply: we never send or accept bank details by email or chat.",
    "Step 5: What our banking partner cannot do",
    "Every banking partner refuses some countries and activities. Appendix G.7 lists the countries we cannot take payments from or pay to; check it before you quote.",
    "Step 6: Live sessions and practice",
@@ -5792,7 +5792,7 @@
    "Watch Avinode's starter broker videos in the Onboarding section of the Help Center, Appendix D, section 1.",
    "Step 3, Quoting and booking.",
    "Step 4, Taking and making payments.",
-   "Clients pay through a payment request from our banking partner, Morten, 1 December 2026, the client pays by bank transfer on the banking partner's own secure page, which shows the account to pay, our documents, emails and the portal carry none. We say banking partner, never the bank's name, as ar Kay may use more than one. Put the trip reference and the invoice number in the request so the payment matches the trip and the books. Create one request for each payment on the schedule and for each extra cost, and record each request's reference with that payment on the trip, the money counts only once it has cleared. Card payments, and the card held for costs during the trip, start when a banking partner accepts cards, until then costs expected during the trip are added to the balance as a written estimate and the difference is refunded or charged after the trip. The rules in Module 10 apply, we never send or accept bank details by email or chat.",
+   "Clients pay through a payment request from our banking partner, the client pays by bank transfer on the banking partner's own secure page, which shows the account to pay, our documents, emails and the portal carry none. We say banking partner, never the bank's name, as ar Kay may use more than one. Put the trip reference and the invoice number in the request so the payment matches the trip and the books. Create one request for each payment on the schedule and for each extra cost, and record each request's reference with that payment on the trip, the money counts only once it has cleared. Card payments, and the card held for costs during the trip, start when a banking partner accepts cards, until then costs expected during the trip are added to the balance as a written estimate and the difference is refunded or charged after the trip. The rules in Module 10 apply, we never send or accept bank details by email or chat.",
    "Step 5, What our banking partner cannot do.",
    "Every banking partner refuses some countries and activities. Appendix G, section 7 lists the countries we cannot take payments from or pay to, check it before you quote.",
    "Step 6, Live sessions and practice.",
@@ -6145,7 +6145,7 @@
   ]
  },
  {
-  "key": "b846074a",
+  "key": "e8eb8fee",
   "kind": "lesson",
   "where": "sys screen 3",
   "text": [
@@ -6155,7 +6155,7 @@
    "Who uses it: Everyone",
    "How it works",
    "The bar at the bottom holds your main sections. A red number shows how many things are waiting there.",
-   "Press Menu at the top for every other section. Choosing a section closes the menu.",
+   "Press Menu at the top for every other section: it covers the screen, with the colour theme and Sign out at the top (the Director also sees the view choice and Website, and the sections in two columns under their headings). Choosing a section closes it, as does Close. On a tablet or a phone turned sideways, Menu works the same way.",
    "Each screen has its own address, so the phone's Back button and bookmarks work, and a link to a trip opens that trip.",
    "Colour theme: choose Day, Night or Follow device in the header (under Menu on a phone). Your choice is remembered on that device.",
    "Sign out: press Sign out in the header (under Menu on a phone). It signs you out on this device only and returns to the sign-in screen. Point at it to see whose sign-in is open.",
@@ -6176,7 +6176,7 @@
    "The portal works one-handed on a phone, the main sections at the bottom, everything else under Menu.",
    "Who uses it, Everyone.",
    "How it works.",
-   "The bar at the bottom holds your main sections. A red number shows how many things are waiting there. Press Menu at the top for every other section. Choosing a section closes the menu. Each screen has its own address, so the phone's Back button and bookmarks work, and a link to a trip opens that trip. Colour theme, choose Day, Night or Follow device in the header, under Menu on a phone. Your choice is remembered on that device. Sign out, press Sign out in the header, under Menu on a phone. It signs you out on this device only and returns to the sign-in screen. Point at it to see whose sign-in is open.",
+   "The bar at the bottom holds your main sections. A red number shows how many things are waiting there. Press Menu at the top for every other section, it covers the screen, with the colour theme and Sign out at the top, the Director also sees the view choice and Website, and the sections in two columns under their headings. Choosing a section closes it, as does Close. On a tablet or a phone turned sideways, Menu works the same way. Each screen has its own address, so the phone's Back button and bookmarks work, and a link to a trip opens that trip. Colour theme, choose Day, Night or Follow device in the header, under Menu on a phone. Your choice is remembered on that device. Sign out, press Sign out in the header, under Menu on a phone. It signs you out on this device only and returns to the sign-in screen. Point at it to see whose sign-in is open.",
    "Try it in the test version, as Test Broker.",
    "Open the test version on your phone, switch between Day and Night, and find My leads in the bottom bar.",
    "If something goes wrong.",
@@ -6432,7 +6432,7 @@
   ]
  },
  {
-  "key": "2659e5e3",
+  "key": "333eae43",
   "kind": "lesson",
   "where": "sys screen 10",
   "text": [
@@ -6442,12 +6442,12 @@
    "Who uses it: Brokers",
    "How it works",
    "The trip file shows the eight booking steps as a bar at the top and only the step you are on: Client and trip, Operator quote, Checks and documents, Confirmation, Send, Authorise and issue, Signature and payment, Flight and follow-up. It opens on the step that is due; a tick shows the steps done. Tap another step to look at it, Back to the step due to return, or Show every section for the whole file on one page. Go there in the Steps list opens the step that holds the field.",
-   "Choose New enquiry, or Open an enquiry from a lead. The enquiry shows only Client and trip: the operator quote comes later, when the operators reply.",
+   "Choose New enquiry, or Open an enquiry from a lead. The enquiry shows only Client and trip: the operator quote comes later, when the operators reply. It comes in three screens, the same on a phone, tablet or computer: 1 Client, 2 Trip, 3 Intake checklist. Next moves on once the screen's required fields are filled, Back goes back, and the bar at the top jumps to a screen (forward only once the screen you are on is filled); what you typed stays when you move between them. Enter the operator quote shows the quote on its own.",
    "Enter the client: name, company, email, phone, country of residence and the payer if different.",
    "For each leg type a city, airport name or code (for example London) and pick the airport from the list. The portal stores the ICAO code and shows the airport name.",
    "Add date, local time and passengers per leg, the aircraft category and any requests.",
    "Fill in the intake checklist (Template B.1) as far as the client can tell you: lead passenger, booker, flexibility, children and infants, nationalities (countries only), luggage and special items, pets, purpose of travel, budget, payment method, source of enquiry and what the operators need to know. All optional; each is used later: the lead passenger goes to the confirmation and the screening, the other travellers, owners of 25% or more, controllers and the aircraft owner are screened with the client on every save; the payment method (bank transfer through a payment request from our banking partner; card only once a banking partner accepts cards) sets \"The client pays by card\" when cards are open.",
-   "Save the enquiry. The trip appears under My trips as Enquiry, with Ask operators on Avinode: the quote request (Template B.2) written from the trip and from For the operators, without the client's name, contacts or your own notes. Press Copy the request and paste it into Avinode. Search there without Avinode's insurance and safety filters (they show only what operators have entered), and note on the trip under Requests and notes (your own notes, never sent to operators) which operators you asked.",
+   "Save the enquiry on screen 3 (Save for now on the first two keeps what you have so far). The trip appears under My trips as Enquiry, with Ask operators on Avinode: the quote request (Template B.2) written from the trip and from For the operators, without the client's name, contacts or your own notes. Press Copy the request and paste it into Avinode. Search there without Avinode's insurance and safety filters (they show only what operators have entered), and note on the trip under Requests and notes (your own notes, never sent to operators) which operators you asked.",
    "When the operators reply, press Enter the operator quote on the trip (H.6). Already have the reply on the first call? Press Enter the operator quote now in the enquiry.",
    "Try it in the test version, as Test Broker",
    "Make a New enquiry: Singapore Seletar to Bangkok Don Mueang, 4 passengers, next month.",
@@ -6468,7 +6468,7 @@
    "Capture the client and the trip once, with the intake checklist, and send operators the request on Avinode without typing it again.",
    "Who uses it, Brokers.",
    "How it works.",
-   "The trip file shows the eight booking steps as a bar at the top and only the step you are on, Client and trip, Operator quote, Checks and documents, Confirmation, Send, Authorise and issue, Signature and payment, Flight and follow-up. It opens on the step that is due, a tick shows the steps done. Tap another step to look at it, Back to the step due to return, or Show every section for the whole file on one page. Go there in the Steps list opens the step that holds the field. Choose New enquiry, or Open an enquiry from a lead. The enquiry shows only Client and trip, the operator quote comes later, when the operators reply. Enter the client, name, company, email, phone, country of residence and the payer if different. For each leg type a city, airport name or code, for example London, and pick the airport from the list. The portal stores the ICAO code and shows the airport name. Add date, local time and passengers per leg, the aircraft category and any requests. Fill in the intake checklist, Template B, section 1, as far as the client can tell you, lead passenger, booker, flexibility, children and infants, nationalities, countries only, luggage and special items, pets, purpose of travel, budget, payment method, source of enquiry and what the operators need to know. All optional, each is used later, the lead passenger goes to the confirmation and the screening, the other travellers, owners of 25 percent or more, controllers and the aircraft owner are screened with the client on every save, the payment method, bank transfer through a payment request from our banking partner, card only once a banking partner accepts cards, sets The client pays by card when cards are open. Save the enquiry. The trip appears under My trips as Enquiry, with Ask operators on Avinode, the quote request, Template B, section 2, written from the trip and from For the operators, without the client's name, contacts or your own notes. Press Copy the request and paste it into Avinode. Search there without Avinode's insurance and safety filters, they show only what operators have entered, and note on the trip under Requests and notes, your own notes, never sent to operators, which operators you asked. When the operators reply, press Enter the operator quote on the trip, H.6. Already have the reply on the first call? Press Enter the operator quote now in the enquiry.",
+   "The trip file shows the eight booking steps as a bar at the top and only the step you are on, Client and trip, Operator quote, Checks and documents, Confirmation, Send, Authorise and issue, Signature and payment, Flight and follow-up. It opens on the step that is due, a tick shows the steps done. Tap another step to look at it, Back to the step due to return, or Show every section for the whole file on one page. Go there in the Steps list opens the step that holds the field. Choose New enquiry, or Open an enquiry from a lead. The enquiry shows only Client and trip, the operator quote comes later, when the operators reply. It comes in three screens, the same on a phone, tablet or computer, 1 Client, 2 Trip, 3 Intake checklist. Next moves on once the screen's required fields are filled, Back goes back, and the bar at the top jumps to a screen, forward only once the screen you are on is filled, what you typed stays when you move between them. Enter the operator quote shows the quote on its own. Enter the client, name, company, email, phone, country of residence and the payer if different. For each leg type a city, airport name or code, for example London, and pick the airport from the list. The portal stores the ICAO code and shows the airport name. Add date, local time and passengers per leg, the aircraft category and any requests. Fill in the intake checklist, Template B, section 1, as far as the client can tell you, lead passenger, booker, flexibility, children and infants, nationalities, countries only, luggage and special items, pets, purpose of travel, budget, payment method, source of enquiry and what the operators need to know. All optional, each is used later, the lead passenger goes to the confirmation and the screening, the other travellers, owners of 25 percent or more, controllers and the aircraft owner are screened with the client on every save, the payment method, bank transfer through a payment request from our banking partner, card only once a banking partner accepts cards, sets The client pays by card when cards are open. Save the enquiry on screen 3, Save for now on the first two keeps what you have so far. The trip appears under My trips as Enquiry, with Ask operators on Avinode, the quote request, Template B, section 2, written from the trip and from For the operators, without the client's name, contacts or your own notes. Press Copy the request and paste it into Avinode. Search there without Avinode's insurance and safety filters, they show only what operators have entered, and note on the trip under Requests and notes, your own notes, never sent to operators, which operators you asked. When the operators reply, press Enter the operator quote on the trip, H.6. Already have the reply on the first call? Press Enter the operator quote now in the enquiry.",
    "Try it in the test version, as Test Broker.",
    "Make a New enquiry, Singapore Seletar to Bangkok Don Mueang, 4 passengers, next month.",
    "If something goes wrong.",

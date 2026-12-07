@@ -150,6 +150,7 @@
         let el;
         if (go.startsWith("leg|")) { const [, i, k] = go.split("|"); const row = document.querySelector(`.leg[data-leg="${i}"]`) || document.querySelector(".leg"); el = row && row.querySelector(`[data-l="${k}"]`); }
         else el = $(go);
+        if (el && typeof edReveal === "function") edReveal(el);   // New enquiry screens (7 Dec 2026): open the screen that holds the field
         if (el) { el.scrollIntoView({block: "center"}); el.focus(); }
       }, 60);
       return;

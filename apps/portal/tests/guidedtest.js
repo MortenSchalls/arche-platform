@@ -8,6 +8,7 @@ await p.goto('http://localhost:8765/test.html?as=broker');await p.waitForTimeout
 await p.evaluate(()=>{S.view='trips';render()});await p.click('[data-act="new"]');await p.waitForTimeout(400);
 const d=new Date(Date.now()+20*864e5).toISOString().slice(0,10);
 await p.fill('#e_cn','Example Guided');await p.fill('#e_em','guided@example.com');await p.fill('#e_ct','Singapore');
+await p.click('[data-edsgo="1"]');await p.waitForTimeout(200);
 await p.fill('.leg [data-l="from"]','WSSL');await p.fill('.leg [data-l="to"]','VTBD');await p.fill('.leg [data-l="date"]',d);await p.fill('.leg [data-l="time"]','14:00');await p.fill('.leg [data-l="pax"]','4');
 ok('a ? with a plain sentence on enquiry fields'+W,await p.evaluate(()=>{const b=document.querySelector('label[for="e_ct"] button.fh');if(!b)return false;b.click();const t=document.getElementById('fh_e_ct');return !!t&&!t.hidden&&/sanctions/.test(t.textContent)}));
 await p.click('#edForm button[type=submit]');await p.waitForTimeout(2000);

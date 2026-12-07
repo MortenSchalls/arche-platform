@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 7 Dec: New enquiry now comes in three short screens, the same on phone, tablet and computer: 1 Client, 2 Trip, 3 Intake checklist. Next and Back move between them (the bar at the top jumps to any screen); nothing you type is lost, and Save for now keeps what you have so far.
 - 7 Dec: Forms on the phone: one field per row with full-width boxes, and the ? sits at the end of its label. Computers and tablets are unchanged.
 - 7 Dec: The portal now fits your phone screen properly: no more zooming in. Menu covers the screen with every section in one place (theme and Sign out at the top); tap a section to open it, or Close. The same Menu now works on tablets and on a phone turned sideways. The academy also fits the phone screen.
 

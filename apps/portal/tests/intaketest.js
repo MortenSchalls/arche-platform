@@ -6,12 +6,14 @@ for(const vw of [{width:1366,height:900},{width:390,height:844}]){
 const p=await b.newPage({viewport:vw});const errs=[];p.on('pageerror',e=>errs.push(e.message));const W=' @'+vw.width;
 await p.goto('http://localhost:8765/test.html?as=broker');await p.waitForTimeout(3000);
 await p.evaluate(()=>{S.view='trips';render()});await p.click('[data-act="new"]');await p.waitForTimeout(400);
-ok('new enquiry: client, trip and intake shown'+W,await p.isVisible('#e_cn')&&await p.isVisible('#e_iflex')&&await p.isVisible('#e_iscr'));
+ok('new enquiry opens on screen 1 of 3, Client (7 Dec 2026)'+W,await p.isVisible('#e_cn')&&!(await p.isVisible('.leg [data-l="from"]'))&&!(await p.isVisible('#e_iflex'))&&/1 of 3/.test(await p.innerText('#edsPos')));
+await p.click('[data-edsgo="1"]');await p.waitForTimeout(200);ok('Next waits for the client name'+W,await p.isVisible('#e_cn'));
 ok('new enquiry: operator quote not shown yet'+W,!(await p.isVisible('#q_op')));
 const d=new Date(Date.now()+20*864e5).toISOString().slice(0,10);
 await p.fill('#e_cn','Example Intake');await p.fill('#e_em','intake@example.com');await p.fill('#e_ct','Singapore');
+await p.click('[data-edsgo="1"]');await p.waitForTimeout(200);ok('Next: screen 2, Trip'+W,await p.isVisible('.leg [data-l="from"]')&&!(await p.isVisible('#e_cn')));
 await p.fill('.leg [data-l="from"]','WSSL');await p.fill('.leg [data-l="to"]','VTBD');await p.fill('.leg [data-l="date"]',d);await p.fill('.leg [data-l="time"]','14:00');await p.fill('.leg [data-l="pax"]','4');
-await p.fill('#e_nt','Client is allergic to nuts, call Mr Example Private');await p.fill('#e_iops','Catering for 4');await p.fill('#e_ilead','Example Lead');await p.fill('#e_iflex','±1 day');await p.fill('#e_ibags','2 golf bags');await p.fill('#e_ipets','none');await p.fill('#e_ipurp','leisure');await p.fill('#e_inat','Singapore S1234567D');
+await p.fill('#e_nt','Client is allergic to nuts, call Mr Example Private');await p.click('[data-edsgo="1"]');await p.waitForTimeout(200);await p.fill('#e_iops','Catering for 4');await p.fill('#e_ilead','Example Lead');await p.fill('#e_iflex','±1 day');await p.fill('#e_ibags','2 golf bags');await p.fill('#e_ipets','none');await p.fill('#e_ipurp','leisure');await p.fill('#e_inat','Singapore S1234567D');
 ok('no payment question while cards are closed: bank transfer through the banking partner'+W,!(await p.$('#e_ipay'))&&/banking partner/.test(await p.innerText('#e_ipayNote')));await p.fill('#e_iscr','Example Traveller Two; Example Owner Holdings');await p.selectOption('#e_isrc','Phone call');
 ok('no sideways scroll'+W,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 await p.click('#edForm button[type=submit]');await p.waitForTimeout(2000);
