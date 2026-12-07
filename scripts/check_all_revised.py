@@ -47,10 +47,11 @@ fl = (A / "portal/flow.js").read_text(); fl = fl[fl.index("function flowSVG"):fl
 ok("portal: the flow diagram (flow.js) is the same in index.html (re-render apps/manual/flow_portal.png when it changes)", fl in idx)
 
 # 4. Regenerate everything built from a master, then nothing may differ from what is there now.
-gen = ["apps/portal/src-modules/agreement-text.js", "apps/academy/build/manual.json", "apps/academy/build/edition_map.json",
+gen = ["apps/portal/api/_brief/feed.mjs", "apps/portal/src-modules/agreement-text.js", "apps/academy/build/manual.json", "apps/academy/build/edition_map.json",
        "apps/academy/dist/arche-broker-academy.html", "apps/academy/dist/charter-broker-academy.html",
        "apps/portal/academy.html", "apps/portal/academy.test.html", "apps/portal/test.html"]
 before = {g: (ROOT / g).read_bytes() for g in gen}
+run(["python3", "scripts/make_briefing_feed.py"], ROOT)   # the weekly briefing's feed: broker lines of the change log, checked quotes
 run(["python3", "make_agreement.py"], A / "portal")
 run(["node", "extract.js"], A / "academy/build")
 run(["python3", "build.py"], A / "academy/build")

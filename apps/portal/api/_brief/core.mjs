@@ -1,0 +1,114 @@
+// The weekly broker briefing: rules (CLAUDE.md, Writing, Weekly broker briefing; Morten, 4 and 7 Dec 2026).
+// A friendly, positive issue each week in the portal: it opens with a real, correctly attributed quote the Director picks
+// from three offered (one sales, one inspirational, one aviation or service), then the week's changes from the change log
+// (never internal items). Nothing is sent until the Director presses Send; then each person gets one short email with a
+// link to read it in the portal, where "I have read this" is logged. Pure functions, used by the server and the tests.
+export const KINDS = ["sales", "inspirational", "aviation"];
+export const KIND_LABEL = { sales: "Sales", inspirational: "Inspirational", aviation: "Aviation and service" };
+const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u0008\u000b-\u001f<>]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, n);
+
+// ISO week of a date (YYYY-MM-DD): "2026-W50"; the issue id is "BR-2026-W50"
+export function isoWeek(day) {
+  const d = new Date(day + "T00:00:00Z"), dow = (d.getUTCDay() + 6) % 7;   // Monday 0
+  d.setUTCDate(d.getUTCDate() - dow + 3);                                   // Thursday of this week decides the year
+  const y = d.getUTCFullYear(), jan4 = new Date(Date.UTC(y, 0, 4));
+  const w = 1 + Math.round(((d - jan4) / 864e5 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, "0")}`;
+}
+export const issueId = day => "BR-" + isoWeek(day);
+export const isIssueId = s => /^BR-\d{4}-W\d{2}$/.test(s || "");
+
+// three quotes not used in an issue already sent: one of each kind where the bank has one, else any unused
+export function pickQuotes(bank, used) {
+  const free = bank.filter(q => !used.has(q.id)), out = [];
+  for (const k of KINDS) { const q = free.find(x => x.kind === k && !out.includes(x)); if (q) out.push(q); }
+  for (const q of free) { if (out.length >= 3) break; if (!out.includes(q)) out.push(q); }
+  return out.slice(0, 3);
+}
+
+// the first issue's own words (Briefing No. 1, docs/drafts/newsletter-2026-12-07.html, agreed with Morten 7 Dec 2026);
+// later issues start from a short greeting the Director writes over
+export const FIRST = {
+  hello: "Hello everyone,\n\nWhat a week! Our website is live, our Singapore number is ringing, partners can now bring us clients, and the portal sits comfortably in your pocket. Here is everything new, in about five minutes. Thank you for all the questions and ideas that shaped it.",
+  habits: "Paid before we fly. Every service is paid before it is provided, by bank transfer through a payment request from our banking partner. Costs expected during the trip go into the balance as the operator's written estimate and are settled afterwards.\n\nSearch Avinode wide. Leave its insurance and safety filters off (they only count what operators typed in), and note on the trip which operators you asked.\n\nPromise what we deliver. Phone in office hours, written replies within the hour. Please don't promise 24/7 phone cover.\n\n\"Cost ÷ 0.91\" is there on purpose. It shows clients exactly how every extra is charged, so there is nothing to argue about later. If asked, it is our Archē fee, the same as on the charter price.",
+  soon: "Three checked options for every client to compare: best fit, best value, and an empty leg when one fits. We will tell you when it starts; until then, carry on as you do.",
+  signoff: "Have a great week, and happy selling. Morten, Director",
+};
+// a new draft: the change log lines since the last issue sent (or the last 7 days for the first issue)
+export function draftFor({ feed, bank, sent, today, number }) {
+  const used = new Set(sent.flatMap(i => [(i.data || {}).quote && (i.data || {}).quote.id].filter(Boolean)));
+  const last = sent.map(i => (i.data || {}).sentAt || "").sort().pop();
+  const from = last ? last.slice(0, 10) : new Date(Date.parse(today + "T00:00:00Z") - 7 * 864e5).toISOString().slice(0, 10);
+  const items = feed.filter(f => f.date >= from && f.date <= today).map(f => ({ date: f.date, text: f.text, on: true }));
+  const quotes = pickQuotes(bank, used);
+  return {
+    status: "draft", number, week: isoWeek(today), title: `Archē Briefing No. ${number}`,
+    quotes, quote: null,
+    hello: number === 1 ? FIRST.hello : "Hello everyone,\n\nHere is what is new this week. Thank you for the care you put into every trip.",
+    items, habits: number === 1 ? FIRST.habits : "", soon: number === 1 ? FIRST.soon : "", signoff: number === 1 ? FIRST.signoff : "Morten, Director",
+    lowQuotes: bank.filter(q => !used.has(q.id)).length < 6,
+  };
+}
+
+// what the Director may change in a draft; a quote must be one offered, or one the Director adds with its source
+export function cleanEdit(cur, patch) {
+  const x = { ...cur }, p = patch || {};
+  for (const [k, n] of [["title", 80], ["hello", 1500], ["habits", 1500], ["soon", 1500], ["signoff", 80]]) if (k in p) x[k] = clean(p[k], n);
+  if (Array.isArray(p.items)) x.items = (cur.items || []).map((it, i) => ({ ...it, on: p.items[i] === undefined ? it.on : !!p.items[i] }));
+  if ("pick" in p) {
+    const pk = p.pick;
+    if (pk === null) x.quote = null;
+    else if (typeof pk === "string") { const q = (x.quotes || []).find(q => q.id === pk); if (!q) throw new Error("Pick one of the three quotes offered."); x.quote = q; }
+    else if (pk && typeof pk === "object") {   // the Director's own quote: the words as published, the person and the source
+      const q = { id: "own-" + Date.now().toString(36), kind: KINDS.includes(pk.kind) ? pk.kind : "inspirational", text: clean(pk.text, 400), who: clean(pk.who, 120), source: clean(pk.source, 200), own: true };
+      if (q.text.length < 10 || !q.who || q.source.length < 4) throw new Error("A quote needs its words, the person and where it was published.");
+      x.quote = q;
+    }
+  }
+  return x;
+}
+
+// ready to send: a quote picked, at least one item or a message, people to send to
+export function sendRefusal(x, to) {
+  if (x.status !== "draft") return "This issue has been sent already.";
+  if (!x.quote) return "Pick the quote that opens this issue first.";
+  if (!(x.items || []).some(i => i.on) && !x.habits && !x.soon) return "Tick at least one change, or write a line, before sending.";
+  if (!to.length) return "Tick at least one person to send it to.";
+  return "";
+}
+
+// who it can go to: active brokers and members (not the Director), and people joining who are close to finishing
+// (academy at least half passed, or completed, or a join request or an agreement in progress); the Director unticks anyone
+export function recipients({ profiles, joiners, users, director }) {
+  const email = id => ((users.find(u => u.id === id) || {}).email || "").toLowerCase();
+  const nameOf = id => { const u = users.find(u => u.id === id) || {}; return ((u.user_metadata || {}).name || (u.user_metadata || {}).full_name || "").trim(); };
+  const out = [];
+  for (const p of profiles) {
+    if (p.id === director || p.active === false || !["broker", "consultant", "ops"].includes(p.role)) continue;
+    out.push({ id: p.id, name: p.contract_name || nameOf(p.id) || email(p.id), email: email(p.id), kind: "member", on: true });
+  }
+  for (const j of joiners) {
+    if (out.some(o => o.id === j.id)) continue;
+    const half = j.of ? j.passed / j.of >= 0.5 : false;
+    out.push({ id: j.id, name: j.name || nameOf(j.id) || email(j.id), email: email(j.id), kind: "joining", progress: j.of ? `${j.passed} of ${j.of} academy steps` : "academy not started", on: !!(half || j.completed || j.joinRequest || j.agreement) });
+  }
+  return out.filter(r => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r.email));
+}
+
+// the email: one short line and a link; the issue itself is read in the portal (read log)
+export function mailOf(x, { name, link }) {
+  const first = (name || "").split(/\s+/)[0] || "";
+  const text = [`Hello ${first || "there"},`, "", `${x.title} is ready for you in the portal, opening with a few words from ${x.quote ? x.quote.who.split(",")[0] : "someone worth reading"}.`, "", link, "",
+    "Open it, read it in a couple of minutes, and press \"I have read this\" at the end.", "", "Have a good week,", "Archē Executive"].join("\n");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const html = `<div style="font:15px/1.6 Helvetica,Arial,sans-serif;color:#24262a;max-width:560px"><p>Hello ${esc(first || "there")},</p><p><b>${esc(x.title)}</b> is ready for you in the portal, opening with a few words from ${esc(x.quote ? x.quote.who.split(",")[0] : "someone worth reading")}.</p>
+<p style="margin:24px 0"><a href="${esc(link)}" style="background:#34373d;color:#f3f5f8;padding:12px 22px;text-decoration:none;letter-spacing:.08em;font-size:13px">READ THE BRIEFING</a></p>
+<p style="font-size:13px;color:#5b6067">Read it in a couple of minutes and press "I have read this" at the end.</p><p>Have a good week,<br>Archē Executive</p></div>`;
+  return { subject: `${x.title}: your week at Archē`, text, html };
+}
+
+// the issue as a reader sees it: only what was ticked
+export function readerView(i) {
+  const x = i.data || {};
+  return { id: i.id, title: x.title, number: x.number, sentAt: x.sentAt, quote: x.quote, hello: x.hello, items: (x.items || []).filter(t => t.on).map(t => ({ date: t.date, text: t.text })), habits: x.habits, soon: x.soon, signoff: x.signoff };
+}

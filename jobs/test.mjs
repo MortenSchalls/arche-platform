@@ -243,6 +243,13 @@ pass("contacts older than 12 months without contact and opted-out contacts remov
   assert(I("PTR-0001-0002").client.email === "" && I("PTR-0001-0002").closed.reason === "No booking" && !T.website_enquiries[0].data.email);
   assert(I("PTR-0001-0003").client.email === "b@example.com" && I("PTR-0001-0004").client.email === "n@example.com"); }
 pass("partner introductions: opt-outs and 12 months without a booking remove the client's details (also the enquiry copy); booked and recent ones stay");
+// empty-leg alert sign-ups (Morten, 7 Dec 2026): deleted 12 months after sign-up; younger ones and other enquiries stay
+{ const old = new Date(Date.now() - 370 * 864e5).toISOString(), fresh = new Date(Date.now() - 300 * 864e5).toISOString();
+  T.website_enquiries = [{ id: "a1", at: old, data: { type: "alert", email: "old@example.com", route: "Singapore - Bangkok" } }, { id: "a2", at: fresh, data: { type: "alert", email: "new@example.com", route: "Hong Kong" } },
+    { id: "q1", at: old, data: { type: "quote", name: "Example" } }, { id: "a3", data: { type: "alert", email: "nodate@example.com" } }];
+  await sweep(db, quiet);
+  assert.deepStrictEqual(T.website_enquiries.map(e => e.id).sort(), ["a2", "a3", "q1"]); }
+pass("empty-leg alert sign-ups are deleted 12 months after sign-up; younger sign-ups and other enquiries stay");
 
 // backup
 const bk = await backup.run(db, "/tmp/backup-test.json", quiet, "/tmp/backup-test-files"), counts = bk.counts;

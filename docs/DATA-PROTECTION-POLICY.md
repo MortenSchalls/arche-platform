@@ -1,6 +1,6 @@
 # Archē Executive: Data Protection Policy and compliance register
 
-Version 1, 9 November 2026; approved by Morten as Director on 4 December 2026 (counsel review to follow after launch). Internal; not published. This is the written policy that
+Version 1, 9 November 2026; approved by Morten as Director on 4 December 2026 (counsel review to follow after launch). Revised 7 December 2026 (Morten: "YES to all"): empty-leg alert sign-ups are kept at most 12 months after sign-up, and brokers see their routes, never the email address. Internal; not published. This is the written policy that
 PDPA s.12 requires: policies and practices, a complaints process, and information for the people who work with us.
 It matches the public Privacy notice ("Last updated 12 November 2026": Australia added to where data is kept, fonts served from our own site) and follows the same standard as the Navoryx
 policy (Morten, 9 Nov 2026: "ensure we follow same GDPR rules as Navoryx").
@@ -22,7 +22,7 @@ launch blockers are closed, and the portal holds only the team's own and test da
 |---|---|---|---|---|
 | Quote request: route, dates, passengers, name, how to reach, reply channel, flown before (optional), news opt-in | Website quote form, with consent tick | Answer the request; prepare quotes | Portal (Supabase), Today and Leads | 12 months after last contact, unless it becomes a booking |
 | Call-back request: phone | Website call-back form, with consent tick | Call back | Portal | 12 months after last contact |
-| Empty-leg alerts: email, routes | Website alert form, with its own consent tick | Send alerts and news the person asked for | Portal | Until they unsubscribe |
+| Empty-leg alerts: email, routes | Website alert form, with its own consent tick | Send the alerts the person asked for (brokers see the routes, never the email address; each alert is sent by the portal with a one-click unsubscribe) | Portal | Until they unsubscribe (deleted at once), and at most 12 months after sign-up (deleted by the contacts sweep) |
 | Website statistics: page, referrer or campaign, country and city (from the network address, not stored), device type, sections reached, organisation link code | Our own script, no cookies; nothing when Do Not Track or Global Privacy Control is on | Improve the site; follow up our own outreach to organisations | Portal | 13 months |
 | Bookings: client, payer and travellers (names, contact, travel document details the operator and authorities need), trip details, confirmation, payments recorded (no bank numbers) | Brokers in the portal | Arrange and look after the trip; contract; accounts | Portal; shared with the operator, handlers and authorities for that flight; banking partner | 5 years after the trip (accounting records, Companies Act s.199; also covers AML record-keeping) |
 | KYC/KYB and sanctions screening results | Portal booking step; screening against official lists | Legal duties (CDSA, TSOFA; sanctions) | Portal, with the booking: results only (date of the check, how it was done, our own reference, and the name, country and payer it covers); no ID, passport or bank numbers and no copies of identity documents stored by Archē; reused for 12 months unless the payer, country or name changes or screening finds a possible match | 5 years after the relationship ends |

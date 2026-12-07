@@ -6,6 +6,9 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 7 Dec: The weekly briefing now lives in the portal under Briefing. Each week you get one short email with a link; the briefing opens with a quote, then what is new. Read it and press "I have read this" at the end. People close to finishing joining get it too, at the top of their joining steps.
+- 7 Dec: Empty-leg alerts, request first: everyone who asks on our website for empty-leg alerts is now a request under Empty-leg alerts, with the routes they fly (never their email address). Take a request, search Avinode for it every day (empty legs change daily) and press "Searched, nothing yet" or "Found a leg". The portal writes the email with your name and a one-click unsubscribe, shows anyone else the leg fits, and sends it when you press Send. The menu shows how many of your requests still need today's search.
+- 7 Dec (internal): SQL 0031 (briefings, read log, empty-leg alert log); the quote bank docs/QUOTES.json (nine checked quotes); privacy notice and Data Protection Policy: alert sign-ups kept at most 12 months after sign-up, deleted by the contacts sweep, at once on unsubscribe.
 - 7 Dec: If you open the partner page while signed in to the portal, it now says so and takes you back to the portal with one button (it used to say "no partner page" and offer Sign out). The Director also gets a link to see the partner page with example data.
 - 7 Dec (internal): Weekly broker briefing: each week's draft offers the Director three verified quotes (sales, inspirational, aviation or service) to pick from before Send.
 - 7 Dec (internal): Partners in Reports (Partner fees report, KPI, monthly chart; Trips report shows the Archē fee after partner shares); a partner's 20% is always of the 9% fee, also when the Director sets another fee; opt-outs and 12 months without a booking remove a partner client's details by themselves.

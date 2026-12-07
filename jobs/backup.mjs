@@ -11,7 +11,8 @@ export const TABLES = ["acct_accounts", "acct_journal", "acct_lines", "acct_draf
   "payouts", "leads", "access_log", "questions", "training_runs", "roleplay_runs", "website_enquiries",
   "enquiry_pool", "enquiry_contacts", "agreements", "member_scores", "step_requests", "alert_settings",
   "academy_progress", "academy_records", "assessments", "certificates", "push_subs", "rfqs", "screen_log", "site_events", "site_links",
-  "partners", "partner_users", "partner_intros", "partner_payments"];   // partners (SQL 0030, 7 Dec 2026)
+  "partners", "partner_users", "partner_intros", "partner_payments",   // partners (SQL 0030, 7 Dec 2026)
+  "briefings", "briefing_reads", "leg_alerts"];                        // weekly briefing and empty-leg alerts (SQL 0031, 7 Dec 2026)
 // not backed up: locks (a few minutes' run lock, nothing to restore)
 export const SKIP_TABLES = ["locks", "acct_challenges", "acct_sessions"];   // minutes-long run locks, sign-in challenges and open books sessions: nothing to restore
 // stored files: uploaded documents, the operator registries, the research agent's key, the sanctions index

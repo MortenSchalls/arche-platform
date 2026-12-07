@@ -92,6 +92,12 @@ export async function sweep(db, log = () => {}, now = Date.now()) {
       removed++;
     }
   } catch (e) { if (!/does not exist|schema cache|PGRST205|Could not find the table/i.test(e.message || "")) throw e; }   // before SQL 0030
+  // empty-leg alert sign-ups from the website (Morten, 7 Dec 2026): deleted 12 months after sign-up, the same limit as
+  // business contacts; an unsubscribe deletes them at once (the alert email's link)
+  for (const e of (await db.all("website_enquiries").catch(() => [])).filter(e => (e.data || {}).type === "alert")) {
+    const t = Date.parse(e.at || (e.data || {}).at || ""); if (!t || now - t < RETENTION_DAYS * 864e5) continue;
+    ck(await db.sb.from("website_enquiries").delete().eq("id", e.id)); removed++;
+  }
   return { removed, merged };
 }
 const ck = r => { if (r && r.error) throw new Error(r.error.message); return r; };

@@ -15,10 +15,15 @@ async function sb(path, opt = {}) {
 }
 import books from "./_books/handler.mjs";
 import partner from "./_partner/handler.mjs";
+import briefing from "./_brief/handler.mjs";
+import legs, { unsubscribe } from "./_legs/handler.mjs";
 // Books (owners only, second factor): POST /api/books is rewritten here (vercel.json); the Hobby plan allows 12 functions
 export default async function handler(req, res) {
   if ((req.query || {}).x === "books") return books(req, res);
   if ((req.query || {}).x === "partner") return partner(req, res);   // partners (Morten, 7 Dec 2026): /api/partner
+  if ((req.query || {}).x === "briefing") return briefing(req, res);   // weekly broker briefing (Morten, 7 Dec 2026): /api/briefing
+  if ((req.query || {}).x === "legs") return legs(req, res);           // empty-leg alerts (Morten, 7 Dec 2026): /api/legs
+  if ((req.query || {}).x === "unsub" && req.method === "GET") return unsubscribe(req, res);   // the one-click link in an alert email
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return res.status(503).json({ error: "not set up" });

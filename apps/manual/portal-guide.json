@@ -1457,6 +1457,73 @@
     "Never book an introduced trip outside the introduction, and never ask the client to drop the ID."
    ],
    "n": "H.44"
+  },
+  {
+   "id": "briefing",
+   "title": "Briefing (the weekly briefing)",
+   "who": "Everyone in the portal reads it; people close to finishing joining see it at the top of their joining steps; the Director writes and sends it",
+   "purpose": "A short, friendly briefing every week (manual 12.7): it opens with a real quote with its source, then the week's changes from the change log. Each person gets one short email with a link and reads the issue here; \"I have read this\" is logged for the Director.",
+   "steps": [
+    "Brokers: open Briefing (the menu shows how many issues you have not read yet). Read the issue and press \"I have read this\" at the end. Earlier issues are listed under it.",
+    "People joining: the newest issue shows at the top of your joining steps until you have read it.",
+    "The Director: Start this week's draft. The portal fills in the broker changes from the change log since the last issue and offers three quotes not used before (sales, inspirational, aviation or service), each with its source. Pick one, or use your own quote with the words exactly as published, the person and where it was published.",
+    "Edit the opening, untick changes you leave out, add small habits or what is coming soon, and use Preview to see it as everyone will.",
+    "Tick who gets it: brokers, and people joining who are close to finishing (half the academy or more, or a join request or agreement in progress) are ticked; anyone else joining is listed to tick. Press Send and confirm: each person gets one short email with a link. Nothing goes out before that press, and an issue is sent once only.",
+    "Sent shows each issue with who has read it, and when, and who has not yet."
+   ],
+   "trouble": [
+    [
+     "Start this week's draft says the issue already exists",
+     "There is one issue a week: open the draft below, or delete it and start again."
+    ],
+    [
+     "Send says to pick the quote first",
+     "Every issue opens with a quote: pick one of the three, or add your own with its source."
+    ],
+    [
+     "A person is not in the list to tick",
+     "Only active brokers and people joining with a login who have started the academy, asked to join or have an agreement are listed."
+    ]
+   ],
+   "tips": [
+    "Never invent or reword a quote. New quotes go into the quote bank only once checked against their source.",
+    "Keep it positive and short: a few minutes to read."
+   ],
+   "n": "H.45"
+  },
+  {
+   "id": "legs",
+   "title": "Empty-leg alerts",
+   "who": "Brokers and the Director",
+   "purpose": "People who asked on our website for empty-leg alerts, with the routes they fly. Each sign-up is a request: a broker takes it, searches Avinode for it every day and sends the legs that fit (manual 9.5). Brokers never see the email address; the portal sends from Archē with the broker's name and a one-click unsubscribe.",
+   "steps": [
+    "Open Empty-leg alerts. Your requests come first, then those waiting for a broker; those with other brokers are folded away at the bottom.",
+    "Take this request: it is yours, and no other broker can take it. The menu shows how many of your requests still need today's search.",
+    "Search Avinode for empty legs on that route. Nothing fits: press Searched, nothing yet; it comes up again the next day, as empty legs change daily.",
+    "A leg fits: press Found a leg and type only what the operator lists (from, to, date, flexibility, aircraft, seats, a note; never a price). Find who fits ticks your request and anyone else whose routes have both ends of the leg; people with one end are listed but not ticked.",
+    "See the email, then Send and confirm. Each person gets it from Archē with your name; replies come to you. It says the operator may change or cancel the leg, that every condition is confirmed in writing before booking, and the price is on request.",
+    "Came across a leg without a request? Use the form at the bottom of the page the same way.",
+    "Give it back puts a request back on the list; the Director can take a request off a broker."
+   ],
+   "trouble": [
+    [
+     "Send says only people whose routes fit can be sent it",
+     "Check From and To: a city or an airport code; several names with / (Singapore / WSSL)."
+    ],
+    [
+     "Send says the date has passed",
+     "A leg can only be sent before its date."
+    ],
+    [
+     "Someone asks by email to stop",
+     "The Director deletes their sign-up under Website enquiries on Today (Delete). The one-click link in every email does the same."
+    ]
+   ],
+   "tips": [
+    "Sign-ups are deleted at once on unsubscribe and by themselves 12 months after sign-up.",
+    "Never send the same leg twice to the same person; the list shows when each last had an alert."
+   ],
+   "n": "H.46"
   }
  ],
  "faqIntro": "The first 15 questions below were written before launch. From then on the FAQ grows from real questions: everyone can ask in the portal under Help, the AI answers at once, and questions asked often are added to the FAQ without names or client details. The Director reviews every entry. The live FAQ in the portal is always the current one.",

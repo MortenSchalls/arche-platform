@@ -82,6 +82,18 @@
   {
    "source": "/api/partner",
    "destination": "/api/me?x=partner"
+  },
+  {
+   "source": "/api/briefing",
+   "destination": "/api/me?x=briefing"
+  },
+  {
+   "source": "/api/legs",
+   "destination": "/api/me?x=legs"
+  },
+  {
+   "source": "/api/unsubscribe",
+   "destination": "/api/me?x=unsub"
   }
  ],
  "redirects": [
@@ -102,6 +114,21 @@
   },
   {
    "source": "/api/_books/:path*",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/api/_partner/:path*",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/api/_brief/:path*",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/api/_legs/:path*",
    "destination": "/",
    "permanent": false
   }
