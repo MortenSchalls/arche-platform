@@ -11383,6 +11383,7 @@ function edStepsInit(t){
     br_hello: "The opening lines, in a friendly and positive tone.",
     br_habits: "Optional: one or two small habits or tips that make a difference this week.",
     br_soon: "Optional: what is coming next, in a line or two.",
+    br_spot_h: "Optional: the heading of one topic told in full this week.", br_spot: "The topic in a few short paragraphs: what it is, what brokers do with it.",
     br_sign: "How the issue is signed.",
     br_qt: "Your own quote: the words exactly as published, never reworded.", br_qw: "The person who said or wrote it.", br_qs: "Where it was published (book and year, letter, speech), so anyone can check it.",
   });
@@ -11397,6 +11398,7 @@ function edStepsInit(t){
       ${q ? `<div style="background:#2b2e33;color:#fff;padding:30px 34px 26px"><p style="margin:0;font-family:Prata,Georgia,serif;font-size:40px;line-height:.6;color:#c6cbd2" aria-hidden="true">“</p><p style="margin:6px 0 14px;font-family:Prata,Georgia,serif;font-size:22px;line-height:1.45;color:#fff">${esc(q.text)}</p><p style="margin:0;font-size:14px;color:#d5d9de">${esc(q.who)}, ${esc(q.source)}</p></div>` : ""}
       <div style="padding:24px 28px">${paras(x.hello)}
         ${(x.items || []).length ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Good news this week</h3><ul style="margin:0 0 12px;padding-left:20px">${x.items.map(i => `<li style="margin:0 0 8px">${i.h ? `<b style="color:#1d2024">${esc(i.h)}</b> ` : ""}${esc(i.text)}</li>`).join("")}</ul>` : ""}
+        ${x.spot && x.spot.text ? `<div style="margin:20px 0 4px;padding:16px 18px;background:#f4f5f7;border-left:3px solid #2b2e33"><h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:0 0 8px;color:#1d2024">${esc(x.spot.h || "")}</h3>${paras(x.spot.text)}</div>` : ""}
         ${x.habits ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Small habits, big difference</h3>${paras(x.habits)}` : ""}
         ${x.soon ? `<h3 style="font-family:Prata,Georgia,serif;font-weight:400;margin:18px 0 8px;color:#1d2024">Coming soon</h3>${paras(x.soon)}` : ""}
         <p style="margin:18px 0 0">${esc(x.signoff || "")}</p></div></article>`;
@@ -11439,6 +11441,8 @@ function edStepsInit(t){
         <div class="fgrid"><label class="f" for="br_title">Title<input id="br_title" value="${esc(x.title)}"></label><label class="f" for="br_sign">Signed<input id="br_sign" value="${esc(x.signoff)}"></label></div>
         <label class="f" for="br_hello">Opening<textarea id="br_hello" rows="4">${esc(x.hello)}</textarea></label>
         <fieldset style="border:0;padding:0;margin:0"><legend class="small"><b>Good news this week</b> (from the change log, broker items only)</legend>${(x.items || []).map((it, n) => `<label class="check" style="align-items:flex-start"><input type="checkbox" data-bri="${n}" ${it.on ? "checked" : ""}><span class="small">${esc(fmtD(it.date))}: ${it.h ? "<b>" + esc(it.h) + "</b> " : ""}${esc(it.text)}</span></label>`).join("") || `<p class="small muted">No new broker items in the change log since the last issue.</p>`}</fieldset>
+        <label class="f" for="br_spot_h">In focus (one topic told in full; leave empty to leave it out)<input id="br_spot_h" value="${esc((x.spot || {}).h || "")}"></label>
+        <label class="f" for="br_spot">In focus: the text<textarea id="br_spot" rows="6">${esc((x.spot || {}).text || "")}</textarea></label>
         <label class="f" for="br_habits">Small habits, big difference<textarea id="br_habits" rows="3">${esc(x.habits || "")}</textarea></label>
         <label class="f" for="br_soon">Coming soon<textarea id="br_soon" rows="3">${esc(x.soon || "")}</textarea></label>
         <div class="row"><button class="btn" type="button" data-brf="save|${esc(wk.id)}">Save the draft</button><button class="btn" type="button" data-brf="prev|${esc(wk.id)}">${U.prev ? "Hide the preview" : "Preview"}</button><button class="btn quiet" type="button" data-brf="del|${esc(wk.id)}">Delete the draft</button></div>
@@ -11488,7 +11492,7 @@ function edStepsInit(t){
     const b = e.target.closest && e.target.closest("[data-brf]"); if (!b) return;
     const [a, x] = b.dataset.brf.split("|"), U = B();
     const v = id => ($(id) || {}).value;
-    const patch = () => ({title: v("br_title"), signoff: v("br_sign"), hello: v("br_hello"), habits: v("br_habits"), soon: v("br_soon"), items: [...document.querySelectorAll("[data-bri]")].map(c => c.checked)});
+    const patch = () => ({title: v("br_title"), signoff: v("br_sign"), hello: v("br_hello"), habits: v("br_habits"), soon: v("br_soon"), spotH: v("br_spot_h"), spotText: v("br_spot"), items: [...document.querySelectorAll("[data-bri]")].map(c => c.checked)});
     try {
       if (a === "read") { await bapi({act: "read", id: x}); toast("Thank you. Marked as read."); U.mine = undefined; render(); return; }
       if (a === "open") { e.preventDefault(); U.open = x; S.sel = x; render(); return; }

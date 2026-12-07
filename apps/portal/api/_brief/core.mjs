@@ -33,6 +33,9 @@ export const FIRST = {
   habits: "Paid before we fly. Every service is paid before it is provided, by bank transfer through a payment request from our banking partner. Costs expected during the trip go into the balance as the operator's written estimate and are settled afterwards.\n\nSearch Avinode wide. Leave its insurance and safety filters off (they only count what operators typed in), and note on the trip which operators you asked.\n\nPromise what we deliver. Phone in office hours, written replies within the hour. Please don't promise 24/7 phone cover.\n\n\"Cost ÷ 0.91\" is there on purpose. It shows clients exactly how every extra is charged, so there is nothing to argue about later. If asked, it is our Archē fee, the same as on the charter price.",
   soon: "Three checked options for every client to compare: best fit, best value, and an empty leg when one fits. We will tell you when it starts; until then, carry on as you do.",
   signoff: "Have a great week, and happy selling. Morten, Director",
+  // one topic told in full (Morten, 7 Dec 2026: "should we not expand more on the whole partner deal, as the brokers
+  // reaching out to the various prospects, they might be needed to offer this deal to them?")
+  spot: { h: "Partners: a deal you can offer", text: "Many businesses on your prospect lists are exactly who our Partner Agreement is for: travel agents, concierges, family offices and hotels whose clients fly. When you speak to one, you can offer them the partnership.\n\nThey introduce a client and we do the rest: they never quote, sell flights or take payment. For each introduction that becomes a completed booking they earn 20% of the Archē fee, paid from Archē's own share and never from your commission, or they can give all of it to their client as a discount on the price. Each introduction has its own ID, and they follow it on their own partner page. Whichever they choose, your commission is worked out on the full 9% Archē fee.\n\nHow to offer it: tell the Director which business is interested. The Director checks the company, signs the agreement with them and opens their partner page. Never promise more than this, and never pay anyone for an introduction outside a signed Partner Agreement." },
   // the first issue's news, in the friendly words agreed for it (the change log lines of the same days, said shorter)
   items: [
     { date: "2026-12-07", h: "We are live.", text: "archeaviation.com is open, scores top marks in Google's own page check and is ready for search engines. If a request ever fails to send, the visitor is asked to email us, so no client gets lost.", on: true },
@@ -57,7 +60,7 @@ export function draftFor({ feed, bank, sent, today, number }) {
     status: "draft", number, week: isoWeek(today), title: `Archē Briefing No. ${number}`,
     quotes, quote: null,
     hello: number === 1 ? FIRST.hello : "Hello everyone,\n\nHere is what is new this week. Thank you for the care you put into every trip.",
-    items, habits: number === 1 ? FIRST.habits : "", soon: number === 1 ? FIRST.soon : "", signoff: number === 1 ? FIRST.signoff : "Morten, Director",
+    items, spot: number === 1 ? { ...FIRST.spot } : { h: "", text: "" }, habits: number === 1 ? FIRST.habits : "", soon: number === 1 ? FIRST.soon : "", signoff: number === 1 ? FIRST.signoff : "Morten, Director",
     lowQuotes: bank.filter(q => !used.has(q.id)).length < 6,
   };
 }
@@ -66,6 +69,7 @@ export function draftFor({ feed, bank, sent, today, number }) {
 export function cleanEdit(cur, patch) {
   const x = { ...cur }, p = patch || {};
   for (const [k, n] of [["title", 80], ["hello", 1500], ["habits", 1500], ["soon", 1500], ["signoff", 80]]) if (k in p) x[k] = clean(p[k], n);
+  if ("spotH" in p || "spotText" in p) x.spot = { h: clean(p.spotH ?? (cur.spot || {}).h, 120), text: clean(p.spotText ?? (cur.spot || {}).text, 3000) };
   if (Array.isArray(p.items)) x.items = (cur.items || []).map((it, i) => ({ ...it, on: p.items[i] === undefined ? it.on : !!p.items[i] }));
   if ("pick" in p) {
     const pk = p.pick;
@@ -84,7 +88,7 @@ export function cleanEdit(cur, patch) {
 export function sendRefusal(x, to) {
   if (x.status !== "draft") return "This issue has been sent already.";
   if (!x.quote) return "Pick the quote that opens this issue first.";
-  if (!(x.items || []).some(i => i.on) && !x.habits && !x.soon) return "Tick at least one change, or write a line, before sending.";
+  if (!(x.items || []).some(i => i.on) && !x.habits && !x.soon && !((x.spot || {}).text)) return "Tick at least one change, or write a line, before sending.";
   if (!to.length) return "Tick at least one person to send it to.";
   return "";
 }
@@ -122,5 +126,5 @@ export function mailOf(x, { name, link }) {
 // the issue as a reader sees it: only what was ticked
 export function readerView(i) {
   const x = i.data || {};
-  return { id: i.id, title: x.title, number: x.number, sentAt: x.sentAt, quote: x.quote, hello: x.hello, items: (x.items || []).filter(t => t.on).map(t => ({ date: t.date, h: t.h || "", text: t.text })), habits: x.habits, soon: x.soon, signoff: x.signoff };
+  return { id: i.id, title: x.title, number: x.number, sentAt: x.sentAt, quote: x.quote, hello: x.hello, items: (x.items || []).filter(t => t.on).map(t => ({ date: t.date, h: t.h || "", text: t.text })), spot: x.spot && x.spot.text ? x.spot : null, habits: x.habits, soon: x.soon, signoff: x.signoff };
 }

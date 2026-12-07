@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 7 Dec: You can offer our partnership to prospects who fit: travel agents, concierges, family offices and hotels whose clients fly. They introduce clients and earn 20% of the Archē fee on each completed booking (from Archē's share, never your commission), or give it to their client as a discount. Tell the Director which business is interested; the Director checks the company and signs them (manual 12.6).
 - 7 Dec (internal): fixed: the home page quote form's "alerts and news" tick never reached the portal since the 6 Dec form change (the send line no longer matched); it now sends, together with the new "keep my details" tick.
 - 7 Dec: My clients (under Clients and prospects): clients who agreed to be offered future trips, from the new unticked box on the website quote form or their written consent that you tick on the trip's Client screen. Offer future trips only to these clients. If one asks to stop, press Opted out. Each drops off 12 months after the last contact.
 - 7 Dec: The website quote form now asks for both email and phone. Website enquiries show both, and anyone who ticks "alerts and news" on a quote request is added to Empty-leg alerts with their trip as the route (marked "Ticked alerts on a quote request").
