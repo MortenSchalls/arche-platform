@@ -511,7 +511,8 @@
     "Every 3 hours, and when the Director opens the portal, the round imports prospects brokers added, catches duplicates, merges contact updates and assigns free prospects.",
     "Each broker is scored on country and region fit, follow-up record, conversions and fair share; brokers who add prospects get a bigger share.",
     "No first contact within 48 hours, or no follow-up for 14 days, and the lead moves to the next broker with its history. After three brokers it goes to the Director.",
-    "Not now leads come back after 90 days to a different broker."
+    "Not now leads come back after 90 days to a different broker.",
+    "The Director can pause new leads for one broker in Today > Prospect rotation (Pause): that broker gets no new or moved leads and keeps the ones they have; Resume starts them again at the next round."
    ],
    "trouble": [
     [

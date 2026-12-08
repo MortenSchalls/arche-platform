@@ -208,6 +208,17 @@ pass("operators and service partners are never rotated to brokers (client assign
   const e2 = engine({ prospects: P, roster: old, leads: L, trips: [] }, {}, new Date().toISOString());
   assert(e2.writes.some(w => w.path.startsWith(`leads/${BRK}/items/`) && w.op === "set")); }
 pass("starter pace: a broker in their first 30 days has at most 10 open leads; after that the normal limit applies");
+{ const { createRequire } = await import("module"); const { engine } = createRequire(import.meta.url)("../apps/portal/engine.js");
+  const P = {}; for (let i = 0; i < 5; i++) P["q" + i] = { org: "Example Org " + i, kind: "client", status: "new", region: "Asia-Pacific", country: "Singapore" };
+  P.c1 = { org: "Example Cold Org", kind: "client", status: "assigned", assignedTo: "brkA", assignedAt: new Date(Date.now() - 5 * 864e5).toISOString(), region: "Asia-Pacific", country: "Singapore", history: [{ t: new Date(Date.now() - 5 * 864e5).toISOString(), to: "brkA" }] };
+  const L = { brkA: { c1: { org: "Example Cold Org", status: "assigned", assignedAt: P.c1.assignedAt, log: [] } } };
+  const old = new Date(Date.now() - 60 * 864e5).toISOString();
+  const roster = { brkA: { role: "broker", active: true, contractName: "Broker A", base: "Singapore", since: old }, brkP: { role: "broker", active: true, contractName: "Paused Broker", base: "Singapore", since: old, leadsPaused: true } };
+  const e = engine({ prospects: P, roster, leads: L, trips: [] }, {}, new Date().toISOString());
+  assert(!e.writes.some(w => w.path.startsWith("leads/brkP/")), "a paused broker got a lead");
+  assert(e.writes.some(w => w.path.startsWith("leads/brkA/items/q") && w.op === "set"), "the other broker still gets new leads");
+  assert(e.report.notes.some(n => /Example Cold Org: went cold but no broker has capacity/.test(n)), "the cold lead must not move to the paused broker"); }
+pass("paused broker: no new or moved leads while the Director has paused them; the others are unchanged");
 
 // sanctions list parsers
 { const sx = await import("./lib/sanctions.mjs");
