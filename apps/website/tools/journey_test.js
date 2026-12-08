@@ -32,7 +32,7 @@ let fail = 0; const ok = (n, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
     await p.screenshot({path: '/tmp/claude-0/-home-claude/3678dbf8-f26a-505b-b9f6-0376a0bfbc99/scratchpad/jm2_' + w + '.png'});
     const pv = await p.evaluate(() => !!document.querySelector('.ae-pv'));   // public preview: no trip requests, so no quote button
     if (pv) ok(w + ' preview: no quote button on the map', !(await p.$('#jm-out a.btn.p')));
-    else { const q = await p.getAttribute('#jm-out a.btn.p', 'href'); ok(w + ' quote link carries the journey', q === '/?from=Singapore&to=Tokyo#top', q); }
+    else { const q = await p.getAttribute('#jm-out a.btn.p', 'href'); ok(w + ' quote link carries the journey', q === '/contact/?from=Singapore&to=Tokyo#top', q); }
     await p.close(); }
   const p = await b.newPage(); await p.goto(U + '/?from=Singapore&to=%3Cb%3ETokyo#top'); await p.waitForTimeout(1200);
   const v = await p.evaluate(() => [...document.querySelectorAll('input')].map(i => i.value).filter(Boolean));

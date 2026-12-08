@@ -275,6 +275,7 @@ window.archeSend = function (data) {
     import seo_titles; seo_titles.run()   # titles that fit in search results (6 Dec 2026)
     import not_found; not_found.run()   # a page for unknown addresses (6 Dec 2026)
     import social_links; social_links.run()   # Archē's Facebook and Instagram in every footer (7 Dec 2026)
+    import photo_text; photo_text.run()   # no design-tool size notes, upload words or edit buttons around photos (8 Dec 2026)
     import portal_preview; portal_preview.run()   # private copy of the site for the owner inside the portal (30 Oct 2026)
 
 

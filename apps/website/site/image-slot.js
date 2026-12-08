@@ -1,94 +1,5 @@
 // @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
 // Copied omelette starter. Re-running copy_starter_component with this kind overwrites this file with the latest version (page content is unaffected).
-/* BEGIN USAGE */
-/**
- * <image-slot> — user-fillable image placeholder.
- *
- * Drop this into a deck, mockup, or page wherever a design needs an image.
- * You control the slot's shape; it sizes to its container by default. When the search_stock_photos tool
- * is available, prefill the slot by default — write the photo's URL into
- * src (with credit/credit-href); the user can still fill or replace it
- * by dragging an image file onto it (or clicking to browse). The dropped
- * image persists across reloads via a .image-slots.state.json sidecar —
- * same read-via-fetch / write-via-window.omelette pattern as
- * design_canvas.jsx, so the filled slot shows on share links, downloaded
- * zips, and PPTX export. Outside the omelette runtime the slot is read-only.
- *
- * The sidecar is a SIBLING of the HTML file that uses this component: the
- * read is a document-relative fetch, and the host resolves the bridge's
- * sidecar writes into the previewed file's directory to match (same
- * contract as design_canvas.jsx). Pages in the same directory share one
- * sidecar; keep slot ids distinct across them.
- *
- * Attributes:
- *   id           Persistence key. REQUIRED for the drop to survive reload —
- *                every slot on the page needs a distinct id.
- *   shape        'rect' | 'rounded' | 'circle' | 'pill'   (default 'rounded')
- *                'circle' applies 50% border-radius; on a non-square slot
- *                that's an ellipse — set equal width and height for a true
- *                circle.
- *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
- *                hexagons, blobs, arbitrary polygons.
- *   fit          Initial framing baseline: cover | contain.   (default 'cover')
- *                cover starts the image filling the frame (overflow cropped);
- *                contain starts it fully visible (letterboxed). Either way the
- *                user can always pan/scale from there — double-click, or the
- *                Edit control, enters reframe mode (drag to move, scroll or
- *                corner-handles to scale; Escape / click-out commits). The
- *                crop persists alongside the image in the sidecar.
- *   placeholder  Empty-state caption.                      (default 'Drop an image')
- *   src          Optional initial/fallback image URL. Prefill it with a real
- *                photo via search_stock_photos when that tool is available
- *                (set credit/credit-href from the result). A user drop
- *                overrides it; clearing the drop reveals src again.
- *   credit       Attribution text shown as a small overlay at the
- *                bottom-left of the filled slot. REQUIRED whenever src
- *                points at any Unsplash host (images.unsplash.com,
- *                plus.unsplash.com, …): an Unsplash src with no credit
- *                renders an error tile INSTEAD of the photo (Unsplash
- *                terms forbid showing their photos unattributed). Use the
- *                exact form 'Photo by {photographer name} on Unsplash' —
- *                the overlay then links the name to credit-href and
- *                'Unsplash' to the Unsplash homepage, and links back to
- *                unsplash.com automatically get the required utm referral
- *                params appended at render time. The credit belongs to
- *                the src image, so it only shows while src is what's
- *                displayed — a user-dropped image hides it.
- *   credit-href  Link for the photographer's name in the credit overlay
- *                (their Unsplash profile URL from the stock-photo search
- *                results). http(s) URLs only — anything else renders the
- *                name as plain text.
- *
- * Sizing: the slot fills its container by default (width/height 100%).
- * Put it in a sized wrapper — absolutely positioned, a grid cell, a fixed
- * frame — and it takes exactly that box. When the parent's height is
- * indefinite (ordinary flow), it falls back to full width at a 3:2 aspect
- * ratio instead of collapsing. In a shrink-to-fit parent (a float,
- * width:max-content, an unsized absolute wrapper), percentages have
- * nothing to resolve against — size the slot or its wrapper explicitly
- * there. For a fixed-size slot, set
- * width/height on the element itself (inline style), which overrides the
- * default. When
- * layering content above a slot (full-bleed layouts), make the overlay
- * click-through — pointer-events: none on scrims/text plates, re-enabled
- * on interactive children — so the slot's hover controls stay reachable.
- * Keep the slot's bottom-left corner visually clear as well: the credit
- * overlay renders there, and a dark fade or text plate covering it hides
- * the attribution Unsplash's terms require — end the fade above that
- * corner, or keep it nearly transparent where the credit sits.
- *
- * Usage:
- *   <div style="position:relative;width:100%;height:100%">      <!-- full-bleed: -->
- *     <image-slot id="bg" shape="rect"></image-slot>            <!-- fills the wrapper -->
- *   </div>
- *   <image-slot id="hero"   style="width:800px;height:450px" shape="rounded" radius="20"
- *               placeholder="Drop a hero image"></image-slot>
- *   <image-slot id="avatar" style="width:120px;height:120px" shape="circle"></image-slot>
- *   <image-slot id="kite"   style="width:300px;height:300px"
- *               mask="polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></image-slot>
- */
-/* END USAGE */
 
 (() => {
   const STATE_FILE = 'image-slots.state.json';
@@ -502,11 +413,11 @@
         '<style>' + stylesheet + '</style>' +
         '<div class="frame" part="frame">' +
         '  <img loading="lazy" decoding="async" part="image" alt="" draggable="false" style="display:none">' +
-        '  <div class="empty" part="empty">' + icon +
+        '  <div class="empty" part="empty" aria-hidden="true">' +
         '    <div class="cap"></div>' +
-        '    <div class="sub">or <u>browse files</u></div></div>' +
-        '  <div class="attr-error" part="attribution-error">' + warnIcon +
-        '    <div class="cap">This photo needs attribution</div></div>' +
+        '    <div class="sub"></div></div>' +
+        '  <div class="attr-error" part="attribution-error" aria-hidden="true">' +
+        '    <div class="cap"></div></div>' +
         '  <div class="loading" part="loading"></div>' +
         '  <div class="ring" part="ring"></div>' +
         '</div>' +
@@ -524,8 +435,8 @@
         // clicks through for chrome marked with it (EDIT_TRANSPARENT_SEL)
         // — without it, Replace/Edit clicks in Edit mode are swallowed by
         // element selection and the controls look dead.
-        '<div class="ctl" popover="manual" data-dc-edit-transparent><button data-act="replace" title="Replace image">Replace</button>' +
-        '  <button data-act="edit" title="Reframe image">Edit</button></div>' +
+        '<div class="ctl" popover="manual" aria-hidden="true" data-dc-edit-transparent><button data-act="replace" tabindex="-1"></button>' +
+        '  <button data-act="edit" tabindex="-1"></button></div>' +
         '<input type="file" accept="' + ACCEPT.join(',') + '" hidden>';
       this._frame = root.querySelector('.frame');
       this._ring = root.querySelector('.ring');
@@ -1106,7 +1017,7 @@
           y: stored && Number.isFinite(stored.y) ? stored.y : 0,
         };
       }
-      this._cap.textContent = this.getAttribute('placeholder') || 'Drop an image';
+      this._cap.textContent = ''; { const d = (this.getAttribute('placeholder') || '').trim(); if (d) { this.setAttribute('role', 'img'); this.setAttribute('aria-label', d); } }
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.
       // An Unsplash src with no credit attribute must NOT render — showing

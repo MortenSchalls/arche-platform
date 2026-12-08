@@ -94,6 +94,9 @@ import readability
 problems += readability.problems()
 import social_links
 problems += social_links.problems()
+# no design-tool text around the photos: size notes, upload words, attribution tile, Replace / Edit (8 Dec 2026)
+import photo_text
+problems += photo_text.leftovers()
 # nothing on a page may stop the finger from scrolling it (19 Nov 2026: iPhones froze on the service photos, whose
 # picture layer had touch-action:none); only the design tool's reframe layer (.spill, never shown on the site) keeps it
 for _root, _dirs, _files in os.walk(HERE):
