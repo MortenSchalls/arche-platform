@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "The academy's Avinode part (14.2) now links straight to Avinode's own Help Center articles on searching, the best way to request an aircraft, filters, aircraft categories and how its prices are estimated. Module 0 lists Avinode's category names (Turbo Prop to Airliner): set the minimum category to the least the client would accept. The links on Avinode's booking flow now say plainly that, as a broker, you send Request to Book only and never sign or pay there. Manual 3.62, Module 0, 14.2."
+},
+{
+"date": "2026-12-08",
 "text": "Empty legs in Avinode: use Search, Empty Legs with the departure city and the rest left blank to see every empty leg from there; an ordinary aircraft search also shows empty legs within 24 hours of the trip. Two-factor sign-in is required on every Avinode account (an authenticator app works best). Manual 9.5, 14.2, H.46."
 },
 {

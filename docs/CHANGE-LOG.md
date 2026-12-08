@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec: The academy's Avinode part (14.2) now links straight to Avinode's own Help Center articles on searching, the best way to request an aircraft, filters, aircraft categories and how its prices are estimated. Module 0 lists Avinode's category names (Turbo Prop to Airliner): set the minimum category to the least the client would accept. The links on Avinode's booking flow now say plainly that, as a broker, you send Request to Book only and never sign or pay there. Manual 3.62, Module 0, 14.2.
 - 8 Dec: Empty legs in Avinode: use Search, Empty Legs with the departure city and the rest left blank to see every empty leg from there; an ordinary aircraft search also shows empty legs within 24 hours of the trip. Two-factor sign-in is required on every Avinode account (an authenticator app works best). Manual 9.5, 14.2, H.46.
 - 8 Dec (internal): When a broker leaves, the Director deletes their Avinode user the same day (Company, Users, Delete); the leaving file's checklist now says so (H.18).
 - 8 Dec: Large groups are not limited to business jets: Avinode's Airliner category (20 or more seats) and VIP Airliner are open to us. The group card in the call cheat sheets now offers one larger aircraft or a split across smaller jets, and the manual's aircraft categories add Airliner.

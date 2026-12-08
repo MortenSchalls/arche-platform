@@ -59,6 +59,7 @@ const OVR = [
  ["send the client the rating request from the portal (template B.9)", "send the client the rating request (template B.9)"],
  ["The client answers with one click from the email; nothing is required.", "The client answers by reply; nothing is required."],
  ["Record the answer in the portal when it arrives.", "Record the answer in the trip file when it arrives."],
+ ["From request to client quote; at Archē the client signs our charter confirmation and pays our banking partner, never through Avinode", "From request to client quote; follow your own company's rules on who signs contracts and how clients and operators are paid"],
  ["Archē Executive, [your name] speaking. How can I help?", "[Your company], [your name] speaking. How can I help?"],
  ["Good morning, this is [your name] from Archē Executive, a private jet charter broker.", "Good morning, this is [your name] from [your company], a private jet charter broker."],
  ["Archē Executive is a Singapore-based charter broker arranging flights worldwide for our clients.", "[Your company] is a charter broker arranging flights for our clients."],
