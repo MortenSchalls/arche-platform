@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec: Archē's LinkedIn page is now in the footer of every website page (with Facebook and Instagram) and in the email signature. Brokers: copy your signature again from Welcome, step 2, so it carries the LinkedIn link. Manual 3.58.
 - 8 Dec (internal): Director's Website page: no longer suggests campaign tags on post and profile links (links in posts stay short, Morten 8 Dec); arrows line reads "each figure compared with the days before". Test: webstatstest.
 - 8 Dec (internal): Prospect rotation: the Director can pause new leads for one broker (Today > Prospect rotation, Pause / Resume); a paused broker gets no new or moved leads and keeps the ones they have. Used today for Natalia until her assessment; her 36 open leads were moved to Sandro. Manual 3.58, H.14. Test: leadpausetest, jobs test.
 - 8 Dec (internal): Website photos: the design tool's hidden editing text around every photo (size notes such as "4:5 portrait · min 1600 × 2000 px", "or browse files", "This photo needs attribution", Replace/Edit) is gone from all served pages; screen readers and search engines now read each photo as its plain name ("Aviation Advisory", "Singapore"); nothing shows while a photo loads. photo_text.py in build.py; check_site.py fails if the text comes back. journey_test updated to the /contact/ quote link of 6 Dec.

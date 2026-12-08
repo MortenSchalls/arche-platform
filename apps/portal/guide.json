@@ -1559,8 +1559,8 @@
     "Leave out our own visits stays ticked: visits from the towns we work from (Our own towns, for example Hua Hin) and from data centres, where automated checks come from, are left out of every figure. Untick it to see all visits.",
     "Our own towns: type the towns we work from, separated by commas, as the table of cities writes them, and press Save.",
     "Each figure shows an arrow against the same number of days before (▲ up, ▼ down). Gains lists what grew: visits, new sources, new countries and pages, enquiries and contact clicks.",
-    "Suggestions say what to improve, for example a first screen that loses visitors within 10 seconds, Contact too far down, or social links without a campaign tag.",
-    "Add ?utm_source=instagram (or facebook, linkedin) and &utm_campaign=name to links in profiles and posts, so each one shows under Campaigns.",
+    "Suggestions say what to improve, for example a first screen that loses visitors within 10 seconds or Contact too far down.",
+    "Links in our posts and profiles stay short, with no campaign tag (Morten, 8 Dec 2026): compare the days of social visits with the days posts went out. Campaign tags go only on links people do not see written out, such as mailings.",
     "Organisation links opened shows which organisations opened the link a broker made for them, and what they did."
    ],
    "trouble": [
