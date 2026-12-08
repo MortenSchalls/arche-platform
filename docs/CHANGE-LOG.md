@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec: After the Avinode training: prices in an Avinode search are indicative and many operators will not hold them. Choose the operators to ask by aircraft, record and fit, not by the lowest price shown, and quote the client only from the operator's firm written quote. The ready-written request to operators (Ask operators on Avinode, Template B.2) now opens with two lines introducing Archē and asks for the safety audit and insurance certificate with the quote. Still: do not use Avinode's insurance or safety filters. Manual 3.60, 8.1, B.2, H.4.
 - 8 Dec (internal): Member assessments: the Director can open an assessment card for someone already on the team (Onboarding > Member assessments). It is the same card as for new joiners (Archē record, checklist, skills check, interview with assessor notes), without the agreement step, seen only by the Director and assessors (under Supervision). Opened for Natalia's assessment by Sandro, 10 Dec. Manual 3.59, H.18. Test: memberassesstest.
 - 8 Dec (internal): Client page design preview: side margins on phones, balance shown paid and guests confirmed once in flight, rating buttons on one row.
 - 8 Dec (internal): Image register: the 21 Oct 2026 iStock batch (8 photo slots, incl. the How it works step 1 office photo) marked cleared; Morten confirmed the purchase, full-size originals are in Website/iStock photos 2026-10-21.

@@ -59,6 +59,8 @@ const OVR = [
  ["send the client the rating request from the portal (template B.9)", "send the client the rating request (template B.9)"],
  ["The client answers with one click from the email; nothing is required.", "The client answers by reply; nothing is required."],
  ["Record the answer in the portal when it arrives.", "Record the answer in the trip file when it arrives."],
+ ["Archē Executive is a private jet charter broker registered in Singapore, arranging flights worldwide as our clients' agent. We present only operators that meet our safety and insurance standard.", "[Your company] is a private jet charter broker arranging flights as our clients' agent. We present only operators that meet our safety and insurance standard."],
+ ["It opens with two lines introducing Archē and asks for the safety audit and the insurance certificate with the quote.", "It opens with two lines introducing your company and asks for the safety audit and the insurance certificate with the quote."],
  ["14.5 AI practice partner in the portal", "14.5 AI practice partner"],
  ["Under Training, Roleplay lab, the portal's AI plays any client", "An AI roleplay tool can play any client"],
  ["It is recorded in the portal (template B.8).", "It is recorded on template B.8."],

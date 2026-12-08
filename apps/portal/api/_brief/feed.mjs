@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "After the Avinode training: prices in an Avinode search are indicative and many operators will not hold them. Choose the operators to ask by aircraft, record and fit, not by the lowest price shown, and quote the client only from the operator's firm written quote. The ready-written request to operators (Ask operators on Avinode, Template B.2) now opens with two lines introducing Archē and asks for the safety audit and insurance certificate with the quote. Still: do not use Avinode's insurance or safety filters. Manual 3.60, 8.1, B.2, H.4."
+},
+{
+"date": "2026-12-08",
 "text": "Archē's LinkedIn page is now in the footer of every website page (with Facebook and Instagram) and in the email signature. Brokers: copy your signature again from Welcome, step 2, so it carries the LinkedIn link. Manual 3.58."
 },
 {
