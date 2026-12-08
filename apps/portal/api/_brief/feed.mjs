@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "The request to operators is now one friendly standard text for everyone: \"Dear team\", two lines on who we are, a request for the insurance certificate (at least USD 50M for jets, 25M for turboprops) and the safety audit status, a firm all-in price, then the trip and your name. It is saved as Archē's default Message to seller in Avinode (Company, Settings) and written the same way by the portal's Copy the request, with your name filled in. Template B.2."
+},
+{
+"date": "2026-12-08",
 "text": "Call cheat sheets: sixteen one-page cards (what to say, what to ask, what never to do, where it goes in the portal) for a first call, someone booking for another person, urgent trips, \"another broker is cheaper\", discounts, empty legs, a different payer, pets and special items, groups, changes, cancellations, delays, the follow-up, a first call to a business contact, a partner introduction and \"is it safe?\". In the manual (Appendix B.7), the academy and as a printable pack (Arche_Call_Cheat_Sheets.pdf). Manual 3.61."
 },
 {
