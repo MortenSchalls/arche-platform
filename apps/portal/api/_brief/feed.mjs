@@ -2,6 +2,10 @@
 // Do not edit here: change the masters and run the script (check_all_revised.py fails if this copy is out of date).
 export const FEED = [
 {
+"date": "2026-12-09",
+"text": "Test portal: under Client payment request reference the portal now says to type any example reference, such as TEST-PR-001, as there is no banking partner in the test version. On a real trip the reference comes from the banking partner's payment request. It is not the KYB reference on the confirmation. Help has a line for \"Missing: Payment request created\". Manual 3.63."
+},
+{
 "date": "2026-12-08",
 "text": "The academy's Avinode part (14.2) now links straight to Avinode's own Help Center articles on searching, the best way to request an aircraft, filters, aircraft categories and how its prices are estimated. Module 0 lists Avinode's category names (Turbo Prop to Airliner): set the minimum category to the least the client would accept. The links on Avinode's booking flow now say plainly that, as a broker, you send Request to Book only and never sign or pay there. Manual 3.62, Module 0, 14.2."
 },

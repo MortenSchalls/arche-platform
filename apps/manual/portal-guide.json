@@ -308,6 +308,10 @@
     [
      "The trip says the KYC must be done again",
      "The last check is over 12 months old, or the payer, country or name changed, or screening found a possible match. Check the client again and save a new KYC record."
+    ],
+    [
+     "The confirmation says \"Missing: Payment request created\"",
+     "Enter the reference of the client's payment request under Pre-issue checks, Client payment request reference, then open the confirmation again. The reference comes from our banking partner's request, not from the portal; the KYB reference on the confirmation is a different code. In the test version there is no banking partner: type any example, such as TEST-PR-001."
     ]
    ],
    "tips": [

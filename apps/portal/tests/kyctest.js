@@ -53,4 +53,10 @@ const ok=(k,v,x)=>console.log((v?'PASS ':'FAIL ')+k+(v||x===undefined?'':' '+JSO
  T=await p.evaluate(()=>window.__T);ck=T.trips[0].data.checks||{};
  ok('and take them back when the record is no longer complete', ck.ins===false&&ck.terms===false,ck);
  await p.close();
+ // payment request reference: a hint on the test version only (Natalia, 9 Dec 2026)
+ {const p=await open(B1,JSON.parse(JSON.stringify(T1)));await p.evaluate(()=>{S.view='trips';S.sel='t1';render();});await p.waitForTimeout(300);
+  ok('live portal: no test hint under the payment request reference', (await p.$('#payRefTestHint'))===null);
+  await p.evaluate(()=>{window.__testSwitch=function(){};render();});await p.waitForTimeout(300);
+  ok('test version: hint to type an example reference', /TEST-PR-001/.test((await p.textContent('#payRefTestHint'))||''));
+  await p.close();}
  console.log('ERRORS',JSON.stringify(errs));await b.close();for(const f of fs.readdirSync('.').filter(f=>f.startsWith('t_k_')))fs.unlinkSync(f);})();
