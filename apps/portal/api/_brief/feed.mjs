@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "Call cheat sheets: sixteen one-page cards (what to say, what to ask, what never to do, where it goes in the portal) for a first call, someone booking for another person, urgent trips, \"another broker is cheaper\", discounts, empty legs, a different payer, pets and special items, groups, changes, cancellations, delays, the follow-up, a first call to a business contact, a partner introduction and \"is it safe?\". In the manual (Appendix B.7), the academy and as a printable pack (Arche_Call_Cheat_Sheets.pdf). Manual 3.61."
+},
+{
+"date": "2026-12-08",
 "text": "After the Avinode training: prices in an Avinode search are indicative and many operators will not hold them. Choose the operators to ask by aircraft, record and fit, not by the lowest price shown, and quote the client only from the operator's firm written quote. The ready-written request to operators (Ask operators on Avinode, Template B.2) now opens with two lines introducing Archē and asks for the safety audit and insurance certificate with the quote. Still: do not use Avinode's insurance or safety filters. Manual 3.60, 8.1, B.2, H.4."
 },
 {
