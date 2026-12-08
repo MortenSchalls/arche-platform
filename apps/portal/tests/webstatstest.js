@@ -28,7 +28,7 @@ const ok=(k,v)=>{console.log((v?'PASS ':'FAIL ')+k);};
    ok('gains list a new source', t.includes('Source m.facebook.com: 32 visits (new)'));
    ok('suggestions say how many visits are left out', t.includes('43 visits from our own towns and from data centres are left out'));
    ok('suggestions name the quick leavers', t.includes('50% of visitors leave within 10 seconds'));
-   ok('suggestions ask for tagged social links', t.includes('without a campaign tag'));
+   ok('suggestions explain social visits without long links', t.includes('days posts went out'));
    ok('every new field has a ?', await p.evaluate(()=>!!document.querySelector('#fh_web_hideown')&&!!document.querySelector('#fh_web_own')));
    await p.uncheck('#web_hideown');await p.waitForTimeout(400);t=await p.textContent('#main');
    ok('unticking shows every visit', /Visits\s*75/.test(t));
