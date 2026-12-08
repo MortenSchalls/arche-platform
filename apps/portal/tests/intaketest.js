@@ -22,8 +22,8 @@ ok('intake saved once with the trip'+W,t.i&&t.i.lead==='Example Lead'&&t.i.bags=
 ok('a nationality with a number in it is not stored'+W,t.i&&t.i.nat==='',t.i&&t.i.nat);
 ok('saved as an enquiry, no price yet'+W,t.stage==='enquiry',t.stage);
 const req=await p.innerText('#avReqText');
-ok('Avinode request opens with the two-line introduction and asks for audit and insurance'+W,/^Dear team,/.test(req)&&/Archē Executive is a Singapore-based charter broker/.test(req)&&/safety audit status/.test(req)&&/insurance certificate/.test(req)&&/firm until/.test(req)&&/Kind regards,\n.+\nArchē Executive$/.test(req),req.slice(0,200));
-ok('Avinode request written from the trip'+W,/Please quote an all-in price/.test(req)&&/WSSL/.test(req)&&/VTBD/.test(req)&&/4 passengers/.test(req)&&/2 golf bags/.test(req)&&/±1 day/.test(req),req);
+ok('Avinode request opens with the two-line introduction and asks for audit and insurance'+W,/^Dear team,/.test(req)&&/Archē Executive is a Singapore-based charter broker/.test(req)&&/safety audit status/.test(req)&&/insurance certificate/.test(req)&&/firm until/.test(req)&&/two pilots/.test(req)&&/Kind regards,\n.+\nArchē Executive$/.test(req),req.slice(0,200));
+ok('Avinode request written from the trip'+W,/all-in price/.test(req)&&/WSSL/.test(req)&&/VTBD/.test(req)&&/4 passengers/.test(req)&&/2 golf bags/.test(req)&&/±1 day/.test(req),req);
 ok('no client name or contact in the request'+W,!/Example Intake|intake@example|Example Lead|Singapore S|Example Traveller Two|Example Owner/.test(req),req);
 ok('the broker\'s own notes stay out; the note for operators goes in'+W,!/allergic|Mr Example/.test(req)&&/Catering for 4/.test(req),req);
 await p.click('[data-act="avCopy"]');await p.waitForTimeout(800);

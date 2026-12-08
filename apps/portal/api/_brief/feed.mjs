@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "Avinode, now written as a rule: as a broker you never sign an operator's contract in Avinode and never pay an operator through Avinode, even if the operator sends a link to book and pay. The Director, or a person the Director has mandated, signs there once the client's money has cleared, and operators are paid only through our banking partner. Your Avinode user has search and request rights only. From Avinode's own Help Center: search by arrival time, set the minimum category to the least the client would accept, use Takeoff Ready for trips within 96 hours, send 10 to 15 requests per trip (one per operator), prefer short positioning, and post hard trips on the Trip Board. The standard request now asks for a quote with two pilots. Manual 3.62, 8.1, 10.2, 14.2, B.2, H.8."
+},
+{
+"date": "2026-12-08",
 "text": "The request to operators is now one friendly standard text for everyone: \"Dear team\", two lines on who we are, a request for the insurance certificate (at least USD 50M for jets, 25M for turboprops) and the safety audit status, a firm all-in price, then the trip and your name. It is saved as Archē's default Message to seller in Avinode (Company, Settings) and written the same way by the portal's Copy the request, with your name filled in. Template B.2."
 },
 {

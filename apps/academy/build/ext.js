@@ -63,7 +63,7 @@ const OVR = [
  ["Good morning, this is [your name] from Archē Executive, a private jet charter broker.", "Good morning, this is [your name] from [your company], a private jet charter broker."],
  ["Archē Executive is a Singapore-based charter broker arranging flights worldwide for our clients.", "[Your company] is a charter broker arranging flights for our clients."],
  ["Kind regards, [broker name], Archē Executive", "Kind regards, [broker name], [your company]"],
- ["It opens with two lines introducing Archē and asks for the safety audit and the insurance certificate with the quote.", "It opens with two lines introducing your company and asks for the safety audit and the insurance certificate with the quote."],
+ ["It opens with a short introduction of Archē and asks for", "It opens with a short introduction of your company and asks for"],
  ["14.5 AI practice partner in the portal", "14.5 AI practice partner"],
  ["Under Training, Roleplay lab, the portal's AI plays any client", "An AI roleplay tool can play any client"],
  ["It is recorded in the portal (template B.8).", "It is recorded on template B.8."],
