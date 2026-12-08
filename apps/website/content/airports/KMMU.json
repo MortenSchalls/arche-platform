@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-09",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 5/23, is 5,998 ft x 150 ft (about 1,828 m)",
@@ -31,6 +31,16 @@
    "v": "voluntary noise abatement procedures; no closed traffic or practice instrument approaches 22:00-08:30 local; runway 13 only for operational necessity",
    "src": "kmmu-noise-procedures",
    "quote": "No closed traffic operations on any runway or practice instrument approaches between the hours of 2200L to 0830L."
+  },
+  "hours": {
+   "v": "Airport available for aircraft operations 24 hours a day, 365 days a year, subject to weather; FAA control tower open 06:45-22:30 local",
+   "src": "kmmu-rules-regs-2019",
+   "quote": "available for Aircraft operations twenty-four (24) hours per day, 365 days a year; subject to restrictions due to weather"
+  },
+  "max_aircraft": {
+   "v": "No airport-wide size limit stated; aircraft with a maximum gross landing weight of 58,500 lb or more may not turn around on the CBP apron under their own power; operations above a published weight limit need the operator's written permission",
+   "src": "kmmu-rules-regs-2019",
+   "quote": "Any Aircraft that has a maximum gross landing weight (MGLW) of 58,500 pounds or more"
   }
  },
  "missing": [
@@ -38,13 +48,11 @@
   "curfew",
   "slots",
   "ppr",
-  "max_aircraft",
   "handling",
   "fuel",
-  "hours",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "Airport operator DM Airports, Ltd. The CBP fact sheet of 17 Sep 2024 (M-F 08:00-16:00) is superseded by the airport's own customs page (new hours from 12 Jan 2026). Current Chart Supplement (29 Oct 2026) could not be opened; no curfew or airport hours found in an official source read. FAA identifier MMU. | 29 Nov 2026: eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). No MMU airport pilot page surfaced by search; nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Airport operator DM Airports, Ltd. The CBP fact sheet of 17 Sep 2024 (M-F 08:00-16:00) is superseded by the airport's own customs page (new hours from 12 Jan 2026). Current Chart Supplement (29 Oct 2026) could not be opened; no curfew or airport hours found in an official source read. FAA identifier MMU. | 29 Nov 2026: eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). No MMU airport pilot page surfaced by search; nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 9 Dec 2026: Read the operator's Rules and Regulations (July 2019, revision 1 of 10 Jul 2019, https://www.mmuair.com/wp-content/uploads/2021/01/MMU-Rules-and-Regulations-dated-July-10-2019-Logo-Change.pdf; the newest edition the operator links): section 5.17 (24-hour availability) recorded as hours, Appendix F 3.4 ('The ATCT at the Airport is open from 0645L - 2230L.') and section 9.1.2 (CBP apron turn limit) recorded. Section 10 noise abatement is voluntary (no closed traffic 22:00-08:30, night jet run-ups only with the Airport Director's approval for emergencies); no curfew stated, so curfew stays missing. Fuel: section 7 requires ASTM jet fuel and avgas specs from an FBO or self-fueling permittee but names no grades on offer, so fuel not recorded. The voluntary procedures PDF gives runways 5/23 5,998 x 150 ft and 13/31 3,998 x 150 ft (matches file)."
 }

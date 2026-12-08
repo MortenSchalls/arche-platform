@@ -49,16 +49,20 @@
    "v": "Runway 08/26 is a Code 4D runway; Code D aircraft reach the aprons via Taxiways Bravo and Romeo",
    "src": "eghh-operator-manual",
    "quote": "Runway 08 / 26 is designated as a Code 4D Runway"
+  },
+  "fuel": {
+   "v": "Aviation fuel (AvTur jet fuel and AvGas) supplied by Bournemouth Airport Fuel Services Ltd, only when adequate fire cover is available",
+   "src": "eghh-operator-charges",
+   "quote": "Aviation Fuel (AvTur, AvGas) is supplied at the Airport by Bournemouth Airport Fuel Services Limited (BAFSL)."
   }
  },
  "missing": [
   "iata",
   "customs",
   "slots",
-  "fuel",
   "deicing"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read Bournemouth's Noise Action Plan 2024 (runway 2,271 m, night quota), AOI 31 out-of-hours procedure (normal hours 06:30–21:30; header V3.0 Dec 2021, history to V3.3 May 2024) and the Schedule of Charges 2026/27 (PPR for all movements, out-of-hours GBP 1,359 per hour 21:30–06:15, approved handling agent required). Customs not covered by the sources read. | 29 Nov 2026: Read Bournemouth Aerodrome Manual BAM-AOPS006 Issue 12 (issue date 11 May 2026): runway updated to 2,272 m x 46 m (the 2024 Noise Action Plan said 2,271 m) and Code 4D added as max_aircraft. The manual gives no customs, fuel types, de-icing or slot text. Fuel instruction AOI 24 V3.1 (21 Oct 2025) names no fuel grades. Bournemouth is not in ACL's FAQ lists, which does not mean it is uncoordinated, so slots not recorded. UK AIP not opened. Customs, slots, fuel, de-icing still missing.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read Bournemouth's Noise Action Plan 2024 (runway 2,271 m, night quota), AOI 31 out-of-hours procedure (normal hours 06:30–21:30; header V3.0 Dec 2021, history to V3.3 May 2024) and the Schedule of Charges 2026/27 (PPR for all movements, out-of-hours GBP 1,359 per hour 21:30–06:15, approved handling agent required). Customs not covered by the sources read. | 29 Nov 2026: Read Bournemouth Aerodrome Manual BAM-AOPS006 Issue 12 (issue date 11 May 2026): runway updated to 2,272 m x 46 m (the 2024 Noise Action Plan said 2,271 m) and Code 4D added as max_aircraft. The manual gives no customs, fuel types, de-icing or slot text. Fuel instruction AOI 24 V3.1 (21 Oct 2025) names no fuel grades. Bournemouth is not in ACL's FAQ lists, which does not mean it is uncoordinated, so slots not recorded. UK AIP not opened. Customs, slots, fuel, de-icing still missing. | 9 Dec 2026: Re-read the operator's Schedule of Charges and Terms of Use 1 Apr 2026-31 Mar 2027 (https://www.bournemouthairport.com/content/uploads/BIAL-Schedule-of-Charges-Terms-of-Use-FY27-1.pdf): fuel added; PPR for all movements and approved handling agent re-confirmed; out-of-hours movements charged from 21:30. It gives no customs, slot or de-icing availability (only that de-icing uses the least hazardous acceptable materials). Customs, slots, de-icing still missing; UK AIP not opened.",
  "tier": 2,
- "checked": "2026-11-29"
+ "checked": "2026-12-09"
 }

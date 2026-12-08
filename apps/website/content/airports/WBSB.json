@@ -7,7 +7,7 @@
  "tz": "Asia/Brunei",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-27",
+ "checked": "2026-12-09",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No official source could be read. No public Brunei AIP was found by search; https://www.civil-aviation.gov.bn/ could not be opened (permission not answered). Only unofficial pages (Wikipedia, SkyVector, AC-U-KWIK) found."
+ "notes": "No official source could be read. No public Brunei AIP was found by search; https://www.civil-aviation.gov.bn/ could not be opened (permission not answered). Only unofficial pages (Wikipedia, SkyVector, AC-U-KWIK) found. | 9 Dec 2026: still no Brunei AIP. The FAA International Flight Information Manual page for Brunei (https://www.faa.gov/air_traffic/publications/ifim/country_info/PDF/BN.pdf) lists WBSB as airport of entry and says permits are required for all revenue non-scheduled flights (apply to the Director of Civil Aviation at least two full business days ahead), but its verification date is 20 Oct 2014, so it is not recorded as a rule. Ask the handler to confirm from the current Brunei AIP."
 }

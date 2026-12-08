@@ -7,7 +7,7 @@
  "tz": "America/Los_Angeles",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-09",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 17/35, is 8,500 ft x 150 ft (about 2,591 m x 46 m); crosswind 12/30 is 4,995 ft x 100 ft",
@@ -39,5 +39,5 @@
   "catering",
   "permits"
  ],
- "notes": "Facts from the Riverside County airport page for TRM (undated). The county's 2024 RFP (ktrm-rc-rfp-2024) gives the same runway sizes, says the airport is Class E airspace on CTAF/UNICOM (accepted into the FAA Contract Tower Program) and mentions CBP service only 'if Customs and Border Protection (CBP) service is approved', so customs at TRM is not confirmed: treat as no customs until checked. No noise rules or curfew found on county pages. No FAA airport diagram for TRM found; FAA Chart Supplement could not be opened. | 29 Nov 2026: Riverside County TRM page (https://rctlma.org/node/1496) refused (permission not answered). eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). Nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Facts from the Riverside County airport page for TRM (undated). The county's 2024 RFP (ktrm-rc-rfp-2024) gives the same runway sizes, says the airport is Class E airspace on CTAF/UNICOM (accepted into the FAA Contract Tower Program) and mentions CBP service only 'if Customs and Border Protection (CBP) service is approved', so customs at TRM is not confirmed: treat as no customs until checked. No noise rules or curfew found on county pages. No FAA airport diagram for TRM found; FAA Chart Supplement could not be opened. | 29 Nov 2026: Riverside County TRM page (https://rctlma.org/node/1496) refused (permission not answered). eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). Nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 9 Dec 2026: nothing added. Riverside County airport FAQ (https://rctlma.org/node/1496, undated) read: runways 17/35 8,500 x 150 ft and 12/30 4,995 x 100 ft, Jet A and avgas through the FBOs (matches file); no hours, customs, curfew or noise rule. FAA Chart Supplement SW 29 Oct 2026 not opened (aeronav.faa.gov, permission not answered)."
 }

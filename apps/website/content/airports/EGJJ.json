@@ -43,17 +43,26 @@
    "v": "Private aircraft entering or leaving Jersey: the pilot submits a Jersey general declaration (GENDEC) before departure, up to 7 days ahead, reviewed by Jersey Customs and Immigration and the States of Jersey Police; it can also go through OnlineGAR. No customs hours stated.",
    "src": "gov-je-private-pilots",
    "quote": "the pilot must complete and submit a general declaration form prior to departure."
+  },
+  "runway": {
+   "v": "One runway, 08/26; declared take-off run available 1,705 m on runway 08 and 1,648 m on runway 26 (landing distance available 1,648 m and 1,556 m)",
+   "longest_m": 1705,
+   "src": "egjj-operator-manual-v8",
+   "quote": "08 | 1705 M | 1888 M | 1705 M | 1648 M"
+  },
+  "deicing": {
+   "v": "Aircraft de-icing and anti-icing only on stands 1-12 and 20-23 (stand 19 on request, coordinated with the Ports of Jersey duty engineer); not on stands 13-18 or the East, Gama, Aero Club and JAL aprons; the ground handling agent uses Kilfrost ABC-K Plus (Type II)",
+   "src": "egjj-operator-manual-v8",
+   "quote": "Aircraft de-icing/ anti-icing is only to be undertaken on Stands 1-12 and 20-23."
   }
  },
  "missing": [
   "iata",
-  "runway",
   "customs",
   "handling",
-  "fuel",
-  "deicing"
+  "fuel"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the Ports of Jersey Aerodrome Manual v7.0 (Jul 2025), noise procedure JA-AOP-006 (2022), the 2026 tariff and ACL's Jersey page. Hours are from ACL (the manual says hours are in the UK AIP). The manual's declared-distances table shows RWY 08 TORA 1705 m and RWY 26 TORA 1648 m, but the text could not be quoted word for word, so runway is listed as missing; confirm in the AIP. Out-of-hours dues are very high (the midnight–05:30 band is GBP 11,060 per movement). Customs not covered by the sources read. | 29 Nov 2026: Government of Jersey 'Private pilots' page read (no date; footer 2026): GENDEC rule added as permits; it gives only the Customs office contact hours (Mon-Fri 9am-4pm), not border hours for flights, so customs still missing. Jersey Aerodrome Manual PDF (cdn.ports.je) refused this run (permission not answered), so runway still missing. UK AIP not opened. Runway, customs, handling, fuel, de-icing still missing.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the Ports of Jersey Aerodrome Manual v7.0 (Jul 2025), noise procedure JA-AOP-006 (2022), the 2026 tariff and ACL's Jersey page. Hours are from ACL (the manual says hours are in the UK AIP). The manual's declared-distances table shows RWY 08 TORA 1705 m and RWY 26 TORA 1648 m, but the text could not be quoted word for word, so runway is listed as missing; confirm in the AIP. Out-of-hours dues are very high (the midnight–05:30 band is GBP 11,060 per movement). Customs not covered by the sources read. | 29 Nov 2026: Government of Jersey 'Private pilots' page read (no date; footer 2026): GENDEC rule added as permits; it gives only the Customs office contact hours (Mon-Fri 9am-4pm), not border hours for flights, so customs still missing. Jersey Aerodrome Manual PDF (cdn.ports.je) refused this run (permission not answered), so runway still missing. UK AIP not opened. Runway, customs, handling, fuel, de-icing still missing. | 9 Dec 2026: Read Jersey Aerodrome Manual v8.0 (cover dated 26/08/26, https://cdn.ports.je/web/Jersey-Aerodrome-Manual.pdf): declared distances table (section 6.7) and de-icing (section 24) recorded as runway and deicing. The manual gives declared distances but no physical runway length; longest_m is the runway 08 take-off run available (1,705 m). It refers to the UK AIP EGJJ for physical characteristics (UK AIP not opened). Older manuals v2.0 (2020) and v6.2 (31 May 2024) also surfaced; v6.2 says 'Jersey Airport is not available for aircraft movements between 2359-0700 (Winter) and 2300-0600 (Summer)' except medical flights, which differs from the opening hours on file (ACL, operator tariff); the v8.0 night-operations section read has no such times, so hours and curfew are unchanged. Customs, handling, fuel still missing (v8.0 refers fuel to JA-AOP-37, not read).",
  "tier": 2,
- "checked": "2026-11-29"
+ "checked": "2026-12-09"
 }

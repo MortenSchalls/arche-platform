@@ -4251,7 +4251,7 @@
   "title": "Bournemouth Airport Schedule of Charges and Terms of Use (valid 01 Apr 2026 to 31 Mar 2027)",
   "url": "https://www.bournemouthairport.com/content/uploads/BIAL-Schedule-of-Charges-Terms-of-Use-FY27-1.pdf",
   "publisher": "Bournemouth International Airport Ltd",
-  "checked": "2026-11-25"
+  "checked": "2026-12-09"
  },
  "egtk-operator-info": {
   "title": "London Oxford Airport, Airport information (page read 25 Nov 2026)",
@@ -6088,5 +6088,23 @@
   "url": "https://cbp.gov/sites/default/files/2024-10/kbos_ga_airport_fact_sheet_20240529.pdf",
   "publisher": "U.S. Customs and Border Protection",
   "checked": "2026-12-08"
+ },
+ "egjj-operator-manual-v8": {
+  "title": "Jersey Aerodrome Manual, Version 8.0 (26 Aug 2026)",
+  "url": "https://cdn.ports.je/web/Jersey-Aerodrome-Manual.pdf",
+  "publisher": "Ports of Jersey",
+  "checked": "2026-12-09"
+ },
+ "kjfk-cbp-ga-2024-12": {
+  "title": "U.S. Customs and Border Protection, KJFK General Aviation Airport Fact Sheet, publication KJFK-1224 (9 Dec 2024)",
+  "url": "https://cbp.gov/sites/default/files/2024-12/KJFK%20GA%20Airport%20Fact%20Sheet%2020241209.pdf",
+  "publisher": "U.S. Customs and Border Protection",
+  "checked": "2026-12-09"
+ },
+ "kmmu-rules-regs-2019": {
+  "title": "Morristown Municipal Airport Rules and Regulations (July 2019, revision 1 of 10 Jul 2019; the edition the operator publishes)",
+  "url": "https://www.mmuair.com/wp-content/uploads/2021/01/MMU-Rules-and-Regulations-dated-July-10-2019-Logo-Change.pdf",
+  "publisher": "DM Airports, Ltd. (operator of Morristown Municipal Airport)",
+  "checked": "2026-12-09"
  }
 }
