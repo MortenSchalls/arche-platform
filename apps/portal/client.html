@@ -64,7 +64,7 @@ button{font:inherit}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(57,255,143,0)}100%{box-shadow:0 0 0 0 rgba(57,255,143,0)}}
 
 /* the page under the journey */
-.page{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;padding:36px 0 80px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;padding-top:36px;padding-bottom:80px}
 section{margin-bottom:44px}
 h2{font:400 26px/1.25 var(--display);color:var(--ink);margin:0 0 6px}
 .lead{margin:0 0 18px;color:var(--muted);max-width:62ch}
@@ -166,8 +166,9 @@ h2{font:400 26px/1.25 var(--display);color:var(--ink);margin:0 0 6px}
 .tag{font-size:13px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap;color:var(--ink)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding-top:22px;padding-bottom:40px;font-size:13px;color:var(--muted)}
 .bar{display:none}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rate .btn{min-width:0;padding-left:0;padding-right:0}
 @media (max-width:900px){
   .page{grid-template-columns:1fr;gap:0}
   .side{position:static;margin-bottom:28px}
@@ -241,7 +242,7 @@ function nextStep(t){
   if (!S.signed) return `<div class="next"><h2>Sign your confirmation</h2><p>Your ${esc(opt.aircraft)} is held until 17:00 Singapore time tomorrow. Read the charter confirmation and sign it here; it takes about two minutes.</p><div class="row"><button class="btn" type="button" data-act="sign">Read and sign</button><button class="btn quiet" type="button" data-act="change">Choose another option</button></div></div>`;
   if (!S.paid) return `<div class="next"><h2>Pay the first instalment</h2><p>${usd(t.schedule[0].amount)} secures the aircraft. You pay through our banking partner's secure page; we never ask for card or bank details by email or phone.</p><a class="btn" href="#pay" data-act="pay">Pay ${usd(t.schedule[0].amount)} securely</a></div>`;
   if (S.flying) return `<div class="next"><h2>You are in the air</h2><p>Your flight left Seletar at 08:34. ${esc(DEMO.broker.first)} is following it to the last landing and will be in touch when you have arrived.</p></div>`;
-  if (S.done) return `<div class="next"><h2>Welcome to Tokyo</h2><p>How was your journey? One rating, from 1 to 5, helps us keep every flight at the same standard.</p><div class="row">${[1,2,3,4,5].map(n => `<button class="btn quiet" type="button" aria-label="Rate ${n} of 5">${n}</button>`).join("")}</div></div>`;
+  if (S.done) return `<div class="next"><h2>Welcome to Tokyo</h2><p>How was your journey? One rating, from 1 to 5, helps us keep every flight at the same standard.</p><div class="row rate">${[1,2,3,4,5].map(n => `<button class="btn quiet" type="button" aria-label="Rate ${n} of 5">${n}</button>`).join("")}</div></div>`;
   return `<div class="next"><h2>Add your guests</h2><p>The operator needs the names of everyone travelling for the permits. Add them here; passport details go to the operator directly and are never kept by Archē.</p><a class="btn" href="#guests">Add guests</a></div>`;
 }
 function options(t){
@@ -259,11 +260,11 @@ function itinerary(t){
 }
 function guests(t){
   return `<section id="guests"><h2>Guests</h2><p class="lead">${t.pax} travelling. Names only here; the operator asks for passports directly and Archē never keeps passport numbers.</p>
-    <div class="list">${t.passengers.map(p => `<div><span class="t">${esc(p)}</span><span class="s">Added</span></div>`).join("")}<div><span class="s">${t.pax - t.passengers.length} more to add</span><button class="btn quiet" type="button" data-act="guest">Add a guest</button></div></div></section>`;
+    <div class="list">${t.passengers.map(p => `<div><span class="t">${esc(p)}</span><span class="s">Added</span></div>`).join("")}${S.flying || S.done ? `<div><span class="s">All ${t.pax} guests confirmed with the operator</span></div>` : `<div><span class="s">${t.pax - t.passengers.length} more to add</span><button class="btn quiet" type="button" data-act="guest">Add a guest</button></div>`}</div></section>`;
 }
 function payments(t){
   return `<section id="pay"><h2>Payments</h2><p class="lead">One price for the whole journey. If the operator needs payment earlier, these dates follow its terms, as your confirmation says.</p>
-    <div class="list">${t.schedule.map((x, i) => `<div><span><span class="t">${esc(x.what)}</span><br><span class="s">${esc(x.due)}</span></span><span class="${S.paid && i === 0 ? "paid" : "t"}">${usd(x.amount)}${S.paid && i === 0 ? " paid" : ""}</span></div>`).join("")}</div></section>`;
+    <div class="list">${t.schedule.map((x, i) => `<div><span><span class="t">${esc(x.what)}</span><br><span class="s">${esc(x.due)}</span></span><span class="${S.paid && (i === 0 || S.flying || S.done) ? "paid" : "t"}">${usd(x.amount)}${S.paid && (i === 0 || S.flying || S.done) ? " paid" : ""}</span></div>`).join("")}</div></section>`;
 }
 function documents(t){
   return `<section id="documents"><h2>Documents</h2><div class="list">${t.docs.map(d => `<div><span class="t">${esc(d.t)}</span><span class="s">${esc(S.signed && d.t === "Charter confirmation" ? "Signed" : d.s)}</span></div>`).join("")}</div></section>`;
@@ -297,7 +298,7 @@ function vTrip(){
 }
 function vTrips(){
   return topBar() + `<div class="journey" style="padding:34px 0 30px"><div class="wrap"><p class="jtitle">Good morning, ${esc(DEMO.client.first)}</p><p class="c" style="font:400 clamp(30px,4vw,46px)/1.1 var(--display);margin:0;color:#fff">Your journeys</p></div></div>
-    <main class="wrap" style="padding:32px 0 80px"><div class="trips">${DEMO.trips.map((t, i) => `<a class="trip" href="?demo=offer&view=trip"><div><h3>${esc(t.title)}</h3><p>${esc(t.ref)} · ${new Date(t.date + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"})}</p></div><span class="tag">${esc(i === 0 ? "Options ready" : t.state)}</span></a>`).join("")}</div></main>`;
+    <main class="wrap" style="padding-top:32px;padding-bottom:80px"><div class="trips">${DEMO.trips.map((t, i) => `<a class="trip" href="?demo=offer&view=trip"><div><h3>${esc(t.title)}</h3><p>${esc(t.ref)} · ${new Date(t.date + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"})}</p></div><span class="tag">${esc(i === 0 ? "Options ready" : t.state)}</span></a>`).join("")}</div></main>`;
 }
 function vSignin(){
   return `<div class="signin"><div class="art"><p class="big">Every journey you fly with us, in one place.</p><p class="s">Compare your options, sign, pay securely and follow each flight to the last landing. Your broker is one tap away.</p></div>
