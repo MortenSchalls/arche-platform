@@ -1,0 +1,453 @@
+{
+ "version": "2.0, 8 December 2026",
+ "intro": "One card for each kind of call. Every card runs in the order of the call: open, ask, close, avoid, and what to do in the portal afterwards. Listen first, ask once, record it once, and always tell the client what happens next and when. If a card and the manual ever differ, the manual wins: tell the Director.",
+ "groups": [
+  [
+   "new",
+   "New trips"
+  ],
+  [
+   "money",
+   "Price and payment"
+  ],
+  [
+   "booked",
+   "After booking"
+  ],
+  [
+   "business",
+   "Business calls"
+  ]
+ ],
+ "cards": [
+  {
+   "id": "first",
+   "group": "new",
+   "title": "New enquiry by phone",
+   "when": "A client calls you about a trip for the first time.",
+   "open": "Archē Executive, [your name] speaking. How can I help? (Listen to the whole request.) May I take a few details so I can find the right aircraft for you?",
+   "ask": [
+    "Your full name, and the best phone and email for you?",
+    "Which country do you live in?",
+    "Who is travelling, who is booking and who will pay?",
+    "From where to where, on which date, and at what local time?",
+    "Any return or further legs?",
+    "How many passengers: adults, children, infants?",
+    "How flexible are you on the date, time or airport?",
+    "Luggage or special items: golf bags, skis, large cases? Any pets?",
+    "Their nationalities (countries only), if a permit may need them",
+    "Catering, cars or anything else you would like on the day?",
+    "Do you have a budget in mind? How did you hear about us?"
+   ],
+   "close": "Thank you. I will check the aircraft and operators that fit and come back to you with options by [time]. Is email or phone best?",
+   "avoid": [
+    "Giving a price without a current written operator quote",
+    "Saying \"confirmed\" before the client has signed and the operator has accepted",
+    "Asking for card or bank details, or writing down a passport number"
+   ],
+   "after": [
+    "New enquiry: Client, Trip, Intake checklist (in the order you asked)",
+    "Press Client contacted on Open enquiries",
+    "Copy the request and send it to the operators on Avinode",
+    "Reply within the hour"
+   ]
+  },
+  {
+   "id": "behalf",
+   "group": "new",
+   "title": "Someone books for another person",
+   "when": "An assistant, travel manager or family office calls for their principal.",
+   "open": "Thank you. So I can prepare the right documents, may I ask a few questions about who travels, signs and pays?",
+   "ask": [
+    "Who is travelling, and who is the lead passenger?",
+    "Who will sign the charter confirmation: you, or the traveller?",
+    "Who pays: a person or a company? Which company, and in which country?",
+    "Where should I send the options?",
+    "Any usual preferences: catering, seating, cars?"
+   ],
+   "close": "Thank you. I will send the options to [name] by [time].",
+   "avoid": [
+    "Assuming the booker may sign or pay without saying so",
+    "Sending options to anyone the booker did not name"
+   ],
+   "after": [
+    "Booker in the Intake checklist; every traveller's name for screening",
+    "A person who signs and pays gets KYC",
+    "A paying company gets KYB, with its owners of 25% or more, controllers and signatory screened"
+   ]
+  },
+  {
+   "id": "urgent",
+   "group": "new",
+   "title": "Urgent: today or tomorrow",
+   "when": "The client wants to fly within the next day or two.",
+   "open": "We can move quickly. Let me take the essentials now.",
+   "ask": [
+    "The latest you can leave, and the time you must arrive?",
+    "Would another airport nearby work?",
+    "Are all passports ready and valid?",
+    "Who will pay, and the names of everyone travelling?"
+   ],
+   "close": "To secure an aircraft at short notice we need your signed confirmation and full payment before departure, by bank transfer through our banking partner's secure page. Our safety and compliance checks take minutes, and we never skip them. I will call you back within [time].",
+   "avoid": [
+    "Promising a slot, a permit or an aircraft before the operator confirms in writing",
+    "Agreeing to payment after the flight",
+    "Skipping a check because it is late"
+   ],
+   "after": [
+    "Enter the enquiry at once: screening runs as you save",
+    "Send the request to several operators at the same time",
+    "Departure under 7 days away means full payment on signature (the confirmation prints it)"
+   ]
+  },
+  {
+   "id": "emptyleg",
+   "group": "new",
+   "title": "Empty legs",
+   "when": "The client asks for an empty leg or a cheaper one-way flight.",
+   "open": "Empty legs can be very good value. May I note what you are looking for?",
+   "ask": [
+    "Which route, and which window of dates?",
+    "How many passengers, and how much luggage?",
+    "How flexible are you on time and airport?",
+    "Would you like a daily alert for this route?"
+   ],
+   "close": "Empty legs come with conditions: the operator may change or cancel the flight, the leg is only yours once confirmed in writing, and the price is on request. I will search every day and let you know as soon as one fits.",
+   "avoid": [
+    "Presenting an empty leg as guaranteed",
+    "Selling individual seats"
+   ],
+   "after": [
+    "With their consent, add the route under Empty-leg alerts",
+    "Search Avinode for it every day; record Searched, nothing yet, or send a leg that fits"
+   ]
+  },
+  {
+   "id": "items",
+   "group": "new",
+   "title": "Pets, equipment, medical and other items",
+   "when": "The client mentions a pet, sports equipment, medical equipment or anything unusual on board.",
+   "open": "Thank you for mentioning it. Let me take the details so the operator can confirm.",
+   "ask": [
+    "Pet: what kind, how heavy, in a crate? Travelling in the cabin?",
+    "Equipment: how many items, what size and weight?",
+    "Medical: any equipment carried? Will anyone need care during the flight?",
+    "Anything else unusual on board?"
+   ],
+   "close": "I will confirm this with the operator in writing before I send you a quote.",
+   "avoid": [
+    "Arranging a flight for a patient who needs care in flight: that is an air ambulance, not a charter",
+    "Accepting weapons, cash or dangerous goods without the operator's written approval",
+    "Writing health details in the request to operators"
+   ],
+   "after": [
+    "Intake checklist: Luggage and special items, Pets",
+    "For the operators: the item only, no names or health details",
+    "Amber on the trip risk screen until the operator confirms"
+   ]
+  },
+  {
+   "id": "group",
+   "group": "new",
+   "title": "Groups and sports teams",
+   "when": "A larger group or team wants to travel together.",
+   "open": "We charter the whole aircraft for your group, and for a large group we can arrange more than one aircraft.",
+   "ask": [
+    "Exactly how many are travelling?",
+    "How much luggage and equipment?",
+    "Who signs and pays for the group?",
+    "Can you send me the names of everyone travelling?"
+   ],
+   "close": "Thank you. I will come back with the options and how we would split the group, if needed, by [time].",
+   "avoid": [
+    "Selling individual seats to different people (red on the trip risk screen)"
+   ],
+   "after": [
+    "One client and one payer per trip",
+    "Every traveller's name in screening"
+   ]
+  },
+  {
+   "id": "safety",
+   "group": "new",
+   "title": "\"Who flies us, and is it safe?\"",
+   "when": "The client asks who operates the flight or how safe it is.",
+   "open": "Good question, and an important one.",
+   "ask": [
+    "Do you have a preferred operator or aircraft?",
+    "Is there anything specific you would like us to check?"
+   ],
+   "close": "We are your agent, not an airline. Your flight is operated by the licensed operator named in your confirmation, under its own air operator certificate. Before we quote, we check its certificate, its independent safety audit and its insurance, at least USD 50 million for a jet, valid on every flight date.",
+   "avoid": [
+    "Saying \"our aircraft\" or \"our pilots\"",
+    "Calling any flight risk-free"
+   ],
+   "after": [
+    "The operator safety record and insurance are on the trip",
+    "The safety line is printed on the confirmation"
+   ]
+  },
+  {
+   "id": "cheaper",
+   "group": "money",
+   "title": "\"Another broker is cheaper\"",
+   "when": "The client says they have a lower price elsewhere.",
+   "open": "Thank you for telling me. May I compare like for like, so you can see exactly what you are getting?",
+   "ask": [
+    "Which aircraft type and year?",
+    "Which operator, and what safety audit and insurance does it have?",
+    "What is included: positioning, crew overnights, de-icing, catering, taxes?",
+    "When does the other quote expire?"
+   ],
+   "close": "Thank you. I will compare it properly and come back to you by [time].",
+   "avoid": [
+    "Criticising the other broker or the operator",
+    "Cutting our fee",
+    "Promising to match before checking"
+   ],
+   "after": [
+    "If it is truly like for like, ask the Director: only the Director may set a different fee, with the reason",
+    "If the client goes elsewhere, mark the trip lost with the reason"
+   ]
+  },
+  {
+   "id": "discount",
+   "group": "money",
+   "title": "The client asks for a discount",
+   "when": "The client asks for a lower price or a discount on our fee.",
+   "open": "I understand. Our fee is a fixed 9% of the price, the same for every client, so let me find you a better price another way.",
+   "ask": [
+    "What matters most to you: cabin size, time, airport or price?",
+    "Could a smaller cabin still work for your group?",
+    "Could you be flexible on the time, or use another airport nearby?",
+    "Would an empty leg suit you?"
+   ],
+   "close": "I will look at those options and come back to you by [time].",
+   "avoid": [
+    "Offering a discount yourself",
+    "Hinting that the fee can be negotiated"
+   ],
+   "after": [
+    "Only the Director may set another fee on a booking, with the reason",
+    "A partner's client may see a \"Partner ID\" discount line: that is the partner's choice, not ours"
+   ]
+  },
+  {
+   "id": "payer",
+   "group": "money",
+   "title": "A different payer, or an unusual payment",
+   "when": "Someone else will pay, the payer is abroad, or the client suggests an unusual way to pay.",
+   "open": "Of course. Before we send the payment request we verify the payer, as we do for every booking.",
+   "ask": [
+    "Who will pay, and how are they linked to the traveller?",
+    "In which country is the payer?",
+    "For a company: its name, registration, and who owns and controls it?"
+   ],
+   "close": "Payment is made only by bank transfer to our banking partner's secure page. I will send the request once the payer is verified.",
+   "avoid": [
+    "Accepting cash, crypto, or payments split across several payers",
+    "Accepting payment to any other account",
+    "Telling the client you suspect anything"
+   ],
+   "after": [
+    "A third-party or foreign payer is a source-of-funds trigger: record it on the KYC record",
+    "Red (stop and tell the Director at once): a sanctions match, a refusal of KYC, or a payer in a country we cannot take money from",
+    "The Director decides on any report to the authorities"
+   ]
+  },
+  {
+   "id": "change",
+   "group": "booked",
+   "title": "The client wants to change the trip",
+   "when": "A confirmed trip needs a different time, date, airport, passenger or service.",
+   "open": "No problem, let me take the details and check with the operator.",
+   "ask": [
+    "What exactly should change: time, date, airport, passengers or services?",
+    "By when do you need an answer?"
+   ],
+   "close": "A change may change the price. I will confirm it in writing before it applies, by [time].",
+   "avoid": [
+    "Agreeing a change before the operator confirms it in writing",
+    "Arranging an extra service before it is paid"
+   ],
+   "after": [
+    "A price change after approval sends the trip back for authorisation",
+    "Extra costs are charged like the price (cost ÷ 0.91) through their own payment request, due before the service"
+   ]
+  },
+  {
+   "id": "cancel",
+   "group": "booked",
+   "title": "The client wants to cancel",
+   "when": "The client asks to cancel a confirmed trip.",
+   "open": "I am sorry to hear that. Let me help.",
+   "ask": [
+    "Would a new date work instead of cancelling?",
+    "Could you confirm the cancellation in writing? It must come from the person who signed."
+   ],
+   "close": "Once I have it in writing, I will confirm the cancellation back to you with the charge that applies under your charter confirmation.",
+   "avoid": [
+    "Promising a refund or an amount before checking the confirmation and the operator"
+   ],
+   "after": [
+    "The charge is the higher of our scale (A9) and the operator's own charge plus our fee, as printed on the confirmation",
+    "Use the cancellation step on the trip; the notice goes from finance@archeaviation.com"
+   ]
+  },
+  {
+   "id": "delay",
+   "group": "booked",
+   "title": "During the trip: delay, diversion or aircraft change",
+   "when": "Something changes while the trip is under way.",
+   "open": "I am on it. Let me make sure you are looked after.",
+   "ask": [
+    "Where are you now, and who is with you?",
+    "What do you need in the meantime: lounge, hotel, car?"
+   ],
+   "close": "I will come back to you within [time] and keep you updated until you land.",
+   "avoid": [
+    "Guessing the cause or the new time",
+    "Blaming the operator or the crew"
+   ],
+   "after": [
+    "Get the facts from the operator; record the leg status (Delayed, Diverted, Cancelled): the Director is alerted",
+    "A diversion to the nearest suitable airport counts as performance",
+    "Costs after departure from an event no one could foresee are charged at cost (B13)"
+   ]
+  },
+  {
+   "id": "followup",
+   "group": "booked",
+   "title": "After the flight: follow-up and rating",
+   "when": "Within 24 hours of the last landing.",
+   "open": "Welcome back. How was the journey?",
+   "ask": [
+    "Could you give us one rating from 1 to 5?",
+    "What could we have done better?",
+    "May we offer you future trips by email, phone or WhatsApp?",
+    "May we quote your rating publicly? (Only with written consent.)"
+   ],
+   "close": "Thank you very much. It was a pleasure arranging your journey.",
+   "avoid": [
+    "Asking for, writing or rewarding a review",
+    "Quoting a rating without written consent"
+   ],
+   "after": [
+    "Record the rating on the trip",
+    "A score of 3 or less starts service recovery: tell the Director the same day",
+    "Tick consent to future offers on the trip (My clients)"
+   ]
+  },
+  {
+   "id": "prospect",
+   "group": "business",
+   "title": "First call to a business contact",
+   "when": "You call a prospect from your leads for the first time.",
+   "open": "Good morning, this is [your name] from Archē Executive, a private jet charter broker. I found your details on [where you found them]. Is this a good moment for two minutes? If you would rather not hear from us, just say so and I will remove your details.",
+   "ask": [
+    "Does your organisation, or do your clients, use private aviation?",
+    "Who arranges it today?",
+    "Would a short follow-up by email be welcome?",
+    "For a travel agent, concierge, family office or hotel: would a partnership be of interest?"
+   ],
+   "close": "Thank you for your time. I will send you a short email today.",
+   "avoid": [
+    "Calling a Singapore number without checking the Do Not Call registry",
+    "Using a guessed email, a personal number or anything taken from LinkedIn",
+    "Keeping anyone's details after they say no"
+   ],
+   "after": [
+    "Log the call on the lead",
+    "Press the opt-out at once if they decline: it deletes the person everywhere",
+    "Tell the Director about any business interested in the partnership"
+   ]
+  },
+  {
+   "id": "partner",
+   "group": "business",
+   "title": "A partner introduces a client",
+   "when": "A partner company calls or writes with a client for us.",
+   "open": "Thank you for the introduction. May I have the Introduction ID, so it is recorded against your company?",
+   "ask": [
+    "The Introduction ID",
+    "The client's name, work contact and what they need",
+    "Has the client agreed to be introduced?"
+   ],
+   "close": "Thank you. I will contact the client by [time], and you can follow the status on your partner page.",
+   "avoid": [
+    "Taking an introduced trip outside the partnership, or asking the client to drop the ID",
+    "Asking the partner for passports or payment details"
+   ],
+   "after": [
+    "Enter the Introduction ID on the Client screen: the server links it to the trip",
+    "Price at 9% as on any trip; a client discount, if chosen, is set by the partner on its page"
+   ]
+  }
+ ],
+ "index": [
+  [
+   "\"I'd like to book a flight\"",
+   "first"
+  ],
+  [
+   "\"I'm calling for my boss / client / family\"",
+   "behalf"
+  ],
+  [
+   "\"We need to fly today or tomorrow\"",
+   "urgent"
+  ],
+  [
+   "\"Do you have any empty legs?\"",
+   "emptyleg"
+  ],
+  [
+   "\"We're bringing the dog / golf bags / medical kit\"",
+   "items"
+  ],
+  [
+   "\"There are 20 of us\"",
+   "group"
+  ],
+  [
+   "\"Who flies us? Is it safe?\"",
+   "safety"
+  ],
+  [
+   "\"I got a cheaper price\"",
+   "cheaper"
+  ],
+  [
+   "\"Can you do a better price?\"",
+   "discount"
+  ],
+  [
+   "\"My company / a friend will pay\"",
+   "payer"
+  ],
+  [
+   "\"Can we change the time?\"",
+   "change"
+  ],
+  [
+   "\"We need to cancel\"",
+   "cancel"
+  ],
+  [
+   "\"We're delayed / diverted\"",
+   "delay"
+  ],
+  [
+   "The day after the flight",
+   "followup"
+  ],
+  [
+   "You call a new business contact",
+   "prospect"
+  ],
+  [
+   "A partner sends a client",
+   "partner"
+  ]
+ ]
+}

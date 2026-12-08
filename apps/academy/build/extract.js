@@ -13,6 +13,7 @@ const ctx={
  quiz:(mod,items)=>({k:'quiz',mod,items}),
 };
 ctx.GUIDE=JSON.parse(fs.readFileSync('../../manual/portal-guide.json','utf8'));
+ctx.CHEATS=JSON.parse(fs.readFileSync('../../manual/cheat-sheets.json','utf8'));
 vm.createContext(ctx);
 vm.runInContext(body.replace(/^let NREF/m,'var NREF')+';this.C=C;',ctx);
 const C=ctx.C.filter(Boolean);

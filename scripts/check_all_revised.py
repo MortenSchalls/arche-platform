@@ -42,6 +42,8 @@ ok("portal Help and FAQ = manual Appendix H and I (run node apps/manual/manual38
 idx = (A / "portal/index.html").read_text()
 idx_n = re.sub(r"^const OWNER_SQL = .*$", "const OWNER_SQL = /*SQL*/{};", idx, flags=re.M)
 bad = [p.name for p in sorted((A / "portal/src-modules").glob("*.js")) if p.read_text().rstrip("\n") not in idx_n]
+import json as _j
+ok("portal: Call cheat sheets (cheats.json) = manual cheat-sheets.json (run node apps/manual/manual38.js)", _j.loads((A / "portal/cheats.json").read_text()) == _j.loads((A / "manual/cheat-sheets.json").read_text()))
 ok("portal: every src-modules file is in index.html unchanged", not bad, ", ".join(bad))
 fl = (A / "portal/flow.js").read_text(); fl = fl[fl.index("function flowSVG"):fl.index("\n}\n", fl.index("function flowSVG")) + 2]
 ok("portal: the flow diagram (flow.js) is the same in index.html (re-render apps/manual/flow_portal.png when it changes)", fl in idx)

@@ -7,7 +7,7 @@ export const FEED = [
 },
 {
 "date": "2026-12-08",
-"text": "Call cheat sheets: sixteen one-page cards (what to say, what to ask, what never to do, where it goes in the portal) for a first call, someone booking for another person, urgent trips, \"another broker is cheaper\", discounts, empty legs, a different payer, pets and special items, groups, changes, cancellations, delays, the follow-up, a first call to a business contact, a partner introduction and \"is it safe?\". In the manual (Appendix B.7), the academy and as a printable pack (Arche_Call_Cheat_Sheets.pdf). Manual 3.61."
+"text": "Call cheat sheets in the portal: Training, Call cheat sheets. Sixteen cards, each in the order of the call (Open: what to say, Ask: questions to tick, Close: the next step, Avoid, and what to do in the portal after the call), grouped as New trips, Price and payment, After booking and Business calls. Start with Which card? and tap what the client says. Print one card or all of them, one card per page. The same cards are in the manual (Appendix B.7) and the academy. Manual 3.61, H.38."
 },
 {
 "date": "2026-12-08",
