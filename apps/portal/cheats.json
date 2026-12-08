@@ -1,5 +1,5 @@
 {
- "version": "2.0, 8 December 2026",
+ "version": "2.1, 8 December 2026",
  "intro": "One card for each kind of call. Every card runs in the order of the call: open, ask, close, avoid, and what to do in the portal afterwards. Listen first, ask once, record it once, and always tell the client what happens next and when. If a card and the manual ever differ, the manual wins: tell the Director.",
  "groups": [
   [
@@ -151,18 +151,20 @@
    "group": "new",
    "title": "Groups and sports teams",
    "when": "A larger group or team wants to travel together.",
-   "open": "We charter the whole aircraft for your group, and for a large group we can arrange more than one aircraft.",
+   "open": "We charter a whole aircraft for your group. For larger groups that can be an airliner with 20 or more seats, or a VIP-configured airliner, or we can split the group across more than one aircraft.",
    "ask": [
     "Exactly how many are travelling?",
     "How much luggage and equipment?",
+    "Would you prefer one larger aircraft, or the group split across smaller jets?",
     "Who signs and pays for the group?",
     "Can you send me the names of everyone travelling?"
    ],
-   "close": "Thank you. I will come back with the options and how we would split the group, if needed, by [time].",
+   "close": "Thank you. I will come back by [time] with options on one larger aircraft and, if useful, on splitting the group.",
    "avoid": [
     "Selling individual seats to different people (red on the trip risk screen)"
    ],
    "after": [
+    "On Avinode, search the Airliner category (20 or more seats) or VIP Airliner for large groups",
     "One client and one payer per trip",
     "Every traveller's name in screening"
    ]
