@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "Empty legs in Avinode: use Search, Empty Legs with the departure city and the rest left blank to see every empty leg from there; an ordinary aircraft search also shows empty legs within 24 hours of the trip. Two-factor sign-in is required on every Avinode account (an authenticator app works best). Manual 9.5, 14.2, H.46."
+},
+{
+"date": "2026-12-08",
 "text": "Large groups are not limited to business jets: Avinode's Airliner category (20 or more seats) and VIP Airliner are open to us. The group card in the call cheat sheets now offers one larger aircraft or a split across smaller jets, and the manual's aircraft categories add Airliner."
 },
 {

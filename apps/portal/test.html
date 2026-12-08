@@ -6702,7 +6702,7 @@ function intakeTeamPanel(){
 }
 
 /* ---------- leaving: one tick ---------- */
-const OFF_EXT = {mailbox: "Archē mailbox suspended", whatsapp: "Removed from Archē WhatsApp groups", avinode: "Avinode access removed (if any)"};
+const OFF_EXT = {mailbox: "Archē mailbox suspended", whatsapp: "Removed from Archē WhatsApp groups", avinode: "Avinode user deleted, if any (Avinode: Company, Users, Delete)"};
 function offboardForm(id){
   const p = (S.roster || {})[id] || {};
   return `<form id="offForm" class="stack" style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><h3 style="margin:0">End the engagement of ${esc(p.contractName || nm(id))}</h3>
