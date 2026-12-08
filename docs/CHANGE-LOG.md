@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec (internal): Image register: the 21 Oct 2026 iStock batch (8 photo slots, incl. the How it works step 1 office photo) marked cleared; Morten confirmed the purchase, full-size originals are in Website/iStock photos 2026-10-21.
 - 8 Dec: Archē's LinkedIn page is now in the footer of every website page (with Facebook and Instagram) and in the email signature. Brokers: copy your signature again from Welcome, step 2, so it carries the LinkedIn link. Manual 3.58.
 - 8 Dec (internal): Director's Website page: no longer suggests campaign tags on post and profile links (links in posts stay short, Morten 8 Dec); arrows line reads "each figure compared with the days before". Test: webstatstest.
 - 8 Dec (internal): Prospect rotation: the Director can pause new leads for one broker (Today > Prospect rotation, Pause / Resume); a paused broker gets no new or moved leads and keeps the ones they have. Used today for Natalia until her assessment; her 36 open leads were moved to Sandro. Manual 3.58, H.14. Test: leadpausetest, jobs test.

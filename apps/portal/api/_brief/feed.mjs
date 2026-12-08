@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-08",
+"text": "Archē's LinkedIn page is now in the footer of every website page (with Facebook and Instagram) and in the email signature. Brokers: copy your signature again from Welcome, step 2, so it carries the LinkedIn link. Manual 3.58."
+},
+{
+"date": "2026-12-08",
 "text": "Website \"Dates ahead\" (on staging until the next release): Doha now lists Art Basel Qatar (28–30 Jan 2027) and the Qatar Grand Prix (3–5 Dec 2027), Los Angeles the Academy Awards (14 Mar 2027), Washington the National Cherry Blossom Festival (20 Mar – 11 Apr 2027). Big events fill airports and parking early: ask clients going to one to book early."
 },
 {
