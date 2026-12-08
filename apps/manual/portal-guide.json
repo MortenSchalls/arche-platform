@@ -1548,6 +1548,35 @@
     "Phone and WhatsApp offers go only to clients who agreed: their consent with its date is the record the law asks for."
    ],
    "n": "H.47"
+  },
+  {
+   "id": "website",
+   "title": "Website",
+   "who": "Director",
+   "purpose": "Visits to archeaviation.com, counted without cookies and without storing anyone's IP address: what grows, where visitors come from, how far they get, and what to improve. Kept 13 months.",
+   "steps": [
+    "Open Website from the menu and choose 7 days, 30 days, 90 days or 12 months.",
+    "Leave out our own visits stays ticked: visits from the towns we work from (Our own towns, for example Hua Hin) and from data centres, where automated checks come from, are left out of every figure. Untick it to see all visits.",
+    "Our own towns: type the towns we work from, separated by commas, as the table of cities writes them, and press Save.",
+    "Each figure shows an arrow against the same number of days before (▲ up, ▼ down). Gains lists what grew: visits, new sources, new countries and pages, enquiries and contact clicks.",
+    "Suggestions say what to improve, for example a first screen that loses visitors within 10 seconds, Contact too far down, or social links without a campaign tag.",
+    "Add ?utm_source=instagram (or facebook, linkedin) and &utm_campaign=name to links in profiles and posts, so each one shows under Campaigns.",
+    "Organisation links opened shows which organisations opened the link a broker made for them, and what they did."
+   ],
+   "trouble": [
+    [
+     "No arrows for 12 months",
+     "Visits are kept 13 months, so there is no full year before to compare with."
+    ],
+    [
+     "The figures are all visits, with no comparison",
+     "There were too many visits to read one by one for this period, or they could not be read. Choose a shorter period or press Refresh."
+    ]
+   ],
+   "tips": [
+    "Read the figures with our own visits left out: before launch most visits are our own testing."
+   ],
+   "n": "H.48"
   }
  ],
  "faqIntro": "The first 15 questions below were written before launch. From then on the FAQ grows from real questions: everyone can ask in the portal under Help, the AI answers at once, and questions asked often are added to the FAQ without names or client details. The Director reviews every entry. The live FAQ in the portal is always the current one.",
