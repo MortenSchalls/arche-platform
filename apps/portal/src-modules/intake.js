@@ -265,7 +265,7 @@ document.addEventListener("change", async e => {
   const id = b.dataset.uid, part = b.dataset.qa, cur = S.assess[id] || {}, on = b.checked;
   const next = {...cur, [part]: {...(cur[part] || {}), [b.dataset.k]: on}, at: now(), by: S.uid};
   S.assess[id] = next;
-  try { await S.db.doc("assess/" + id).set(S.assess[id]); audit("Assessment checklist", `${(S.joins[id] || {}).contractName || id}: ${part} ${b.dataset.k} ${on ? "ticked" : "unticked"}`); render(); }
+  try { await S.db.doc("assess/" + id).set(S.assess[id]); audit("Assessment checklist", `${(S.joins[id] || {}).contractName || ((S.assess[id] || {}).member || {}).name || id}: ${part} ${b.dataset.k} ${on ? "ticked" : "unticked"}`); render(); }
   catch(err){ S.assess[id] = cur; toast("Could not save. Run SQL 0015 if you have not."); b.checked = !on; render(); }
 });
 /* the agreement waits for the checklist */

@@ -6,6 +6,8 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 8 Dec (internal): Member assessments: the Director can open an assessment card for someone already on the team (Onboarding > Member assessments). It is the same card as for new joiners (Archē record, checklist, skills check, interview with assessor notes), without the agreement step, seen only by the Director and assessors (under Supervision). Opened for Natalia's assessment by Sandro, 10 Dec. Manual 3.59, H.18. Test: memberassesstest.
+- 8 Dec (internal): Client page design preview: side margins on phones, balance shown paid and guests confirmed once in flight, rating buttons on one row.
 - 8 Dec (internal): Image register: the 21 Oct 2026 iStock batch (8 photo slots, incl. the How it works step 1 office photo) marked cleared; Morten confirmed the purchase, full-size originals are in Website/iStock photos 2026-10-21.
 - 8 Dec: Archē's LinkedIn page is now in the footer of every website page (with Facebook and Instagram) and in the email signature. Brokers: copy your signature again from Welcome, step 2, so it carries the LinkedIn link. Manual 3.58.
 - 8 Dec (internal): Director's Website page: no longer suggests campaign tags on post and profile links (links in posts stay short, Morten 8 Dec); arrows line reads "each figure compared with the days before". Test: webstatstest.

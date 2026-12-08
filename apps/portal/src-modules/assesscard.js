@@ -126,7 +126,7 @@ function asSkillsInterview(id){
 async function asSave(id, change, line){
   const before = S.assess[id] || {}, next = {...before, ...change(before), at: now(), by: S.uid};
   S.assess[id] = next;
-  try { await S.db.doc("assess/" + id).set(S.assess[id]); audit("Assessment", `${(S.joins[id] || {}).contractName || id}: ${line}`); render(); return true; }
+  try { await S.db.doc("assess/" + id).set(S.assess[id]); audit("Assessment", `${(S.joins[id] || {}).contractName || ((S.assess[id] || {}).member || {}).name || id}: ${line}`); render(); return true; }
   catch(e){ S.assess[id] = before; toast("Could not save. Run SQL 0015 if you have not."); render(); return false; }
 }
 document.addEventListener("change", async e => {
