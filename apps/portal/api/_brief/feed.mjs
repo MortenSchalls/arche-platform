@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-09",
+"text": "Our phone and WhatsApp hours are now every day, 09:00 to 18:00 Singapore time, on the website and in WhatsApp Business. Archē has a WhatsApp Channel for empty legs, events and news: the link is in every website footer and, after release, in the email signature (make your signature again in Welcome, step 2). Every trip request that comes in on WhatsApp goes into the portal as a New enquiry, source WhatsApp; offers by WhatsApp only to clients in My clients, one at a time, with \"Reply STOP\" at the end."
+},
+{
+"date": "2026-12-09",
 "text": "(internal) Today: three ACRA tasks from ACRA's welcome letter: annual return for the year ending 30 June 2027 by 31 January 2028 (filed by the corporate secretary), filing every change on time (controllers or nominee director within 2 business days, registered office within 14 days) and the optional Directors Training Programme. WhatsApp set-up and rules (Word, Final versions)."
 },
 {

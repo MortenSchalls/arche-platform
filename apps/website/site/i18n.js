@@ -20,7 +20,7 @@ const ROWS = [
 ['How private jet charter works','การเช่าเหมาลำเครื่องบินส่วนตัวทำงานอย่างไร','私人飞机包机如何运作','プライベートジェット・チャーターの流れ'],
 ['From first message to landing in five steps: tell us the trip, we source and vet, you confirm, we handle the details, you fly.','จากข้อความแรกจนถึงการลงจอดในห้าขั้นตอน: บอกเราเรื่องการเดินทาง เราจัดหาและตรวจสอบ ท่านยืนยัน เราดูแลรายละเอียด และท่านออกเดินทาง','从第一条消息到落地共五步：告诉我们行程，我们寻找并审核，您确认，我们处理细节，您启程。','最初のご連絡から着陸まで5つのステップ。旅程をお知らせいただき、私たちが探して確認し、お客様が確定し、私たちが細部を手配し、ご出発です。'],
 ['At your service.','พร้อมให้บริการท่าน ทุกเวลา','随时为您效劳。','いつでも、お客様のために。'],
-['Call or message our private client desk, Monday to Friday, 09:00 to 18:00 Singapore time, or write at any time, wherever you are.','โทร ส่งข้อความ หรือเขียนถึงฝ่ายดูแลลูกค้าส่วนตัวของเรา ทั้งกลางวันและกลางคืน ไม่ว่าท่านจะอยู่ที่ใด','无论您身在何处，白天或夜晚，都可致电、发消息或写信给我们的私人客户服务台。','昼夜を問わず、どこからでも、お電話、メッセージ、メールでプライベートクライアントデスクへ。'],
+['Call or message our private client desk, every day, 09:00 to 18:00 Singapore time, or write at any time, wherever you are.','โทร ส่งข้อความ หรือเขียนถึงฝ่ายดูแลลูกค้าส่วนตัวของเรา ทั้งกลางวันและกลางคืน ไม่ว่าท่านจะอยู่ที่ใด','无论您身在何处，白天或夜晚，都可致电、发消息或写信给我们的私人客户服务台。','昼夜を問わず、どこからでも、お電話、メッセージ、メールでプライベートクライアントデスクへ。'],
 ['Contact the private client desk','ติดต่อฝ่ายดูแลลูกค้าส่วนตัว','联系私人客户服务台','プライベートクライアントデスクへのお問い合わせ'],
 ['Reach Archē Executive\'s private client desk at any hour by phone, WhatsApp or email, or ask for a call back.','ติดต่อฝ่ายดูแลลูกค้าส่วนตัวของ Archē Executive ได้ทุกเวลา ทางโทรศัพท์ WhatsApp หรืออีเมล หรือขอให้เราโทรกลับ','可随时通过电话、WhatsApp 或电子邮件联系 Archē Executive 私人客户服务台，或请我们回电。','Archē Executiveのプライベートクライアントデスクへは、電話、WhatsApp、メールでいつでもご連絡いただけます。折り返しのお電話も承ります。'],
 // /ae:pages
@@ -235,7 +235,7 @@ const ROWS = [
 ['Thank you,','ขอบคุณ คุณ','感谢您，','ありがとうございます、'],
 ['.','','。','様。'],
 ['An advisor will reply by','ที่ปรึกษาของเราจะตอบกลับทาง','顾问将通过','担当アドバイザーより'],
-['with aircraft options, usually within the hour. For departures in the next 24 hours, call us in office hours (Mon–Fri 09:00–18:00 SGT) or email us.','พร้อมตัวเลือกเครื่องบิน โดยปกติภายในหนึ่งชั่วโมง หากต้องการออกเดินทางภายใน 24 ชั่วโมง กรุณาโทรหาเรา','向您发送机型方案，通常在一小时内。如需在 24 小时内出发，请直接致电。','にて機材のご提案をお送りします。通常1時間以内にご連絡いたします。24時間以内のご出発はお電話ください。'],
+['with aircraft options, usually within the hour. For departures in the next 24 hours, call us in office hours (Daily 09:00–18:00 SGT) or email us.','พร้อมตัวเลือกเครื่องบิน โดยปกติภายในหนึ่งชั่วโมง หากต้องการออกเดินทางภายใน 24 ชั่วโมง กรุณาโทรหาเรา','向您发送机型方案，通常在一小时内。如需在 24 小时内出发，请直接致电。','にて機材のご提案をお送りします。通常1時間以内にご連絡いたします。24時間以内のご出発はお電話ください。'],
 ['Plan another trip','วางแผนการเดินทางใหม่','规划新的行程','別の行程を計画する'],
 ['Accreditations held by','การรับรองที่ได้รับโดย','资质认证 ·','取得認証 ·'],
 ['Pending confirmation','รอการยืนยัน','待确认','確認中'],
@@ -304,7 +304,7 @@ const ROWS = [
 ['Reach an advisor directly.','ติดต่อที่ปรึกษาได้ทุกเวลา','随时联系顾问。','いつでもアドバイザーへ。'],
 ['We speak English, Thai, Mandarin and Japanese. Use whichever channel suits you.','เราสื่อสารได้ทั้งภาษาอังกฤษ ไทย จีนกลาง และญี่ปุ่น เลือกช่องทางที่สะดวกสำหรับท่าน','我们可使用英语、泰语、普通话和日语沟通。请选择您方便的方式。','英語、タイ語、中国語、日本語で対応いたします。ご都合のよい方法でどうぞ。'],
 ['Charter desk','ฝ่ายเช่าเหมาลำ 24 ชั่วโมง','24 小时包机服务台','24時間チャーターデスク'],
-['Mon–Fri 09:00–18:00 SGT. Outside these hours, email us: we reply within the hour.','สำหรับการออกเดินทางภายใน 24 ชั่วโมง','适用于 24 小时内出发。','24時間以内のご出発に。'],
+['Daily 09:00–18:00 SGT. Outside these hours, email us: we reply within the hour.','สำหรับการออกเดินทางภายใน 24 ชั่วโมง','适用于 24 小时内出发。','24時間以内のご出発に。'],
 ['Message an advisor','ส่งข้อความถึงที่ปรึกษา','给顾问发消息','アドバイザーにメッセージ'],
 ['Send a route and date; we reply with options.','ส่งเส้นทางและวันที่ เราจะตอบกลับพร้อมตัวเลือก','发送航线和日期，我们回复可选方案。','ルートと日程を送っていただければ、選択肢をお返しします。'],
 

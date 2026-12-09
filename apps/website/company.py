@@ -9,11 +9,12 @@ EMAIL = "contact@archeaviation.com"   # public enquiry address (Morten, 26 Oct 2
 INSTAGRAM = "https://www.instagram.com/archeexecutive/"   # Archē's own profiles, linked in every footer (Morten, 7 Dec 2026: "Ad fb and insta to the footer")
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597481843249"
 LINKEDIN = "https://www.linkedin.com/company/archeexecutive/"   # added to every footer (Morten, 8 Dec 2026: "still dont see LinkedIn link on the website")
+WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbEgjbQ7z4kiJ3ATRV2E"   # Archē's WhatsApp Channel (empty legs, events, news), created 9 Dec 2026; in every footer and the email signature
 PRIVACY = "privacy@archeaviation.com"   # data protection requests (alias on contact@, 26 Oct 2026)
 PHONE = "+65 6817 7923"       # Singapore business number, e.g. "+65 6123 4567"; also used for WhatsApp. Until set, the preview shows no phone or WhatsApp (email only) and launch blocker 2 stays open; check_site.py checks the format
 DESK_24_7 = False     # Morten, 6 Dec 2026: "lets start with normal office hours, soften the wording now and keep item open"; True only once SipTel forwarding and outgoing calls work and someone answers at any hour (office_hours.py)
-OFFICE_HOURS = "Monday to Friday, 09:00 to 18:00 Singapore time"   # phone and WhatsApp hours shown while DESK_24_7 is False
-OFFICE_HOURS_SHORT = "Mon–Fri 09:00–18:00 SGT"   # the same hours, short form for labels
+OFFICE_HOURS = "every day, 09:00 to 18:00 Singapore time"   # Morten, 9 Dec 2026: "keep open Saturday and Sundays" (same as WhatsApp Business hours); phone and WhatsApp hours shown while DESK_24_7 is False
+OFFICE_HOURS_SHORT = "Daily 09:00–18:00 SGT"   # the same hours, short form for labels
 LINE_ID = ""     # e.g. "@archeexecutive" once the LINE Official Account exists; until then the LINE card is left out
 WECHAT_ID = ""   # e.g. "ArcheExecutive" once the WeChat account exists; until then the WeChat card is left out
 # The website switch (Morten, 27 Oct 2026: "ensure nothing is live before we switch the website on").
