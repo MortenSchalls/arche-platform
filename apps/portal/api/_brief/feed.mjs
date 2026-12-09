@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-09",
+"text": "(internal) Today: three ACRA tasks from ACRA's welcome letter: annual return for the year ending 30 June 2027 by 31 January 2028 (filed by the corporate secretary), filing every change on time (controllers or nominee director within 2 business days, registered office within 14 days) and the optional Directors Training Programme. WhatsApp set-up and rules (Word, Final versions)."
+},
+{
+"date": "2026-12-09",
 "text": "Private banks can now be partners too, alongside travel agents, concierges, family offices and hotels. When you speak to a private bank on your prospect list, you may offer the partnership in the same words. Manual 3.64."
 },
 {
