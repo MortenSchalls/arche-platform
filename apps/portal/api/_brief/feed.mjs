@@ -3,6 +3,10 @@
 export const FEED = [
 {
 "date": "2026-12-09",
+"text": "Private banks can now be partners too, alongside travel agents, concierges, family offices and hotels. When you speak to a private bank on your prospect list, you may offer the partnership in the same words. Manual 3.64."
+},
+{
+"date": "2026-12-09",
 "text": "Test portal: under Client payment request reference the portal now says to type any example reference, such as TEST-PR-001, as there is no banking partner in the test version. On a real trip the reference comes from the banking partner's payment request. It is not the KYB reference on the confirmation. Help has a line for \"Missing: Payment request created\". Manual 3.63."
 },
 {
