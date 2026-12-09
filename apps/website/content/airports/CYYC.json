@@ -7,7 +7,7 @@
  "tz": "America/Edmonton",
  "tier": 2,
  "status": "partial",
- "checked": "2026-12-08",
+ "checked": "2026-12-10",
  "rules": {
   "runway": {
    "v": "three runways: 17L/35R 4,267 m (14,000 ft), 17R/35L 3,863 m (12,675 ft), 11-29 2,438 m (8,000 ft); widths not given",
@@ -39,5 +39,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Runway lengths from the Calgary Airport Authority facts page (undated). Slots from the ARO page (undated); it does not name charters separately, so confirm with aro@yyc.com that a charter is treated as GA/BA. CBSA open data file offices-bureaux-en.csv is undated; the old CBSA office pages say the directory moved to a new cloud server on 31 Mar 2026, so confirm hours with CBSA before a trip. No official statement on night restrictions found: the noise management page and the 2026 Aviation Tariff (as at 1 Jan 2026) give no hours or curfew. FBO names not found on an official page. CFS not freely online; NAV CANADA ICAO Type A chart index (Oct 2026) lists CYYC runways but no lengths. | 8 Dec 2026: re-read the Calgary Airport Authority noise management program page (no hours, curfew or night rule; 'If we suspect that any operational restrictions have been infringed, we will contact the airline operator'). FBO names found only on third-party directories, not used. NAV CANADA CFS not freely online. Nothing added."
+ "notes": "Runway lengths from the Calgary Airport Authority facts page (undated). Slots from the ARO page (undated); it does not name charters separately, so confirm with aro@yyc.com that a charter is treated as GA/BA. CBSA open data file offices-bureaux-en.csv is undated; the old CBSA office pages say the directory moved to a new cloud server on 31 Mar 2026, so confirm hours with CBSA before a trip. No official statement on night restrictions found: the noise management page and the 2026 Aviation Tariff (as at 1 Jan 2026) give no hours or curfew. FBO names not found on an official page. CFS not freely online; NAV CANADA ICAO Type A chart index (Oct 2026) lists CYYC runways but no lengths. | 8 Dec 2026: re-read the Calgary Airport Authority noise management program page (no hours, curfew or night rule; 'If we suspect that any operational restrictions have been infringed, we will contact the airline operator'). FBO names found only on third-party directories, not used. NAV CANADA CFS not freely online. Nothing added. | 10 Dec 2026: no official FBO, hours or IATA source found. Nothing added."
 }

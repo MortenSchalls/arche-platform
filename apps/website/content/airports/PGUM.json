@@ -7,7 +7,7 @@
  "tz": "Pacific/Guam",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-29",
+ "checked": "2026-12-10",
  "rules": {
   "runway": {
    "v": "Two runways: 06L/24R 12,014 ft × 150 ft (3,662 m × 46 m); 06R/24L 10,014 ft × 150 ft (3,052 m × 46 m).",
@@ -47,5 +47,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read the FAA US AIP Part 3 AD 2 Guam page (HTML; no edition or effective date shown on the page). It gives no curfew, PPR or slot rule for PGUM and no customs hours. The airport authority's Guam Customs page lists only a 24-hour duty supervisor phone line, which does not confirm 24-hour clearance. Guam has its own customs (Guam Customs and Quarantine Agency) as well as US CBP immigration: confirm the clearance times with the handler. The FAA Chart Supplement Pacific could not be found as a current official PDF. | 29 Nov 2026: read the GIAA Landing Permit Application page (undated) and Ground Handlers Listing (revised 20260421): handling and permits added. Not opened: the application form https://www.guamairport.com/docs/pages/corporate/downloadable-applications/landing-permit-application/landing-permit-application-2024011614.pdf (permission not answered). Customs and curfew still not stated in an official source read. FAA Chart Supplement Pacific, 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Read the FAA US AIP Part 3 AD 2 Guam page (HTML; no edition or effective date shown on the page). It gives no curfew, PPR or slot rule for PGUM and no customs hours. The airport authority's Guam Customs page lists only a 24-hour duty supervisor phone line, which does not confirm 24-hour clearance. Guam has its own customs (Guam Customs and Quarantine Agency) as well as US CBP immigration: confirm the clearance times with the handler. The FAA Chart Supplement Pacific could not be found as a current official PDF. | 29 Nov 2026: read the GIAA Landing Permit Application page (undated) and Ground Handlers Listing (revised 20260421): handling and permits added. Not opened: the application form https://www.guamairport.com/docs/pages/corporate/downloadable-applications/landing-permit-application/landing-permit-application-2024011614.pdf (permission not answered). Customs and curfew still not stated in an official source read. FAA Chart Supplement Pacific, 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 10 Dec 2026: GIAA Air Service Information for Carriers FY2025 (expired 30 Sep 2025) read: no curfew, customs hours, slots, size or de-icing. No FY2026 edition found. Nothing added."
 }

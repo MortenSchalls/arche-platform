@@ -75,7 +75,7 @@
   "title": "Business Aviation, Haneda Airport Passenger Terminal service guide (no page date shown)",
   "url": "https://tokyo-haneda.com/en/service/facilities/business_jet.html",
   "publisher": "Haneda Airport passenger terminal operators (Tokyo International Air Terminal Corporation footer)",
-  "checked": "2026-10-27"
+  "checked": "2026-12-10"
  },
  "naa-facilities": {
   "title": "Main Facilities, Narita International Airport Corporation (no page date shown)",
@@ -6106,5 +6106,23 @@
   "url": "https://www.mmuair.com/wp-content/uploads/2021/01/MMU-Rules-and-Regulations-dated-July-10-2019-Logo-Change.pdf",
   "publisher": "DM Airports, Ltd. (operator of Morristown Municipal Airport)",
   "checked": "2026-12-09"
+ },
+ "iata-code-search-iad": {
+  "title": "IATA Airline and Airport Code Search, result for IAD (read 10 Dec 2026)",
+  "url": "https://www.iata.org/en/publications/directories/code-search/?airport.search=IAD",
+  "publisher": "International Air Transport Association (IATA)",
+  "checked": "2026-12-10"
+ },
+ "iata-code-search-dal": {
+  "title": "IATA Airline and Airport Code Search, result for DAL (read 10 Dec 2026)",
+  "url": "https://www.iata.org/en/publications/directories/code-search/?airport.search=DAL",
+  "publisher": "International Air Transport Association (IATA)",
+  "checked": "2026-12-10"
+ },
+ "at-klu-vip-private-flights": {
+  "title": "Klagenfurt Airport, VIP & Private flights (undated page, read 10 Dec 2026)",
+  "url": "https://www.klagenfurt-airport.at/en/business-aviation/vip-private-flights",
+  "publisher": "Kärntner Flughafen Betriebsgesellschaft (Klagenfurt Airport)",
+  "checked": "2026-12-10"
  }
 }

@@ -7,7 +7,7 @@
  "tz": "Australia/Darwin",
  "tier": 2,
  "status": "partial",
- "checked": "2026-12-03",
+ "checked": "2026-12-10",
  "rules": {
   "runway": {
    "v": "one runway, 13/31, 30 m wide, 2,599 m",
@@ -50,5 +50,5 @@
   "deicing",
   "catering"
  ],
- "notes": "International trips must clear Australian customs elsewhere first. Fuel only in daytime. The FAC page is dated 12 Jun 2025. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. | 30 Nov 2026: not re-read: search shows FAC YAYE 12 Jun 2025 as still the newest page (no 03 Sep or 26 Nov 2026 page surfaced); rules kept from 24 Nov 2026. No ERSA FAC or RDS page dated 03 Sep 2026 or 26 Nov 2026 surfaced for this aerodrome in Airservices search results, and the ERSA index (https://www.airservicesaustralia.com/aip/aip.asp) and pages under /aip/current/ersa/ with a 26NOV2026 filename could not be opened (permission not answered), so the page read is the latest found, not confirmed as the 26 Nov 2026 edition. | 3 Dec 2026: newer RDS YAYE page dated 09 Jul 2026 read; runway figures unchanged (TORA 2,599 m both ends); runway rule now cites it. No FAC page newer than 12 Jun 2025 surfaced."
+ "notes": "International trips must clear Australian customs elsewhere first. Fuel only in daytime. The FAC page is dated 12 Jun 2025. Read 24 Nov 2026 from Airservices Australia ERSA pages (FAC and RDS, the latest pages found). The Airservices amendment calendar shows ERSA 03 SEP 2026 in force and the next edition on 26 NOV 2026; an FAC or RDS page changed in those editions may not have surfaced, so re-check after 26 Nov 2026. The ERSA FAC runway line gives width only; lengths are the RDS take-off run available (TORA). The IATA code is not printed on these pages. | 30 Nov 2026: not re-read: search shows FAC YAYE 12 Jun 2025 as still the newest page (no 03 Sep or 26 Nov 2026 page surfaced); rules kept from 24 Nov 2026. No ERSA FAC or RDS page dated 03 Sep 2026 or 26 Nov 2026 surfaced for this aerodrome in Airservices search results, and the ERSA index (https://www.airservicesaustralia.com/aip/aip.asp) and pages under /aip/current/ersa/ with a 26NOV2026 filename could not be opened (permission not answered), so the page read is the latest found, not confirmed as the 26 Nov 2026 edition. | 3 Dec 2026: newer RDS YAYE page dated 09 Jul 2026 read; runway figures unchanged (TORA 2,599 m both ends); runway rule now cites it. No FAC page newer than 12 Jun 2025 surfaced. | 10 Dec 2026: no ERSA 26 Nov 2026 page surfaced. Nothing added."
 }
