@@ -6,6 +6,7 @@ in plain words for brokers: what changed and what they do differently. Internal-
 
 ## Week of 7 – 13 Dec 2026
 
+- 10 Dec: (internal) Director's To do (Today and Team): steps already done no longer show as open right after the portal opens; the list checks itself again until the portal's data has loaded. Done steps ticked: second banking partner email, business plan operator line, Avinode training, Citi call, alert keys and alert email.
 - 9 Dec: Our phone and WhatsApp hours are now every day, 09:00 to 18:00 Singapore time, on the website and in WhatsApp Business. Archē has a WhatsApp Channel for empty legs, events and news: the link is in every website footer and, after release, in the email signature (make your signature again in Welcome, step 2). Every trip request that comes in on WhatsApp goes into the portal as a New enquiry, source WhatsApp; offers by WhatsApp only to clients in My clients, one at a time, with "Reply STOP" at the end.
 - 9 Dec: (internal) Today: three ACRA tasks from ACRA's welcome letter: annual return for the year ending 30 June 2027 by 31 January 2028 (filed by the corporate secretary), filing every change on time (controllers or nominee director within 2 business days, registered office within 14 days) and the optional Directors Training Programme. WhatsApp set-up and rules (Word, Final versions).
 - 9 Dec: Private banks can now be partners too, alongside travel agents, concierges, family offices and hotels. When you speak to a private bank on your prospect list, you may offer the partnership in the same words. Manual 3.64.

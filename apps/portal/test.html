@@ -8693,7 +8693,12 @@ async function todoProbe(){
       } else if (x.check) res[x.id] = await x.check();
     } catch(e){ res[x.id] = null; }
   }
-  S.todoAuto = {at: Date.now(), res}; S.todoProbing = false; render();
+  // the first probe can run before the portal's data and database link are in, which showed finished steps as open for
+  // ten minutes (found 10 Dec 2026): while any step reads as not done, look again after 20 seconds, up to five times
+  S.todoProbeN = (S.todoProbeN || 0) + 1;
+  const again = S.todoProbeN < 6 && (!window.__sb || Object.values(res).some(v => v === false));
+  S.todoAuto = {at: again ? Date.now() - 10 * 60e3 + 20e3 : Date.now(), res}; S.todoProbing = false; render();
+  if (again) setTimeout(todoProbe, 21e3);
 }
 function todoState(x){
   const auto = S.todoAuto && S.todoAuto.res ? S.todoAuto.res[x.id] : undefined, man = ((S.setup || {}).done || {})[x.id];
