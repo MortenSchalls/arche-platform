@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-29",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 6/24, is 5,504 ft x 100 ft (about 1,678 m)",
@@ -40,6 +40,12 @@
    "v": "the airport's FBO service is open 24 hours; advance trip notification is requested",
    "src": "kmvy-ga-page",
    "quote": "Advanced trip notification is requested to better assist our customers’ needs."
+  },
+  "noise": {
+   "v": "noise abatement is voluntary: the airport works with pilots on a voluntary basis; it publishes noise recommendation charts for aircraft under and over 12,500 lb (charts not readable as text)",
+   "voluntary": true,
+   "quote": "Martha’s Vineyard Airport works with our pilots on a voluntary basis to abate and mitigate noise issues as much as possible.",
+   "src": "kmvy-noise-page"
   }
  },
  "missing": [
@@ -48,9 +54,8 @@
   "slots",
   "ppr",
   "max_aircraft",
-  "noise",
   "hours",
   "permits"
  ],
- "notes": "Runway from the Mar 2026 FAA airport diagram (newest one search surfaced; current cycle could not be opened). MVY Rules and Regulations PDF (2026/07) and noise charts are image-only PDFs and could not be read. No official source read on customs or hours. FAA identifier MVY. | 29 Nov 2026: read the airport's General Aviation page (fuel prices updated 10 Nov 2026): fuel, de-icing, catering and FBO added ('FBO Service Hours' 24 hours, 'Fuel Hours' 24 hours); landing fees billed by weight over 4,000 lb MTOW. The Air Traffic Control Tower page shows tower hours only as an image (not readable). No customs statement. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Runway from the Mar 2026 FAA airport diagram (newest one search surfaced; current cycle could not be opened). MVY Rules and Regulations PDF (2026/07) and noise charts are image-only PDFs and could not be read. No official source read on customs or hours. FAA identifier MVY. | 29 Nov 2026: read the airport's General Aviation page (fuel prices updated 10 Nov 2026): fuel, de-icing, catering and FBO added ('FBO Service Hours' 24 hours, 'Fuel Hours' 24 hours); landing fees billed by weight over 4,000 lb MTOW. The Air Traffic Control Tower page shows tower hours only as an image (not readable). No customs statement. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 11 Dec 2026: NEW: noise. 11 Dec 2026: re-read the airport's Noise Abatement 'Fly Friendly' page (https://mvyairport.com/noise-abatement-fly-friendly/, undated; existing source id kmvy-noise-page re-confirmed today) and added the voluntary noise rule. Dukes County Airport Commission page (https://www.dukescounty.gov/departments/airport-commission): nothing on customs, hours or PPR. No customs, hours, PPR, slots or size source found; cbp.gov and aeronav.faa.gov not retried."
 }

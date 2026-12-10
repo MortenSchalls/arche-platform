@@ -6,11 +6,22 @@
  "country": "BB",
  "tz": "America/Barbados",
  "tier": 2,
- "status": "unavailable",
- "checked": "2026-11-28",
- "rules": {},
+ "status": "partial",
+ "checked": "2026-12-11",
+ "rules": {
+  "runway": {
+   "v": "One asphalt runway of 11,000 ft (about 3,353 m)",
+   "longest_m": 3353,
+   "quote": "The airport's 11,000 ft asphalt runway has all required landing and other navigational aids",
+   "src": "tbpb-gaia-general-info"
+  },
+  "hours": {
+   "v": "Airport operates 24 hours",
+   "quote": "The airport operates on a 24-hour basis.",
+   "src": "tbpb-gaia-general-info"
+  }
+ },
  "missing": [
-  "runway",
   "curfew",
   "customs",
   "slots",
@@ -19,10 +30,9 @@
   "handling",
   "noise",
   "fuel",
-  "hours",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "No official open source with operating rules found. Tried: Barbados Air Navigation Services Department page https://www.gov.bb/Departments/air-navigation (contacts only, no AIP link); GAIA Inc. pages https://gaia.bb/general-information/corporate-info/ (states 'Airlines at GAIA (BGI)'; used for IATA) and https://gaia.bb/general-information/airport-facilities/ (no runway, hours or customs). Eastern Caribbean AIP (TTCAA) is login-only (https://caa.gov.tt/eastern-caribbean-eaip/); the valid-SUP list of 11 Aug 2026 has no TBPB aerodrome supplement. Barbados AIP not found online."
+ "notes": "No official open source with operating rules found. Tried: Barbados Air Navigation Services Department page https://www.gov.bb/Departments/air-navigation (contacts only, no AIP link); GAIA Inc. pages https://gaia.bb/general-information/corporate-info/ (states 'Airlines at GAIA (BGI)'; used for IATA) and https://gaia.bb/general-information/airport-facilities/ (no runway, hours or customs). Eastern Caribbean AIP (TTCAA) is login-only (https://caa.gov.tt/eastern-caribbean-eaip/); the valid-SUP list of 11 Aug 2026 has no TBPB aerodrome supplement. Barbados AIP not found online. | 11 Dec 2026: NEW: hours, runway. 11 Dec 2026: read GAIA Inc. (airport operator) 'General Information' page (https://gaia.bb/?p=413, published 5 Aug 2022, last modified 8 Feb 2024): runway 11,000 ft (no designator or width given; 11,000 x 0.3048 = 3,353 m) and 24-hour operation recorded. Customs hours, handling and fuel not on the page. gov.bb State Bodies page for the airport has no operating facts. Barbados AIP / Eastern Caribbean eAIP still login-only. Status can become partial."
 }

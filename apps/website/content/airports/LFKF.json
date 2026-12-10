@@ -1,13 +1,13 @@
 {
  "icao": "LFKF",
- "iata": null,
+ "iata": "FSC",
  "name": "Figari Sud-Corse",
  "city": "Figari",
  "country": "FR",
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-29",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "One runway, 05/23, 2,480 m x 45 m, bituminous concrete; TORA 2,480 m (05), 2,420 m (23)",
@@ -59,9 +59,8 @@
   }
  },
  "missing": [
-  "iata",
   "curfew",
   "noise"
  ],
- "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKF.pdf (site error); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKF-fr-FR.html (site error, edition removed). Only a 18 Apr 2024 eAIP page opened; it is far too old to use and was not used. Search did not surface the 29 Oct 2026 PDF. | 29 Nov 2026: Read AIP France AD 2 LFKF in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page was refused, permission not answered), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban is stated for aeroplanes (the helicopter FATO is day only, except medevac), so curfew stays missing; no AD 2.21 noise section on the page."
+ "notes": "No current official AD 2 page could be read. Tried: SIA eAIP_01_OCT_2026 Atlas-VAC AD-2.LFKF.pdf (site error); SIA eAIP_04_SEP_2025 html FR-AD-2.LFKF-fr-FR.html (site error, edition removed). Only a 18 Apr 2024 eAIP page opened; it is far too old to use and was not used. Search did not surface the 29 Oct 2026 PDF. | 29 Nov 2026: Read AIP France AD 2 LFKF in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page was refused, permission not answered), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban is stated for aeroplanes (the helicopter FATO is day only, except medevac), so curfew stays missing; no AD 2.21 noise section on the page. | 11 Dec 2026: NEW: iata. 11 Dec 2026: read the Local Safety Team page for Figari on the French ministry site (validated by the aerodrome operator 24 May 2023): heading gives FSC; it says 'Night VFR arrivals and departures are prohibited for aircraft' (not a curfew; IFR night operations not restricted there) and no noise text. Latest SIA eAIP in search is still 06 Aug 2026 (already read, no AD 2.21 noise section). Curfew and noise stay missing. IATA FSC from source lfkf-lst-dgac-2023: \"LFKF / Figari Sud Corse / FSC\"."
 }

@@ -7,7 +7,7 @@
  "tz": "America/Grand_Turk",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "one runway 10/28, 9,200 ft x 150 ft (about 2,804 m)",
@@ -45,5 +45,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: TCI Airports Authority page 'Providenciales International Airport' (https://tciairports.com/airports/providenciales-international-airport, no date shown), which states 'The Providenciales Airport IATA Code is PLS'. The same page also gives 9,199 ft (2,804 m) and, after the Phase I extension, 2,807 m, so lengths differ slightly; 9,200 ft x 0.3048 = 2,804 m used. The TCI AIP (https://tciairports.com/aeronautical-information-publication-aip) is password protected for subscribers only, so AD 2 could not be read. Whether night operations outside 06:00-20:00 are possible (and on what terms) is not stated."
+ "notes": "Read: TCI Airports Authority page 'Providenciales International Airport' (https://tciairports.com/airports/providenciales-international-airport, no date shown), which states 'The Providenciales Airport IATA Code is PLS'. The same page also gives 9,199 ft (2,804 m) and, after the Phase I extension, 2,807 m, so lengths differ slightly; 9,200 ft x 0.3048 = 2,804 m used. The TCI AIP (https://tciairports.com/aeronautical-information-publication-aip) is password protected for subscribers only, so AD 2 could not be read. Whether night operations outside 06:00-20:00 are possible (and on what terms) is not stated. | 11 Dec 2026: nothing new. 11 Dec 2026: read TCI Airports Authority 'Rates and Charges' (https://tciairports.com/rates-and-charges, no effective date, (c) 2026). It shows movements after the official closing time are possible for a surcharge: 'A scale of charges per aircraft movement after official airport closure (20:00 hours local time) applies.'; 20:00-20:59 LT 50% of landing fees or USD 50 minimum, whichever is greater; 'From 22:00 LT - 05:59 LT – Payment to category B, in addition $80.00 per hours or part thereof will be charged.' It does not say whether prior approval is needed, so curfew is NOT resolved; suggest appending to the hours rule text ('movements after 20:00 local carry an after-hours surcharge') with source mbpv-tciaa-rates. No slots, PPR, size limit, handling or fuel text. TCI AIP still subscriber-only. TCIAA Rates and Charges: movements after the official 20:00 local closing pay an after-hours surcharge (20:00-20:59 50% of landing fee, min USD 50; 22:00-05:59 extra USD 80 per hour); whether prior approval is needed is not stated, so curfew stays missing."
 }

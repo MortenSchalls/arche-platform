@@ -7,7 +7,7 @@
  "tz": "America/Tortola",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "one runway, 07/25, 1,416 m x 30 m; displaced thresholds: landing distance 1,206 m both ways, take-off run 1,356 m (07) / 1,266 m (25)",
@@ -30,6 +30,16 @@
    "v": "the temporary PPR operation was ended on 14 Feb 2022",
    "src": "tupj-bviaa-hours-2022",
    "quote": "Prior Permission Required (PPR) operations"
+  },
+  "handling": {
+   "v": "ground handling is required for all arriving and departing flights; handlers listed by the AIP: Airport Services BVI, Platinum Services BVI, IAM Jet Centre, VI Airlink General Aviation (AIP SUP 12/25, effective 24 Apr 2025 to PERM; still on the TTCAA valid SUP list of 11 Aug 2026)",
+   "quote": "All flights arriving/departing Terrance B. Lettsome International Airport, are required to have ground handling services.",
+   "src": "tupj-ec-aip-sup-12-25"
+  },
+  "permits": {
+   "v": "no aircraft owned, chartered or operated by a person connected with Russia, or registered in Russia, may fly in BVI airspace (incl. over the territorial sea) unless flying by permission of the UK Secretary of State for Transport (via Air Safety Support International); AIP SUP 47/25, effective 24 Dec 2025 to 5 Jan 2027",
+   "quote": "no aircraft that is owned, chartered or operated by a person connected with Russia",
+   "src": "tupj-ec-aip-sup-47-25"
   }
  },
  "missing": [
@@ -38,12 +48,10 @@
   "customs",
   "slots",
   "max_aircraft",
-  "handling",
   "noise",
   "fuel",
-  "permits",
   "deicing",
   "catering"
  ],
- "notes": "Read: AIP SUP 31/25 (Eastern Caribbean AIP, TTCAA) TUPJ aerodrome data, issued 09 Sep 2025, 'Effective: 250909 to PERM' (header says 'effective unt 09 SEP 26'); BVI Government press releases by BVI Airports Authority: 14 Feb 2022 (hours 7am-10pm, reverting to AIP hours, PPR operations discontinued), plus older 19 Dec 2017, 4 Jan 2022 and 19 Jan 2022 releases (superseded). Also SUP 11/26 (24 Mar 2026, VFR procedures, marked DRAFT): no hours. Base AIP login-only (https://caa.gov.tt/eastern-caribbean-eaip/). Hours source is a 2022 press release, not the AIP itself: confirm. Whether operations outside 07:00-22:00 are possible on request is not stated, so no curfew recorded. Customs not found."
+ "notes": "Read: AIP SUP 31/25 (Eastern Caribbean AIP, TTCAA) TUPJ aerodrome data, issued 09 Sep 2025, 'Effective: 250909 to PERM' (header says 'effective unt 09 SEP 26'); BVI Government press releases by BVI Airports Authority: 14 Feb 2022 (hours 7am-10pm, reverting to AIP hours, PPR operations discontinued), plus older 19 Dec 2017, 4 Jan 2022 and 19 Jan 2022 releases (superseded). Also SUP 11/26 (24 Mar 2026, VFR procedures, marked DRAFT): no hours. Base AIP login-only (https://caa.gov.tt/eastern-caribbean-eaip/). Hours source is a 2022 press release, not the AIP itself: confirm. Whether operations outside 07:00-22:00 are possible on request is not stated, so no curfew recorded. Customs not found. | 11 Dec 2026: NEW: handling, permits. 11 Dec 2026: read TTCAA valid AIP SUP list (last updated 11 Aug 2026, https://caa.gov.tt/wp-content/uploads/2026/08/Valid-AIP-SUP.pdf), AIP SUP 12/25 (24 Apr 2025, header also says 'effective unt 24 APR 26' but body '250424 to PERM' and still on the Aug 2026 valid list) and AIP SUP 47/25 (24 Dec 2025, replaces SUP 01/25). Other valid TUPJ SUPs: 01/26 obstacles, 11/26 VFR procedures, 27/26 VFR chart, 36/25 aerodrome and parking charts, 46/25 no aerodrome met warnings (to 23 Dec 2026). Note SUP 31/25 (runway source) header 'effective unt 09 SEP 26'. BVI Govt releases of 6 May 2015 (office hours 7am-11pm) and 19 Jan 2022 (superseded) read, not used. Customs still not found."
 }

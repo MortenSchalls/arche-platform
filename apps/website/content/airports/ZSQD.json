@@ -7,7 +7,7 @@
  "tz": "Asia/Shanghai",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-26",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Tried 26 Nov 2026: China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Operator site www.qdairport.com could not be opened (robots.txt unreachable); nothing official read. CAAC AIP AD 2 should be obtained via a registered China eAIP account before any rule is recorded."
+ "notes": "Tried 26 Nov 2026: China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Operator site www.qdairport.com could not be opened (robots.txt unreachable); nothing official read. CAAC AIP AD 2 should be obtained via a registered China eAIP account before any rule is recorded. | 11 Dec 2026: nothing new. 11 Dec 2026: English and Chinese searches found no official operator or CAAC page; https://www.qdairport.com/ refused (permission not answered). Only news and trip-support pages found, not used. Nothing new."
 }

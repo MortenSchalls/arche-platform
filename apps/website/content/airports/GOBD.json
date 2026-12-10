@@ -7,7 +7,7 @@
  "tz": "Africa/Dakar",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "runway",
@@ -25,5 +25,5 @@
   "catering",
   "iata"
  ],
- "notes": "No official source with rules could be read. ASECNA eAIP https://aim.asecna.aero/ could not be opened (fetch permission request not answered / refused). ANACIM https://www.anacim.sn/IMG/pdf/dnaa.pdf read: says ASECNA provides air navigation service at AIBD, no aerodrome data. No LAS (operator) website with operational data found in search."
+ "notes": "No official source with rules could be read. ASECNA eAIP https://aim.asecna.aero/ could not be opened (fetch permission request not answered / refused). ANACIM https://www.anacim.sn/IMG/pdf/dnaa.pdf read: says ASECNA provides air navigation service at AIBD, no aerodrome data. No LAS (operator) website with operational data found in search. | 11 Dec 2026: nothing new. 11 Dec 2026: searched for the ASECNA AIP Senegal AD 2 GOBD and the operator (LAS) website: only ANACIM general circulars, ICAO meeting papers, news and Wikipedia found; no airport data from an official source. Nothing recorded."
 }

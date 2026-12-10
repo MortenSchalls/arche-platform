@@ -7,7 +7,7 @@
  "tz": "Asia/Makassar",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-27",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No official source could be read. The Indonesian AIP needs a login; the DGCA airport register (https://hubud.kemenhub.go.id/bandara/...) could not be opened (permission not answered); no InJourney/Angkasa Pura airport page found by search. Country-wide Indonesian flight-approval and slot rules are in WADD.json (sources id-hubud-layanan, id-hubud-slot-2025), not re-read today."
+ "notes": "No official source could be read. The Indonesian AIP needs a login; the DGCA airport register (https://hubud.kemenhub.go.id/bandara/...) could not be opened (permission not answered); no InJourney/Angkasa Pura airport page found by search. Country-wide Indonesian flight-approval and slot rules are in WADD.json (sources id-hubud-layanan, id-hubud-slot-2025), not re-read today. | 11 Dec 2026: nothing new. 11 Dec 2026: searches (Indonesian and English) for InJourney Airports / Kemenhub pages on Lombok (Zainuddin Abdul Madjid) International Airport found only Wikipedia copies, travel sites and news; https://www.injourneyairports.id/ could not be opened (permission not answered). Nothing added; still unavailable."
 }

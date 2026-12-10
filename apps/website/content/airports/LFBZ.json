@@ -7,7 +7,7 @@
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-29",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "One runway, 09/27, 2,250 m x 45 m",
@@ -45,13 +45,22 @@
    "v": "Noise abatement procedures for VFR and IFR; engine tests banned 23:00-06:30 local (22:00-05:30 UTC winter); jet training limited to weekday daytime slots",
    "src": "fr-aip-lfbz-2026-08",
    "quote": "Engine power check points / engine tests prohibited between 2200 and 0530."
+  },
+  "handling": {
+   "v": "Handling is mandatory for every aircraft on aprons ALPHA, BRAVO and KILO; general-aviation handling (Biarritz Handling) on 131.780 MHz; operator's FBO: FBO by Onet Executive (portal only)",
+   "quote": "ALPHA, BRAVO and KILO areas : handling mandatory for all ACFT.",
+   "src": "fr-aip-lfbz-2026-08",
+   "agents": [
+    "FBO by Onet Executive"
+   ],
+   "agents_src": "lfbz-operator-services-aircraft",
+   "agents_quote": "FBO By Onet Executive"
   }
  },
  "missing": [
   "iata",
   "curfew",
-  "slots",
-  "handling"
+  "slots"
  ],
- "notes": "No current official AD 2 page could be read. Searches for the SIA eAIP 29 Oct 2026 AD 2 LFBZ page found nothing; constructed SIA URLs were blocked (permission not answered) and curl to the SIA host was refused by the session proxy. A military MIAC 1 copy (DIRCAM) exists but was not used (not civil, edition not current). | 29 Nov 2026: Read AIP France AD 2 LFBZ in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page could not be opened), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban for movements is stated (only engine tests are banned at night), so curfew stays missing; no slot or COHOR text on the page."
+ "notes": "No current official AD 2 page could be read. Searches for the SIA eAIP 29 Oct 2026 AD 2 LFBZ page found nothing; constructed SIA URLs were blocked (permission not answered) and curl to the SIA host was refused by the session proxy. A military MIAC 1 copy (DIRCAM) exists but was not used (not civil, edition not current). | 29 Nov 2026: Read AIP France AD 2 LFBZ in the eAIP 06 Aug 2026 (newest HTML edition search found; the 26 Nov 2026 page could not be opened), so check against the current AIRAC before use. French AIP times are UTC in winter and one hour earlier in summer, so local times stay the same all year. No night ban for movements is stated (only engine tests are banned at night), so curfew stays missing; no slot or COHOR text on the page. | 11 Dec 2026: NEW: handling. 11 Dec 2026: re-read AIP France AD 2 LFBZ, eAIP 06 Aug 2026 (same URL as fr-aip-lfbz-2026-08, re-confirmed): handling mandatory on aprons ALPHA, BRAVO and KILO; also 'TWY S1 : exploitation de nuit ou par RVR < 800 m interdite' and 'Aires BRAVO et KILO : exploitation de nuit ou par RVR < 800 m interdite', and rescue/fire level unavailable 2200-0515 UTC (winter) 'sauf pour les vols programmés arrivant en retard' - no movement curfew stated, so curfew stays missing; no slot text. The 26 Nov 2026 eAIP page (https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/html/eAIP/FR-AD-2.LFBZ-fr-FR.html) could not be opened (permission not answered). Operator page 'Services to aircrafts' (https://biarritz.aeroport.fr/?p=5020) names the FBO and gives terminal hours ('Operating hours possible from 6:30 am to 11:00 pm'); operator tariffs from 1 Apr 2026 give the catering route and a 50% handling surcharge outside terminal hours ('En dehors des heures d'ouverture 50%'). IATA not stated (only the SITA address BIQAPXH, not used). Airport tariffs 2026 say catering is ordered through an online platform (company not named on the site); not recorded."
 }

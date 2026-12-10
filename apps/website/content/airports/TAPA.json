@@ -7,28 +7,53 @@
  "tz": "America/Antigua",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "handling": {
    "v": "all aircraft must use an approved ground handler; no self-handling (except approved airlines); corporate and private aircraft use Signature Flight Support at the disused runway 10 apron",
    "src": "tapa-ec-aip-sup-43-25",
    "quote": "All aircraft operating into and out of V.C. Bird International Airport shall utilise the services of one of the approved ground handling providers."
+  },
+  "hours": {
+   "v": "Airport operational 24 hours a day.",
+   "quote": "Operational 24 hours a day with no curfew",
+   "src": "tapa-abaa-airside-operation"
+  },
+  "curfew": {
+   "v": "No curfew (airport operator states operation 24 hours a day with no curfew).",
+   "quote": "Operational 24 hours a day with no curfew",
+   "src": "tapa-abaa-airside-operation",
+   "none": true
+  },
+  "slots": {
+   "v": "No slots required.",
+   "quote": "No slots required",
+   "src": "tapa-abaa-airside-operation"
+  },
+  "max_aircraft": {
+   "v": "Aerodrome reference code 4E; rescue and fire-fighting category 9.",
+   "quote": "Our aerodrome reference code is 4E Aircraft with an airport category for rescue and fire fighting of 9.",
+   "src": "tapa-abaa-airside-operation"
+  },
+  "fuel": {
+   "v": "Refuelling by Rubis.",
+   "quote": "Refueling services are offered by Rubis.",
+   "src": "tapa-abaa-general-aviation"
+  },
+  "catering": {
+   "v": "Goddard Catering Group provides aircraft catering at the airport.",
+   "quote": "Goddard Catering Group is fully equipped to manage up to four 777's aircraft at one time.",
+   "src": "tapa-abaa-airside-operation"
   }
  },
  "missing": [
   "iata",
   "runway",
-  "curfew",
   "customs",
-  "slots",
   "ppr",
-  "max_aircraft",
   "noise",
-  "fuel",
-  "hours",
   "permits",
-  "deicing",
-  "catering"
+  "deicing"
  ],
- "notes": "The base Eastern Caribbean AIP (7th edition, published by the Trinidad and Tobago CAA) is login-only: https://caa.gov.tt/eastern-caribbean-eaip/ ('you do not have permission to view this content'). Read only AIP SUP 43/25 'Aerodrome Data Updated' V.C. Bird (issued 11 Nov 2025, effective 251111 to PERM; header says 'effective unt 11 NOV 26'), listed as valid in the TTCAA list of valid AIP SUPs updated 11 Aug 2026. SUP 43/25 also states: 'Taxiway A available in daylight hours only and limited to aircraft 65,000 pounds or less and wingspan 30M or less.' Runway, hours, customs, curfew not available from an official open source. No Antigua and Barbuda Airport Authority page was read."
+ "notes": "The base Eastern Caribbean AIP (7th edition, published by the Trinidad and Tobago CAA) is login-only: https://caa.gov.tt/eastern-caribbean-eaip/ ('you do not have permission to view this content'). Read only AIP SUP 43/25 'Aerodrome Data Updated' V.C. Bird (issued 11 Nov 2025, effective 251111 to PERM; header says 'effective unt 11 NOV 26'), listed as valid in the TTCAA list of valid AIP SUPs updated 11 Aug 2026. SUP 43/25 also states: 'Taxiway A available in daylight hours only and limited to aircraft 65,000 pounds or less and wingspan 30M or less.' Runway, hours, customs, curfew not available from an official open source. No Antigua and Barbuda Airport Authority page was read. | 11 Dec 2026: NEW: catering, curfew, fuel, hours, max_aircraft, slots. 11 Dec 2026: read the Antigua and Barbuda Airport Authority's own site vcbia.com (pages undated, footer 'Copyright © V.C Bird International Airport 2020'): Airside Operation page gives 24-hour operation with no curfew, no slots, code 4E and RFF category 9, Goddard catering; General Aviation page says 'Signature Flight Support offers a full range of FBO facilities and services' and Rubis fuel. Runway length not stated (only 'one runway with an orientation of 07/25'); customs page has passenger rules only, no hours; IATA not stated. FAA IFIM country page for Antigua (verification date 28 Oct 2014) found but too old, not used. Pages are undated, so a recheck against the current Eastern Caribbean AIP is advised; SUP 43/25 taxiway A limit still applies."
 }

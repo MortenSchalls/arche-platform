@@ -7,23 +7,38 @@
  "tz": "America/Anguilla",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "one runway, 11/29, 1,664 m x 30 m; displaced thresholds: take-off run 1,516 m (11) / 1,514 m (29), landing distance 1,366 m both ways",
    "longest_m": 1664,
    "src": "tqpf-ec-aip-sup-24-26",
    "quote": "1664 x 30"
+  },
+  "customs": {
+   "v": "customs at the airport: usual hours 07:00-23:00 daily; customs service outside these hours carries an overtime fee of $30 per hour or part of an hour per officer (currency as written in the regulations) (Customs (Overtime Fees) Regulations, Revised Regulations of Anguilla C169-3, revision 15 Dec 2002)",
+   "h24": false,
+   "hours_local": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "quote": "from 7.00 a.m. to 11.00 p.m. daily at the Customs office at the airport;",
+   "src": "tqpf-gov-ai-customs-overtime-regs"
+  },
+  "handling": {
+   "v": "Lloyd's Aviation Services listed as the local handler for the airlines serving the airport",
+   "quote": "Lloyd's Aviation Services, Local Handler",
+   "src": "tqpf-gov-ai-airport-service"
   }
  },
  "missing": [
   "iata",
   "curfew",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
-  "handling",
   "noise",
   "fuel",
   "hours",
@@ -31,5 +46,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: AIRAC AIP SUP 24/26 (Eastern Caribbean AIP, TTCAA), dated 10 Jun 2026, effective 260709 to PERM, replacing SUP 29/24: aerodrome chart and data. It also states 'INSTRUMENT RESTRICTED BY NIGHT' and 'NUMEROUS POLES AND ANTENNAS IN VICINITY OF AERODROME'. Base Eastern Caribbean AIP is login-only (https://caa.gov.tt/eastern-caribbean-eaip/). Government of Anguilla airport page (https://www.gov.ai/ministry/micuhites-2/clayton-j-lloyd-international-airport) read: no hours, runway or customs. Note the short landing distance (1,366 m) limits larger jets."
+ "notes": "Read: AIRAC AIP SUP 24/26 (Eastern Caribbean AIP, TTCAA), dated 10 Jun 2026, effective 260709 to PERM, replacing SUP 29/24: aerodrome chart and data. It also states 'INSTRUMENT RESTRICTED BY NIGHT' and 'NUMEROUS POLES AND ANTENNAS IN VICINITY OF AERODROME'. Base Eastern Caribbean AIP is login-only (https://caa.gov.tt/eastern-caribbean-eaip/). Government of Anguilla airport page (https://www.gov.ai/ministry/micuhites-2/clayton-j-lloyd-international-airport) read: no hours, runway or customs. Note the short landing distance (1,366 m) limits larger jets. | 11 Dec 2026: NEW: customs, handling. 11 Dec 2026: read Government of Anguilla law page Customs (Overtime Fees) Regulations C169-3 (revision 15 Dec 2002): airport customs usual hours 07:00-23:00 daily, overtime fee outside (currency not stated in the quote; dollars). Read gov.ai airport service page (airlines list local handler). Also read: Anguilla Safeguarding Policy 2025 (EXCO 16 Feb 2026, runway 1,665 m, extension planned, matches the AIP SUP), ICAO-hosted CJLIA ATM Contingency Plan (Jan 2019: AIS 1100-2100 UTC only), and the 2009 Airport Regulations draft in a ports-authority study (no hours or limits) - not used for rules. No IATA code stated in any official text read."
 }

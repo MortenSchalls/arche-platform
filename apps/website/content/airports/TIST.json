@@ -7,7 +7,7 @@
  "tz": "America/St_Thomas",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "one runway, 10/28, 7,000 ft x 150 ft (about 2,134 m)",
@@ -29,12 +29,23 @@
    "v": "100LL avgas and Jet A",
    "src": "tist-faa-aip-ad2",
    "quote": "100LL A"
+  },
+  "customs": {
+   "v": "CBP at Cyril E. King Airport: 07:00-18:00 AST, seven days a week (CBP port page last modified 3 Dec 2019; confirm hours with CBP before a trip).",
+   "h24": false,
+   "hours_local": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "quote": "Operational Hours: 7:00 AM-6:00 PM (AST) Seven Days A Week (7)",
+   "src": "tist-cbp-port-5101"
   }
  },
  "missing": [
   "iata",
   "curfew",
-  "customs",
   "slots",
   "ppr",
   "max_aircraft",
@@ -43,5 +54,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: FAA US AIP Part 3 AD 2 Virgin Islands HTML page (no edition or effective date shown). The page also says 'ARFF UNAVBL 2300-0600'. Time reference of the 0700-2300 hours is not stated on the page, so no local window recorded. Customs not stated in the AIP; CBP fact sheet https://www.cbp.gov/sites/default/files/2025-12/tist_ga_airport_fact_sheet_20251230.pdf (also via cbp.gov without www) and CBP port page https://www.cbp.gov/about/contact/ports/charlotte-amalie-area-port-st-thomas-virgin-islands-5101 could not be opened (site client error). Runway 7,000 ft x 0.3048 = 2,133.6 m. No curfew, slots or PPR listed. IATA not stated in sources read. Status partial (not verified): customs hours not read and the AIP hours do not say local or UTC. | 29 Nov 2026: read the Virgin Islands Port Authority CEKA page (viport.com/cekastt, undated): terminal 'Open daily from 6:00 a.m. to 11:00 p.m.'; tower 'Operational from 7:00 a.m. to 9:30 p.m. (AST)'; TEMPORARY works: 'the single runway at the Cyril E. King Airport (STT) will be closed nightly from 10 p.m. to 5 a.m.' from 1 Dec 2025 to 31 Dec 2026 (not recorded as a curfew because it is temporary, but it applies to any trip before 1 Jan 2027: check NOTAMs); U.S. Customs 'may close earlier than the terminal', no GA customs hours. VIPA CBP update post (2020) was a temporary arrangement. CBP TIST sheet not retried (cbp.gov refuses automated reading). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Read: FAA US AIP Part 3 AD 2 Virgin Islands HTML page (no edition or effective date shown). The page also says 'ARFF UNAVBL 2300-0600'. Time reference of the 0700-2300 hours is not stated on the page, so no local window recorded. Customs not stated in the AIP; CBP fact sheet https://www.cbp.gov/sites/default/files/2025-12/tist_ga_airport_fact_sheet_20251230.pdf (also via cbp.gov without www) and CBP port page https://www.cbp.gov/about/contact/ports/charlotte-amalie-area-port-st-thomas-virgin-islands-5101 could not be opened (site client error). Runway 7,000 ft x 0.3048 = 2,133.6 m. No curfew, slots or PPR listed. IATA not stated in sources read. Status partial (not verified): customs hours not read and the AIP hours do not say local or UTC. | 29 Nov 2026: read the Virgin Islands Port Authority CEKA page (viport.com/cekastt, undated): terminal 'Open daily from 6:00 a.m. to 11:00 p.m.'; tower 'Operational from 7:00 a.m. to 9:30 p.m. (AST)'; TEMPORARY works: 'the single runway at the Cyril E. King Airport (STT) will be closed nightly from 10 p.m. to 5 a.m.' from 1 Dec 2025 to 31 Dec 2026 (not recorded as a curfew because it is temporary, but it applies to any trip before 1 Jan 2027: check NOTAMs); U.S. Customs 'may close earlier than the terminal', no GA customs hours. VIPA CBP update post (2020) was a temporary arrangement. CBP TIST sheet not retried (cbp.gov refuses automated reading). FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 11 Dec 2026: NEW: customs. 11 Dec 2026: read the CBP port page at a new URL (https://cbp.gov/contact/ports/charlotte-amalie-area-port-st-thomas-virgin-islands-5101, last modified 3 Dec 2019): Cyril E. King Airport CBP hours 07:00-18:00 AST daily; no GA notice text. https://www.viport.com/cekastt refused today (permission not answered), so IATA STT not re-read. The temporary nightly runway closure 22:00-05:00 to 31 Dec 2026 (from the 29 Nov run) still applies to any trip this month."
 }

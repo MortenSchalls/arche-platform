@@ -7,7 +7,7 @@
  "tz": "America/Jamaica",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "one runway, 07/25, 2,940 m declared length (take-off run up to 3,060 m on 07 with starter extension; landing 2,848 m on 07), 46 m wide",
@@ -30,20 +30,28 @@
    "v": "FBO: IAM Jet Centre by Signature, east end of the airport, with immigration and customs on site",
    "src": "mkjs-mbj-ga",
    "quote": "V.I.P. mini-terminal features Immigration and Customs on site"
+  },
+  "fuel": {
+   "v": "The airport operator lists two refuelling companies: Total, and Chevron (AV Gas). No fuel hours and no Jet A-1 statement on the page.",
+   "quote": "Chevron (AV Gas)",
+   "src": "mkjs-mbj-fuelling-2026"
+  },
+  "slots": {
+   "v": "The airport operator takes slot requests on its Slot Request Form returned by email (slotrequest@mbjairport.com). The page does not say which flights need a slot or how far ahead.",
+   "quote": "Please download one of the following Slot Request Forms (Excel or PDF format) and return to us via e-mail at:",
+   "src": "mkjs-mbj-slot-request-2026"
   }
  },
  "missing": [
   "iata",
   "customs",
-  "slots",
   "ppr",
   "max_aircraft",
   "noise",
-  "fuel",
   "hours",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "Read: MBJ Airports Ltd 'Airport Facts & Statistics' page (no date) and 'General Aviation' and 'Customs' pages (no hours). Jamaica AIP is behind registration (JCAA AIM portal https://aim.jcaa.aero/client/register, per https://www.jcaa.gov.jm/aeronautical-information-management/), so the AIP AD 2 MKJS could not be read; curfew detail (ban vs approval, exemptions) not confirmed in the AIP. The page also lists a 46 m-wide '2,653M' figure labelled runway strip, which conflicts with the 2,940 m declared length; 2,940 m recorded. Jamaica UTC-5, no DST. Customs hours not stated."
+ "notes": "Read: MBJ Airports Ltd 'Airport Facts & Statistics' page (no date) and 'General Aviation' and 'Customs' pages (no hours). Jamaica AIP is behind registration (JCAA AIM portal https://aim.jcaa.aero/client/register, per https://www.jcaa.gov.jm/aeronautical-information-management/), so the AIP AD 2 MKJS could not be read; curfew detail (ban vs approval, exemptions) not confirmed in the AIP. The page also lists a 46 m-wide '2,653M' figure labelled runway strip, which conflicts with the 2,940 m declared length; 2,940 m recorded. Jamaica UTC-5, no DST. Customs hours not stated. | 11 Dec 2026: NEW: fuel, slots. 11 Dec 2026: read MBJ Airports Ltd pages fuelling, slot-request, customs (no hours; refers to Jamaica Customs Agency), air-traffic-control (contacts only), about-mbj (no IATA statement) and m.mbjairport.com/general-aviation (IAM Jet Centre by Signature, VIP mini-terminal 'features Immigration and Customs on site', no hours). www.mbjairport.com/general-aviation loops on redirect. Customs hours, PPR, curfew detail and IATA still unconfirmed; Jamaica AIP needs JCAA AIM registration."
 }

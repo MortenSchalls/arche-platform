@@ -7,7 +7,7 @@
  "tz": "Africa/Cairo",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No official source could be read. Egypt AIP (NANSC) is not openly published online. Tried: http://www.nansceg.net/notam.pdf (site error), http://www.nansceg.net/ais.html (listed by EUROCONTROL AIS Online as Egypt's AIS site; not permitted in this session), http://nansceg.net/AIS2.html (site error), https://www.civilaviation.gov.eg/Airport/GetAirportByType/ and https://www.civilaviation.gov.eg/Airport/getAirport/2 (Ministry of Civil Aviation; blocked by robots.txt). No Egyptian Airports Company official site found in search. Only unofficial pages (Wikipedia, trip-support, flight-sim AIP copies) were found; not used. Next step: obtain the Egypt AIP AD 2 via NANSC subscription or a licensed provider."
+ "notes": "No official source could be read. Egypt AIP (NANSC) is not openly published online. Tried: http://www.nansceg.net/notam.pdf (site error), http://www.nansceg.net/ais.html (listed by EUROCONTROL AIS Online as Egypt's AIS site; not permitted in this session), http://nansceg.net/AIS2.html (site error), https://www.civilaviation.gov.eg/Airport/GetAirportByType/ and https://www.civilaviation.gov.eg/Airport/getAirport/2 (Ministry of Civil Aviation; blocked by robots.txt). No Egyptian Airports Company official site found in search. Only unofficial pages (Wikipedia, trip-support, flight-sim AIP copies) were found; not used. Next step: obtain the Egypt AIP AD 2 via NANSC subscription or a licensed provider. | 11 Dec 2026: nothing new. 11 Dec 2026: read the Egyptian Presidency page on Hurghada airport development (https://www.presidency.eg/EN/المشاريع-القومية/تطوير-مطار-الغردقة-الدولي/, describes a 2014 event; mentions 'establishing a 4 km runway' as a project, no current runway, hours or customs) and the Egyptian Airports Company master-plan slides at the ICAO MID seminar (Sep 2022, https://www2023.icao.int/MID/Documents/2022/Airport%20Master%20Seminar/AMP%209%20-%20Master%20Plan%20Hurghada%20Int%20Airport%20-%20Final.pdf; only a planned 'New R/W 4000 m code F'); both are plans, not current rules, so nothing recorded. Egypt AIP still not openly published. Still unavailable."
 }

@@ -7,7 +7,7 @@
  "tz": "Africa/Addis_Ababa",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No official source could be read. Ethiopian CAA page https://ecaa.gov.et/services/aeronautical-info was read but holds no AIP or AD 2 data (only AIS contact details, AIS HQ produces the AIP). Tried: https://www.ecaa.gov.et/aeronautical-information-management-directorate/ (listed by EUROCONTROL AIS Online; not permitted in this session), http://www.ecaa.gov.et/Home/aeronautical-information-services/ (site error). No public Ethiopian eAIP found; only unofficial copies (Scribd, IVAO, OurAirports), not used. Next step: request the AIP AD 2 HAAB from ECAA AIS."
+ "notes": "No official source could be read. Ethiopian CAA page https://ecaa.gov.et/services/aeronautical-info was read but holds no AIP or AD 2 data (only AIS contact details, AIS HQ produces the AIP). Tried: https://www.ecaa.gov.et/aeronautical-information-management-directorate/ (listed by EUROCONTROL AIS Online; not permitted in this session), http://www.ecaa.gov.et/Home/aeronautical-information-services/ (site error). No public Ethiopian eAIP found; only unofficial copies (Scribd, IVAO, OurAirports), not used. Next step: request the AIP AD 2 HAAB from ECAA AIS. | 11 Dec 2026: nothing new. 11 Dec 2026: CALLER TO DECIDE whether this counts as an operator source. Read Ethiopian Airlines' 'Addis Ababa Bole International Airport' page (https://www.ethiopianairlines.com/tr/en/services/services-at-the-airport/addis-ababa-airport, undated): 'IATA: ADD', 'ICAO: HAAB', 'Old Runway: 3.7 Km', 'New Runway: 3.8 Km', terminal has 'immigration offices, customs' (no hours) and 'a dedicated VIP salon building'; the page does not say who operates the airport. Ethiopian's release of 21 Jul 2017 (https://corporate.ethiopianairlines.com/Press-release-open-page/new-structure-of-ethiopian-airlines-group-to-improve-customer-experience-july-21-2017-addis-ababa) says 'the Ethiopian Airports Enterprise has joined the new Aviation Group', so the page is from the airport operator's parent group; if that is not accepted, keep status unavailable and drop both. No Ethiopian AIP found. Ethiopian Airlines' ADD airport page gives runway 3.8 km and IATA ADD, but Ethiopian is not shown as the airport operator, so not recorded."
 }

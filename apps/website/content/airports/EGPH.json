@@ -28,6 +28,11 @@
    "v": "Level 2, schedules facilitated (ACL)",
    "src": "acl-faqs",
    "quote": "EDI Edinburgh – Facilitated (Level 2)"
+  },
+  "noise": {
+   "v": "Airport noise limits: daytime 06:00-23:30 at 94 dBA Lmax, night 23:30-06:00 at 87 dBA Lmax; flights must not exceed them and airlines are fined if they do (a voluntary airport policy). Departures follow the Noise Preferential Route to 3,000 ft.",
+   "quote": "There are maximum allowed levels for daytime noise (06:00 – 23:30) and night time noise (23:30 - 06:00) ... these are 94dBA Lmax and 87 dBA Lmax respectively. Flights must not exceed these levels and airlines are fined if they do. This is a voluntary policy introduced by Edinburgh Airport to mitigate against noise nuisance in our communities. Departing aircraft are required to follow the NPR until they reach an altitude of 3,000ft.",
+   "src": "egph-operator-arr-dep-2026"
   }
  },
  "missing": [
@@ -36,10 +41,9 @@
   "ppr",
   "handling",
   "fuel",
-  "noise",
   "deicing"
  ],
- "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the airport's own April 2026 airspace transparency report (hosted on the CAA site): open 24 hours, no night flying restrictions, but the airport says it is reviewing night operations. The airport site confirms one runway, 06/24, but gives no length, so runway is listed as missing. Conditions of Use 2026/27 PDF could not be opened. | 29 Nov 2026: Runway length added from the operator's Facts and figures page (2,560 m; designation 06/24 from the operator site as before). Slots: ACL FAQs (modified 15 Jun 2026) list Edinburgh as Level 2; ACL's Edinburgh page (aid=44) also says Level 2. ACL W26 capacity declaration read: departures capacity 0 from 22:00 to 05:30 local after the IATA conference and runway maintenance closures 00:00-05:30 on 16 dates; not recorded as a curfew (capacity setting, not a ban). UK AIP still not opened (nats-uk.ead-it.com and aurora.nats.co.uk refused). Customs, PPR, handling, fuel, noise, de-icing still missing.",
+ "notes": "UK NATS eAIP (nats-uk.ead-it.com) could not be opened in this run (proxy refused the host; WebFetch permission not granted), so no UK AIP AD 2 data was read. Read the airport's own April 2026 airspace transparency report (hosted on the CAA site): open 24 hours, no night flying restrictions, but the airport says it is reviewing night operations. The airport site confirms one runway, 06/24, but gives no length, so runway is listed as missing. Conditions of Use 2026/27 PDF could not be opened. | 29 Nov 2026: Runway length added from the operator's Facts and figures page (2,560 m; designation 06/24 from the operator site as before). Slots: ACL FAQs (modified 15 Jun 2026) list Edinburgh as Level 2; ACL's Edinburgh page (aid=44) also says Level 2. ACL W26 capacity declaration read: departures capacity 0 from 22:00 to 05:30 local after the IATA conference and runway maintenance closures 00:00-05:30 on 16 dates; not recorded as a curfew (capacity setting, not a ban). UK AIP still not opened (nats-uk.ead-it.com and aurora.nats.co.uk refused). Customs, PPR, handling, fuel, noise, de-icing still missing. | 11 Dec 2026: NEW: noise. 11 Dec 2026: read Edinburgh Airport's 'Arriving and departing aircraft at Edinburgh Airport' (V8, 31 Mar 2026, on the airport's noise portal edi.noiselab.casper.aero) for noise limits and NPR. Conditions of Use 1 Apr 2026-31 Mar 2027 PDF (https://assets.ctfassets.net/2hwzhse7szu0/6xxwqj6Rd75WxUOIrsxREw/bcdacbf3b729e82e937b1bc88182a906/EDI_Conditions_of_Use_01_April_2026_-_31_March_2027.pdf, linked from corporate.edinburghairport.com/doing-business-with-us/conditions-of-use) refused (permission not answered): it should hold handling, PPR and de-icing. 'Who does what' page has no handling/fuel. UK AIP not retried. IATA EDI appears only in file names, not recorded.",
  "tier": 2,
- "checked": "2026-11-29"
+ "checked": "2026-12-11"
 }

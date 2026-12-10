@@ -7,7 +7,7 @@
  "tz": "America/Nassau",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "No official open source found. Bahamas AIP not found online (searched for Bahamas CAA / BANSA AIP). Department of Aviation site https://www.doabahamas.com/ could not be opened (permission not given). The Bahamas Ministry of Tourism page https://bahamas.com/vfr was read but is a tourism page, not an aviation authority or airport source, so not used (it gives only a general 'Normal hours for Customs are 9:00am-5:30pm daily, check with the airport' and no airport-specific data). The only BANSA site found was on a developer domain (bansa.do01.lux-medien.com), not used."
+ "notes": "No official open source found. Bahamas AIP not found online (searched for Bahamas CAA / BANSA AIP). Department of Aviation site https://www.doabahamas.com/ could not be opened (permission not given). The Bahamas Ministry of Tourism page https://bahamas.com/vfr was read but is a tourism page, not an aviation authority or airport source, so not used (it gives only a general 'Normal hours for Customs are 9:00am-5:30pm daily, check with the airport' and no airport-specific data). The only BANSA site found was on a developer domain (bansa.do01.lux-medien.com), not used. | 11 Dec 2026: nothing new. 11 Dec 2026: read Bahamas Information Services press release 'Abaco airports included for improvement through PPP programme' (7 Mar 2023, bahamas.gov.bs): only says the airport 'is a significant port of entry or gateway for the Family Islands'; no runway, hours or customs facts, so not used. Search for a Bahamas AIP / BANSA eAIP found only the developer-domain BANSA site (not used) and an FAA IFIM country page (foreign authority, not used); ICAO NACC eAIP list PDF (https://www.icao.int:443/NACC/Documents/COVID19/eAIPwebsitesAll.pdf) failed at the site. Still unavailable."
 }

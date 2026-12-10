@@ -7,7 +7,7 @@
  "tz": "America/Sao_Paulo",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 14/32, is 2,400 m x 45 m; 03/21 is 1,500 m x 45 m",
@@ -24,6 +24,11 @@
    "v": "general aviation parking for more than 1 hour only with approval of the Airport Coordination Centre (CCA), requested 48 hours ahead",
    "src": "sbfl-capacidade-w26",
    "quote": "Estacionamento disponível para Aviação Geral por mais de 01 hora de permanência, somente com autorização do Centro de Coordenação Aeroportuária, com antecedência de 48 horas."
+  },
+  "max_aircraft": {
+   "v": "ANAC airport operating certificate 18/SBFL/2018 allows regular use by any aircraft compatible with aerodrome reference code 4E or smaller; runway 14/32 code 4E (day/night, CAT I ILS on 14), runway 03/21 code 2B VFR; fire category CAT 7 (amended 27 May 2025)",
+   "quote": "quaisquer aeronaves compatíveis com o código de referência 4E ou inferior",
+   "src": "sbfl-anac-coa-2018-3994"
   }
  },
  "missing": [
@@ -31,7 +36,6 @@
   "curfew",
   "customs",
   "slots",
-  "max_aircraft",
   "handling",
   "noise",
   "fuel",
@@ -39,5 +43,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: Floripa Airport (operator) 'Declaração de Capacidade de Infraestrutura Aeroportuária', season W26 (25/10/26 - 27/03/27), https://floripa-airport.com/assets/zurich-floripa-ptbr/media/content-page/blocks/files/Declara%C3%A7%C3%A3o%20de%20Capacidade%20W26%20-%20SBFL_FLN-v2.pdf . It mentions slot requests ('Planejamento: (solicitação de slots)') but states no coordination level, so slots are listed as missing. It lists runway 14/32 night works (about 00:40-05:20 local on listed dates, by NOTAM): temporary, not a rule. Apron: 28 code C stands, 2 code E stands; no maximum size stated. Not read: DECEA AISWEB https://aisweb.decea.mil.br/?i=aerodromos&codigo=SBFL (permission request timed out) and ROTAER PDF http://aisweb.decea.gov.br/downloads/rotaer/rotaer_completo.pdf (blocked); so customs/immigration hours, fuel and the AIP AD 2 text are not verified. IATA FLN appears only in the file name, not stated in the text, so iata left null. Status partial (not verified): only the operator capacity declaration read; customs and the AIP not read."
+ "notes": "Read: Floripa Airport (operator) 'Declaração de Capacidade de Infraestrutura Aeroportuária', season W26 (25/10/26 - 27/03/27), https://floripa-airport.com/assets/zurich-floripa-ptbr/media/content-page/blocks/files/Declara%C3%A7%C3%A3o%20de%20Capacidade%20W26%20-%20SBFL_FLN-v2.pdf . It mentions slot requests ('Planejamento: (solicitação de slots)') but states no coordination level, so slots are listed as missing. It lists runway 14/32 night works (about 00:40-05:20 local on listed dates, by NOTAM): temporary, not a rule. Apron: 28 code C stands, 2 code E stands; no maximum size stated. Not read: DECEA AISWEB https://aisweb.decea.mil.br/?i=aerodromos&codigo=SBFL (permission request timed out) and ROTAER PDF http://aisweb.decea.gov.br/downloads/rotaer/rotaer_completo.pdf (blocked); so customs/immigration hours, fuel and the AIP AD 2 text are not verified. IATA FLN appears only in the file name, not stated in the text, so iata left null. Status partial (not verified): only the operator capacity declaration read; customs and the AIP not read. | 11 Dec 2026: NEW: max_aircraft. 11 Dec 2026: read ANAC Portaria 3.994/SIA of 26 Dec 2018 (airport operating certificate), compiled to Portaria 17.077/SIA of 27 May 2025: code 4E or smaller, no restrictions on aircraft classes or air services. Operator tariff sheet (1 Oct 2024) read: no IATA code, hours or slot text. Receita Federal customs hours not found; DECEA AISWEB not retried."
 }

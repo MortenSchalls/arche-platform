@@ -7,7 +7,7 @@
  "tz": "Asia/Kolkata",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-27",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "runway",
@@ -25,5 +25,5 @@
   "catering",
   "iata"
  ],
- "notes": "India eAIP could not be read: https://aim-india.aai.aero/eaip/eaip-v2-04-2026/eAIP/IN-AD%202.1VIDP-en-GB.html and https://aim-india.aai.aero/ were refused (permission request not answered); https://aim-india.aai.aero/eaip-v2/eAIP/EC-AD-2.1VOMM-en-GB.pdf redirects to aim-india.aai.aero.in, a host whose ownership is not verified, so it was not followed. No newer eAIP package could be checked. https://www.aai.aero/en/airports/chennai was refused (permission not answered); https://www.aai.aero/en/node/437302 blocked by robots. No official source read; nothing recorded. | 7 Dec 2026: nothing added. The search found India eAIP pages for VOMM (e.g. https://aim-india.aai.aero/eaip-v2-01-2025/eAIP/IN-AD%202.1VOMM-en-GB.html and https://aim-india.aai.aero/eaip-v2-04-2023/pdf/eAIP/AD%202.1VOMM.pdf), but both return 302 to aim-india.aai.aero.in (not followed; host ownership not verified). AAI Chennai page https://www.aai.aero/en/node/2495 blocked by robots. No newer (2026) VOMM edition surfaced. Note: the AAI Hindi airport pages (aai.aero/hi/node/...) reproduce AD 2 text and could be read for Kolkata; no such Chennai page surfaced in search."
+ "notes": "India eAIP could not be read: https://aim-india.aai.aero/eaip/eaip-v2-04-2026/eAIP/IN-AD%202.1VIDP-en-GB.html and https://aim-india.aai.aero/ were refused (permission request not answered); https://aim-india.aai.aero/eaip-v2/eAIP/EC-AD-2.1VOMM-en-GB.pdf redirects to aim-india.aai.aero.in, a host whose ownership is not verified, so it was not followed. No newer eAIP package could be checked. https://www.aai.aero/en/airports/chennai was refused (permission not answered); https://www.aai.aero/en/node/437302 blocked by robots. No official source read; nothing recorded. | 7 Dec 2026: nothing added. The search found India eAIP pages for VOMM (e.g. https://aim-india.aai.aero/eaip-v2-01-2025/eAIP/IN-AD%202.1VOMM-en-GB.html and https://aim-india.aai.aero/eaip-v2-04-2023/pdf/eAIP/AD%202.1VOMM.pdf), but both return 302 to aim-india.aai.aero.in (not followed; host ownership not verified). AAI Chennai page https://www.aai.aero/en/node/2495 blocked by robots. No newer (2026) VOMM edition surfaced. Note: the AAI Hindi airport pages (aai.aero/hi/node/...) reproduce AD 2 text and could be read for Kolkata; no such Chennai page surfaced in search. | 11 Dec 2026: nothing new. 11 Dec 2026: nothing added. Search found the India eAIP archive page of 27 Nov 2025 for VOMM (https://aim-india.aai.aero/eAIP_Archive/27-11-2025/eAIP/IN-AD%202.1VOMM-en-GB.html), but it returns 302 to aim-india.aai.aero.in (host ownership not verified, not followed), as before. No other official page with VOMM AD 2 data surfaced."
 }

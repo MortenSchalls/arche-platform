@@ -7,7 +7,7 @@
  "tz": "Europe/Paris",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-29",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "One runway, 16/34, 1,820 m x 45 m, paved.",
@@ -58,5 +58,5 @@
   "slots",
   "noise"
  ],
- "notes": "Read AIP France AD 2 LFLY, eAIP 06 Aug 2026 (older than the edition in force; the 29 Oct 2026 page could not be opened). The source states no night ban; operations outside ATS hours not confirmed. AIP times are UTC in winter, one hour earlier in summer. | 29 Nov 2026: Read AIP France AD 2 LFLY in the eAIP 03 Sep 2026 (newest edition search found; the 26 Nov 2026 page could not be opened): runway and ATS hours re-confirmed and moved to it; PPR and de-icing added. The page has no AD 2.21 noise section and no slot/COHOR text; it says stands C/D11-C/D23 must not be used for night arrivals outside ATS hours ('ne doivent pas être utilisés lors d’une arrivée de nuit hors service ATS'), which is not a curfew, so curfew stays missing. Customs, handling, fuel and max_aircraft still from the 06 Aug 2026 edition."
+ "notes": "Read AIP France AD 2 LFLY, eAIP 06 Aug 2026 (older than the edition in force; the 29 Oct 2026 page could not be opened). The source states no night ban; operations outside ATS hours not confirmed. AIP times are UTC in winter, one hour earlier in summer. | 29 Nov 2026: Read AIP France AD 2 LFLY in the eAIP 03 Sep 2026 (newest edition search found; the 26 Nov 2026 page could not be opened): runway and ATS hours re-confirmed and moved to it; PPR and de-icing added. The page has no AD 2.21 noise section and no slot/COHOR text; it says stands C/D11-C/D23 must not be used for night arrivals outside ATS hours ('ne doivent pas être utilisés lors d’une arrivée de nuit hors service ATS'), which is not a curfew, so curfew stays missing. Customs, handling, fuel and max_aircraft still from the 06 Aug 2026 edition. | 11 Dec 2026: nothing new. 11 Dec 2026: AIP France eAIP 26 Nov 2026 page https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/html/eAIP/FR-AD-2.LFLY-fr-FR.html not opened (permission not answered). Operator pages read (businessaviation.lyonaeroports.com/en/lyon-bron and /en/flight-preparation-lyn): airport 07:00-20:00 local 7 days, tower Mon-Fri 06:30-22:30, extended hours on request, immigration 24 h notice for flights outside France 22:30-06:30, fuel 06:30-22:30, Type II de-icing (Ecowing AD-2 75/25); no night ban, slots, noise rules or IATA code stated. 2025 charges (riverains.lyonaeroports.com) show a night landing coefficient 22:00-06:00, no restriction. Bron environmental charter PDFs (ville-bron.fr) could not be read (JavaScript page). Curfew, slots, noise and IATA stay missing."
 }

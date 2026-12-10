@@ -7,7 +7,7 @@
  "tz": "Asia/Kolkata",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-11",
  "rules": {
   "slots": {
    "v": "general aviation operators need a written slot confirmation from the airport operations control centre (AOCC) before any flight",
@@ -28,18 +28,27 @@
    "v": "flight catering only through agencies approved by the airport operator",
    "src": "vijp-jial-cou-2024",
    "quote": "approved/ authorised/ designated by JIAL"
+  },
+  "runway": {
+   "v": "one runway, 09/27, 3,407 m x 45 m (operator's tariff proposal, April 2023)",
+   "longest_m": 3407,
+   "quote": "Jaipur International Airport (JIA) has a single runway, with orientation 09-27, measuring 3,407m in length and 45m in width.",
+   "src": "vijp-jial-mytp-2023"
+  },
+  "max_aircraft": {
+   "v": "aerodrome reference code 4E (wide-body aircraft); no aircraft type limit stated",
+   "quote": "The airport has been designated as Code 4E.",
+   "src": "vijp-jial-mytp-2023"
   }
  },
  "missing": [
-  "runway",
   "curfew",
   "customs",
-  "max_aircraft",
   "noise",
   "fuel",
   "hours",
   "permits",
   "deicing"
  ],
- "notes": "India eAIP could not be read: https://aim-india.aai.aero/eaip/eaip-v2-04-2026/eAIP/IN-AD%202.1VIDP-en-GB.html and https://aim-india.aai.aero/ were refused (permission request not answered); https://aim-india.aai.aero/eaip-v2/eAIP/EC-AD-2.1VOMM-en-GB.pdf redirects to aim-india.aai.aero.in, a host whose ownership is not verified, so it was not followed. No newer eAIP package could be checked. Rules from the operator's Conditions of Use (Jaipur International Airport Ltd, version 1.1, effective 20 Nov 2024), clause 6.1, 5, 16.10 and Schedule 11 (General Aviation). Conditions of Use give no runway, hours, curfew or customs. IATA code from the operator's 'About Jaipur International Airport Limited' PDF ('IATA: JAI, ICAO: VIJP'). Operator press release of 25 Nov 2025 confirms CAT III ILS but no runway length."
+ "notes": "India eAIP could not be read: https://aim-india.aai.aero/eaip/eaip-v2-04-2026/eAIP/IN-AD%202.1VIDP-en-GB.html and https://aim-india.aai.aero/ were refused (permission request not answered); https://aim-india.aai.aero/eaip-v2/eAIP/EC-AD-2.1VOMM-en-GB.pdf redirects to aim-india.aai.aero.in, a host whose ownership is not verified, so it was not followed. No newer eAIP package could be checked. Rules from the operator's Conditions of Use (Jaipur International Airport Ltd, version 1.1, effective 20 Nov 2024), clause 6.1, 5, 16.10 and Schedule 11 (General Aviation). Conditions of Use give no runway, hours, curfew or customs. IATA code from the operator's 'About Jaipur International Airport Limited' PDF ('IATA: JAI, ICAO: VIJP'). Operator press release of 25 Nov 2025 confirms CAT III ILS but no runway length. | 11 Dec 2026: NEW: max_aircraft, runway. 11 Dec 2026: read the operator's Multi Year Tariff Proposal (JIAL, 22 Apr 2023) published by AERA (aera.gov.in): runway 09/27 3,407 m x 45 m and Code 4E added (2023 document, not the AIP; confirm against the India eAIP). Operator GA page (jaipur.adaniairports.com/en/business/general-aviation) says the GA lounge has a customs and immigration processing area but gives no hours, so customs stays missing; adani.com/jaipur-airport/faq redirects to jaipur.adaniairports.com (not followed). India eAIP not retried."
 }

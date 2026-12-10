@@ -7,7 +7,7 @@
  "tz": "America/Mexico_City",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "two runways; the longer, 10/28, is 4,000 m (13,123 ft); 02/20 is 1,818 m; widths not given",
@@ -30,5 +30,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: GAP 'Guadalajara - Sobre el aeropuerto' page (no date shown; footer 2015), which states 'código IATA: GDL' and the runway table. Mexico AIP (SICT-AFAC-SENEAM) could not be read: https://www.seneam.gob.mx/AIPMEXICO/ is now a log-in page (account and two-factor needed); https://aipmexico.seneam.gob.mx/AIP/index.html and https://aipmexico.seneam.gob.mx/AIP/doc/AD/AD_0/AD_0.6.pdf refused automated access (robots.txt could not be read); http://www.sct.gob.mx/aip/ was not opened (permission not granted in time). So no AD 2 values for this airport. GAP private aviation page https://www.aeropuertosgap.com.mx/es/guadalajara-3/private-aviation/1020-aviacion-privada.html failed (client error). Slot status of MMGL not confirmed from an official source. | 7 Dec 2026: nothing new. Search for GAP's Guadalajara private aviation page returned only FBO, trade-press and acukwik/FlightAware pages (not usable). No AIP link found. Rules unchanged."
+ "notes": "Read: GAP 'Guadalajara - Sobre el aeropuerto' page (no date shown; footer 2015), which states 'código IATA: GDL' and the runway table. Mexico AIP (SICT-AFAC-SENEAM) could not be read: https://www.seneam.gob.mx/AIPMEXICO/ is now a log-in page (account and two-factor needed); https://aipmexico.seneam.gob.mx/AIP/index.html and https://aipmexico.seneam.gob.mx/AIP/doc/AD/AD_0/AD_0.6.pdf refused automated access (robots.txt could not be read); http://www.sct.gob.mx/aip/ was not opened (permission not granted in time). So no AD 2 values for this airport. GAP private aviation page https://www.aeropuertosgap.com.mx/es/guadalajara-3/private-aviation/1020-aviacion-privada.html failed (client error). Slot status of MMGL not confirmed from an official source. | 7 Dec 2026: nothing new. Search for GAP's Guadalajara private aviation page returned only FBO, trade-press and acukwik/FlightAware pages (not usable). No AIP link found. Rules unchanged. | 11 Dec 2026: nothing new. 11 Dec 2026: nothing added. GAP pages read: Guadalajara 'Aviación Privada' (https://aeropuertosgap.com.mx/es/guadalajara/aviacion-privada.html): menus only, no FBO, hours or customs; GAP 'FBO' page (https://aeropuertosgap.com.mx/es/2012-03-03-14-26-11.html): San José del Cabo only. Mexico AIP (SENEAM) not retried (log-in). FBO names surfaced only on handler and trade sites (not used)."
 }

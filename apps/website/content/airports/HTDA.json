@@ -7,7 +7,7 @@
  "tz": "Africa/Dar_es_Salaam",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "runway",
@@ -25,5 +25,5 @@
   "catering",
   "iata"
  ],
- "notes": "No official source with rules could be read. Tried: TCAA AIP page https://tcaa.go.tz/pages/aeronautical-information-publication-aip (no document links); TCAA AIP AD 2 extract https://tcaa.go.tz/ctrback/uploads/docId1521752741544.pdf (Kilimanjaro only); Tanzania Airports Authority JNIA page https://www.taa.go.tz/index.php/services/jnia (airport information section empty). Current Tanzania AIP is by request from TCAA AIS."
+ "notes": "No official source with rules could be read. Tried: TCAA AIP page https://tcaa.go.tz/pages/aeronautical-information-publication-aip (no document links); TCAA AIP AD 2 extract https://tcaa.go.tz/ctrback/uploads/docId1521752741544.pdf (Kilimanjaro only); Tanzania Airports Authority JNIA page https://www.taa.go.tz/index.php/services/jnia (airport information section empty). Current Tanzania AIP is by request from TCAA AIS. | 11 Dec 2026: nothing new. 11 Dec 2026: nothing added. TCAA AIP page (https://tcaa.go.tz/pages/aeronautical-information-publication-aip) has no document links; TCAA AIP SUP 26/26 (31 Aug 2026, https://www.tcaa.go.tz/uploads/documents/sw-1788338703-AIP%20SUP%2026%202026%20Licenced%20Aerodromes.pdf), SUP 13/26 (22 May 2026) and SUP 11/26 (8 Apr 2026) list licensed government and private aerodromes only, not JNIA, and refer to 'the AIP AD' for conditions. AIP AD 2 HTDA still only by request from TCAA AIS (ais@tcaa.go.tz)."
 }

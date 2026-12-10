@@ -7,7 +7,7 @@
  "tz": "America/Monterrey",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "main runway 3,000 m x 45 m; an auxiliary runway also exists (size not given)",
@@ -31,5 +31,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Read: OMA press release 'OMA Advances Modernization of Monterrey International Airport with Preventive Renovation of Its Main Runway', 24 June 2026 (news.oma.aero). Temporary works (not a rule): main runway renovation September-December 2026, mostly at night (about 00:00/00:15-06:00 local); auxiliary runway used meanwhile for compatible aircraft. Mexico AIP (SICT-AFAC-SENEAM) could not be read: https://www.seneam.gob.mx/AIPMEXICO/ is now a log-in page (account and two-factor needed); https://aipmexico.seneam.gob.mx/AIP/index.html and https://aipmexico.seneam.gob.mx/AIP/doc/AD/AD_0/AD_0.6.pdf refused automated access (robots.txt could not be read); http://www.sct.gob.mx/aip/ was not opened (permission not granted in time). So no AD 2 values for this airport. OMA general-aviation pages https://www.oma.aero/en/service/general-aviation/monterrey-g/technical-info.htm and https://www.oma.aero/en/service/general-aviation/monterrey-g/ failed (client error). The OMA FAQ page had no operating data. Slot status of MMMY not confirmed from an official source."
+ "notes": "Read: OMA press release 'OMA Advances Modernization of Monterrey International Airport with Preventive Renovation of Its Main Runway', 24 June 2026 (news.oma.aero). Temporary works (not a rule): main runway renovation September-December 2026, mostly at night (about 00:00/00:15-06:00 local); auxiliary runway used meanwhile for compatible aircraft. Mexico AIP (SICT-AFAC-SENEAM) could not be read: https://www.seneam.gob.mx/AIPMEXICO/ is now a log-in page (account and two-factor needed); https://aipmexico.seneam.gob.mx/AIP/index.html and https://aipmexico.seneam.gob.mx/AIP/doc/AD/AD_0/AD_0.6.pdf refused automated access (robots.txt could not be read); http://www.sct.gob.mx/aip/ was not opened (permission not granted in time). So no AD 2 values for this airport. OMA general-aviation pages https://www.oma.aero/en/service/general-aviation/monterrey-g/technical-info.htm and https://www.oma.aero/en/service/general-aviation/monterrey-g/ failed (client error). The OMA FAQ page had no operating data. Slot status of MMMY not confirmed from an official source. | 11 Dec 2026: nothing new. 11 Dec 2026: read OMA Monterrey airport pages 'Step by step' and 'Immigration and customs' (aeropuertomonterrey.oma.aero; undated): they give only passenger-terminal immigration counter hours (Terminal A '3:00 AM to 6:00 PM and 10:00 PM to 12:00 AM', Terminal B '6:00 AM to 2:00 PM and 8:00 PM to 2:00 AM'), nothing on general aviation, customs for private flights or the IATA code; 'Services and facilities' and the OMA corporate 'Service' page have no Monterrey GA rules. Not recorded (terminal passenger counters, not the customs rule for business aviation). Nothing added."
 }

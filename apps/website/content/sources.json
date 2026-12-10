@@ -4845,7 +4845,7 @@
   "title": "Martha's Vineyard Airport, Noise Abatement 'Fly Friendly' page (undated)",
   "url": "https://mvyairport.com/noise-abatement-fly-friendly/",
   "publisher": "Martha's Vineyard Airport Commission",
-  "checked": "2026-11-27"
+  "checked": "2026-12-11"
  },
  "kjpx-faa-rnavz10-2603": {
   "title": "FAA d-TPP RNAV (GPS)-Z RWY 10, East Hampton Town (JPX), 19 Mar 2026 to 16 Apr 2026",
@@ -5571,7 +5571,7 @@
   "title": "AIP France AD 2 LFBZ Biarritz Pays Basque, eAIP AIRAC 06 Aug 2026 (older edition; effective 06 Aug 2026)",
   "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_06_AUG_2026/FRANCE/AIRAC-2026-08-06/html/eAIP/FR-AD-2.LFBZ-fr-FR.html",
   "publisher": "SIA (DGAC France)",
-  "checked": "2026-11-29"
+  "checked": "2026-12-11"
  },
  "fr-miac-lfbo": {
   "title": "MIAC 1 Toulouse Blagnac, copy of AIP France AD 2 LFBO (pages AIRAC AMDT 06/25, effective 12 Jun 2025, and 13/24, 26 Dec 2024; old edition; current edition could not be opened)",
@@ -6124,5 +6124,107 @@
   "url": "https://www.klagenfurt-airport.at/en/business-aviation/vip-private-flights",
   "publisher": "Kärntner Flughafen Betriebsgesellschaft (Klagenfurt Airport)",
   "checked": "2026-12-10"
+ },
+ "spjc-ositran-desempeno-2025": {
+  "title": "OSITRAN, Informe de desempeño 2025: Concesión del Aeropuerto Internacional Jorge Chávez (first version, June 2026)",
+  "url": "https://www.ositran.gob.pe/anterior/wp-content/uploads/2017/12/informe-desempeno-lap-2025.pdf",
+  "publisher": "OSITRAN (Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público, Peru)",
+  "checked": "2026-12-11"
+ },
+ "tupj-ec-aip-sup-12-25": {
+  "title": "Eastern Caribbean AIP SUP 12/25, Terrance B. Lettsome International Airport (TUPJ) Ground Handling Services Requirement, 24 Apr 2025, effective 250424 to PERM",
+  "url": "https://caa.gov.tt/wp-content/uploads/2025/04/AIP-SUP-12_25-1.pdf",
+  "publisher": "Trinidad and Tobago Civil Aviation Authority (Piarco AIS)",
+  "checked": "2026-12-11"
+ },
+ "tupj-ec-aip-sup-47-25": {
+  "title": "Eastern Caribbean AIP SUP 47/25, Restrictions for Use of British Virgin Islands Airspace (TUPJ), 24 Dec 2025, effective 251224 to 270105",
+  "url": "https://caa.gov.tt/wp-content/uploads/2025/12/AIP-SUP-47_25.pdf",
+  "publisher": "Trinidad and Tobago Civil Aviation Authority (Piarco AIS)",
+  "checked": "2026-12-11"
+ },
+ "kjpx-town-airport-info-rev6": {
+  "title": "Town of East Hampton, East Hampton Town Airport 'Airport Information' sheet, Rev. 6, 11 May 2026",
+  "url": "https://ehamptonny.gov/DocumentCenter/View/8414/Airport-Information-",
+  "publisher": "Town of East Hampton",
+  "checked": "2026-12-11"
+ },
+ "tapa-abaa-airside-operation": {
+  "title": "V.C. Bird International Airport, Airside Operation page (undated; footer copyright 2020; checked 11 Dec 2026)",
+  "url": "https://vcbia.com/airside-operation/",
+  "publisher": "Antigua and Barbuda Airport Authority (airport operator)",
+  "checked": "2026-12-11"
+ },
+ "tapa-abaa-general-aviation": {
+  "title": "V.C. Bird International Airport, General Aviation page (undated; footer copyright 2020; checked 11 Dec 2026)",
+  "url": "https://vcbia.com/general-aviation/",
+  "publisher": "Antigua and Barbuda Airport Authority (airport operator)",
+  "checked": "2026-12-11"
+ },
+ "tbpb-gaia-general-info": {
+  "title": "General Information - Grantley Adams International Airport Inc. (published 5 Aug 2022, last modified 8 Feb 2024)",
+  "url": "https://gaia.bb/?p=413",
+  "publisher": "Grantley Adams International Airport Inc.",
+  "checked": "2026-12-11"
+ },
+ "lfbz-operator-services-aircraft": {
+  "title": "Services to aircrafts - Aéroport de Biarritz Pays Basque (no date shown)",
+  "url": "https://biarritz.aeroport.fr/?p=5020",
+  "publisher": "Aéroport de Biarritz Pays Basque (Syndicat Mixte)",
+  "checked": "2026-12-11"
+ },
+ "mkjs-mbj-fuelling-2026": {
+  "title": "MBJ Airports Limited, Fuelling (undated page, read 11 Dec 2026)",
+  "url": "https://www.mbjairport.com/fuelling",
+  "publisher": "MBJ Airports Limited (Sangster International Airport operator)",
+  "checked": "2026-12-11"
+ },
+ "mkjs-mbj-slot-request-2026": {
+  "title": "MBJ Airports Limited, Slot Request (undated page, read 11 Dec 2026)",
+  "url": "https://www.mbjairport.com/slot-request",
+  "publisher": "MBJ Airports Limited (Sangster International Airport operator)",
+  "checked": "2026-12-11"
+ },
+ "tist-cbp-port-5101": {
+  "title": "Charlotte Amalie (Area Port of St. Thomas), Virgin Islands - 5101 (last modified 3 Dec 2019)",
+  "url": "https://cbp.gov/contact/ports/charlotte-amalie-area-port-st-thomas-virgin-islands-5101",
+  "publisher": "U.S. Customs and Border Protection",
+  "checked": "2026-12-11"
+ },
+ "egph-operator-arr-dep-2026": {
+  "title": "Arriving and departing aircraft at Edinburgh Airport, V8 (31 Mar 2026)",
+  "url": "https://edi.noiselab.casper.aero/uploads/Arriving%20and%20Departing%20Aircraft%202026.pdf",
+  "publisher": "Edinburgh Airport Limited",
+  "checked": "2026-12-11"
+ },
+ "lfkf-lst-dgac-2023": {
+  "title": "LFKF / Figari Sud Corse / FSC, Local Safety Team aeronautical context (validated by the aerodrome operator 24 May 2023)",
+  "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/Figari_en.pdf",
+  "publisher": "French Ministry of Ecological Transition (DGAC Local Safety Team)",
+  "checked": "2026-12-11"
+ },
+ "vijp-jial-mytp-2023": {
+  "title": "Multi Year Tariff Proposal for Jaipur International Airport Limited (JIAL), Third Control Period, 22 Apr 2023 (published by AERA)",
+  "url": "https://www.aera.gov.in/uploads/mytp/17101607224021.pdf",
+  "publisher": "Jaipur International Airport Ltd (airport operator), filed with the Airports Economic Regulatory Authority of India",
+  "checked": "2026-12-11"
+ },
+ "sbfl-anac-coa-2018-3994": {
+  "title": "ANAC Portaria nº 3.994/SIA, 26 Dec 2018, Certificado Operacional de Aeroporto 18/SBFL/2018, compiled to Portaria nº 17.077/SIA of 27 May 2025",
+  "url": "https://www.anac.gov.br/assuntos/legislacao/legislacao-1/portarias/2018/portaria-no-3994-sia-26-12-2018/@@display-file/arquivo_norma/PA2018-3994%20-Compilado%20at%C3%A9%20PA2025-17.077.pdf",
+  "publisher": "Agência Nacional de Aviação Civil (ANAC), Brazil",
+  "checked": "2026-12-11"
+ },
+ "tqpf-gov-ai-customs-overtime-regs": {
+  "title": "Customs (Overtime Fees) Regulations, Revised Regulations of Anguilla C169-3 (revision 15 Dec 2002)",
+  "url": "https://www.gov.ai/laws/C169-03-Customs%20%28Overtime%20Fees%29%20Regulations/docs/C169-03-Customs%20%28Overtime%20Fees%29%20Regulations_01.pdf",
+  "publisher": "Government of Anguilla",
+  "checked": "2026-12-11"
+ },
+ "tqpf-gov-ai-airport-service": {
+  "title": "Clayton J Lloyd International Airport, transportation services page (undated, read 11 Dec 2026)",
+  "url": "https://www.gov.ai/service/transportations-clayton-j-lloyd-international-airport",
+  "publisher": "Government of Anguilla",
+  "checked": "2026-12-11"
  }
 }

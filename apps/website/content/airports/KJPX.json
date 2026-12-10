@@ -7,7 +7,7 @@
  "tz": "America/New_York",
  "tier": 2,
  "status": "partial",
- "checked": "2026-11-27",
+ "checked": "2026-12-11",
  "rules": {
   "runway": {
    "v": "longest runway, 10/28, is 4,255 ft x 100 ft (about 1,297 m)",
@@ -35,6 +35,16 @@
    "v": "the Town memo names Sound Aircraft Services (ramp frequency 122.85)",
    "src": "kjpx-ops-memo-2026",
    "quote": "When parking at Sound Aircraft Services"
+  },
+  "hours": {
+   "v": "control tower 07:00-20:00 local daily in season: opens in May (by NOTAM), closes the first Sunday after Labor Day (Town 'Airport Information' Rev. 6, 11 May 2026); no FBO services during the 22:00-07:00 curfew",
+   "quote": "Tower Operations: 7:00am to 8:00pm daily.",
+   "src": "kjpx-town-airport-info-rev6"
+  },
+  "max_aircraft": {
+   "v": "runway 10-28 (4,255 x 100 ft, PCN 26 F/B/W/T) weight limits: single wheel 78,000 lb, dual wheel 120,000 lb; runway 16-34 is 2,060 x 75 ft",
+   "quote": "Single Wheel Limit: 78,000lb. Dual Wheel Limit: 120,000 lbs.",
+   "src": "kjpx-town-airport-info-rev6"
   }
  },
  "missing": [
@@ -42,12 +52,10 @@
   "customs",
   "slots",
   "ppr",
-  "max_aircraft",
   "fuel",
-  "hours",
   "permits",
   "deicing",
   "catering"
  ],
- "notes": "Status and identifier: the Town's own memo (Rev. 19, 17 Jul 2026) and the FAA approach chart (Mar 2026) both use JPX (FAA identifier); the 4-letter KJPX was not confirmed in an FAA source read. The memo does not say whether the curfew is mandatory or voluntary, and Town Code Chapter 75 was not read. The Town's May 2022 private-use rules (PPR, 50,000 lb limit, operating hours, noisy-aircraft limits) are still on the Town site but were not recorded, as their current force could not be confirmed from an official source. Runway from the Mar 2026 RNAV chart (current cycle not surfaced). No customs source; FAA Chart Supplement and the Town 'Airport Information' PDF could not be opened. | 29 Nov 2026: re-read the Town operating procedures memo (Rev. 19, 17 Jul 2026): still does not say whether the 22:00-07:00 curfew is mandatory or voluntary; no fuel, customs, PPR, hours or de-icing. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). Nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered)."
+ "notes": "Status and identifier: the Town's own memo (Rev. 19, 17 Jul 2026) and the FAA approach chart (Mar 2026) both use JPX (FAA identifier); the 4-letter KJPX was not confirmed in an FAA source read. The memo does not say whether the curfew is mandatory or voluntary, and Town Code Chapter 75 was not read. The Town's May 2022 private-use rules (PPR, 50,000 lb limit, operating hours, noisy-aircraft limits) are still on the Town site but were not recorded, as their current force could not be confirmed from an official source. Runway from the Mar 2026 RNAV chart (current cycle not surfaced). No customs source; FAA Chart Supplement and the Town 'Airport Information' PDF could not be opened. | 29 Nov 2026: re-read the Town operating procedures memo (Rev. 19, 17 Jul 2026): still does not say whether the 22:00-07:00 curfew is mandatory or voluntary; no fuel, customs, PPR, hours or de-icing. eCFR 19 CFR 122.15 (up to date as of 6 Oct 2026) read: the user fee airport list includes Bozeman Yellowstone International (Belgrade, MT) and Morristown Municipal (NJ) only among this group; Thermal, Burbank, Santa Barbara, Truckee, Hailey, Jackson, Nantucket, Martha's Vineyard and East Hampton are not on it (this alone does not show whether CBP service is available, so customs stays missing). Nothing added. FAA Chart Supplement 29 Oct 2026 edition (aeronav.faa.gov cover-to-cover PDFs, listed on the FAA d-CS page) not opened: aeronav.faa.gov refused (permission not answered). | 11 Dec 2026: NEW: hours, max_aircraft. 11 Dec 2026: read the Town 'Airport Information' sheet Rev. 6 dated 11 May 2026 (https://ehamptonny.gov/DocumentCenter/View/8414/Airport-Information-; earlier runs could not open it): tower hours, runway weight limits and PCN added; it repeats 'Nighttime Curfew: 10:00pm to 7:00am. No FBO services available during those hours.' (curfew re-confirmed, still not stated as mandatory or voluntary) and names Sound Aircraft Services FBO 122.85; no fuel, customs, PPR, slots or de-icing. Town 'Flight Planning' page (https://www.ehamptonny.gov/506/Flight-Planning, undated) also lists 'Curfew (All Aircraft)' 10 p.m. to 7 a.m. and tower '0700-2000 Week Before Memorial Day to Week After Labor Day-Other Times by NOTAM' (slightly different season wording from the Rev. 6 sheet; the dated sheet used). FAA Chart Supplement not retried."
 }

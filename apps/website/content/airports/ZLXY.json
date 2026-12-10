@@ -7,7 +7,7 @@
  "tz": "Asia/Shanghai",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-26",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "iata",
@@ -25,5 +25,5 @@
   "deicing",
   "catering"
  ],
- "notes": "Tried 26 Nov 2026: China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Operator pages www.xxia.com/jcjj/jcgk.htm and www.xxia.com/site/info/overview could not be opened (robots.txt unreachable); nothing official read. CAAC AIP AD 2 should be obtained via a registered China eAIP account before any rule is recorded."
+ "notes": "Tried 26 Nov 2026: China eAIP (CAAC) not readable: search found only unofficial mirrors of the 2019 eAIP (ftp.yuuta.moe), not used. Operator pages www.xxia.com/jcjj/jcgk.htm and www.xxia.com/site/info/overview could not be opened (robots.txt unreachable); nothing official read. CAAC AIP AD 2 should be obtained via a registered China eAIP account before any rule is recorded. | 11 Dec 2026: nothing new. 11 Dec 2026: Chinese search for the operator's own airport overview found only news, an encyclopaedia page, airline pages and a 2019 Shaanxi transport yearbook PDF (out of date, not an AIP or operator page); nothing used. xxia.com and China eAIP not retried. Still unavailable."
 }

@@ -7,7 +7,7 @@
  "tz": "Africa/Accra",
  "tier": 2,
  "status": "unavailable",
- "checked": "2026-11-28",
+ "checked": "2026-12-11",
  "rules": {},
  "missing": [
   "runway",
@@ -25,5 +25,5 @@
   "catering",
   "iata"
  ],
- "notes": "No official source with rules could be read. Searches found no openly published Ghana AIP AD 2 DGAA on GCAA sites. Ghana Airports Company page https://www.gacl.com.gh/kia-history/ read: history only (runway extended by 550 m in 1997-2005), no dimensions, hours or rules."
+ "notes": "No official source with rules could be read. Searches found no openly published Ghana AIP AD 2 DGAA on GCAA sites. Ghana Airports Company page https://www.gacl.com.gh/kia-history/ read: history only (runway extended by 550 m in 1997-2005), no dimensions, hours or rules. | 11 Dec 2026: nothing new. 11 Dec 2026: read Ghana Airports Company pages https://www.gacl.com.gh/?p=297 (history), https://www.gacl.com.gh/airports-2/ and https://www.gacl.com.gh/kotoka-international-airport/ (Terminal 3, 26 immigration booths, 10 e-gates); none gives runway, hours, codes or GA rules. GACL's airports list now labels it 'Accra Int. Airport' (possible renaming; check). No Ghana AIP online. Nothing new."
 }
