@@ -1439,7 +1439,10 @@
    "who": "The Director (Partners); brokers (the Introduction ID on a trip); partner companies use their own partner page",
    "purpose": "Businesses that introduce clients under the Partner Agreement (manual 12.6). Each introduction has its own Introduction ID; only the booking from it counts. The partner earns 20% of the Archē fee in the confirmed price once the booking is completed, or gives all of it to the client as a discount. Partners sign in on their own partner page (Partner login on the website) and never see the portal.",
    "steps": [
-    "Partners (Director only): Add a partner with its company details, the date the Partner Agreement was signed and the date of our company check (KYB). It becomes Active only with both; the check is renewed every 12 months (the table shows the date to renew by). Never bank details: the partner registers its account directly with the banking partner.",
+    "Partners (Director only): Add a partner with the details of Schedule 1 of the Partner Agreement: company, registration number, country, address, signatory, email, and its owners of 25% or more and directors, one per line, from the company register extract. Never bank details: the partner registers its account directly with the banking partner.",
+    "Open the partner: Steps to Active shows what is left, in order. Run the company check (KYB) before signing: write how it was checked (for example the register extract and its date) and press Run the company check. The portal screens the company, the signatory, the owners and the directors against the UN, US, EU and UK lists and numbers the check (KYB-2026-XXXX); you never type a reference. A possible match is held: check dates of birth, nationality and addresses against the listing, and only if it is a different person or company, write why and run it again. If a name changes later, the check is run again.",
+    "Attach the signed Partner Agreement (signed by both sides) and, if you have it, the company register extract, then fill in the signing date and set the status to Active. The portal refuses Active while a step is open, and refuses a check dated after the signing. The check is renewed every 12 months (the table shows the date to renew by).",
+    "On our website: if the signed agreement has clause 9 and the partner has approved the listing in writing, tick it, write the name, one line and the partner's website exactly as approved, and the approval date. The partner then shows under On our website, ready for the website's Our partners page, which appears only once a partner is listed. Social media posts about it go out only on the Director's go; never a client, a booking or a figure.",
     "Open a partner to invite its users (name and work email; one may be the administrator, who can add and remove the partner's own users). Each gets a link to choose a password and signs in on the partner page.",
     "The partner registers each introduction on its page with the client's consent: name, company, role, work email, phone and what they need. It gets the Introduction ID at once (for example PTR-0007-0012), and the enquiry appears for us on Today with the ID.",
     "On the trip, the broker enters the Introduction ID on the Client screen of New enquiry, while the trip is an enquiry or a quote. The portal links it to this one trip; the same ID cannot go on a second trip, a trip carries one partner only, and a trip opened before the introduction was registered keeps the earlier enquiry. The trip page then shows the introduction.",
@@ -1456,7 +1459,11 @@
     ],
     [
      "Send the invitation is greyed out",
-     "The partner is not Active yet: fill in the agreement date and the company check date, and set Active."
+     "The partner is not Active yet: Steps to Active shows what is left (details, company check, signed agreement, signing date). Finish them and set Active."
+    ],
+    [
+     "Run the company check says possible match",
+     "Nothing is recorded yet. Compare the listed person or company with ours (dates of birth, nationality, addresses). Only if it is clearly different, write why in the box that appears and run the check again; if in doubt, the partner is not taken."
     ],
     [
      "A partner's total is under USD 500",

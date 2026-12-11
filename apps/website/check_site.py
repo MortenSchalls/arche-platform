@@ -94,6 +94,8 @@ import readability
 problems += readability.problems()
 import social_links
 problems += social_links.problems()
+import partners_page   # our partners: only signed partners that approved the listing, no figures (11 Dec 2026)
+problems += partners_page.problems()
 # no design-tool text around the photos: size notes, upload words, attribution tile, Replace / Edit (8 Dec 2026)
 import photo_text
 problems += photo_text.leftovers()

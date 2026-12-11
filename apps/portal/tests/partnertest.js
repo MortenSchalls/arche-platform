@@ -55,4 +55,10 @@ const ok=(k,v,x)=>{console.log((v?'PASS ':'FAIL ')+k+(v||x===undefined?'':' '+JS
  await p.evaluate(()=>{document.querySelector('[data-act="closeEd"]').click();});await p.waitForTimeout(500);await p.click('[data-act="new"]');await p.waitForTimeout(500);
  r=await p.evaluate(()=>{const e=document.getElementById('e_intro');return {field:!!e,ro:e&&e.readOnly};});
  ok('a new enquiry has the field, open to type',r.field&&!r.ro,r);
+ // the steps to Active on the Director's Partners screen (11 Dec 2026), drawn with example data
+ r=await p.evaluate(()=>{const keep=S.partnersData,ui=S.partnersUi;S.partnersData={partners:[{id:'PTR-0003',data:{company:'Example Retreats Ltd',status:'draft',owners:['Example Owner'],kybRef:'KYB-2026-AB12',kybAt:'2026-12-11',kyb:{outcome:'clear'},docs:[]}}],users:[],intros:[],payments:[],active:{},gaps:{'PTR-0003':['Attach the signed Partner Agreement (signed by both sides).','Fill in the date both sides signed.']},website:[]};S.partnersUi={open:'PTR-0003',form:'PTR-0003'};const h=vPartners();S.partnersData=keep;S.partnersUi=ui;return h;});
+ ok('the Partners screen shows the steps to Active, the company check and the documents',/Steps to Active/.test(r)&&/KYB-2026-AB12/.test(r)&&/Run the company check again/.test(r)&&/Signed Partner Agreement/.test(r)&&/data-pt="doc\|PTR-0003"/.test(r)&&/Attach the signed Partner Agreement/.test(r));
+ ok('the form has owners and controllers, and the website listing under clause 9, and no typed check date or reference',/id="pt_ow"/.test(r)&&/id="pt_cn"/.test(r)&&/clause 9/.test(r)&&/id="pw_ap"/.test(r)&&!/id="pt_kb"/.test(r)&&!/id="pt_kr"/.test(r));
+ const FK=await p.evaluate(()=>Object.keys(FIELD_HELP));
+ ok('every new field has its ? help',['pt_ow','pt_cn','pk_how','pk_at','pk_rel','pd_kind','pw_ok','pw_nm','pw_ln','pw_url','pw_ap'].every(k=>FK.includes(k)));
  console.log('ERRORS',JSON.stringify(errs));if(errs.length)process.exitCode=1;await b.close();fs.unlinkSync(f);})();

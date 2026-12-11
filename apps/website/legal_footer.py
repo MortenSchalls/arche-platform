@@ -4,7 +4,7 @@ footer menu and no company line. Run by build.py after the content pages: copies
 (and its styles, scoped to the footer) into the three legal pages, with the company line in place of "This page"."""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, "site")
-PAGES = ["privacy.html", "terms.html", "website-terms.html", "careers.html"]
+PAGES = ["privacy.html", "terms.html", "website-terms.html", "careers.html", "partners.html"]   # partners.html only when built (11 Dec 2026)
 SRC = os.path.join(SITE, "destinations", "index.html")
 
 def footer_and_css():
@@ -25,6 +25,7 @@ def run():
     f, css = footer_and_css(); n = 0
     for name in PAGES:
         p = os.path.join(SITE, name)
+        if not os.path.exists(p): continue
         t = open(p, encoding="utf-8").read()
         t = re.sub(r'<!--ae:legalfoot-->.*?<!--/ae:legalfoot-->', "", t, flags=re.S)
         t = t.replace("</main>", "</main>\n<!--ae:legalfoot--><style>" + css + "</style>" + f + "<!--/ae:legalfoot-->", 1)

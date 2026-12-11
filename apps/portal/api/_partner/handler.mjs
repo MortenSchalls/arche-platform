@@ -7,6 +7,7 @@
 // Never bank details, passports or card numbers. Environment: SUPABASE_URL, SUPABASE_SECRET_KEY, SUPABASE_PUBLISHABLE_KEY,
 // RESEND_API_KEY (invitation emails), optional PORTAL_URL, INVITE_FROM.
 import * as P from "./core.mjs";
+import { check as screenCheck, loadIndex } from "../screen.mjs";
 
 const PORTAL = process.env.PORTAL_URL || "https://portal.archeaviation.com";
 const FROM = process.env.INVITE_FROM || "Archē Executive <welcome@archeaviation.com>";
@@ -130,23 +131,71 @@ export default async function handler(req, res) {
         const byEmail = {}; intros.forEach(i => { const e = ((i.data || {}).client || {}).email; if (e && !(i.data || {}).closed) (byEmail[e] = byEmail[e] || []).push(i.id); });
         return res.status(200).json({ partners, users: users.map(u => ({ user_id: u.user_id, partner_id: u.partner_id, name: (u.data || {}).name || "", email: (u.data || {}).email || "", admin: !!(u.data || {}).admin, active: (u.data || {}).active !== false })),
           intros: intros.map(i => { const { d, st } = linked(T, i); return { ...P.viewOf(i, d, st), partner: i.partner_id, clientDetail: (i.data || {}).client || {}, need: (i.data || {}).need || "", trip: (i.data || {}).trip || null, ref: (st || {}).ref || "", dup: (byEmail[((i.data || {}).client || {}).email] || []).filter(x => x !== i.id) }; }),
-          payments: pays.map(p => ({ id: p.id, partner: p.partner_id, ...(p.data || {}) })), active: Object.fromEntries(partners.map(p => [p.id, P.partnerActive(p, today)])) });
+          payments: pays.map(p => ({ id: p.id, partner: p.partner_id, ...(p.data || {}) })), active: Object.fromEntries(partners.map(p => [p.id, P.partnerActive(p, today)])),
+          gaps: Object.fromEntries(partners.map(p => [p.id, P.activationGaps(p.data, today)])),
+          website: P.websiteList(partners, Object.fromEntries(partners.map(p => [p.id, P.partnerActive(p, today)])), today) });
       }
       if (act === "dir.savePartner") {
         const f = b.partner || {}, all = await rows("/rest/v1/partners?select=id,data");
         const id = P.isPartnerId(f.id) ? f.id : P.nextPartnerId(all.map(x => x.id)), cur = (all.find(x => x.id === id) || {}).data || {};
+        // the check's date and reference come only from the company check below (dir.kyb), never typed (11 Dec 2026)
+        const pub = f.publicity || {}, wurl = clean(pub.url, 200);
         const data = { ...cur, company: clean(f.company, 160), reg: clean(f.reg, 40), country: clean(f.country, 60), address: clean(f.address, 240), signatory: clean(f.signatory, 120),
-          email: clean(f.email, 160).toLowerCase(), tax: clean(f.tax, 60), signedAt: isDate(f.signedAt) ? f.signedAt : "", kybAt: isDate(f.kybAt) ? f.kybAt : "", kybRef: clean(f.kybRef, 30),
+          email: clean(f.email, 160).toLowerCase(), tax: clean(f.tax, 60), signedAt: isDate(f.signedAt) ? f.signedAt : "",
+          owners: P.peopleOf(f.owners), controllers: P.peopleOf(f.controllers),
+          publicity: { allowed: pub.allowed === true, name: clean(pub.name, 80), line: clean(pub.line, 140), url: wurl, approvedAt: isDate(pub.approvedAt) ? pub.approvedAt : "" },
           status: ["draft", "active", "ended"].includes(f.status) ? f.status : "draft", updatedAt: now, updatedBy: me.id };
         if (!data.company) return res.status(400).json({ error: "Write the partner company's name." });
         if (data.email && !EMAIL_RX.test(data.email)) return res.status(400).json({ error: "The email for notices does not look right." });
-        if (/\d{6,}/.test(data.kybRef.replace(/[\s.\/-]/g, ""))) return res.status(400).json({ error: "The check reference is our own, never an ID or account number." });
-        if (data.status === "active" && (!data.signedAt || !data.kybAt)) return res.status(400).json({ error: "A partner becomes active only once the agreement date and the company check (KYB) date are filled in." });
+        if (data.signedAt && data.signedAt > today) return res.status(400).json({ error: "The signing date cannot be in the future." });
+        if (wurl && !/^https:\/\/[^\s<>"]+$/.test(wurl)) return res.status(400).json({ error: "The partner's website starts with https://." });
+        if (data.publicity.approvedAt && !data.publicity.allowed) return res.status(400).json({ error: "Tick that the signed agreement allows the listing (clause 9.3) before recording the partner's approval." });
+        if (data.status === "active") { const gaps = P.activationGaps(data, today); if (gaps.length) return res.status(400).json({ error: "Not Active yet: " + gaps.join(" ") }); }
         if (data.status === "ended" && !cur.endedAt) data.endedAt = today;
         const r = await sb("/rest/v1/partners?on_conflict=id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id, data, updated_at: now }) });
         if (!r.ok) return res.status(500).json({ error: "Could not save. Has SQL 0030 been run?" });
         await audit(me.id, "Partner saved", `${id} · ${data.status}`);
         return res.status(200).json({ ok: true, id });
+      }
+      // the company check (KYB, agreement clause 7.3): the portal screens the company, its signatory, owners of 25% or more and
+      // controllers against the official lists and numbers the reference itself. A possible match is held until the Director
+      // releases it with a reason. Done before signing, and again every 12 months.
+      if (act === "dir.kyb") {
+        const [p] = await rows(`/rest/v1/partners?select=id,data&id=eq.${enc(String(b.partner || ""))}`);
+        if (!p) return res.status(404).json({ error: "Save the partner first." });
+        const d = p.data || {}, how = clean(b.how, 200), at = isDate(b.checkedAt) ? b.checkedAt : today, release = clean(b.release, 240);
+        if (!d.company || !d.signatory) return res.status(400).json({ error: "Fill in the company name and its signatory first." });
+        if (!d.owners || !d.owners.length) return res.status(400).json({ error: "Write the owners of 25% or more (people or companies) from the company register extract, then save." });
+        if (at > today) return res.status(400).json({ error: "The date of the check cannot be in the future." });
+        if (!how) return res.status(400).json({ error: "Write how it was checked (for example the company register extract and its date)." });
+        if (/\d{12,}/.test(how.replace(/[\s-]/g, "")) || /\b[A-Z]{1,2}\d{7,9}\b/.test(how)) return res.status(400).json({ error: "That looks like a passport, card or account number. Describe how it was checked without it (a company number is fine)." });
+        let ix; try { ix = await loadIndex(); } catch (e) { return res.status(503).json({ error: "The sanctions lists are not loaded yet. Try again later." }); }
+        const names = P.kybNames(d), results = screenCheck(names, ix.names), hit = results.filter(r => r.result !== "no match");
+        const outcome = hit.length ? "possible match" : "clear";
+        if (hit.length && release.length < 10) {
+          await audit(me.id, "Partner check: possible match", `${p.id} · ${hit.length}`);
+          return res.status(409).json({ error: "Possible match: " + hit.map(r => `${r.name} resembles ${r.hits.map(h => h.listed + " (" + h.list + ")").join("; ")}`).join(" · ") + ". Check dates of birth, nationality and addresses against the listing; if it is a different person or company, write why and run the check again. Otherwise the partner is not taken.", hits: hit });
+        }
+        const used = (await rows("/rest/v1/partners?select=data")).map(x => (x.data || {}).kybRef).filter(Boolean);
+        const ref = P.nextKybRef(used, at);
+        const kyb = { ref, checkedAt: at, how, names, outcome, release: hit.length ? release : "", results: results.map(r => ({ name: r.name, result: r.result, hits: (r.hits || []).map(h => ({ listed: h.listed, list: h.list })) })), lists: ix.lists, listsAt: ix.at, by: me.id, at: now };
+        const data = { ...d, kyb, kybAt: at, kybRef: ref, kybLog: [...(d.kybLog || []), { ref, checkedAt: at, outcome, by: me.id, at: now }].slice(-20), updatedAt: now, updatedBy: me.id };
+        await sb(`/rest/v1/partners?id=eq.${enc(p.id)}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data, updated_at: now }) });
+        try { await sb("/rest/v1/screen_log", { method: "POST", headers: { prefer: "return=minimal" }, body: JSON.stringify({ by: me.id, role: "owner", trip_owner: null, trip_id: "partner:" + p.id, purpose: "operations", names, results: kyb.results, outcome: hit.length ? "possible match" : "clear", lists: ix.lists, lists_at: ix.at, stale: (Date.now() - new Date(ix.at).getTime()) / 3600e3 > 48 }) }); } catch (e) { /* the record on the partner stands */ }
+        await audit(me.id, "Partner check recorded", `${p.id} · ${ref} · ${outcome}${hit.length ? " · released" : ""}`);
+        return res.status(200).json({ ok: true, ref, outcome, names: names.length });
+      }
+      // documents on the partner (the signed agreement, the register extract): stored by the portal, recorded here
+      if (act === "dir.doc") {
+        const [p] = await rows(`/rest/v1/partners?select=id,data&id=eq.${enc(String(b.partner || ""))}`);
+        if (!p) return res.status(404).json({ error: "Save the partner first." });
+        const x = b.doc || {}, kind = P.DOC_KINDS.includes(x.kind) ? x.kind : "";
+        if (!kind || !/^[\w.:\/-]{6,200}$/.test(String(x.id || ""))) return res.status(400).json({ error: "Choose the document type and the file." });
+        const rec = { id: String(x.id), name: clean(x.name, 160), kind, size: Math.max(0, parseInt(x.size, 10) || 0), by: me.id, at: now };
+        const data = { ...(p.data || {}), docs: [...((p.data || {}).docs || []), rec], updatedAt: now, updatedBy: me.id };
+        await sb(`/rest/v1/partners?id=eq.${enc(p.id)}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ data, updated_at: now }) });
+        await audit(me.id, "Partner document added", `${p.id} · ${kind}`);
+        return res.status(200).json({ ok: true });
       }
       if (act === "dir.invite") {
         const pid = String(b.partner || ""), email = clean(b.email, 160).toLowerCase(), name = clean(b.name, 120);

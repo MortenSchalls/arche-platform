@@ -153,6 +153,7 @@ def page_of(rel):
     if rel == "privacy.html": return "privacy", "en", lambda l: url("home", l) if l != "en" else "/privacy.html"
     if rel == "website-terms.html": return "privacy", "en", lambda l: url("home", l) if l != "en" else "/website-terms.html"
     if rel == "careers.html": return "careers", "en", lambda l: url("home", l) if l != "en" else "/careers.html"
+    if rel == "partners.html": return "careers", "en", lambda l: url("home", l) if l != "en" else "/partners.html"   # our partners (11 Dec 2026)
     page = "destinations" if parts[0] == "destinations" else "content"
     me = "/" + "/".join(parts[:-1]) + "/"
     return page, "en", lambda l: me if l == "en" else url("home", l)
@@ -195,6 +196,8 @@ def run(verbose=True):
             page, lang, here = page_of(rel)
             if rel == "website-terms.html" and 'name="description"' not in t:
                 t = t.replace("</head>", '<meta name="description" content="The terms for using the Archē Executive website: information, not an offer; links and sources; liability; Singapore law."><link rel="canonical" href="https://archeaviation.com/website-terms.html"></head>', 1)
+            if rel == "partners.html" and 'name="description"' not in t:
+                t = t.replace("</head>", '<meta name="description" content="The businesses that introduce their clients to Archē Executive for private jet charter."><link rel="canonical" href="https://archeaviation.com/partners.html"></head>', 1)
             if rel == "careers.html" and 'name="description"' not in t:
                 t = t.replace("</head>", '<meta name="description" content="Independent charter brokers: sell private jet charter with Archē Executive as an independent consultant on commission. Apply by email."><link rel="canonical" href="https://archeaviation.com/careers.html"></head>', 1)
             if page == "privacy" and 'name="description"' not in t:   # search basics the privacy page lacked

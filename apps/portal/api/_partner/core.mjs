@@ -1,4 +1,4 @@
-// Partners (Morten, 7 Dec 2026; CLAUDE.md "Partners"; Partner Agreement draft 0.3): the rules as plain functions, so the
+// Partners (Morten, 7 Dec 2026; CLAUDE.md "Partners"; Partner Agreement draft 0.4): the rules as plain functions, so the
 // server (handler.mjs) and the tests share one copy. No network here.
 //  - one introduction = one enquiry = its own Introduction ID (PTR-0007-0012); only the booking from it counts
 //  - the share is 20% of the Archē fee in the price on the charter confirmation; costs added during or after the trip
@@ -99,4 +99,42 @@ export function partnerActive(p, today) {
   if (d.status !== "active" || !/^\d{4}-\d{2}-\d{2}$/.test(d.signedAt || "") || !/^\d{4}-\d{2}-\d{2}$/.test(d.kybAt || "")) return false;
   const due = new Date(d.kybAt + "T00:00:00Z"); due.setUTCMonth(due.getUTCMonth() + 12);
   return (today || new Date().toISOString().slice(0, 10)) <= due.toISOString().slice(0, 10);
+}
+
+// ---------- the company check (KYB) and the steps to Active (Morten, 11 Dec 2026: "lets now test the flow and the steps to
+// signed agreement, so we are ready with a simple switch once he lands it"; agreement clause 7.3) ----------
+// The portal does the check itself: the company, its signatory, its owners of 25% or more and its controllers are screened
+// against the official lists, the reference is numbered by the portal (never typed), and the partner becomes Active only
+// with a clear (or released) check, the signed agreement stored, and the signing date filled in.
+export const DOC_KINDS = ["Signed Partner Agreement", "Company register extract", "Ownership and control", "Other"];
+// one name per line (or separated by ;), titles after a comma dropped ("Jane Tan, Director" -> "Jane Tan"), at most 12
+export const peopleOf = s => [...new Set(String(s || "").split(/[\n;]+/).map(x => clean(x.split(",")[0], 120)).filter(x => x.length >= 3))].slice(0, 12);
+export const kybNames = d => [...new Set([clean(d.company, 160), clean(String(d.signatory || "").split(",")[0], 120), ...peopleOf((d.owners || []).join("\n")), ...peopleOf((d.controllers || []).join("\n"))].filter(x => x.length >= 3))];
+export function nextKybRef(used, at, rnd = Math.random) {
+  const pre = "KYB-" + String(at || new Date().toISOString()).slice(0, 4) + "-", u = new Set(used || []);
+  for (let i = 0; i < 40; i++) { const r = pre + Math.floor(rnd() * 36 ** 4).toString(36).toUpperCase().padStart(4, "0"); if (!u.has(r)) return r; }
+  return pre + Date.now().toString(36).toUpperCase().slice(-4);
+}
+export const isKybRef = s => /^KYB-\d{4}-[0-9A-Z]{4}$/.test(String(s || ""));
+// what still stands between a partner and Active, in the order the Director does it
+export function activationGaps(d, today) {
+  d = d || {}; const out = [];
+  if (!d.company || !d.reg || !d.country || !d.address || !d.signatory || !d.email) out.push("Fill in Schedule 1: company, registration number, country, address, signatory and email.");
+  const k = d.kyb || {};
+  if (!isKybRef(d.kybRef) || !isDate(d.kybAt)) out.push("Run the company check (KYB) in the portal.");
+  else if (JSON.stringify([...(k.names || [])].sort()) !== JSON.stringify(kybNames(d).sort())) out.push("The company, signatory, owners or controllers changed after the company check: run it again.");
+  else if (k.outcome === "possible match" && !k.release) out.push("The company check has a possible match: the Director checks it and releases it, or the partner is not taken.");
+  else { const due = new Date(d.kybAt + "T00:00:00Z"); due.setUTCMonth(due.getUTCMonth() + 12); if ((today || new Date().toISOString().slice(0, 10)) > due.toISOString().slice(0, 10)) out.push("The company check is over 12 months old: run it again."); }
+  if (!(d.docs || []).some(x => x && x.kind === "Signed Partner Agreement")) out.push("Attach the signed Partner Agreement (signed by both sides).");
+  if (!isDate(d.signedAt)) out.push("Fill in the date both sides signed.");
+  else if (isDate(d.kybAt) && d.kybAt > d.signedAt) out.push("The company check must be done before signing (clause 7.3): its date is after the signing date.");
+  return out;
+}
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
+// the website's partner list (CLAUDE.md "Partners"; agreement clause 9.3): only Active partners whose signed agreement
+// allows it and whose listing the partner approved; name, one line and its own website, nothing else
+export function websiteList(partners, active, today) {
+  return (partners || []).filter(p => (active || {})[p.id] && ((p.data || {}).publicity || {}).allowed && ((p.data || {}).publicity || {}).approvedAt)
+    .map(p => { const w = p.data.publicity; return { name: clean(w.name || p.data.company, 80), line: clean(w.line, 140), url: /^https:\/\/[^\s<>"]+$/.test(w.url || "") ? w.url : "", country: clean(p.data.country, 60), since: p.data.signedAt, approved: w.approvedAt }; })
+    .sort((a, b) => a.since.localeCompare(b.since));
 }

@@ -2,6 +2,18 @@
 // Do not edit here: change the masters and run the script (check_all_revised.py fails if this copy is out of date).
 export const FEED = [
 {
+"date": "2026-12-11",
+"text": "Partners: when a business you are talking to wants to become a partner, keep the conversation going until it signs. Ask for the details in Schedule 1 of the Partner Agreement (company, registration number, address, signatory, its owners of 25% or more and its directors) and tell the Director. The Director now runs the company check in the portal before signing, and the partner's page opens only once the check, the signed agreement and the signing date are in. Manual 3.65 (12.6)."
+},
+{
+"date": "2026-12-11",
+"text": "The Partner Agreement (draft 0.4) now lets both sides announce the partnership: once a partner approves the wording and its logo, Archē lists it on an Our partners page on the website and may feature it on Archē's own social media. Never name a client or a booking and never give a figure when you talk about a partner. Manual 3.65 (12.6)."
+},
+{
+"date": "2026-12-11",
+"text": "(internal) Partners screen: Steps to Active; Run the company check (screens company, signatory, owners and directors against the UN, US, EU and UK lists; reference KYB-YYYY-XXXX numbered by the server; a possible match held until the Director releases it with a reason; run again if a name changes; must be dated before signing); documents (signed agreement, register extract); Active refused while a step is open; On our website (clause 9 ticked, name, one line, website, approval date). Website: Our partners page and footer link built only when apps/website/content/partners.json lists a partner (empty today). Agreement draft 0.4: clause 9 Announcing the partnership, Schedule 1 listing row, --final and --partner build options. Tests: partner.test.mjs (73), partnertest."
+},
+{
 "date": "2026-12-10",
 "text": "(internal) Director's To do (Today and Team): steps already done no longer show as open right after the portal opens; the list checks itself again until the portal's data has loaded. Done steps ticked: second banking partner email, business plan operator line, Avinode training, Citi call, alert keys and alert email."
 },

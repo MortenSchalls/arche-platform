@@ -846,7 +846,10 @@ function renderNow(){
   else if (v === "myclients") html = typeof vClients === "function" ? vClients() : "";      // clients who asked us to keep their details (7 Dec 2026)
   else if (v === "security") html = vSecurity();
   else if (v === "conf") html = vConf();
-  const keep = {}, foc = document.activeElement && document.activeElement.id;
+  const keep = {}, fe = document.activeElement, foc = fe && fe.id;
+  // keep the caret where the person is typing: a list refreshing in the background put it back at the start of the
+  // search box, so the next letters went in front (Morten, 11 Dec 2026: "the search field is not taking my writing")
+  let caret = null; try { if (fe && /^(INPUT|TEXTAREA)$/.test(fe.tagName) && typeof fe.selectionStart === "number") caret = [fe.value, fe.selectionStart, fe.selectionEnd]; } catch(e){}
   S.dirty.forEach(id => { const el = $(id); if (el) keep[id] = el.value; });
   const scrollSel = "#main .list, #main .pdetail, #main #detail, #main .tbl, #main .chat";
   const scrolls = S.lastView === v ? [...document.querySelectorAll(scrollSel)].map(e => e.scrollTop) : [];
@@ -856,7 +859,7 @@ function renderNow(){
   if (items.length && ["owner","ops","broker"].includes(S.role)) syncRoute();
   const bar = document.querySelector(".bar"); if (bar) document.documentElement.style.setProperty("--hdr", bar.offsetHeight + "px");
   for (const [id, v] of Object.entries(keep)) { const el = $(id); if (el && el.type !== "file") el.value = v; }
-  if (foc && $(foc)) { try { $(foc).focus({preventScroll:true}); } catch(e){} }
+  if (foc && $(foc)) { try { const el = $(foc); el.focus({preventScroll:true}); if (caret && el.value === caret[0] && el.setSelectionRange) el.setSelectionRange(caret[1], caret[2]); } catch(e){} }
   const log = $("chatLog"); if (log) log.scrollTop = log.scrollHeight;
   if (S.view === "conf" || S.view === "training") fitConfSheets();
   if (S.scrollDetail) { S.scrollDetail = false; if (innerWidth < 1000) { const d = document.querySelector("#main .pdetail, #main #detail"); if (d) requestAnimationFrame(() => d.scrollIntoView({behavior: "smooth", block: "start"})); } }   // phones: the details sit below the list
@@ -5485,7 +5488,7 @@ const OB_ACAD = {
     lab: ["Lab: the trip risk screen", 0], m3: ["Module 3 · Compliance: KYC, sanctions, fraud", 13], m4: ["Module 4 · Our clients", 5], m5: ["Module 5 · Enquiry intake and qualification", 8],
     m6: ["Module 6 · Flight feasibility and trip planning", 16], m7: ["Module 7 · Aircraft knowledge: long-range jets", 5], m8: ["Module 8 · Sourcing on Avinode and operator vetting", 15],
     m9: ["Module 9 · Pricing and quoting", 19], m10: ["Module 10 · Contract, payment and settlement", 16], book: ["Practical: the booking form", 0],
-    m11: ["Module 11 · Trip operations and disruption", 12], m12: ["Module 12 · Selling and account management", 12], m13: ["Module 13 · Case studies", 9],
+    m11: ["Module 11 · Trip operations and disruption", 12], m12: ["Module 12 · Selling and account management", 14], m13: ["Module 13 · Case studies", 9],
     m14: ["Module 14 · Assessment and certification", 18], exam: ["Written exam", 0], sys: ["Systems training: the Archē portal", 70]}
 };
 function obNext(p){
@@ -11137,7 +11140,7 @@ function edStepsInit(t){
   const _open = openEditor;
   openEditor = function(){ const r = _open.apply(this, arguments); try { edStepsInit(arguments[0]); } catch (e) {} return r; };
 })();
-/* ---------- Partners (Morten, 7 Dec 2026; CLAUDE.md "Partners"; Partner Agreement draft 0.3; manual 12.6, Appendix H) ----------
+/* ---------- Partners (Morten, 7 Dec 2026; CLAUDE.md "Partners"; Partner Agreement draft 0.4; manual 12.6, Appendix H) ----------
    Businesses that introduce clients. Each introduction has its own Introduction ID (PTR-0007-0012). Here:
    - the trip: the broker enters the Introduction ID on the Client screen; the server links it to this one trip (only that
      booking counts) and tells whether the partner gave its 20% to the client as a discount;
@@ -11174,8 +11177,9 @@ function edStepsInit(t){
     e_intro: "Only if a partner introduced this client: the Introduction ID the client or the partner gave you, e.g. PTR-0007-0012. It links this one trip to the partner.",
     pt_co: "The partner company's registered name.", pt_reg: "Its company registration number.", pt_ct: "The country where the company is registered.",
     pt_ad: "Its registered address.", pt_sg: "The person who signs for the partner, and their title.", pt_em: "Where notices and invoices come from.",
-    pt_tx: "Its GST or VAT registration, if it has one.", pt_sa: "The date both sides signed the Partner Agreement.", pt_kb: "The date of our company check (KYB) on the partner. It must be renewed every 12 months.",
-    pt_kr: "Our own reference for that check, never an ID or account number.", pt_st: "Draft until signed and checked; Active lets its users register introductions; Ended stops new ones.",
+    pt_tx: "Its GST or VAT registration, if it has one.", pt_sa: "The date both sides signed the Partner Agreement. The company check comes first.", pt_ow: "Owners of 25% or more, one per line, as the company register extract shows them (people or companies). They are screened in the company check.", pt_cn: "Directors and others who control the company, one per line. Screened in the company check.",
+    pk_how: "How it was checked, e.g. the company register extract of a date and the owners shown in it. Never an ID or account number.", pk_at: "The day of the check. It is done before signing and again every 12 months.", pk_rel: "Only after a possible match: why it is a different person or company (dates of birth, nationality, addresses). The Director releases it.", pd_kind: "What the file is. The signed Partner Agreement is needed before the partner becomes Active.",
+    pw_ok: "Tick only if the signed agreement has clause 9 (announcing the partnership).", pw_nm: "The partner's name as it wants it shown.", pw_ln: "One line on what the partner does, in the words the partner approved.", pw_url: "The partner's own website, starting with https://.", pw_ap: "The day the partner approved this listing in writing (clause 9.5). Only then can it go on the website.", pt_st: "Draft until signed and checked; Active lets its users register introductions; Ended stops new ones.",
     pu_nm: "The person's name.", pu_em: "Their work email at the partner company. They get a link to set their password.", pu_ad: "May add and remove the partner's own users.",
     pp_inv: "The partner company's invoice number.", pp_dt: "The day the payment left through the banking partner.", pc_why: "The status the partner sees on this introduction.", pu_why: "Why this introduction is taken off the trip, for the record (for example linked to the wrong trip)."
   });
@@ -11250,10 +11254,26 @@ function edStepsInit(t){
     const d = (p || {}).data || {};
     const f = (id, label, v, type) => `<label class="f" for="${id}">${label}<input id="${id}" ${type ? `type="${type}"` : ""} value="${esc(v || "")}"></label>`;
     return `<form class="panel stack" id="ptForm" data-id="${esc((p || {}).id || "")}"><h2 style="margin:0">${p ? "Partner " + esc(p.id) : "Add a partner"}</h2>
-      <p class="small muted">A partner becomes Active only once the Partner Agreement is signed and our company check (KYB) is done; the check is renewed every 12 months. Never bank details here: the partner registers its account directly with the banking partner.</p>
-      <div class="fgrid">${f("pt_co", "Company name", d.company)}${f("pt_reg", "Registration number", d.reg)}${f("pt_ct", "Country", d.country)}${f("pt_ad", "Registered address", d.address)}${f("pt_sg", "Signatory and title", d.signatory)}${f("pt_em", "Email for notices and invoices", d.email, "email")}${f("pt_tx", "Tax registration (if any)", d.tax)}${f("pt_sa", "Agreement signed on", d.signedAt, "date")}${f("pt_kb", "Company check (KYB) done on", d.kybAt, "date")}${f("pt_kr", "Our check reference", d.kybRef)}
+      <p class="small muted">The steps, in order: Schedule 1 details and owners, the company check (KYB) in the portal, the signed agreement attached, the signing date, then Active. The check is renewed every 12 months. Never bank details here: the partner registers its account directly with the banking partner.</p>
+      <div class="fgrid">${f("pt_co", "Company name", d.company)}${f("pt_reg", "Registration number", d.reg)}${f("pt_ct", "Country", d.country)}${f("pt_ad", "Registered address", d.address)}${f("pt_sg", "Signatory and title", d.signatory)}${f("pt_em", "Email for notices and invoices", d.email, "email")}${f("pt_tx", "Tax registration (if any)", d.tax)}${f("pt_sa", "Agreement signed on (both sides)", d.signedAt, "date")}<label class="f" for="pt_ow">Owners of 25% or more<textarea id="pt_ow" rows="3">${esc((d.owners || []).join("\n"))}</textarea></label><label class="f" for="pt_cn">Directors and controllers<textarea id="pt_cn" rows="3">${esc((d.controllers || []).join("\n"))}</textarea></label>
+      <fieldset class="stack" style="border:1px solid var(--line);border-radius:8px;padding:10px 12px"><legend class="small">On our website and social media (clause 9)</legend>
+        <label class="check" for="pw_ok"><input type="checkbox" id="pw_ok" ${(d.publicity || {}).allowed ? "checked" : ""}><span>The signed agreement allows us to name the partner (clause 9)</span></label>
+        <div class="fgrid">${f("pw_nm", "Name shown", (d.publicity || {}).name || d.company)}${f("pw_ln", "One line, as the partner approved it", (d.publicity || {}).line)}${f("pw_url", "Partner's website", (d.publicity || {}).url, "url")}${f("pw_ap", "Partner approved the listing on", (d.publicity || {}).approvedAt, "date")}</div>
+        <p class="small muted" style="margin:0">Never a client, a booking or a figure. Social media posts still go out only on the Director's go.</p></fieldset>
       <label class="f" for="pt_st">Status<select id="pt_st">${[["draft", "Draft"], ["active", "Active"], ["ended", "Ended"]].map(([k, l]) => `<option value="${k}" ${(d.status || "draft") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
       <div class="row"><button class="btn primary" type="submit">Save the partner</button><button class="btn" type="button" data-pt="cancel">Close</button></div></form>`;
+  }
+  // the steps to Active, the company check and the documents (11 Dec 2026; agreement clause 7.3)
+  function stepsPanel(p, D){
+    const d = p.data || {}, k = d.kyb || {}, gaps = (D.gaps || {})[p.id] || [], docs = (d.docs || []).filter(x => x && x.id), U = PS();
+    const step = (done, label) => `<li>${done ? "✓" : "○"} ${label}</li>`;
+    return `<div class="panel stack" id="ptSteps" style="padding:12px 14px"><h3 style="margin:0">Steps to Active</h3>
+      <ol class="small" style="margin:0;padding-left:18px;list-style:none">${step(!!(d.company && d.reg && d.country && d.address && d.signatory && d.email && (d.owners || []).length), "Schedule 1 details, owners and controllers (Edit the details)")}${step(!!d.kybRef && !gaps.some(g => /company check/.test(g)), "Company check (KYB) in the portal" + (d.kybRef ? `: <b>${esc(d.kybRef)}</b>, ${esc(fmtD(d.kybAt))}, ${esc(k.outcome || "")}${k.release ? " (released: " + esc(k.release) + ")" : ""}` : ""))}${step(docs.some(x => x.kind === "Signed Partner Agreement"), "Signed Partner Agreement attached")}${step(!!d.signedAt, "Signing date" + (d.signedAt ? ": " + esc(fmtD(d.signedAt)) : ""))}${step(!!D.active[p.id], "Status Active, then invite the partner's users")}</ol>
+      ${gaps.length ? `<div class="note warn small">${gaps.map(esc).join("<br>")}</div>` : D.active[p.id] ? "" : `<div class="note info small">All steps done: set the status to Active in Edit the details.</div>`}
+      <div class="fgrid"><label class="f" for="pk_how">How it was checked<input id="pk_how" placeholder="e.g. ACRA extract of 11 Dec 2026, owners and directors as listed"></label><label class="f" for="pk_at">Date of the check<input type="date" id="pk_at" max="${new Date().toISOString().slice(0, 10)}" value="${new Date().toISOString().slice(0, 10)}"></label>${U.hit === p.id ? `<label class="f wide" for="pk_rel">Director: why it is a different person or company<input id="pk_rel"></label>` : ""}</div>
+      <div class="row"><button class="btn" type="button" data-pt="kyb|${esc(p.id)}">${d.kybRef ? "Run the company check again" : "Run the company check"}</button><span class="small muted">Screens ${esc(String(1 + 1 + (d.owners || []).length + (d.controllers || []).length))} names against the UN, US, EU and UK lists; the portal sets the reference.</span></div>
+      ${docs.length ? `<table class="small"><thead><tr><th scope=col>Type</th><th scope=col>File</th><th scope=col>Added</th></tr></thead><tbody>${docs.map(x => `<tr><td>${esc(x.kind)}</td><td><a href="/_blob/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${esc(fmtT(x.at))}</td></tr>`).join("")}</tbody></table>` : ""}
+      <div class="row"><label class="f" for="pd_kind" style="margin:0">Document<select id="pd_kind">${["Signed Partner Agreement", "Company register extract", "Ownership and control", "Other"].map(x => `<option>${esc(x)}</option>`).join("")}</select></label><input type="file" id="pd_file" aria-label="Document file" style="width:auto"><button class="btn small" type="button" data-pt="doc|${esc(p.id)}">Attach</button></div></div>`;
   }
   function vPartners(){
     if (S.partnersData === undefined) { load().then(() => { if (S.view === "partners") render(); }); return `<div class="panel"><p class="muted">Loading partners…</p></div>`; }
@@ -11270,8 +11290,10 @@ function edStepsInit(t){
       <p class="small muted">Businesses that introduce clients (Partner Agreement). Each introduction has its own Introduction ID; only the booking from it counts. The partner earns 20% of the Archē fee in the confirmed price once the booking is completed, or gives all of it to the client as a discount. Partners use their own page (partner.html); they never see the portal.</p>
       ${U.form ? partnerForm(U.form === "new" ? null : partner(U.form)) : ""}
       <div class="panel"><h2>Partners</h2>${rowsP ? `<div class="tbl"><table class="small"><thead><tr><th scope=col>ID</th><th scope=col>Company</th><th scope=col>Status</th><th scope=col>Agreement</th><th scope=col>Company check</th><th scope=col>Users</th><th scope=col></th></tr></thead><tbody>${rowsP}</tbody></table></div>` : `<p class="muted small">No partners yet. Add one once the agreement is signed.</p>`}</div>
+      <div class="panel"><h2>On our website</h2>${(D.website || []).length ? `<p class="small">${D.website.map(w => `<b>${esc(w.name)}</b>${w.line ? ": " + esc(w.line) : ""}`).join("<br>")}</p><p class="small muted">These partners may be listed (Active, clause 9 in the signed agreement, listing approved by the partner). The website shows them once the list goes into the site's next build.</p>` : `<p class="small muted">No partner is listed yet. A partner appears here once it is Active, its signed agreement has clause 9 and it has approved the listing.</p>`}</div>
       ${sel ? `<div class="panel stack" id="ptUsers"><h2 style="margin:0">${esc(sel.data.company || sel.id)}: users and details</h2>
         <div class="row"><button class="btn small" type="button" data-pt="form|${esc(sel.id)}">Edit the details</button><button class="btn small" type="button" data-pt="only|${esc(sel.id)}">${U.only === sel.id ? "Show all introductions" : "Show only its introductions"}</button></div>
+        ${stepsPanel(sel, D)}
         ${users.length ? `<div class="tbl"><table class="small"><thead><tr><th scope=col>Name</th><th scope=col>Email</th><th scope=col>Role</th><th scope=col></th></tr></thead><tbody>${users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.active ? (u.admin ? "Administrator" : "User") : "Removed"}</td><td>${u.active ? `<button class="btn small" type="button" data-pt="urem|${esc(u.user_id)}|${u.admin ? 1 : 0}">Remove</button>` : `<button class="btn small" type="button" data-pt="uon|${esc(u.user_id)}|${u.admin ? 1 : 0}">Give access again</button>`}</td></tr>`).join("")}</tbody></table></div>` : `<p class="small muted">No users yet.</p>`}
         <div class="fgrid"><label class="f" for="pu_nm">Name<input id="pu_nm"></label><label class="f" for="pu_em">Work email<input id="pu_em" type="email"></label><label class="check" for="pu_ad"><input type="checkbox" id="pu_ad"><span>Administrator of the partner's users</span></label></div>
         <div class="row"><button class="btn" type="button" data-pt="invite|${esc(sel.id)}" ${D.active[sel.id] ? "" : "disabled"}>Send the invitation</button>${D.active[sel.id] ? "" : `<span class="small muted">Users can be invited once the partner is Active.</span>`}</div></div>` : ""}
@@ -11300,6 +11322,14 @@ function edStepsInit(t){
       if (a === "unlinkyes") { await papi({act: "dir.unlink", id: x, reason: (($("pu_why") || {}).value || "").trim()}); toast("Taken off the trip. The broker removes the ID from the trip; the next trip can carry it."); U.unlink = null; await load(); render(); return; }
       if (a === "invite") { const j = await papi({act: "dir.invite", partner: x, name: ($("pu_nm") || {}).value || "", email: ($("pu_em") || {}).value || "", admin: !!($("pu_ad") || {}).checked}); toast(j.sent === "sent" ? "Invitation sent." : "Login made; the email was " + j.sent + "."); await load(); render(); return; }
       if (a === "urem" || a === "uon") { await papi({act: "dir.user", user_id: x, active: a === "uon", admin: y === "1"}); toast(a === "uon" ? "Access given again." : "Removed. They can no longer sign in to the partner page."); await load(); render(); return; }
+      if (a === "kyb") { const rel = (($("pk_rel") || {}).value || "").trim();
+        try { const j = await papi({act: "dir.kyb", partner: x, how: (($("pk_how") || {}).value || "").trim(), checkedAt: ($("pk_at") || {}).value || "", release: rel}); U.hit = null; toast(`Company check recorded: ${j.ref} (${j.outcome}).`); }
+        catch(err){ if (/Possible match/.test(err.message)) U.hit = x; toast(err.message); }
+        await load(); render(); return; }
+      if (a === "doc") { const fl = ($("pd_file") || {}).files && $("pd_file").files[0]; if (!fl) { toast("Choose a file first."); return; }
+        const assets = await claude.use("assets"); if (!assets) { toast("Document upload is not available here."); return; }
+        toast(`Uploading ${fl.name}…`); const r = await assets.upload(fl, {folder: "partners/" + x});
+        await papi({act: "dir.doc", partner: x, doc: {id: r.id, name: fl.name, kind: ($("pd_kind") || {}).value || "Other", size: fl.size}}); toast("Attached."); await load(); render(); return; }
       if (a === "pay") { const inv = (document.querySelector(`#pp_inv[data-pp="${x}"]`) || {}).value || "", dt = (document.querySelector(`#pp_dt[data-pp="${x}"]`) || {}).value || "";
         const j = await papi({act: "dir.pay", partner: x, ids: y.split(","), invoice: inv.trim(), date: dt}); toast(`Payment of ${usd(j.amount)} recorded. Books posts it.`); await load(); render(); return; }
     } catch(err){ toast(err.message); }
@@ -11307,7 +11337,7 @@ function edStepsInit(t){
   document.addEventListener("submit", async e => {
     if (!e.target || e.target.id !== "ptForm" || !canSee()) return; e.preventDefault();
     const v = id => (($(id) || {}).value || "").trim();
-    try { const j = await papi({act: "dir.savePartner", partner: {id: e.target.dataset.id || "", company: v("pt_co"), reg: v("pt_reg"), country: v("pt_ct"), address: v("pt_ad"), signatory: v("pt_sg"), email: v("pt_em"), tax: v("pt_tx"), signedAt: v("pt_sa"), kybAt: v("pt_kb"), kybRef: v("pt_kr"), status: v("pt_st")}});
+    try { const j = await papi({act: "dir.savePartner", partner: {id: e.target.dataset.id || "", company: v("pt_co"), reg: v("pt_reg"), country: v("pt_ct"), address: v("pt_ad"), signatory: v("pt_sg"), email: v("pt_em"), tax: v("pt_tx"), signedAt: v("pt_sa"), owners: v("pt_ow"), controllers: v("pt_cn"), publicity: {allowed: !!($("pw_ok") || {}).checked, name: v("pw_nm"), line: v("pw_ln"), url: v("pw_url"), approvedAt: v("pw_ap")}, status: v("pt_st")}});
       toast("Partner " + j.id + " saved."); PS().form = null; PS().open = j.id; await load(); render(); } catch(err){ toast(err.message); }
   });
 })();

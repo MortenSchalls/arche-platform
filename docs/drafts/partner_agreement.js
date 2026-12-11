@@ -7,7 +7,11 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthT
 
 const INK = "24262A", MUTED = "5B6067", ACCENT = "9A3412";
 const HEAD = "Cinzel", BODY = "Hanken Grotesk";
-const VERSION = "DRAFT 0.3 · 7 December 2026 · for legal review · not for signature";
+// --final builds the copy for signature (no review notes); --partner <file.json> fills Schedule 1 from a file kept outside
+// the repository (real partner details never go into it). Without them: the review draft. (Morten, 11 Dec 2026)
+const FINAL = process.argv.includes("--final");
+const pi = process.argv.indexOf("--partner"), PD = pi > 0 ? JSON.parse(fs.readFileSync(process.argv[pi + 1], "utf8")) : {};
+const VERSION = FINAL ? "Version 2026-12-11.1" : "DRAFT 0.4 · 11 December 2026 · for legal review · not for signature";
 
 const P = (text, o = {}) => new Paragraph({ spacing: { after: 120, line: 288 }, ...o,
   children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -77,7 +81,7 @@ const body = [
   L("quote prices, availability or aircraft, or promise anything about a flight;"),
   L("take, hold or pass on any money from a Client for a Booking. Clients pay Archē only, through a secure payment request from Archē’s banking partner;"),
   L("make statements about safety, operators or aircraft beyond what Archē has given the Partner in writing;"),
-  L("use Archē’s name or logo except as Archē approves in writing."),
+  L("use Archē’s name or logo except as clause 9 allows or Archē approves in writing."),
   C("5.2", "Each party complies with the laws that apply to its business, including on sanctions, anti-money-laundering, anti-bribery and data protection."),
 
   H("6. Anti-bribery and fair dealing"),
@@ -98,15 +102,20 @@ const body = [
   C("8.4", "For its own Introductions, the Partner Portal shows the Partner only the Client’s name and the details in clause 1.4. Archē does not share routes, passenger names, travel documents or the Client’s payment details with the Partner."),
   C("8.5", "Each person who uses the Partner Portal for the Partner has their own sign-in. The Partner keeps its list of users up to date, removes anyone who leaves at once, and is responsible for what its users do in the Partner Portal."),
 
-  H("9. Confidentiality"),
-  C("9.1", "Each party keeps the other’s business information confidential, including prices, the Archē fee, Partner Shares, Client details and the terms of this agreement, and uses it only for this agreement. This does not apply to information that is already public, to what clause 6.3 requires, or to what a party discloses to its professional advisers, auditors, banking partner or an authority, or must disclose by law."),
+  H("9. Confidentiality and announcing the partnership"),
+  C("9.1", "Each party keeps the other’s business information confidential, including prices, the Archē fee, Partner Shares, Client details and the terms of this agreement, and uses it only for this agreement. This does not apply to information that is already public, to what clause 6.3 requires, to what clauses 9.2 to 9.5 allow, or to what a party discloses to its professional advisers, auditors, banking partner or an authority, or must disclose by law."),
+  C("9.2", B("Announcing the partnership."), " Each party may say publicly that the Partner is a partner of Archē Executive for private aviation, in the ways set out in clauses 9.3 and 9.4. Neither party names a Client or a Booking, or gives any figure (prices, the Archē fee, Partner Shares) or the terms of this agreement."),
+  C("9.3", "Archē may list the Partner on a partners page of its website, with the Partner’s name, its logo, one line on what it does and a link to its website, and may announce and feature the partnership on Archē’s own social media pages (such as Facebook, Instagram, LinkedIn and its WhatsApp Channel) and in its newsletters."),
+  C("9.4", "The Partner may name Archē Executive as its private aviation partner on its own website, social media and materials for its clients, with Archē’s logo and a link to archeaviation.com, within clause 5.1."),
+  C("9.5", "Before the first listing or announcement, each party sends the other the wording and the logo it will use, and the other approves it by email or asks for changes within 5 business days; approval is not unreasonably withheld. Each party uses the other’s logo only as supplied. Later posts that use wording and a logo already approved need no new approval."),
+  C("9.6", "Either party may withdraw its permission under clauses 9.3 or 9.4 by email at any time. Within 10 business days after a withdrawal, or after this agreement ends, each party takes the other’s name and logo off its website and makes no new posts about the partnership. Posts published before then may stay, unless the other party asks for a particular post to be removed for a good reason."),
 
   H("10. Term and ending the agreement"),
   C("10.1", "This agreement starts on the date of the last signature and continues until either party ends it under this clause 10."),
   C("10.2", "Either party may end this agreement at any time with 30 days’ written notice, by email."),
   C("10.3", "Either party may end it at once if the other party seriously breaks it, including clauses 5.1, 6, 7 or 8, or becomes insolvent."),
   C("10.4", "When the agreement ends, Introductions without a confirmed Booking close. The Partner Share remains payable on Introduced Bookings confirmed before the end date that become Completed Bookings within 6 months after it, unless Archē ended the agreement under clause 6.4 or 10.3. No Partner Share is payable on any other Booking."),
-  C("10.5", "Clauses 1.4 to 1.9, 6, 8, 9, 10.4, 11 and 12 continue after this agreement ends."),
+  C("10.5", "Clauses 1.4 to 1.9, 6, 8, 9.1, 9.6, 10.4, 11 and 12 continue after this agreement ends."),
 
   H("11. Liability"),
   C("11.1", "Archē is responsible to the Client for its own services under its own terms with the Client. The Partner is not responsible for the flights, and Archē is not responsible for the Partner’s own services to its clients."),
@@ -140,8 +149,9 @@ const body = [
   new Paragraph({ children: [new PageBreak()] }),
   H("Schedule 1: The parties’ details"),
   P(new TextRun({ text: "To be completed for each Partner.", italics: true, color: MUTED })),
-  table([["Detail", "Partner"], ["Company name", ""], ["Registration number", ""], ["Registered address", ""], ["Country", ""], ["Signatory and title", ""],
-    ["Email for notices and invoices", ""], ["Tax registration (if any)", ""]], [3600, 5426], { head: true }),
+  table([["Detail", "Partner"], ["Company name", PD.company || ""], ["Registration number", PD.reg || ""], ["Registered address", PD.address || ""], ["Country", PD.country || ""], ["Signatory and title", PD.signatory || ""],
+    ["Email for notices and invoices", PD.email || ""], ["Tax registration (if any)", PD.tax || ""],
+    ["Name, one line and website for Archē’s partners page (clause 9.3)", PD.listing || ""]], [3600, 5426], { head: true }),
   P("", { spacing: { after: 120 } }),
   table([["Detail", "Archē"], ["Contact for introductions", "contact@archeaviation.com"], ["Email for notices and invoices", "finance@archeaviation.com"]], [3600, 5426], { head: true }),
 
@@ -160,7 +170,7 @@ const body = [
   L("where clause 6.3 applies, confirmation that the Partner has told the Client in writing that it receives a share of Archē’s fee."),
   P("The Partner does not send passport copies, payment details or other documents. Archē asks the Client directly for what it needs."),
 
-  new Paragraph({ children: [new PageBreak()] }),
+  ...(FINAL ? [] : [new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: "Heading1", children: [new TextRun({ text: "Notes for review (remove before sending)", color: ACCENT })] }),
   P("Decided by Morten on 7 December 2026: introductions only (no resale or white label); a flat 20% of the Archē fee, no tiers; for every client a partner introduces, with no check against clients Archē already knew; no escrow; payment against the partner company’s invoice, with the portal amount as the source of truth. The Partner Share comes out of Archē’s own share; the client price and the broker’s commission do not change."),
   P("To confirm before use:"),
@@ -172,11 +182,13 @@ const body = [
   L("Partners outside Singapore (for example Thailand, Japan or Hong Kong): any local tax, withholding or registration rules (clause 1.8)."),
   L("Clauses 6.2 and 6.3 with the lawyer for partners who act for their clients (concierges, travel managers, family offices): written disclosure before the Booking is required to avoid a secret commission under the Prevention of Corruption Act 1960."),
   L("Showing the Archē fee to Partners (clause 1.4) is what makes the portal the source of truth; the client’s consent to it is in Schedule 3."),
+  L("Decided by Morten on 11 December 2026: both parties may announce the partnership; Archē lists the Partner on a partners page of its website and features it on its own social media, after the Partner approves the wording and logo once (clause 9). Neither names a client, a booking or any figure."),
   L("Draft 0.1 (15% of gross profit, 29 October 2026) is replaced by this draft."),
+  ]),
 ];
 
 const doc = new Document({
-  creator: "Arche Aviation Pte. Ltd.", title: "Archē Executive Partner Agreement (draft 0.3)",
+  creator: "Arche Aviation Pte. Ltd.", title: FINAL ? "Archē Executive Partner Agreement" : "Archē Executive Partner Agreement (draft 0.4)",
   styles: {
     default: { document: { run: { font: BODY, size: 21, color: INK } } },
     paragraphStyles: [
@@ -193,4 +205,4 @@ const doc = new Document({
     children: body,
   }],
 });
-Packer.toBuffer(doc).then(b => fs.writeFileSync(process.argv[2] || "Arche-Partner-Agreement-DRAFT-0.3.docx", b));
+Packer.toBuffer(doc).then(b => fs.writeFileSync(process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : FINAL ? "Arche-Partner-Agreement.docx" : "Arche-Partner-Agreement-DRAFT-0.4.docx", b));

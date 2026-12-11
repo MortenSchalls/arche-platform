@@ -30,4 +30,8 @@ await p.fill('#rc_how','company register extract');await p.click('[data-rc^="kyb
 ok('no investor name in the shared audit log',await p.evaluate(()=>{const T=window.__T||{};const a=Object.entries(T).filter(([k])=>/audit/.test(k)).map(([,v])=>JSON.stringify(v)).join('');return a.length>0&&!/Example Capital/.test(a)}));
 ok('investor check gets a portal reference',await p.evaluate(id=>/^KYB-\d{4}-/.test(((S.inv[id]||{}).kyb||{}).ref||''),iid));}
 else console.log('   no example investor to check');
+// the Prospects search keeps what is typed while the list refreshes (Morten, 11 Dec 2026: "the search field is not taking my writing")
+await p.evaluate(()=>{S.view='prospects';S.pSel=null;S.pNew=false;S.pf={...(S.pf||{}),q:''};render()});await p.waitForTimeout(600);
+await p.evaluate(()=>{S.invOpen=false;S.pSec='sales';render();const e=document.getElementById('pf_q');e.scrollIntoView();e.focus()});await p.keyboard.type('hotel',{delay:60});await p.waitForTimeout(700);await p.evaluate(()=>render());await p.keyboard.type('s',{delay:60});await p.waitForTimeout(700);
+ok('the search box keeps the caret at the end after the list refreshes',(await p.inputValue('#pf_q'))==='hotels'&&await p.evaluate(()=>document.activeElement.id==='pf_q'),await p.inputValue('#pf_q'));
 ok('no page errors',!errs.length,errs);console.log(fails?'FAILED '+fails:'ALL PASS');await b.close();process.exit(fails?1:0);})();

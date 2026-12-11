@@ -91,3 +91,5 @@ export default async function handler(req, res) {
   }
   return res.status(200).json({ at: ix.at, stale: ageH > 48, lists: ix.lists, failed: ix.failed, aslStates: ix.aslStates, results, logged, logId });
 }
+// the partners' company check (api/_partner) screens with the same index, so both use one copy of the lists (11 Dec 2026)
+export { index as loadIndex };

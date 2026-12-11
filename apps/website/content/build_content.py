@@ -11,6 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "..", "site")
 sys.path.insert(0, os.path.join(HERE, ".."))
 import company
+import partners_page   # Our partners in the footer menu only once a partner is listed (11 Dec 2026)
+PARTNERS_LINK = '<a href="/partners.html">Partners</a>' if partners_page.load() else ''
 BASE = "https://archeaviation.com"
 EXCL = json.load(open(os.path.join(HERE, "excluded.json"), encoding="utf-8"))
 BANNED = re.compile(r"\b(" + "|".join(re.escape(w) for w in EXCL["countries"] + EXCL["words"]) + r")\b", re.I)   # sanctioned places: never on the website
@@ -258,7 +260,7 @@ def page_html(p, F, S, P):
 </section></div></main>
 <footer class="ft"><div class="wrap"><div class="fin">
 <div style="display:flex;flex-direction:column;align-items:center;gap:22px"><a class="brand" href="/" aria-label="Archē Executive home">{LOGO.format(w=110, h=27, id='lg2', s1=4, s2=2.4)}<span class="w" style="font-size:28px">ARCHĒ</span><span class="x">EXECUTIVE</span></a>
-<nav><a href="/#services">Services</a><a href="/#fleet">Aircraft</a><a href="/#journey">How it works</a><a href="/destinations/">Destinations</a><a href="/#contact">Contact</a><a href="/terms.html">Terms of business</a><a href="/careers.html">Careers</a><a href="/privacy.html">Privacy</a><a href="/website-terms.html">Website terms</a></nav></div>
+<nav><a href="/#services">Services</a><a href="/#fleet">Aircraft</a><a href="/#journey">How it works</a><a href="/destinations/">Destinations</a><a href="/#contact">Contact</a><a href="/terms.html">Terms of business</a>{PARTNERS_LINK}<a href="/careers.html">Careers</a><a href="/privacy.html">Privacy</a><a href="/website-terms.html">Website terms</a></nav></div>
 <div class="g"><div><span class="k">Broker disclosure</span><p>Archē Executive acts solely as agent for its clients and does not own or operate any aircraft. All flights are operated by third-party air operators holding the appropriate Air Operator Certificate, who retain full operational control of each flight. The operator for your flight is named in your quotation and charter agreement before you confirm.</p></div>
 <div><span class="k">This page</span><p>Facts checked on {datetime.date.fromisoformat(checked).strftime('%-d %B %Y')} against the sources listed. Rules change; the operator confirms the current rules for your flight.</p><p>{html.escape(company.NAME)}{(' · UEN ' + html.escape(company.UEN)) if company.UEN else ''} · {html.escape(company.ADDRESS)}</p></div></div>
 <div class="b"><span>© {datetime.date.today().year} Archē Executive</span><span>Singapore · Worldwide</span></div>
