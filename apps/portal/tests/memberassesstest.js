@@ -25,7 +25,7 @@ let fails=0;const ok=(k,v)=>{console.log((v?'PASS ':'FAIL ')+k);if(!v)fails++;};
   const row=(T2.assessments||[]).find(r=>r.id===MEM);
   ok(w+' stored on the private assessment record',!!(row&&row.data&&row.data.member&&row.data.member.openedAt));
   ok(w+' card shows skills and interview',await p.locator(`[data-qs="quote"][data-uid="${MEM}"]`).count()===1&&await p.locator(`[data-qi="why"][data-uid="${MEM}"]`).count()===1);
-  ok(w+' no agreement step on a member card',!/Send the agreement/i.test(await p.locator(`#ma_${MEM}`).textContent()));
+  ok(w+' no agreement step on an open member card',!/Passed: send agreement/i.test(await p.locator(`#ma_${MEM}`).textContent()));
   ok(w+' audit names the member',/Member assessment opened/.test(JSON.stringify(T2.audit||T2.audit_log||[])));
   let sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w+' Director view: no sideways scrolling',sw<=w+1);
   await p.close();
@@ -51,7 +51,33 @@ let fails=0;const ok=(k,v)=>{console.log((v?'PASS ':'FAIL ')+k);if(!v)fails++;};
   await p.goto('http://localhost:8765/t_ma.html');await p.waitForTimeout(2500);
   await p.evaluate(()=>{S.view='onboarding';render();});await p.waitForTimeout(1200);
   await p.locator(`[data-ma="close"][data-uid="${MEM}"]`).click();await p.waitForTimeout(1000);
-  ok(w+' closed card leaves the list, record kept',await p.locator(`#ma_${MEM}`).count()===0&&await p.evaluate(M=>!!(S.assess[M]&&S.assess[M].member.closedAt&&S.assess[M].skills.quote),MEM));
+  ok(w+' closed card leaves the open list, record kept',await p.evaluate(M=>!maOpen().some(([id])=>id===M)&&!!(S.assess[M]&&S.assess[M].member.closedAt&&S.assess[M].skills.quote),MEM));
+  // without an agreement it waits under "Closed, waiting for the agreement" (Morten, 11 Dec 2026)
+  ok(w+' a member without an agreement waits for it, with the reason it cannot go yet',/Closed, waiting for the agreement/.test(await p.locator('#maPanel').textContent())&&await p.locator(`[data-ma="send"][data-uid="${MEM}"]`).isDisabled()&&/not complete/.test(await p.locator(`#ma_${MEM}`).textContent()));
+  // the assessment completed: the agreement goes to the member's portal
+  await p.evaluate(async M=>{const a=S.assess[M];const full={...a,min:Object.fromEntries(Object.keys(QUAL_MIN).map(k=>[k,true])),skills:Object.fromEntries(Object.keys(ASK_SKILLS).map(k=>[k,true])),interview:Object.fromEntries(Object.keys(ASK_INTERVIEW).map(k=>[k,'Example note']))};await S.db.doc('assess/'+M).set(full);S.assess[M]=full;S.roster[M]={...S.roster[M],base:S.roster[M].base||'Example Country'};S.intakeCfgOverride=true;render();},MEM);await p.waitForTimeout(800);
+  await p.evaluate(()=>{window.countryChecked=()=>true;S.company={name:'Example Co',reg:'X',address:'Example address',email:'bookings@example.com',signName:'Example Director',signTitle:'Director',...(S.company||{})};render();});await p.waitForTimeout(400);
+  await p.fill(`#ma_note_${MEM}`,'Example assessment passed');await p.locator(`[data-ma="send"][data-uid="${MEM}"]`).click();await p.waitForTimeout(1200);
+  const T5=await p.evaluate(()=>window.__T);const ag=(T5.agreements||[]).find(r=>r.id===MEM);
+  ok(w+' Passed: send agreement puts it on the member\'s record as sent',!!(ag&&ag.data.status==='sent'&&ag.data.member===true&&ag.data.assess.notes));
+  await p.close();
+  // the member sees it on Today and opens it to sign
+  fs.writeFileSync('t_ma.html',page(MEM,JSON.parse(JSON.stringify(T5))));p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:8765/t_ma.html');await p.waitForTimeout(2500);
+  await p.evaluate(()=>{S.view=navItems().some(x=>x[0]==='today')?'today':'home';render();});await p.waitForTimeout(1200);
+  ok(w+' the member sees Read and sign your agreement',await p.locator('#agrBanner').count()===1);
+  await p.locator('#agrBanner [data-agr="open"]').click();await p.waitForTimeout(800);
+  ok(w+' Read and sign opens the agreement form',await p.locator('#agrForm').count()===1);
+  sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w+' member view: no sideways scrolling',sw<=w+1);
+  await p.close();
+  // signed: the Director countersigns and the card leaves
+  const T6=JSON.parse(JSON.stringify(T5));const g6=T6.agreements.find(r=>r.id===MEM);g6.data={...g6.data,status:'signed',signedName:'Example Member',signedAt:'2026-12-11T05:00:00Z',details:{consultant:'Example Member'}};
+  fs.writeFileSync('t_ma.html',page(OWN,T6));p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:8765/t_ma.html');await p.waitForTimeout(2500);
+  await p.evaluate(()=>{S.company={...(S.company||{}),signName:'Example Director',signTitle:'Director'};S.view='onboarding';render();});await p.waitForTimeout(1200);
+  await p.locator(`[data-ma="counter"][data-uid="${MEM}"]`).click();await p.waitForTimeout(1200);
+  const T7=await p.evaluate(()=>window.__T);const g7=(T7.agreements||[]).find(r=>r.id===MEM);
+  ok(w+' Countersign puts the agreement in force and the card leaves',!!(g7&&g7.data.status==='active'&&g7.data.counterAt)&&await p.locator(`#ma_${MEM}`).count()===0);
   await p.close();}
  ok('no script errors',!errs.length);if(errs.length)console.log(errs.slice(0,3));
  fs.unlinkSync('t_ma.html');await b.close();console.log(fails?fails+' FAILED':'member assessment: all passed');})();
