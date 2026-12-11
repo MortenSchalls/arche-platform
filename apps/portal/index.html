@@ -8617,7 +8617,8 @@ function trustMatrix(){
         <div class="fgrid" style="margin-top:6px"><label class="f" for="ma_note_${id}">Assessment notes<input id="ma_note_${id}" autocomplete="off" placeholder="What you checked and the result"></label><label class="f" for="ma_start_${id}">Start date (optional)<input id="ma_start_${id}" type="date"></label></div>
         <div class="row" style="margin-top:6px"><button class="btn small primary" type="button" data-ma="send" data-uid="${id}" ${why ? "disabled" : ""}>Passed: send agreement</button><button class="btn small" type="button" data-ma="reopen" data-uid="${id}">Open the card again</button></div>`; }
     if (g.status === "sent") return `<p class="small" style="margin-top:8px"><b>Agreement sent</b> ${fmtT(g.sentAt)}: waiting for ${esc(first)} to sign it in the portal (Today shows "Read and sign your agreement").</p><div class="row"><button class="btn small" type="button" data-agr="view|${id}">View agreement</button><button class="btn small" type="button" data-agr="withdraw|${id}">Withdraw</button></div>${S.agrView === id ? agrModal() : ""}`;
-    if (g.status === "signed") return `<p class="small" style="margin-top:8px"><b>Signed</b> by ${esc(g.signedName)} on ${fmtT(g.signedAt)}.</p><div class="row"><button class="btn small" type="button" data-agr="view|${id}">View agreement</button><button class="btn small primary" type="button" data-ma="counter" data-uid="${id}">Countersign</button></div>${S.agrView === id ? agrModal() : ""}`;
+    if (g.status === "signed") return `<p class="small" style="margin-top:8px"><b>Signed</b> by ${esc(g.signedName)} on ${fmtT(g.signedAt)}.</p>${(S.roster[id] || {}).workEmail ? "" : `<div class="fgrid" style="margin-top:6px"><label class="f" for="ma_mail_${id}">Archē email address created for them<input id="ma_mail_${id}" type="email" autocomplete="off" value="${esc(obSuggestMail(j.contractName))}" placeholder="firstname.lastname@${esc(obDomain())}"></label></div><p class="small muted" style="margin:4px 0 0">Create this mailbox in GoDaddy first (Email & Office > Add user, Email Essentials), with their own name as display name, a temporary password, and their private email under "Send account info to": that is how they get their sign-in.</p>`}
+      <div class="row"><button class="btn small" type="button" data-agr="view|${id}">View agreement</button><button class="btn small primary" type="button" data-ma="counter" data-uid="${id}">Countersign and issue onboarding package</button></div>${S.agrView === id ? agrModal() : ""}`;
     return `<p class="small muted">Agreement ${esc(g.status)}.</p>`;
   }
   function maCard(id, a, waiting){
@@ -8667,10 +8668,15 @@ function trustMatrix(){
       return; }
     if (b.dataset.ma === "counter") { const id = b.dataset.uid, g = (S.agrs || {})[id], r = (S.roster || {})[id]; if (!g || g.status !== "signed" || !r) return;
       const c = S.company || {}; if (!c.signName || !c.signTitle) { toast("Add the authorised signatory and title in Settings first."); return; }
+      const mail = r.workEmail || (($("ma_mail_" + id) || {}).value || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(mail)) { toast("Enter the Archē email address you created for them."); return; }
+      if (OB_WEBMAIL.test(mail)) { toast("Use their dedicated Archē address, not a personal one."); return; }
+      if (!mail.endsWith("@" + obDomain())) { toast(`Use their address on ${obDomain()}.`); return; }
       const at = now(), done = {...g, status: "active", counterName: c.signName, counterTitle: c.signTitle, counterAt: at, counterBy: S.uid}; done.html = agrRender(done);
       try { await S.db.doc("agr/" + id).set(done);
-        await S.db.doc("roster/" + id).update({onboarding: {...(r.onboarding || {}), assessedAt: (g.assess || {}).at || at, assessedBy: (g.assess || {}).by || S.uid, notes: (g.assess || {}).notes || "", agreement: g.version || AGR_VERSION, countersignedAt: at}});
-        audit("Agreement countersigned (member)", maName(id, S.assess[id])); toast("Countersigned. The agreement is in force; they see it under Welcome."); render(); }
+        // the same onboarding package as a new joiner: their Archē email, signature, Standards of Conduct, meeting background, confirm
+        await S.db.doc("roster/" + id).update({workEmail: mail, onboarding: {...(r.onboarding || {}), assessedAt: (g.assess || {}).at || at, assessedBy: (g.assess || {}).by || S.uid, notes: (g.assess || {}).notes || "", issuedAt: (r.onboarding || {}).issuedAt || at, agreement: g.version || AGR_VERSION, countersignedAt: at}});
+        audit("Agreement countersigned (member)", maName(id, S.assess[id])); toast("Countersigned. The agreement is in force; their portal opens with the onboarding package."); render(); }
       catch(err){ toast("Could not countersign. Try again."); }
       return; }
     if (b.dataset.ma === "close") {

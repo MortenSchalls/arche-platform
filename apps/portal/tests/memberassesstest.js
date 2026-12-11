@@ -75,9 +75,11 @@ let fails=0;const ok=(k,v)=>{console.log((v?'PASS ':'FAIL ')+k);if(!v)fails++;};
   fs.writeFileSync('t_ma.html',page(OWN,T6));p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://localhost:8765/t_ma.html');await p.waitForTimeout(2500);
   await p.evaluate(()=>{S.company={...(S.company||{}),signName:'Example Director',signTitle:'Director'};S.view='onboarding';render();});await p.waitForTimeout(1200);
-  await p.locator(`[data-ma="counter"][data-uid="${MEM}"]`).click();await p.waitForTimeout(1200);
+  await p.fill(`#ma_mail_${MEM}`,'example.member@archeaviation.com');  await p.locator(`[data-ma="counter"][data-uid="${MEM}"]`).click();await p.waitForTimeout(1200);
   const T7=await p.evaluate(()=>window.__T);const g7=(T7.agreements||[]).find(r=>r.id===MEM);
   ok(w+' Countersign puts the agreement in force and the card leaves',!!(g7&&g7.data.status==='active'&&g7.data.counterAt)&&await p.locator(`#ma_${MEM}`).count()===0);
+  const pr7=(T7.profiles||[]).find(r=>r.id===MEM)||{};const ro7=await p.evaluate(M=>S.roster[M],MEM);
+  ok(w+' the member gets the Archē email and the onboarding package',ro7&&ro7.workEmail==='example.member@archeaviation.com'&&ro7.onboarding&&ro7.onboarding.issuedAt&&ro7.onboarding.agreement);
   await p.close();}
  ok('no script errors',!errs.length);if(errs.length)console.log(errs.slice(0,3));
  fs.unlinkSync('t_ma.html');await b.close();console.log(fails?fails+' FAILED':'member assessment: all passed');})();

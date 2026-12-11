@@ -3,11 +3,11 @@
 export const FEED = [
 {
 "date": "2026-12-11",
-"text": "If you are already on the team and Archē sends you the broker agreement, you will see \"Read and sign your agreement\" at the top of Today. Read it in full, fill in your details and sign it there; the Director then countersigns. Manual 3.66."
+"text": "If you are already on the team and Archē sends you the broker agreement, you will see \"Read and sign your agreement\" at the top of Today. Read it in full, fill in your details and sign it there; the Director then countersigns and your portal opens with the onboarding package (your Archē email, signature, Standards of Conduct). Manual 3.66."
 },
 {
 "date": "2026-12-11",
-"text": "(internal) Onboarding, Member assessments: a closed card for a member with no agreement in force waits under \"Closed, waiting for the agreement\", with Passed: send agreement (only once the checklist, skills check and interview are complete), Open the card again, and Countersign once signed. Prospects search: the caret stays where you type when the list refreshes (released 74d19ca). Test: memberassesstest."
+"text": "(internal) Onboarding, Member assessments: a closed card for a member with no agreement in force waits under \"Closed, waiting for the agreement\", with Passed: send agreement (only once the checklist, skills check and interview are complete), Open the card again, and Countersign and issue onboarding package once signed (asks for their Archē mailbox if they have none; same onboarding package as a new joiner). Prospects search: the caret stays where you type when the list refreshes (released 74d19ca). Test: memberassesstest."
 },
 {
 "date": "2026-12-11",
